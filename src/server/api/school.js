@@ -226,3 +226,57 @@ export const deleteSchool = createAsyncThunk(
     }
   }
 );
+
+
+export const getSchoolCourses = createAsyncThunk(
+  'student/courses',
+  async ({ StudentId, state, dispatch, search, page, limit }) => {
+    try {
+      const response = await get(
+        `/school-course/school-user/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`,
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+export const createCompletedSchoolCourseContent = createAsyncThunk(
+  'school/content/complete',
+  async ({ state, dispatch, schoolCourseId, setIsCompleted }) => {
+    try {
+      const URL = `/school-course/school-user/${schoolCourseId}`;
+      const response = await post(URL, state);
+
+      if (response) {
+        const filterData = {
+          course: response?.course,
+        };
+
+        // Prepare credentials
+        const credentials = {
+          search: '',
+          page: '',
+          limit: '',
+          state: { filterData },
+        };
+
+        // Dispatch API call to get updated student courses
+        dispatch(getSchoolCourses(credentials));
+
+        return response;
+        // api
+      }
+
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      console.log(error);
+      throw error?.response?.data?.message;
+    }
+  }
+);

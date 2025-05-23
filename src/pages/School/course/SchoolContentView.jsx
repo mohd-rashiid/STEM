@@ -26,24 +26,26 @@ import {
 } from '@mui/material';
 
 // import { paths } from 'src/routes/routes/paths';
+import { useSettingsContext } from 'src/components/settings';
 
 import BookImage from 'src/assets/other/book_open.png';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getStudentCourses } from 'src/server/api/student';
 import {
   // getAcademyCourseContents,
   getallContentsWithsubcontentsSchool,
   getSchoolCourseContentDetails,
 } from 'src/server/api/content';
+import { getSchoolCourses } from 'src/server/api/school';
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
-import CourseContentsCard from 'src/sections/lms/courses/SinglViewContentCard';
-import TabContent from '../SessionView/TabContent';
-
+import TabContent from '../SessionView/TabContentSchool';
+import CourseContentsCard from './SchoolContentCard';
 
 export default function SchoolContentView({ minimal }) {
+  const settings = useSettingsContext();
+
   const dispatch = useDispatch();
   const params = useParams();
   // const navigate = useNavigate();
@@ -54,23 +56,19 @@ export default function SchoolContentView({ minimal }) {
     loading,
     // academyContents,
     schoolContentsAll,
-    studentCourses,
+    schoolCourses,
     studentLoading,
   } = useSelector((state) => ({
     schoolcontentDetails: state.content.schoolcontentDetails,
     academyContents: state.content.academyContents,
     schoolContentsAll: state.content.schoolContentsAll,
     loading: state.content.loading,
-    studentCourses: state.student.studentCourses,
+    schoolCourses: state.school.schoolCourses,
     studentLoading: state.student.loading,
   }));
 
   // console.log('academyContents', academyContents);
 
-  console.log('schoollContentsAll', schoolContentsAll);
-    console.log('schoolcontentDetails', schoolcontentDetails);
-
-  
   const courseDetails = schoolcontentDetails?.content?.course;
   // const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
   // const [pageContent, setPageContent] = useState(1);
@@ -82,6 +80,10 @@ export default function SchoolContentView({ minimal }) {
   const [contentId, setContentId] = useState(null);
   const [currentSubContentIndex, setCurrentSubContentIndex] = useState(-1);
 
+  useEffect(() => {
+    settings.onUpdate('themeLayout', 'mini' );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // Set initial contentId to the first content's ID
   useEffect(() => {
     if (schoolContentsAll?.contents?.length > 0 && !contentId) {
@@ -137,7 +139,7 @@ export default function SchoolContentView({ minimal }) {
   useEffect(() => {
     const filterData = { course: params?.id };
     const credentials = { search: '', page: '', limit: '', state: { filterData } };
-    dispatch(getStudentCourses(credentials));
+    dispatch(getSchoolCourses(credentials));
   }, [dispatch, params?.id]);
 
   // useEffect(() => {
@@ -261,14 +263,14 @@ export default function SchoolContentView({ minimal }) {
   if (schoolcontentDetails?.content?.video_url && !hasSubContents) {
     TABS.push({
       value: 'video',
-      label: 'Video',
+      label: 'Course Video',
       icon: <PlayCircleIcon fontSize="small" />,
     });
   }
   if (schoolcontentDetails?.content?.pdf_url) {
     TABS.push({
       value: 'document',
-      label: 'Materials',
+      label: 'Study Materials',
       icon: <DescriptionIcon fontSize="small" />,
     });
   }
@@ -278,7 +280,7 @@ export default function SchoolContentView({ minimal }) {
     icon: <AssignmentIcon fontSize="small" />,
   });
   return (
-    <Box sx={{ borderTop: '1px solid #E9ECEE' }}>
+    <Box>
       <MetaHelmet title="Content" />
 
       {(loading || studentLoading) && <LinearProgress color="warning" />}
@@ -287,19 +289,21 @@ export default function SchoolContentView({ minimal }) {
           item
           xs={12}
           md={3}
-          sx={{
-            borderRight: {
-              md: '1px solid #E9ECEE', // Border only on desktop
-            },
-          }}
+          // sx={{
+          //   borderRight: {
+          //     md: '1px solid #E9ECEE', // Border only on desktop
+          //   },
+          // }}
         >
-          <CourseContentsCard
-            studentCourses={studentCourses}
-            courseDetails={courseDetails}
-            academyContents={schoolContentsAll}
-            onContentClick={handleContentClick}
-            Id={contentId}
-          />
+          <Box sx={{ border: '1px solid #E9ECEE', borderRadius: 2, minHeight: '500px' }}>
+            <CourseContentsCard
+              schoolCourses={schoolCourses}
+              courseDetails={courseDetails}
+              schoolContents={schoolContentsAll}
+              onContentClick={handleContentClick}
+              Id={contentId}
+            />
+          </Box>
         </Grid>
 
         <Grid item xs={12} md={9} sx={{ px: 2 }}>
@@ -309,8 +313,8 @@ export default function SchoolContentView({ minimal }) {
               <IconButton onClick={() => navigate(paths.public.academy_landing)}>
                 <HomeIcon fontSize="small" />
               </IconButton> */}
-              {/* Breadcrumb links */}
-              {/* <Link
+            {/* Breadcrumb links */}
+            {/* <Link
                 to={paths.public.student_courses}
                 style={{ textDecoration: 'none', color: 'GrayText' }}
               >
@@ -324,7 +328,7 @@ export default function SchoolContentView({ minimal }) {
               </Link>
             </Stack> */}
 
-            <Box mb={2} mx={2}>
+            <Box mb={2} mx={2} mt={2}>
               <Typography fontSize={24} fontWeight={700}>
                 {schoolcontentDetails?.content?.main_content?.title ||
                   schoolcontentDetails?.content?.title}
@@ -448,8 +452,8 @@ export default function SchoolContentView({ minimal }) {
                   <TabContent
                     activeTab={activeTab}
                     isMaincontentVideo={checkIfMaincontentVideo}
-                    studentCourses={studentCourses}
-                    academyContentsAll={schoolContentsAll}
+                    schoolCourses={schoolCourses}
+                    schoolContentsAll={schoolContentsAll}
                     handleNext={handleNext}
                     getTitle={getNextContentTitle}
                   />
@@ -471,7 +475,7 @@ const NavigationButton = ({ label, onClick, disabled, getTitle, icon, isMobile }
       color: disabled ? '#ACACAC' : '#121212',
       borderColor: '#ACACAC',
       textTransform: 'none',
-      borderRadius: { xs: '5px', sm: '24px' },
+      borderRadius: '5px',
       padding: '3px 10px',
       display: 'flex',
       flexDirection: 'column',

@@ -35,6 +35,7 @@ import Label from 'src/components/label';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 // import ContentList from 'src/sections/lms/courses/contentList';
+import { useSettingsContext } from 'src/components/settings';
 import MainSection from 'src/sections/lms/courses/MainSection';
 import ContentList from 'src/sections/lms/courses/contentList';
 import PreviewModal from 'src/sections/lms/courses/PreviewModal';
@@ -43,6 +44,8 @@ import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 import SchoolCourseRightCard from './CourseRightCard';
 
 export default function SchoolCourseSingleView({ minimal }) {
+  const settings = useSettingsContext();
+
   const dispatch = useDispatch();
   const params = useParams();
   const navigate = useNavigate();
@@ -69,10 +72,9 @@ export default function SchoolCourseSingleView({ minimal }) {
     settingsDetails: state.settings.settingsDetails?.settings,
   }));
 
-
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
-  const course= courseDetails?.school_class?.class?.course;
+  const course = courseDetails?.school_class?.class?.course;
 
   const [pageContent, setPageContent] = useState(1);
   const [openModal, setOpenModal] = useState(false);
@@ -103,8 +105,12 @@ export default function SchoolCourseSingleView({ minimal }) {
     dispatch(getSchoolCourseDetails(credentials));
   }, [dispatch, params?.id]);
 
+  useEffect(() => {
+    settings.onUpdate('themeLayout', settings.themeLayout === 'vertical' ? 'mini' : 'vertical');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   //   useEffect(() => {
-  //     if (courseDetails?._id && token) {
+  //     if (courseDetails?._id && token) {pminz
   //       const credentials = {
   //         courseId: courseDetails?._id,
   //         dispatch,
@@ -134,7 +140,7 @@ export default function SchoolCourseSingleView({ minimal }) {
       };
       dispatch(getAllPreviewContents(credentials));
     }
-  }, [dispatch, courseDetails?._id, course?._id,token]);
+  }, [dispatch, courseDetails?._id, course?._id, token]);
 
   const handleVideoClick = (videoUrl) => {
     setCurrentVideoUrl(videoUrl);
@@ -601,10 +607,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                                 Total
                               </Typography>
                               <Typography variant="body1" sx={{ mt: 2 }} fontWeight={600}>
-                                ₹
-                                {course?.offer_price !== 0
-                                  ? course?.offer_price
-                                  : course?.price}
+                                ₹{course?.offer_price !== 0 ? course?.offer_price : course?.price}
                               </Typography>
                             </Stack>
                           </Box>
