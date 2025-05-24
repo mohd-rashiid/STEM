@@ -250,7 +250,8 @@ export const studentLoginApi = createAsyncThunk(
   async ({ state, dispatch, navigate, isExam }) => {
     try {
       const response = await post('student/login', state);
-      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated' }));
+
       if (response) {
         useSetToken(response?.token);
         useSetRole(response?.role);
@@ -258,14 +259,34 @@ export const studentLoginApi = createAsyncThunk(
         if (isExam === 'isExam') {
           navigate(paths.auth.exams);
         } else {
-          navigate(paths.public.student_courses, { replace: true });
+          try {
+            const page = 1;
+            const search = '';
+            const limit = '';
+
+            const courseResponse = await post(
+              `/student-course/student/all/?page=${page}&search=${search}&limit=${limit}`,
+              state
+            );
+            // If something in response is missing, call again
+            if (courseResponse?.studentCourses.length === 0) {
+              navigate(paths.public.academy_landing, { replace: true });
+            } else {
+              navigate(paths.public.student_courses, { replace: true });
+            }
+          } catch (courseError) {
+            dispatch(activeSnack({ type: 'error', message: 'Failed to load courses' }));
+          }
         }
+
         return response;
       }
 
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+      return dispatch(activeSnack({ type: 'error', message: 'Something went wrong' }));
     } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      dispatch(
+        activeSnack({ type: 'error', message: error?.response?.data?.message || 'Login failed' })
+      );
       throw error?.response?.data?.message;
     }
   }
