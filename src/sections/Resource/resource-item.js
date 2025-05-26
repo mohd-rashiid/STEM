@@ -29,6 +29,8 @@ export default function ResourceItem({
   onDeleteRow,
   onEditRow,
   sx,
+  isDeleteAllowed,
+  isUpdateAllowed,
   ...other
 }) {
   const checkbox = useBoolean();
@@ -46,7 +48,7 @@ export default function ResourceItem({
         position: 'absolute',
       }}
     >
-      {role === 'super_admin' ? (
+      {role === 'super_admin' || role === 'member' ? (
         <>
           {folder?.is_external_url && (
             <Tooltip title="View">
@@ -248,28 +250,38 @@ export default function ResourceItem({
           </a>
         )}
 
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-            onEditRow();
-          }}
-        >
-          <Iconify icon="solar:pen-bold" />
-          Edit
-        </MenuItem>
+        <Tooltip title={isUpdateAllowed ? 'Edit' : "You don't have permission"}>
+          <span>
+            <MenuItem
+              disabled={!isUpdateAllowed}
+              onClick={() => {
+                popover.onClose();
+                onEditRow();
+              }}
+            >
+              <Iconify icon="solar:pen-bold" />
+              Edit
+            </MenuItem>
+          </span>
+        </Tooltip>
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
-        <MenuItem
-          onClick={() => {
-            onDeleteRow();
-            popover.onClose();
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          <Iconify icon="solar:trash-bin-trash-bold" />
-          Delete
-        </MenuItem>
+        <Tooltip title={isDeleteAllowed ? 'Delete' : "You don't have permission"}>
+          <span>
+            <MenuItem
+              disabled={!isDeleteAllowed}
+              onClick={() => {
+                onDeleteRow();
+                popover.onClose();
+              }}
+              sx={{ color: 'error.main' }}
+            >
+              <Iconify icon="solar:trash-bin-trash-bold" />
+              Delete
+            </MenuItem>
+          </span>
+        </Tooltip>
       </CustomPopover>
 
       <ConfirmDialog
@@ -294,4 +306,6 @@ ResourceItem.propTypes = {
   onSelect: PropTypes.func,
   selected: PropTypes.bool,
   sx: PropTypes.object,
+  isDeleteAllowed: PropTypes.object,
+  isUpdateAllowed: PropTypes.object,
 };

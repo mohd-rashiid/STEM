@@ -28,6 +28,7 @@ import {
 import BulkCertificateToolbar from 'src/sections/common/BulkCertificate/bulkCertificateToolbar';
 import BulkCertificateTableRow from 'src/sections/common/BulkCertificate/bulkCertificateTableRow';
 import CreateBulkCertificateDialog from 'src/sections/common/BulkCertificate/CreateBulkCertificateDialog';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 export default function BulkCertificates() {
   const dispatch = useDispatch();
@@ -49,6 +50,7 @@ export default function BulkCertificates() {
   const [type, setType] = useState('');
   const [sort, setSort] = useState('');
   const [openCreateDialog, setOpenCreateDialog] = useState(false);
+  const { isCreateAllowed } = usePermission('BULK_CERTIFICATE');
 
   const TABLE_HEAD = [
     { id: 'title', label: 'Title' },
@@ -127,6 +129,7 @@ export default function BulkCertificates() {
         links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Bulk Certificate' }]}
         action={
           <Stack spacing={2} flexDirection="row" alignItems="center">
+            {isCreateAllowed && (
             <Button
               onClick={handleCreate}
               variant="contained"
@@ -134,6 +137,7 @@ export default function BulkCertificates() {
             >
               Create Bulk Certificate
             </Button>
+            )}
           </Stack>
         }
         sx={{ mb: { xs: 3, md: 5 } }}

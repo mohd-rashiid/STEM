@@ -53,6 +53,7 @@ import {
   TableSelectedAction,
   TablePaginationCustom,
 } from 'src/components/table';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import ExamTableRow from 'src/sections/exam/exam-table-row';
 import CreateExamDialog from 'src/sections/exam/examCreate';
@@ -73,6 +74,8 @@ export default function Exams() {
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const [type, setType] = useState('');
+  const { isDetailsReadAllowed, isUpdateAllowed, isDeleteAllowed, isCreateAllowed } =
+    usePermission('EXAM');
 
   const [typeLabel, setTypeLabel] = useState();
   const [sort, setSort] = useState('all');
@@ -298,13 +301,17 @@ export default function Exams() {
             },
           ]}
           action={
-            <Button
-              onClick={() => setOpenCreateExamDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Exam
-            </Button>
+            <Stack>
+              {isCreateAllowed && (
+                <Button
+                  onClick={() => setOpenCreateExamDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  New Exam
+                </Button>
+              )}
+            </Stack>
           }
           sx={{
             mb: { xs: 3, md: 5 },
@@ -515,6 +522,9 @@ export default function Exams() {
                     <ExamTableRow
                       // setOpenCreateExamDialog={setOpenCreateExamDialog}
                       // setOpenExamId={setOpenExamId}
+                      isDetailsReadAllowed={isDetailsReadAllowed}
+                      isUpdateAllowed={isUpdateAllowed}
+                      isDeleteAllowed={isDeleteAllowed}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}

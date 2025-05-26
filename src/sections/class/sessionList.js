@@ -122,7 +122,7 @@ export default function SessionList({ handleEditSession }) {
                       </Stack>
                     </Box>
                     <Stack direction="row" spacing={1}>
-                      <Tooltip title={isDeleteAllowed ? 'Edit' : "You don't have permission"}>
+                      <Tooltip title={isUpdateAllowed ? 'Edit' : "You don't have permission"}>
                         <span>
                           <IconButton
                             disabled={!isUpdateAllowed}
@@ -133,7 +133,7 @@ export default function SessionList({ handleEditSession }) {
                           </IconButton>
                         </span>
                       </Tooltip>
-                      <Tooltip t title={isDeleteAllowed ? 'Delete' : "You don't have permission"}>
+                      <Tooltip title={isDeleteAllowed ? 'Delete' : "You don't have permission"}>
                         <span>
                           <IconButton
                             disabled={!isDeleteAllowed}

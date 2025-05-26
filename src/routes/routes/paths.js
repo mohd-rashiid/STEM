@@ -94,7 +94,7 @@ export const paths = {
     labModel: `${ROOTS.DASHBOARD}/lab-model`,
 
     school: `${ROOTS.DASHBOARD}/school`,
-    resource: `${ROOTS.DASHBOARD}/resource`,
+    resource: `${ROOTS.DASHBOARD}/resources`,
     subscription: `${ROOTS.DASHBOARD}/subscription`,
     // class: `${ROOTS.DASHBOARD}/class`,
     schoolOld: `${ROOTS.DASHBOARD}/oldSchool`,

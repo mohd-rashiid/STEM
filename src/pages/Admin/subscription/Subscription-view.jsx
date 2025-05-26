@@ -49,6 +49,7 @@ import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import SubscriptionCrud from 'src/sections/subscription/SubscriptionCrud';
 import SubscriptionTableRow from 'src/sections/subscription/subscription-table-row';
 import SubscriptionTableToolbar from 'src/sections/subscription/subscription-table-toolbar';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 // ----------------------------------------------------------------------
 
@@ -61,6 +62,8 @@ export default function SubscriptionView() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+  const { isCreateAllowed } = usePermission('SUBSCRIPTION');
+
   // const { role } = useGetRoles();
   const [selectedSchool, setSelectedSchool] = useState('');
   // const [selectedExam, setSelectedExam] = useState('');
@@ -316,6 +319,7 @@ export default function SubscriptionView() {
                   </CSVLink>
                 </Button>
               )}
+              {isCreateAllowed && (
               <Button
                 onClick={() => setOpenSubscriptionDialog(true)}
                 variant="contained"
@@ -323,6 +327,7 @@ export default function SubscriptionView() {
               >
                 Add Subscription
               </Button>
+              )}
             </Stack>
           }
           sx={{

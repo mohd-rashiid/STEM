@@ -32,6 +32,8 @@ import { useSnackbar } from 'src/components/snackbar';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import { useSettingsContext } from 'src/components/settings';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import {
   useTable,
   // emptyRows,
@@ -60,6 +62,7 @@ export default function Student() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+  const { isDetailsReadAllowed, isDeleteAllowed } = usePermission('STUDENT');
 
   const [type, setType] = useState('all');
 
@@ -508,6 +511,8 @@ export default function Student() {
                   <TableBody>
                     {(tableData || []).map((row, index) => (
                       <StudentTableRow
+                        isDetailsReadAllowed={isDetailsReadAllowed}
+                        isDeleteAllowed={isDeleteAllowed}
                         index={index}
                         page={table.page + 1}
                         rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}

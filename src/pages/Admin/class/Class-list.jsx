@@ -31,8 +31,8 @@ export default function ClassList() {
   const [classData, setClassData] = useState({});
   const [openCreateSessionDialog, setOpenCreateSessionDialog] = useState(false);
   const [sessionData, setSessionData] = useState({});
-  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed } = usePermission('CLASS');
-
+  const {isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
+    usePermission('CLASS');
 
   const { classes, labModel, sessionList } = useSelector((state) => ({
     loading: state.certificateTemplate.loading,
@@ -261,6 +261,8 @@ export default function ClassList() {
         </Stack>
         <ClassToolBar filterData={filterData} />
         <ClassData
+          isUpdateAllowed={isUpdateAllowed}
+          isDeleteAllowed={isDeleteAllowed}
           classes={classes}
           handleEditClass={handleEditClass}
           page={pageClass}

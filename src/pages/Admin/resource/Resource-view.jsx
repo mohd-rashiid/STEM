@@ -29,6 +29,7 @@ import ResourceItem from 'src/sections/Resource/resource-item';
 import ResourceCrudDialog from 'src/sections/Resource/ResourceCrud';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import ResourceTableToolbar from 'src/sections/Resource/resource-table-toolbar';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 // ----------------------------------------------------------------------
 
@@ -37,6 +38,8 @@ export default function ResourceView() {
   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const { isCreateAllowed, isDeleteAllowed, isUpdateAllowed } = usePermission('RESOURCES');
+
   const [selectedCourse, setSelectedCourse] = useState('');
 
   const { loading, resources } = useSelector((state) => ({
@@ -184,13 +187,15 @@ export default function ResourceView() {
           ]}
           action={
             <Stack flexDirection="row" spacing={2} alignItems="center">
-              <Button
-                onClick={() => setOpenResourceDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                Add Resource
-              </Button>
+              {isCreateAllowed && (
+                <Button
+                  onClick={() => setOpenResourceDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  Add Resource
+                </Button>
+              )}
             </Stack>
           }
           sx={{
@@ -234,6 +239,8 @@ export default function ResourceView() {
           >
             {(tableData || []).map((row, index) => (
               <ResourceItem
+                isDeleteAllowed={isDeleteAllowed}
+                isUpdateAllowed={isUpdateAllowed}
                 folder={row}
                 index={index}
                 onEditRow={() => handleEditRow(row)}
