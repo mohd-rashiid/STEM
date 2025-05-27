@@ -16,6 +16,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { clearOtherProductData } from 'src/server/store/otherProduct';
@@ -46,6 +47,8 @@ export default function OtherProducts() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+  const { isDetailsReadAllowed, isUpdateAllowed, isCreateAllowed } = usePermission('OTHER_PRODUCT');
+
   const { role } = useGetRoles();
 
   const { allCounts, allOtherProducts } = useSelector((state) => ({
@@ -93,7 +96,7 @@ export default function OtherProducts() {
 
   // Get all counts for each tab
   useEffect(() => {
-    if (role === 'super_admin') {
+    if (role === 'super_admin' || role === 'member') {
       const credentials = {
         search: searchText || '',
         category: category.toLocaleUpperCase(),
@@ -167,20 +170,23 @@ export default function OtherProducts() {
     <>
       <MetaHelmet title="Other Products" />
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
-        {role === 'super_admin' && (
+        {(role === 'super_admin' || role === 'member') && (
           <CustomBreadcrumbs
             heading="Other Products"
             links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Other Products' }]}
             action={
               <Stack spacing={2} flexDirection="row" alignItems="center">
                 {/* <Link to={paths.dashboard.create_otherproduct}> */}
-                <Button
-                  onClick={handleCreate}
-                  variant="contained"
-                  startIcon={<Iconify icon="mingcute:add-line" />}
-                >
-                  Create
-                </Button>
+                {isCreateAllowed && (
+                  <Button
+                    onClick={handleCreate}
+                    variant="contained"
+                    startIcon={<Iconify icon="mingcute:add-line" />}
+                  >
+                    Create
+                  </Button>
+                )}
+
                 {/* </Link> */}
               </Stack>
             }
@@ -189,7 +195,7 @@ export default function OtherProducts() {
         )}
 
         <Card>
-          {role === 'super_admin' && (
+          {(role === 'super_admin' || role === 'member') && (
             <Stack flexDirection="row" justifyContent="space-between" alignItems="center">
               <Tabs
                 value={sort}
@@ -241,6 +247,8 @@ export default function OtherProducts() {
                 <TableBody>
                   {tableData.map((row) => (
                     <OtherProductsTableRow
+                    isDetailsReadAllowed={isDetailsReadAllowed}
+                     isUpdateAllowed={isUpdateAllowed}
                       key={row._id}
                       row={row}
                       selected={table.selected.includes(row._id)}

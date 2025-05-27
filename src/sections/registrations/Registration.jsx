@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
-import { Stack, Typography } from '@mui/material';
+import { Stack, Tooltip, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -16,7 +16,7 @@ import Label from 'src/components/label';
 
 // ----------------------------------------------------------------------
 
-export default function RegistrationsTableRow({ row, selected, type, tab }) {
+export default function RegistrationsTableRow({ row, selected, type, tab, isDetailsReadAllowed }) {
   const {
     name,
     email,
@@ -33,6 +33,8 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
     title,
   } = row;
 
+  console.log('isDetailsReadAllowed',isDetailsReadAllowed);
+  
   const { role } = useGetRoles();
 
   const formattedCountryCode = country_code?.startsWith('+')
@@ -82,7 +84,10 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
 
       <TableCell>{title || row?.other_product?.title}</TableCell>
 
-      {(role === 'super_admin' || type === 'country_head' || type === 'sub_head') &&
+      {(role === 'super_admin' ||
+        type === 'country_head' ||
+        type === 'sub_head' ||
+        role === 'member') &&
         (tab === 'subpartner' || !tab) && (
           <TableCell>{partner?.name ? partner?.name : '---'}</TableCell>
         )}
@@ -112,26 +117,31 @@ export default function RegistrationsTableRow({ row, selected, type, tab }) {
 
       <TableCell align="left">
         <Stack direction="row" alignItems="center" spacing={1}>
-          <Link
-            to={
-              role === 'super_admin'
-                ? paths.dashboard.registration_view(_id)
-                : paths.dashboard.registration_view_partner(_id)
-            }
-          >
-            <Label
-              variant="soft"
-              sx={{
-                backgroundColor: '#EAF4FF',
-                color: 'blue',
-                textTransform: 'none',
-                Px: 10,
-                cursor: 'pointer',
-              }}
-            >
-              View
-            </Label>
-          </Link>
+          <Tooltip title={isDetailsReadAllowed ? 'View' : 'You do not have permission'}>
+            <span>
+              <Link
+                to={
+                  role === 'super_admin' || role === 'member'
+                    ? paths.dashboard.registration_view(_id)
+                    : paths.dashboard.registration_view_partner(_id)
+                }
+                style={{ pointerEvents: isDetailsReadAllowed ? 'auto' : 'none' }}
+              >
+                <Label
+                  variant="soft"
+                  sx={{
+                    backgroundColor: '#EAF4FF',
+                    color: isDetailsReadAllowed?'blue':'gray',
+                    textTransform: 'none',
+                    Px: 10,
+                    cursor: 'pointer',
+                  }}
+                >
+                  View
+                </Label>
+              </Link>
+            </span>
+          </Tooltip>
         </Stack>
       </TableCell>
     </TableRow>
@@ -143,4 +153,5 @@ RegistrationsTableRow.propTypes = {
   selected: PropTypes.bool,
   type: PropTypes.any,
   tab: PropTypes.any,
+  isDetailsReadAllowed: PropTypes.any,
 };

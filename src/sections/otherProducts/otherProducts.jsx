@@ -8,8 +8,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import TableRow from '@mui/material/TableRow';
 import TableCell from '@mui/material/TableCell';
 import PreviewIcon from '@mui/icons-material/Visibility';
-import { Stack, Switch, Typography } from '@mui/material';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
+import { Stack, Switch, Tooltip, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -35,6 +35,8 @@ export default function OtherProductsTableRow({
   index,
   page,
   rowsPerPage,
+  isDetailsReadAllowed,
+  isUpdateAllowed,
 }) {
   const {
     title,
@@ -132,7 +134,7 @@ export default function OtherProductsTableRow({
           {formattedDate}
         </Typography>
       </TableCell>
-      {role === 'super_admin' && (
+      {(role === 'super_admin' || role === 'member') && (
         <TableCell align="left">
           <Switch checked={is_active} onChange={handleToggleActive} />
           <Typography
@@ -149,74 +151,79 @@ export default function OtherProductsTableRow({
       )}
       <TableCell align="left">
         <Stack direction="row" spacing={1}>
-          <Link
-            target="_blank"
-            to={
-              role === 'super_admin'
-                ? paths.public.other_product_view(formattedTitle)
-                : paths.public.other_product_view(
-                    `${formattedTitle}?ref_id=${partnerDetails?.findPartner?.partner_code}`
-                  )
-            }
-          >
-            <Label
-              variant="soft"
-              sx={{
-                backgroundColor: '#EAF4FF',
-                color: 'blue',
-                textTransform: 'none',
-                p: 1,
-                cursor: 'pointer',
-              }}
-            >
-              <PreviewIcon
-                sx={{
-                  fontSize: '17px',
-                }}
-              />
-            </Label>
-          </Link>
+          <Tooltip title={isDetailsReadAllowed ? 'View' : 'You do not have permission'}>
+            <span>
+              <Link
+                target="_blank"
+                to={
+                  role === 'super_admin' || role === 'member'
+                    ? paths.public.other_product_view(formattedTitle)
+                    : paths.public.other_product_view(
+                        `${formattedTitle}?ref_id=${partnerDetails?.findPartner?.partner_code}`
+                      )
+                }
+                style={{ pointerEvents: isDetailsReadAllowed ? 'auto' : 'none' }}
+              >
+                <Label
+                  variant="soft"
+                  sx={{
+                    backgroundColor: '#EAF4FF',
+                    color: isDetailsReadAllowed?'blue':'gray',
+                    textTransform: 'none',
+                    p: 1,
+                    cursor: isDetailsReadAllowed ? 'pointer' : 'not-allowed',
+                  }}
+                >
+                  <PreviewIcon sx={{ fontSize: '17px' }} />
+                </Label>
+              </Link>
+            </span>
+          </Tooltip>
 
           <CopyToClipboard
             text={
-              role === 'super_admin'
+              role === 'super_admin' || role === 'member'
                 ? `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}`
                 : `${frontEndUrl}${paths.public.other_product_view(formattedTitle)}?ref_id=${partnerDetails?.findPartner?.partner_code}`
             }
             onCopy={handleCopy}
           >
-            <Label
-              variant="soft"
-              sx={{
-                color: 'blue',
-                textTransform: 'none',
-                p: 1,
-                cursor: 'pointer',
-              }}
-            >
-              <ContentCopyIcon
-                sx={{
-                  fontSize: '17px',
-                }}
-              />
-            </Label>
-          </CopyToClipboard>
-          {role === 'super_admin' && (
-            <Link to={paths.dashboard.update_otherproduct(_id)}>
+            <Tooltip title="Copy Link">
               <Label
                 variant="soft"
                 sx={{
-                  backgroundColor: '#EAF4FF',
                   color: 'blue',
                   textTransform: 'none',
                   p: 1,
                   cursor: 'pointer',
                 }}
               >
-                Edit
+                <ContentCopyIcon sx={{ fontSize: '17px' }} />
               </Label>
-            </Link>
-          )}
+            </Tooltip>
+          </CopyToClipboard>
+
+          <Tooltip title={isUpdateAllowed ? 'Edit' : 'You do not have permission'}>
+            <span>
+              <Link
+                to={paths.dashboard.update_otherproduct(_id)}
+                style={{ pointerEvents: isUpdateAllowed ? 'auto' : 'none' }}
+              >
+                <Label
+                  variant="soft"
+                  sx={{
+                    backgroundColor: '#EAF4FF',
+                    color: isUpdateAllowed?'blue':'gray',
+                    textTransform: 'none',
+                    p: 1,
+                    cursor: isUpdateAllowed ? 'pointer' : 'not-allowed',
+                  }}
+                >
+                  Edit
+                </Label>
+              </Link>
+            </span>
+          </Tooltip>
         </Stack>
       </TableCell>
     </TableRow>
@@ -236,4 +243,6 @@ OtherProductsTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  isDetailsReadAllowed: PropTypes.any,
+  isUpdateAllowed: PropTypes.any,
 };
