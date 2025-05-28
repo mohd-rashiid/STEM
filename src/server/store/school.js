@@ -14,6 +14,7 @@ import {
   updateSchoolDetails,
   getSchoolCourses,
   createCompletedSchoolCourseContent,
+  getAllStudents,
 } from '../api/school';
 
 export const schoolSlice = createSlice({
@@ -128,6 +129,19 @@ export const schoolSlice = createSlice({
       state.error = action.error;
     },
 
+ // get all student
+    [getAllStudents.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentList = action.payload;
+      state.error = {};
+    },
+    [getAllStudents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
 
 
     // getAllSchoolV3

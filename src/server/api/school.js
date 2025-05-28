@@ -280,3 +280,26 @@ export const createCompletedSchoolCourseContent = createAsyncThunk(
     }
   }
 );
+
+export const getAllStudents = createAsyncThunk(
+  'student/list',
+  async ({ page, search, dispatch, fileType, limit, category, labModel, course, exam }) => {
+    try {
+      const response = await get(
+        `/student/school/all?page=${page && page}&search=${search && search}&limit=${
+          limit || 5
+        }&category=${category || ''}&lab_models=${labModel || ''}&courses=${course || ''}&exam=${
+          exam || ''
+        }&media_type=${fileType || ''}`
+      );
+      console.log(response);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
