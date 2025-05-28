@@ -12,6 +12,8 @@ import {
   CheckPartnerCode,
   emailVerifySchool,
   updateSchoolDetails,
+  getSchoolCourses,
+  createCompletedSchoolCourseContent,
 } from '../api/school';
 
 export const schoolSlice = createSlice({
@@ -25,6 +27,8 @@ export const schoolSlice = createSlice({
     checkPartnerCodes: {},
     staffDropList: [],
     schoolDetails: {},
+    schoolCourses: {},
+    schoolCoursesDetails:{},
     userData: {},
   },
   reducers: {
@@ -178,6 +182,33 @@ export const schoolSlice = createSlice({
       state.error = {};
     },
     [deleteSchool.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all student courses
+    [getSchoolCourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSchoolCourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolCourses = action.payload;
+      state.error = {};
+    },
+    [getSchoolCourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // create completed content
+    [createCompletedSchoolCourseContent.pending]: (state) => {
+      state.loading = true;
+    },
+    [createCompletedSchoolCourseContent.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.schoolCoursesDetails = action.payload;
+    },
+    [createCompletedSchoolCourseContent.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

@@ -197,6 +197,22 @@ export const getAcademyCourseContentDetails = createAsyncThunk(
   }
 );
 
+export const getSchoolCourseContentDetails = createAsyncThunk(
+  'school/course/content/single',
+  async ({ contentId, dispatch }) => {
+    try {
+      const response = await get(`content/school-user/${contentId}`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
 export const getAcademyContentsByCourse = createAsyncThunk(
   'academy/course/content',
   async ({ page, search, limit, courseId, dispatch }) => {
@@ -258,6 +274,22 @@ export const getallContentsWithsubcontents = createAsyncThunk(
   async ({ dispatch, courseId }) => {
     try {
       const response = await get(`/content/student/sub-content/all?course=${courseId}`);
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const getallContentsWithsubcontentsSchool = createAsyncThunk(
+  'school/contents/course',
+  async ({ dispatch, courseId }) => {
+    try {
+      const response = await get(`/content/school-user/sub-content/all?course=${courseId}`);
       if (response) {
         return response;
       }

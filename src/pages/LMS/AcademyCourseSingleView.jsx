@@ -265,6 +265,7 @@ export default function AcademyCourseSingleView({ minimal }) {
                       learningOutcomes={courseDetails?.learning_outcomes}
                     />
                     <ContentList
+                    
                       isEnrolled={isEnrolled}
                       isStudent
                       sessionData={academyContents}

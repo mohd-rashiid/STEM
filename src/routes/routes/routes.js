@@ -26,7 +26,7 @@ import SessionView from 'src/pages/School/SessionView/SessionView';
 import CourseListView from 'src/pages/School/course/CourseListView';
 import AcademyExamRegister from 'src/pages/LMS/AcademyExamRegister';
 import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
-import CourseSingleView from 'src/pages/School/course/CourseSingleView';
+// import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
 
@@ -69,6 +69,8 @@ import PaymentFailurePage from 'src/sections/lms/courses/CourseCheckout/PaymentF
 import AcademyRegistrationView from 'src/sections/auth/academyRegistration/academy-register-view';
 import SchoolRegistrationView from 'src/sections/auth/schoolRegistration/school-registration-view';
 import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';
+import SchoolCourseSingleView from 'src/pages/School/course/SchoolCourseSingleView';
+import SchoolContentView from 'src/pages/School/course/SchoolContentView';
 
 const PartnerCommissionAdmin = lazy(
   () => import('src/pages/Admin/partnerCommission/PartnerCommission-all-list')
@@ -855,7 +857,11 @@ const schoolUserRoutes = [
   },
   {
     path: 'course/:id',
-    element: <CourseSingleView />,
+    element: <SchoolCourseSingleView />,
+  },
+  {
+    path: 'course/content/:id',
+    element: <SchoolContentView/>,
   },
   {
     path: 'session/:id',

@@ -13,13 +13,16 @@ import {
 
 import exclusiveimage from 'src/assets/other/imageExclusive.svg';
 
-export default function MainSection({ courseDetails }) {
+export default function MainSection({ school, courseDetails }) {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('sm'));
+
+  console.log('school', school);
 
   return (
     <Box
       sx={{
+        borderRadius: school ? 2 : 0,
         backgroundColor: '#1A447B',
         width: '100%',
         minHeight: 304,
@@ -74,4 +77,5 @@ export default function MainSection({ courseDetails }) {
 
 MainSection.propTypes = {
   courseDetails: PropTypes.any,
+  school: PropTypes.string,
 };

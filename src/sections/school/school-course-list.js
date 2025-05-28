@@ -52,6 +52,8 @@ export default function SchoolCourseList({ Id }) {
     schoolDivision: state.schoolDivision.schoolDivisions,
   }));
 
+  
+
   const theme = useTheme();
   const table = useTable();
 

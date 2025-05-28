@@ -40,7 +40,7 @@ import { createCompletedContent, getSchoolCourseDetails } from 'src/server/api/s
 import Scrollbar from 'src/components/scrollbar';
 import { useSettingsContext } from 'src/components/settings';
 
-import TabContentSchool from './TabontetntSchool';
+import TabContentSchool from './TabContentSchool';
 
 // import TabContent from './TabContent';
 
