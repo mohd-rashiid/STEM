@@ -28,6 +28,7 @@ export const schoolSlice = createSlice({
     staffDropList: [],
     schoolDetails: {},
     schoolCourses: {},
+    studentList:{},
     schoolCoursesDetails:{},
     userData: {},
   },
@@ -126,6 +127,8 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+
 
     // getAllSchoolV3
     [getAllSchoolV3.pending]: (state) => {
