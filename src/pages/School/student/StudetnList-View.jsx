@@ -1,5 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+// import { CSVLink } from 'react-csv';
+import { useDropzone } from 'react-dropzone';
+
 import {
   Card,
   Container,
@@ -14,14 +17,17 @@ import {
   Grid,
 } from '@mui/material';
 import Iconify from 'src/components/iconify';
-import { format } from 'date-fns';
+// import { format } from 'date-fns';
 import Scrollbar from 'src/components/scrollbar';
-import { useBoolean } from 'src/hooks/use-boolean';
+// import { useBoolean } from 'src/hooks/use-boolean';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
-import { useSettingsContext } from 'src/components/settings';
+// import { useSettingsContext } from 'src/components/settings';
 import { getAllStudents } from 'src/server/api/school';
 import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 import { getAllSchoolClass } from 'src/server/api/schoolClass';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
+// import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+
 import { paths } from 'src/routes/routes/paths';
 import {
   useTable,
@@ -29,15 +35,17 @@ import {
   TableHeadCustom,
   TablePaginationCustom,
 } from 'src/components/table';
-import StudentTableToolbar from 'src/sections/app/school/student/student-table-toolbar';
-import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
-import ResourceCrudDialog from 'src/sections/Resource/ResourceCrud';
+
+import StudentTableRow from 'src/sections/app/school/student/student-table-row';
+// import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import CreateStudentModal from './CreateStudentModal';
+// eslint-disable-next-line import/no-extraneous-dependencies
+const xlsx = require('xlsx');
 
 export default function StudentSchoolView() {
   const dispatch = useDispatch();
-  const settings = useSettingsContext();
+//   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt' });
 
   const { loading, studentList, schoolDivision, schoolClassList } = useSelector((state) => ({
@@ -47,22 +55,21 @@ export default function StudentSchoolView() {
     schoolClassList: state.schoolClass.schoolClasses,
   }));
 
+  const totalPage = studentList?.total;
+
   const identifier = 'student';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
-  const [openResourceDialog, setOpenResourceDialog] = useState(false);
-  const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
-  const [resourceData, setResourceData] = useState({});
   const [searchText, setSearchText] = useState('');
   const [tableData, setTableData] = useState([]);
-  const [pageResource, setPageResource] = useState(1);
+  const [pageStudent, setPageStudent] = useState(1);
   const [filterData, setFilterData] = useState({ class: '', division: '', createdAt: {} });
   const [selectedClass, setSelectedClass] = useState(null);
   const [selectedDivision, setSelectedDivision] = useState(null);
   const [sortDate, setSortDate] = useState({ from: '', to: '' });
-  const [openCreateModal, setOpenCreateModal] = useState(false);
+  const [uploadedExcelDataAsJson, setUploadedExcelDataAsJson] = useState();
 
-  console.log('sortDate', sortDate);
+  const [openCreateModal, setOpenCreateModal] = useState(false);
 
   const TABLE_HEAD = [
     { id: 'name', label: 'Name' },
@@ -70,6 +77,7 @@ export default function StudentSchoolView() {
     { id: 'class', label: 'Class' },
     { id: 'division', label: 'Division' },
     { id: 'added', label: 'Added' },
+    { id: 'action', label: 'Action' },
   ];
 
   const optionClass = (schoolClassList?.schoolClasses || []).map((cls) => ({
@@ -83,29 +91,35 @@ export default function StudentSchoolView() {
   }));
 
   useEffect(() => {
+    const filter_data = {};
+    if (filterData.class) filter_data.school_class = filterData.class;
+    if (filterData.division) filter_data.school_division = filterData.division;
+
     const credentials = {
-      page: pageResource,
+      page: table.page + 1,
       search: searchText,
       state: {
-        filter_data: {
-          class: filterData.class,
-          division: filterData.division,
-        },
-        date: sortDate,
+        filter_data,
+        sort_data: { createAt: -1 },
       },
-      limit: 18,
+      date: sortDate,
+      limit: table.rowsPerPage,
       dispatch,
     };
+
     dispatch(getAllStudents(credentials));
   }, [
     dispatch,
     searchText,
     storedRowsPerPage,
-    pageResource,
+    pageStudent,
     filterData.class,
     filterData.division,
     sortDate,
+    table.page,
+    table.rowsPerPage,
   ]);
+
   useEffect(() => {
     setTableData(studentList?.students || []);
   }, [studentList]);
@@ -115,16 +129,16 @@ export default function StudentSchoolView() {
   }, [dispatch]);
 
   useEffect(() => {
-    if (filterData.class) {
+    if (selectedClass?.value) {
       dispatch(
-        getAllSchoolDivision({ page: 1, search: '', schoolClass: filterData.class, dispatch })
+        getAllSchoolDivision({ page: 1, search: '', schoolClass: selectedClass?.value, dispatch })
       );
     }
-  }, [dispatch, filterData.class]);
+  }, [dispatch, selectedClass?.value]);
 
   const handleSearch = (value) => {
     setSearchText(value);
-    setPageResource(1);
+    setPageStudent(1);
   };
 
   const handleAutocompleteChangeClass = (_, value) => {
@@ -135,7 +149,7 @@ export default function StudentSchoolView() {
       division: '',
     }));
     setSelectedDivision(null);
-    setPageResource(1);
+    setPageStudent(1);
   };
 
   const handleAutocompleteChangeDivision = (_, value) => {
@@ -144,7 +158,7 @@ export default function StudentSchoolView() {
       ...prev,
       division: value?.value || '',
     }));
-    setPageResource(1);
+    setPageStudent(1);
   };
 
   const handleClearFilters = () => {
@@ -153,7 +167,7 @@ export default function StudentSchoolView() {
     setSelectedDivision(null);
     setSortDate({ from: '', to: '' });
     setFilterData({ class: '', division: '', createdAt: {} });
-    setPageResource(1);
+    setPageStudent(1);
   };
 
   const handleDateChange = (key, value) => {
@@ -168,57 +182,113 @@ export default function StudentSchoolView() {
       ...prev,
       createdAt,
     }));
-    setPageResource(1);
+    setPageStudent(1);
   };
 
-  const handleDeleteRow = (item) => {
-    setResourceData(item);
-    setOpenDeleteConfirmDialog(true);
-  };
+  //   const handleDeleteRow = (item) => {
+  //     setResourceData(item);
+  //     setOpenDeleteConfirmDialog(true);
+  //   };
 
-  const handleEditRow = (item) => {
-    setOpenResourceDialog(true);
-    setResourceData(item);
-  };
+  //   const handleEditRow = (item) => {
+  //     setOpenResourceDialog(true);
+  //     setResourceData(item);
+  //   };
 
+//   const headers = [
+//     { label: 'sl No.', key: 'sl' },
+//     { label: 'Issued Date', key: 'issued_date' },
+//     { label: 'Certificate Number', key: 'certificate_number' },
+//     { label: 'Title', key: 'title' },
+//     { label: 'Name', key: 'name' },
+//     { label: 'Phone', key: 'phone' },
+//     { label: 'Email', key: 'email' },
+//     { label: 'Exam', key: 'exam' },
+//     { label: 'Course', key: 'course' },
+//     { label: 'Student', key: 'student' },
+//   ];
+  const readUploadFile = (files) => {
+    if (files && files.length > 0) {
+      const file = files[0];
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        const data = event.target.result;
+        const workbook = xlsx.read(data, { type: 'array' });
+        const sheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[sheetName];
+        const json = xlsx.utils.sheet_to_json(worksheet);
+        setUploadedExcelDataAsJson(json);
+      };
+      reader.readAsArrayBuffer(file);
+    }
+  };
+  const { getRootProps, getInputProps } = useDropzone({
+    // accept: '.pdf', // Change the file extension based on your requirement
+    multiple: false,
+    onDrop: readUploadFile,
+  });
+
+  useEffect(() => {
+    if (uploadedExcelDataAsJson?.length > 0) {
+      const modifiedData = uploadedExcelDataAsJson?.map((item) => ({
+        title: item?.Title,
+        name: item?.Name,
+        phone: item?.Phone,
+        email: item?.Email,
+      }));
+
+      // const modifiedData = uploadedExcelDataAsJson?.map((item, index) => {
+      //   const { Title, Name, Phone, Email } = item;
+
+      //   if (!Title || !Name || !Phone || !Email) {
+      //     // notificTION
+      //     return null;
+      //   }
+
+      //   return item;
+      // });
+
+      // console.log(modifiedData);
+
+    //   const credentials = {
+    //     state: {
+    //       studentCertificateData: modifiedData,
+    //     },
+    //     dispatch,
+    //   };
+      // dispatch(bulkUploadCertificateV5(credentials));
+    }
+  }, [dispatch, uploadedExcelDataAsJson]);
   return (
     <>
       <MetaHelmet title="Student" />
 
       {openCreateModal && (
-        <CreateStudentModal
-          open={openCreateModal}
-          onClose={() => setOpenCreateModal(false)}
-          onSuccess={() => {
-            setOpenCreateModal(false);
-            dispatch(
-              getAllStudents({
-                page: pageResource,
-                search: searchText,
-                state: {
-                  filter_data: {
-                    class: filterData.class,
-                    division: filterData.division,
-                  },
-                  date: sortDate,
-                },
-                limit: 18,
-                dispatch,
-              })
-            );
-          }}
-        />
+        <CreateStudentModal open={openCreateModal} onClose={() => setOpenCreateModal(false)} />
       )}
 
       <Container maxWidth="xl">
         <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
+          {/* Left Side: Breadcrumbs */}
           <CustomBreadcrumbs
             heading="Students"
             links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Students' }]}
           />
-          <Button variant="contained" onClick={() => setOpenCreateModal(true)}>
-            New Student
-          </Button>
+
+          {/* Right Side: Upload + New Student */}
+          <Stack direction="row" spacing={2}>
+            <div {...getRootProps()}>
+              <input {...getInputProps()} />
+              <Button variant="contained" color="success">
+                <CloudUploadIcon sx={{ marginRight: '5px' }} />
+                Upload File
+              </Button>
+            </div>
+
+            <Button variant="contained" onClick={() => setOpenCreateModal(true)}>
+              New Student
+            </Button>
+          </Stack>
         </Stack>
 
         <Card>
@@ -325,16 +395,16 @@ export default function StudentSchoolView() {
                   onSort={table.onSort}
                 />
                 <TableBody>
-                  {tableData.map((row) => (
-                    <StudentTableToolbar
+                  {tableData?.map((row) => (
+                    <StudentTableRow
                       key={row.id}
                       row={row}
                       page={table.page + 1}
                       rowsPerPage={table.rowsPerPage}
                       selected={table.selected.includes(row.id)}
                       onSelectRow={() => table.onSelectRow(row.id)}
-                      onEditRow={() => handleEditRow(row)}
-                      onDeleteRow={() => handleDeleteRow(row)}
+                      //   onEditRow={() => handleEditRow(row)}
+                      //   onDeleteRow={() => handleDeleteRow(row)}
                       loading={loading}
                       colSpan={TABLE_HEAD.length}
                     />
@@ -346,10 +416,11 @@ export default function StudentSchoolView() {
           </Scrollbar>
 
           <TablePaginationCustom
-            count={Math.ceil((studentList?.total || 0) / 18)}
-            page={pageResource}
-            rowsPerPage={18}
-            onPageChange={(event, newPage) => setPageResource(newPage)}
+            count={totalPage || 0}
+            page={table.page}
+            rowsPerPage={table.rowsPerPage}
+            onPageChange={table.onChangePage}
+            onRowsPerPageChange={table.onChangeRowsPerPage}
             dense={table.dense}
             onChangeDense={table.onChangeDense}
           />

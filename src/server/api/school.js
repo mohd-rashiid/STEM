@@ -227,13 +227,12 @@ export const deleteSchool = createAsyncThunk(
   }
 );
 
-
 export const getSchoolCourses = createAsyncThunk(
   'student/courses',
   async ({ StudentId, state, dispatch, search, page, limit }) => {
     try {
       const response = await get(
-        `/school-course/school-user/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`,
+        `/school-course/school-user/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`
       );
       if (response) {
         return response;
@@ -283,17 +282,94 @@ export const createCompletedSchoolCourseContent = createAsyncThunk(
 
 export const getAllStudents = createAsyncThunk(
   'student/list',
-  async ({ page, search, dispatch, fileType, limit, category, labModel, course, exam }) => {
+  async ({
+    page,
+    search,
+    dispatch,
+    fileType,
+    limit,
+    category,
+    labModel,
+    course,
+    exam,
+    state,
+    date,
+  }) => {
     try {
-      const response = await get(
+      const response = await post(
         `/student/school/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
-        }&category=${category || ''}&lab_models=${labModel || ''}&courses=${course || ''}&exam=${
-          exam || ''
-        }&media_type=${fileType || ''}`
+        }&lab_models=${labModel || ''}&from=${date?.from || ''}&to=${
+          date?.to || ''
+        }&media_type=${fileType || ''}`,
+        state
       );
       console.log(response);
       if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const createSchoolStudent = createAsyncThunk(
+  'school-student/create',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const URL = `/student/school/new`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        // handleClear();
+        dispatch(
+          getAllStudents({
+            page: 1,
+            dispatch,
+            search: '',
+            limit: 10,
+            state: {
+              filter_data: {},
+              sort_data: { createAt: -1 },
+            },
+          })
+        );
+        dispatch(activeSnack({ type: 'success', message: 'Student  created successfully' }));
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const updateStudentDetails = createAsyncThunk(
+  'school-student/update',
+  async ({ state, studentId, dispatch, handleClose }) => {
+    try {
+      const URL = `/student/school/${studentId}`;
+
+      const response = await put(URL, state);
+      if (response) {
+        handleClose();
+        dispatch(
+          getAllStudents({
+            page: 1,
+            search: '',
+            dispatch,
+            limit: 10,
+            state: {
+              filter_data: {},
+              sort_data: { createAt: -1 },
+            },
+          })
+        );
+        dispatch(activeSnack({ type: 'success', message: 'Student updated Successfully' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));

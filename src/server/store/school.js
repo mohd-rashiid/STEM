@@ -15,6 +15,8 @@ import {
   getSchoolCourses,
   createCompletedSchoolCourseContent,
   getAllStudents,
+  createSchoolStudent,
+  updateStudentDetails
 } from '../api/school';
 
 export const schoolSlice = createSlice({
@@ -30,6 +32,7 @@ export const schoolSlice = createSlice({
     schoolDetails: {},
     schoolCourses: {},
     studentList:{},
+    studentDetails: {},
     schoolCoursesDetails:{},
     userData: {},
   },
@@ -115,6 +118,32 @@ export const schoolSlice = createSlice({
       state.error = action.error;
     },
 
+
+    // create schoolStudent details
+
+    [createSchoolStudent.pending]: (state) => {
+      state.loading = true;
+    },
+    [createSchoolStudent.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.schools;
+      const newStudentsList = jsonState?.students;
+
+      const modifiedStudentList = {
+        ...jsonState,
+        students: Array.isArray(newStudentsList)
+          ? [action.payload, ...newStudentsList]
+          : [action.payload],
+      };
+      state.loading = false;
+      state.studentDetails = action.payload;
+      state.studentList = modifiedStudentList;
+      state.error = {};
+    },
+    [createSchoolStudent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // get all school
     [getAllSchool.pending]: (state) => {
       state.loading = true;
@@ -184,6 +213,21 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+      // update student details
+    [updateStudentDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateStudentDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentDetails = action.payload;
+      state.error = {};
+    },
+    [updateStudentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    
     // delete school
     [deleteSchool.pending]: (state) => {
       state.loading = true;
