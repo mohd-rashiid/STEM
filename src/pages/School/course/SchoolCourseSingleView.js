@@ -37,11 +37,11 @@ import DashboardLoading from 'src/components/loading/DashboardLoading';
 // import ContentList from 'src/sections/lms/courses/contentList';
 import { useSettingsContext } from 'src/components/settings';
 import MainSection from 'src/sections/lms/courses/MainSection';
-import ContentList from 'src/sections/lms/courses/contentList';
 import PreviewModal from 'src/sections/lms/courses/PreviewModal';
 import CourseOverView from 'src/sections/lms/courses/courseOverView';
 import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 import SchoolCourseRightCard from './CourseRightCard';
+import ContentList from './contentList';
 
 export default function SchoolCourseSingleView({ minimal }) {
   const settings = useSettingsContext();
@@ -234,6 +234,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                       learningOutcomes={course?.learning_outcomes}
                     />
                     <ContentList
+                     isSchool='school'
                       isEnrolled={isEnrolled}
                       isStudent
                       sessionData={academyContents}

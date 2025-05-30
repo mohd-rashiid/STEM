@@ -90,8 +90,7 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
   const optionDivision = (schoolDivision?.schoolDivisions || []).map((div) => ({
     label: div?.title,
     value: div?._id,
-  }));
-  
+  }));  
   const onSubmit = handleSubmit(async () => {
     if (!selectedClass || !selectedDivision) return;
 
@@ -160,7 +159,7 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
       maxWidth="xs"
       aria-labelledby="responsive-dialog-title"
     >
-      <DialogTitle id="responsive-dialog-title">Create Bulk Students</DialogTitle>
+      <DialogTitle id="responsive-dialog-title">Bulk Students</DialogTitle>
       <DialogContent>
         <FormProvider methods={methods} onSubmit={onSubmit}>
           <Stack spacing={3} mt={1}>

@@ -161,14 +161,14 @@ export default function StudentSchoolView() {
     setPageStudent(1);
   };
 
-  const handleClearFilters = () => {
-    setSearchText('');
-    setSelectedClass(null);
-    setSelectedDivision(null);
-    setSortDate({ from: '', to: '' });
-    setFilterData({ class: '', division: '', createdAt: {} });
-    setPageStudent(1);
-  };
+  // const handleClearFilters = () => {
+  //   setSearchText('');
+  //   setSelectedClass(null);
+  //   setSelectedDivision(null);
+  //   setSortDate({ from: '', to: '' });
+  //   setFilterData({ class: '', division: '', createdAt: {} });
+  //   setPageStudent(1);
+  // };
 
   const handleDateChange = (key, value) => {
     const updated = { ...sortDate, [key]: value };
@@ -336,13 +336,13 @@ export default function StudentSchoolView() {
                   />
                 </Stack>
 
-                <Button
+                {/* <Button
                   variant="outlined"
                   onClick={handleClearFilters}
                   sx={{ width: { xs: '100%', sm: '100%', md: 'auto' } }}
                 >
                   Clear Filters
-                </Button>
+                </Button> */}
               </Stack>
             </Grid>
           </Stack>
