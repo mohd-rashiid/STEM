@@ -379,3 +379,27 @@ export const updateStudentDetails = createAsyncThunk(
     }
   }
 );
+export const bulkUploadSchoolStudents = createAsyncThunk(
+  'school-students/bulk',
+  async ({ state, dispatch , handleClose}) => {
+    try {
+      const URL = `/student/school/bulk`;
+      const response = await post(URL, state);
+      if (response) {
+        handleClose();
+        dispatch(
+          activeSnack({
+            type: 'success',
+            duration: 10000,
+            message: 'Upload successfully!!',
+          })
+        );
+        return response;
+      }
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);

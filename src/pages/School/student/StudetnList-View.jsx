@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 // import { CSVLink } from 'react-csv';
-import { useDropzone } from 'react-dropzone';
 
 import {
   Card,
@@ -22,10 +21,9 @@ import Scrollbar from 'src/components/scrollbar';
 // import { useBoolean } from 'src/hooks/use-boolean';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 // import { useSettingsContext } from 'src/components/settings';
-import { getAllStudents } from 'src/server/api/school';
+import {getAllStudents } from 'src/server/api/school';
 import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 import { getAllSchoolClass } from 'src/server/api/schoolClass';
-import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 // import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { paths } from 'src/routes/routes/paths';
@@ -40,12 +38,12 @@ import StudentTableRow from 'src/sections/app/school/student/student-table-row';
 // import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import CreateStudentModal from './CreateStudentModal';
+import CreateBulkStudentDialog from './CreateBulkStudentDialog';
 // eslint-disable-next-line import/no-extraneous-dependencies
-const xlsx = require('xlsx');
 
 export default function StudentSchoolView() {
   const dispatch = useDispatch();
-//   const settings = useSettingsContext();
+  //   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt' });
 
   const { loading, studentList, schoolDivision, schoolClassList } = useSelector((state) => ({
@@ -67,9 +65,10 @@ export default function StudentSchoolView() {
   const [selectedClass, setSelectedClass] = useState(null);
   const [selectedDivision, setSelectedDivision] = useState(null);
   const [sortDate, setSortDate] = useState({ from: '', to: '' });
-  const [uploadedExcelDataAsJson, setUploadedExcelDataAsJson] = useState();
 
   const [openCreateModal, setOpenCreateModal] = useState(false);
+    const [openCreateDialog, setOpenCreateDialog] = useState(false);
+  
 
   const TABLE_HEAD = [
     { id: 'name', label: 'Name' },
@@ -100,7 +99,7 @@ export default function StudentSchoolView() {
       search: searchText,
       state: {
         filter_data,
-        sort_data: { createAt: -1 },
+        sort_data: { createdAt: -1 },
       },
       date: sortDate,
       limit: table.rowsPerPage,
@@ -118,6 +117,7 @@ export default function StudentSchoolView() {
     sortDate,
     table.page,
     table.rowsPerPage,
+    openCreateDialog,
   ]);
 
   useEffect(() => {
@@ -195,70 +195,27 @@ export default function StudentSchoolView() {
   //     setResourceData(item);
   //   };
 
-//   const headers = [
-//     { label: 'sl No.', key: 'sl' },
-//     { label: 'Issued Date', key: 'issued_date' },
-//     { label: 'Certificate Number', key: 'certificate_number' },
-//     { label: 'Title', key: 'title' },
-//     { label: 'Name', key: 'name' },
-//     { label: 'Phone', key: 'phone' },
-//     { label: 'Email', key: 'email' },
-//     { label: 'Exam', key: 'exam' },
-//     { label: 'Course', key: 'course' },
-//     { label: 'Student', key: 'student' },
-//   ];
-  const readUploadFile = (files) => {
-    if (files && files.length > 0) {
-      const file = files[0];
-      const reader = new FileReader();
-      reader.onload = (event) => {
-        const data = event.target.result;
-        const workbook = xlsx.read(data, { type: 'array' });
-        const sheetName = workbook.SheetNames[0];
-        const worksheet = workbook.Sheets[sheetName];
-        const json = xlsx.utils.sheet_to_json(worksheet);
-        setUploadedExcelDataAsJson(json);
-      };
-      reader.readAsArrayBuffer(file);
-    }
+  //   const headers = [
+  //     { label: 'sl No.', key: 'sl' },
+  //     { label: 'Issued Date', key: 'issued_date' },
+  //     { label: 'Certificate Number', key: 'certificate_number' },
+  //     { label: 'Title', key: 'title' },
+  //     { label: 'Name', key: 'name' },
+  //     { label: 'Phone', key: 'phone' },
+  //     { label: 'Email', key: 'email' },
+  //     { label: 'Exam', key: 'exam' },
+  //     { label: 'Course', key: 'course' },
+  //     { label: 'Student', key: 'student' },
+  //   ];
+
+
+
+
+  
+
+    const handleCreate = () => {
+    setOpenCreateDialog(true);
   };
-  const { getRootProps, getInputProps } = useDropzone({
-    // accept: '.pdf', // Change the file extension based on your requirement
-    multiple: false,
-    onDrop: readUploadFile,
-  });
-
-  useEffect(() => {
-    if (uploadedExcelDataAsJson?.length > 0) {
-      const modifiedData = uploadedExcelDataAsJson?.map((item) => ({
-        title: item?.Title,
-        name: item?.Name,
-        phone: item?.Phone,
-        email: item?.Email,
-      }));
-
-      // const modifiedData = uploadedExcelDataAsJson?.map((item, index) => {
-      //   const { Title, Name, Phone, Email } = item;
-
-      //   if (!Title || !Name || !Phone || !Email) {
-      //     // notificTION
-      //     return null;
-      //   }
-
-      //   return item;
-      // });
-
-      // console.log(modifiedData);
-
-    //   const credentials = {
-    //     state: {
-    //       studentCertificateData: modifiedData,
-    //     },
-    //     dispatch,
-    //   };
-      // dispatch(bulkUploadCertificateV5(credentials));
-    }
-  }, [dispatch, uploadedExcelDataAsJson]);
   return (
     <>
       <MetaHelmet title="Student" />
@@ -266,6 +223,7 @@ export default function StudentSchoolView() {
       {openCreateModal && (
         <CreateStudentModal open={openCreateModal} onClose={() => setOpenCreateModal(false)} />
       )}
+      <CreateBulkStudentDialog open={openCreateDialog} setOpen={setOpenCreateDialog} />
 
       <Container maxWidth="xl">
         <Stack direction="row" justifyContent="space-between" alignItems="center" mb={2}>
@@ -277,14 +235,20 @@ export default function StudentSchoolView() {
 
           {/* Right Side: Upload + New Student */}
           <Stack direction="row" spacing={2}>
-            <div {...getRootProps()}>
+            {/* <div {...getRootProps()}>
               <input {...getInputProps()} />
               <Button variant="contained" color="success">
                 <CloudUploadIcon sx={{ marginRight: '5px' }} />
                 Upload File
               </Button>
-            </div>
-
+            </div> */}
+            <Button
+              onClick={handleCreate}
+              variant="contained"
+              startIcon={<Iconify icon="mingcute:add-line" />}
+            >
+             Bulk Students
+            </Button>
             <Button variant="contained" onClick={() => setOpenCreateModal(true)}>
               New Student
             </Button>

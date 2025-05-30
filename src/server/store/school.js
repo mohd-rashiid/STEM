@@ -16,7 +16,8 @@ import {
   createCompletedSchoolCourseContent,
   getAllStudents,
   createSchoolStudent,
-  updateStudentDetails
+  updateStudentDetails,
+  bulkUploadSchoolStudents
 } from '../api/school';
 
 export const schoolSlice = createSlice({
@@ -33,6 +34,7 @@ export const schoolSlice = createSlice({
     schoolCourses: {},
     studentList:{},
     studentDetails: {},
+    students: {},
     schoolCoursesDetails:{},
     userData: {},
   },
@@ -273,6 +275,20 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+      // bulkupload school students
+    
+        [bulkUploadSchoolStudents.pending]: (state) => {
+          state.loading = true;
+        },
+        [bulkUploadSchoolStudents.fulfilled]: (state, action) => {
+          state.loading = false;
+          state.students = action.payload;
+          state.error = {};
+        },
+        [bulkUploadSchoolStudents.rejected]: (state, action) => {
+          state.loading = false;
+          state.error = action.error;
+        },
   },
 });
 
