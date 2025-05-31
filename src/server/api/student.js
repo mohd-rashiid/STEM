@@ -170,6 +170,24 @@ export const getStudentCourses = createAsyncThunk(
   }
 );
 
+export const getSchoolStudentCourses = createAsyncThunk(
+  'school-student/courses',
+  async ({ StudentId, state, dispatch, search, page, limit }) => {
+    try {
+      const response = await post(
+        `/student-course/student/school/all/?page=${page ?? 1}&search=${search ?? ''}&limit=${limit || 8}`,
+        state
+      );
+      if (response) {
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 export const createCompletedStudentCourseContent = createAsyncThunk(
   'student/content/complete',
   async ({ state, dispatch, studentCourseId, setIsCompleted }) => {

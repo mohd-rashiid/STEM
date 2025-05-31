@@ -8,6 +8,7 @@ import {
   getOrderDetails,
   getStudentDetails,
   getStudentCourses,
+  getSchoolStudentCourses,
   getAllGradesPublic,
   createStudentCourse,
   getCheckIscompleted,
@@ -33,6 +34,7 @@ export const studentSlice = createSlice({
     checkIscompleted: {},
     studentDetails: {},
     studentCourses: {},
+    schoolCourses:{},
     orderDitails: {},
     studentCoursesDetails: {},
     adminStudentCourse: {},
@@ -147,6 +149,21 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+       // get all  school student courses
+    [getSchoolStudentCourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSchoolStudentCourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolCourses = action.payload;
+      state.error = {};
+    },
+    [getSchoolStudentCourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
 
     // get single students details
     [getStudentDetails.pending]: (state) => {

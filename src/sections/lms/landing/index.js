@@ -9,15 +9,19 @@ import useResponsive from 'src/hooks/useResponsive';
 // import { TOKEN_PREFIX } from 'src/server/api/http';
 import { clearSearchCourse } from 'src/server/store/courses';
 import { getAllPublicCourses, getAllCoursesCategories } from 'src/server/api/courses';
+import { useSettingsContext } from 'src/components/settings';
 
 import Sidebar from './sidebar';
 import CourseListView from '../courses';
 import AcademyHero from './academy-hero';
 import PopupBanner from './popup-banner';
 
+
 export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm');
   const dispatch = useDispatch();
+    const settings = useSettingsContext();
+  
   // const { token } = useGetToken(TOKEN_PREFIX);
 
   const { courseList, loading, courseCategoriesList, settingsDetails, gradeFilter, searchCourse } =
@@ -96,6 +100,10 @@ export default function AcademyLandingView() {
     dispatch(getAllCoursesCategories(credentials));
   }, [courseCategoriesList?.total, dispatch]);
 
+    useEffect(() => {
+    settings.onUpdate('themeLayout', settings.themeLayout === 'vertical' );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   return (
     
       <Container

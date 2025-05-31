@@ -14,11 +14,13 @@ import {
   Pagination,
   CardContent,
   LinearProgress,
+  Tabs,
+  Tab,
 } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { getStudentCourses } from 'src/server/api/student';
+import { getSchoolStudentCourses, getStudentCourses } from 'src/server/api/student';
 import exclusiveImage from 'src/assets/other/imageExclusive.svg';
 
 import Label from 'src/components/label';
@@ -29,15 +31,17 @@ const ITEMS_PER_PAGE = 8;
 
 export default function StudentCourses() {
   const dispatch = useDispatch();
-  const navigate = useNavigate(); // Initialize navigate
+  const navigate = useNavigate();
 
-  const { studentCourses } = useSelector((state) => ({
+  const { studentCourses, schoolCourses } = useSelector((state) => ({
     studentCourses: state.student.studentCourses,
+    schoolCourses: state.student.schoolCourses,
     loading: state.student.loading,
   }));
 
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
+  const [activeTab, setActiveTab] = useState('academy'); // academy | school
 
   useEffect(() => {
     const credentials = {
@@ -45,8 +49,12 @@ export default function StudentCourses() {
       page,
       limit: ITEMS_PER_PAGE,
     };
-    dispatch(getStudentCourses(credentials));
-  }, [dispatch, search, page]);
+    if (activeTab === 'academy') {
+      dispatch(getStudentCourses(credentials));
+    } else {
+      dispatch(getSchoolStudentCourses(credentials));
+    }
+  }, [dispatch, search, page, activeTab]);
 
   const handleSearch = (event) => {
     setSearch(event.target.value);
@@ -57,15 +65,25 @@ export default function StudentCourses() {
     setPage(value);
   };
 
+  const handleTabChange = (event, newValue) => {
+    setActiveTab(newValue);
+    setPage(1);
+  };
+
   const handleGoBack = () => {
     navigate(-1);
   };
+
   const handleViewMoreCourses = () => {
     navigate(paths.public.academy_landing);
   };
-  const total = studentCourses?.total || 0;
+
+  const currentData =
+    activeTab === 'academy' ? studentCourses?.studentCourses : schoolCourses?.studentCourses;
+
+  const total = activeTab === 'academy' ? studentCourses?.total || 0 : schoolCourses?.total || 0;
+
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
-  const displayedCourses = studentCourses?.studentCourses || [];
 
   return (
     <Box sx={{ p: { xs: 2, md: 5 }, background: '#f8f9fc', minHeight: '100vh' }}>
@@ -81,7 +99,7 @@ export default function StudentCourses() {
         }}
       >
         <Typography variant="h6" fontWeight={600}>
-          My learning
+          My Learning
         </Typography>
         <Stack direction="row" spacing={2}>
           <Typography
@@ -111,6 +129,18 @@ export default function StudentCourses() {
           boxShadow: 2,
         }}
       >
+        {/* Tabs */}
+        <Tabs
+          value={activeTab}
+          onChange={handleTabChange}
+          sx={{ mb: 2 }}
+          indicatorColor="primary"
+        >
+          <Tab label="Academy Courses" value="academy" />
+          <Tab label="School Courses" value="school" />
+        </Tabs>
+
+        {/* Search */}
         <TextField
           sx={{
             borderRadius: 1,
@@ -125,13 +155,14 @@ export default function StudentCourses() {
           onChange={handleSearch}
         />
 
+        {/* Courses Grid */}
         <Grid container spacing={2} mt={2}>
           {total === 0 ? (
             <Grid item xs={12}>
               <EmptyContent filled title="No enrolled courses" sx={{ py: 10 }} />
             </Grid>
           ) : (
-            displayedCourses.map((course) => (
+            currentData?.map((course) => (
               <Grid item xs={12} sm={6} md={3} key={course.id}>
                 <Card
                   sx={{
@@ -140,7 +171,7 @@ export default function StudentCourses() {
                     overflow: 'hidden',
                     transition: '0.3s',
                     '&:hover': { boxShadow: 4 },
-                    height: '100%', // Ensure all cards have the same height
+                    height: '100%',
                     display: 'flex',
                     flexDirection: 'column',
                   }}
@@ -178,7 +209,7 @@ export default function StudentCourses() {
                         gap: 0.5,
                       }}
                     >
-                      {course?.course?.grades && course?.course?.grades.length > 0 && (
+                      {course?.course?.grades?.length > 0 && (
                         <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
                           {course?.course?.grades.map((grade, index) => (
                             <Box key={index} sx={{ minWidth: 50 }}>
@@ -239,7 +270,7 @@ export default function StudentCourses() {
                           marginTop: 0.5,
                         }}
                       >
-                        {Math.ceil(course.completion_percentage)}% completed{' '}
+                        {Math.ceil(course.completion_percentage)}% completed
                       </Typography>
                     </CardContent>
                   </Link>
@@ -250,6 +281,7 @@ export default function StudentCourses() {
         </Grid>
       </Box>
 
+      {/* Pagination */}
       <Stack sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mt: 5, mb: 4 }}>
         <Pagination
           count={totalPages}
