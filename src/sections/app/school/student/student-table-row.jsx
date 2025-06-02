@@ -1,10 +1,9 @@
 import PropTypes from 'prop-types';
 import { TableRow, TableCell, ListItemText, IconButton } from '@mui/material';
-// import { useDispatch } from 'react-redux';
-// import { useNavigate } from 'react-router-dom';
 import Iconify from 'src/components/iconify';
 import { useState } from 'react';
 import CreateStudentModal from 'src/pages/School/student/CreateStudentModal';
+import ViewStudentModal from './ViewStudentModal';
 
 // Format date as dd/mm/yyyy
 const formatDate = (isoDate) => {
@@ -18,14 +17,8 @@ const formatDate = (isoDate) => {
 export default function StudentTableRow({ row, selected }) {
   const { createdAt, name, email, school_class, school_division } = row;
 
-  // const dispatch = useDispatch();
-  // const navigate = useNavigate();
-
-  // const [openModal, setOpenModal] = useState(false);
   const [openCreateModal, setOpenCreateModal] = useState(false);
-
-
-
+  const [openViewModal, setOpenViewModal] = useState(false);
 
   return (
     <>
@@ -43,28 +36,30 @@ export default function StudentTableRow({ row, selected }) {
         </TableCell>
 
         <TableCell align="start">{email}</TableCell>
-
         <TableCell align="start">{school_class?.title}</TableCell>
-
         <TableCell align="start">{school_division?.title}</TableCell>
-
         <TableCell align="center">{formatDate(createdAt)}</TableCell>
 
         <TableCell align="start">
           <IconButton onClick={() => setOpenCreateModal(true)}>
             <Iconify icon="solar:pen-bold" />
           </IconButton>
-          {/* <IconButton onClick={handleViewClick}>
+          <IconButton onClick={() => setOpenViewModal(true)}>
             <Iconify icon="solar:eye-bold" />
-          </IconButton> */}
+          </IconButton>
         </TableCell>
       </TableRow>
 
       <CreateStudentModal
         open={openCreateModal}
         isUpdate={row}
-        // row={row}
         onClose={() => setOpenCreateModal(false)}
+      />
+
+      <ViewStudentModal
+        open={openViewModal}
+        data={row}
+        onClose={() => setOpenViewModal(false)}
       />
     </>
   );
@@ -73,8 +68,4 @@ export default function StudentTableRow({ row, selected }) {
 StudentTableRow.propTypes = {
   row: PropTypes.object.isRequired,
   selected: PropTypes.bool,
-  // loading: PropTypes.bool,
-  // index: PropTypes.number,
-  // page: PropTypes.number,
-  // rowsPerPage: PropTypes.number,
 };
