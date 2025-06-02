@@ -82,26 +82,29 @@ export default function SchoolContentView({ minimal }) {
   const [currentContentIndex, setCurrentContentIndex] = useState(-1);
   const [contentId, setContentId] = useState(null);
   const [currentSubContentIndex, setCurrentSubContentIndex] = useState(-1);
-  const [schoolCourseId, setSchoolCourseId] = useState([]);
 
+ 
+
+
+  // Remove the separate useEffect for localStorage and combine it
+useEffect(() => {
+  settings.onUpdate('themeLayout', 'mini');
   
-  useEffect(() => {
-    const credentials = {
-      schoolCourseId,
-      dispatch,
-    };
-    if(schoolCourseId){
-    dispatch(getSchoolCourseDetails(credentials));
+  // Get ID from localStorage first
+  const storedID = localStorage.getItem('schoolcourseId');
+  if (!storedID) {
+    console.error('No schoolCourseId found ');
+    // Handle error case (maybe redirect or show error)
+    return;
+  }
+  const credentials = {
+    schoolCourseId: storedID, // Use the ID we just got
+    dispatch,
+  };
+  dispatch(getSchoolCourseDetails(credentials));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+}, [dispatch]);
 
-    }
-  }, [dispatch,schoolCourseId]);
-
-  useEffect(() => {
-    settings.onUpdate('themeLayout', 'mini');
-    const storedID = localStorage.getItem('schoolcourseId');
-    setSchoolCourseId(storedID);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
   // Set initial contentId to the first content's ID
   useEffect(() => {
     if (schoolContentsAll?.contents?.length > 0 && !contentId) {
