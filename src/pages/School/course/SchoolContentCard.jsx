@@ -20,14 +20,14 @@ const CourseContentsCard = ({
   const toggleDescription = (key) => {
     setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
   };
-
+  
   const isContentCompleted = (contentItem) => {
-    const schoolCourse = schoolCourses?.schoolCourses?.[0];
+    const schoolCourse = schoolCourses;
     if (!schoolCourse?.completed_contents) return false;
 
     // Check direct completion
     const isDirectCompleted = schoolCourse?.completed_contents.some(
-      (c) => c.content?._id === contentItem?.mainContent?._id
+      (c) => c.content === contentItem?.mainContent?._id
     );
     if (isDirectCompleted) return true;
 
@@ -226,7 +226,7 @@ const CourseContentsCard = ({
               <Box>
                 {item?.subContents?.map((subItem, subKey) => {
                   const isSubCompleted =
-                    schoolCourses?.schoolCourses?.[0]?.completed_contents?.some(
+                    schoolCourses?.completed_contents?.some(
                       (c) => c.content?._id === subItem?._id
                     );
 

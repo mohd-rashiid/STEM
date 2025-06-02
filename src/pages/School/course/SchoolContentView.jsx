@@ -35,9 +35,11 @@ import {
   getallContentsWithsubcontentsSchool,
   getSchoolCourseContentDetails,
 } from 'src/server/api/content';
-import { getSchoolCourses } from 'src/server/api/school';
+// import { getSchoolCourses } from 'src/server/api/school';
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
+
+import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 import TabContent from '../SessionView/TabContentSchool';
@@ -56,8 +58,9 @@ export default function SchoolContentView({ minimal }) {
     loading,
     // academyContents,
     schoolContentsAll,
-    schoolCourses,
+    // schoolCourses,
     studentLoading,
+    courseData,
   } = useSelector((state) => ({
     schoolcontentDetails: state.content.schoolcontentDetails,
     academyContents: state.content.academyContents,
@@ -65,10 +68,10 @@ export default function SchoolContentView({ minimal }) {
     loading: state.content.loading,
     schoolCourses: state.school.schoolCourses,
     studentLoading: state.student.loading,
+    courseData: state.schoolCourse.schoolCourseDetails,
   }));
 
-  // console.log('academyContents', academyContents);
-
+  console.log('courseData', courseData);
   const courseDetails = schoolcontentDetails?.content?.course;
   // const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
   // const [pageContent, setPageContent] = useState(1);
@@ -79,9 +82,24 @@ export default function SchoolContentView({ minimal }) {
   const [currentContentIndex, setCurrentContentIndex] = useState(-1);
   const [contentId, setContentId] = useState(null);
   const [currentSubContentIndex, setCurrentSubContentIndex] = useState(-1);
+  const [schoolCourseId, setSchoolCourseId] = useState([]);
+
+  
+  useEffect(() => {
+    const credentials = {
+      schoolCourseId,
+      dispatch,
+    };
+    if(schoolCourseId){
+    dispatch(getSchoolCourseDetails(credentials));
+
+    }
+  }, [dispatch,schoolCourseId]);
 
   useEffect(() => {
-    settings.onUpdate('themeLayout', 'mini' );
+    settings.onUpdate('themeLayout', 'mini');
+    const storedID = localStorage.getItem('schoolcourseId');
+    setSchoolCourseId(storedID);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   // Set initial contentId to the first content's ID
@@ -136,11 +154,11 @@ export default function SchoolContentView({ minimal }) {
   }, [contentId, sortedContents]);
 
   // Fetch student courses and content data
-  useEffect(() => {
-    const filterData = { course: params?.id };
-    const credentials = { search: '', page: '', limit: '', state: { filterData } };
-    dispatch(getSchoolCourses(credentials));
-  }, [dispatch, params?.id]);
+  // useEffect(() => {
+  //   const filterData = { course: params?.id };
+  //   const credentials = { search: '', page: '', limit: '', state: { filterData } };
+  //   dispatch(getSchoolCourses(credentials));
+  // }, [dispatch, params?.id]);
 
   // useEffect(() => {
   //   if (params?.id) {
@@ -297,7 +315,7 @@ export default function SchoolContentView({ minimal }) {
         >
           <Box sx={{ border: '1px solid #E9ECEE', borderRadius: 2, minHeight: '500px' }}>
             <CourseContentsCard
-              schoolCourses={schoolCourses}
+              schoolCourses={courseData}
               courseDetails={courseDetails}
               schoolContents={schoolContentsAll}
               onContentClick={handleContentClick}
@@ -452,7 +470,7 @@ export default function SchoolContentView({ minimal }) {
                   <TabContent
                     activeTab={activeTab}
                     isMaincontentVideo={checkIfMaincontentVideo}
-                    schoolCourses={schoolCourses}
+                    schoolCourses={courseData}
                     schoolContentsAll={schoolContentsAll}
                     handleNext={handleNext}
                     getTitle={getNextContentTitle}
