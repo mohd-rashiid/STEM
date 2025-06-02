@@ -27,7 +27,7 @@ const CourseContentsCard = ({
 
     // Check direct completion
     const isDirectCompleted = schoolCourse?.completed_contents.some(
-      (c) => c.content === contentItem?.mainContent?._id
+      (c) => c.content?._id === contentItem?.mainContent?._id
     );
     if (isDirectCompleted) return true;
 
