@@ -1,3 +1,4 @@
+import moment from 'moment';
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
@@ -14,9 +15,20 @@ const CourseContentsCard = ({
   schoolContents,
   schoolCourses,
   onContentClick,
+  studentProfile,
   Id,
 }) => {
   const [expandedItems, setExpandedItems] = useState([]);
+
+  const isSubscribed = studentProfile?.current_subscription?.payment_status === 'paid';
+  const today = new Date();
+  const todayDate = moment(today).format('DD-MM-yyyy');
+  const endDate = moment(studentProfile?.current_subscription?.end_date).format('DD-MM-yyyy');
+
+  const parseDate = (dateString) => {
+    const [day, month, year] = dateString.split('-');
+    return new Date(year, month - 1, day);
+  };
 
   const toggleExpand = (index) => {
     setExpandedItems((prev) =>
@@ -265,6 +277,7 @@ CourseContentsCard.propTypes = {
   schoolContents: PropTypes.any,
   schoolCourses: PropTypes.any,
   onContentClick: PropTypes.func,
+  studentProfile: PropTypes.any,
   Id: PropTypes.any,
 };
 

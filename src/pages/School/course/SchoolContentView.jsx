@@ -1,5 +1,4 @@
 /* eslint-disable no-unsafe-optional-chaining */
-import moment from 'moment';
 import { m } from 'framer-motion';
 import PropType from 'prop-types';
 // import { Link } from 'react-router-dom';
@@ -75,15 +74,7 @@ export default function SchoolContentView({ minimal }) {
   }));
 
   // console.log('schoolUserProfile',schoolUserProfile);
-  const isSubscribed = schoolUserProfile?.current_subscription?.payment_status === 'paid';
-  const today = new Date();
-  const todayDate = moment(today).format('DD-MM-yyyy');
-  const endDate = moment(schoolUserProfile?.current_subscription?.end_date).format('DD-MM-yyyy');
-
-  const parseDate = (dateString) => {
-    const [day, month, year] = dateString.split('-');
-    return new Date(year, month - 1, day);
-  };
+ 
   const courseDetails = schoolcontentDetails?.content?.course;
   // const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
   // const [pageContent, setPageContent] = useState(1);
@@ -462,6 +453,7 @@ export default function SchoolContentView({ minimal }) {
               schoolContents={schoolContentsAll}
               onContentClick={handleContentClick}
               Id={contentId}
+              studentProfile={schoolUserProfile}
             />
           </Box>
         </Grid>
