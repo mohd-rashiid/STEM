@@ -5,8 +5,9 @@ import { Link } from 'react-router-dom';
 import DoneIcon from '@mui/icons-material/Done';
 import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import StickyNote2Icon from '@mui/icons-material/StickyNote2';
-import { Box, Card, Stack, Typography, IconButton } from '@mui/material';
-import { MenuBook, ExpandLess, ExpandMore, PlayCircle, TextSnippet } from '@mui/icons-material';
+import LockIcon from '@mui/icons-material/Lock';
+import { Box, Card, Stack, Typography, IconButton, Collapse } from '@mui/material';
+import { MenuBook, PlayCircle, TextSnippet, ExpandMore } from '@mui/icons-material';
 
 const CourseContentsCard = ({
   courseDetails,
@@ -15,35 +16,23 @@ const CourseContentsCard = ({
   onContentClick,
   Id,
 }) => {
-  const [expanded, setExpanded] = useState({});
-  
-  const toggleDescription = (key) => {
-    setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
+  const [expandedItems, setExpandedItems] = useState([]);
+
+  const toggleExpand = (index) => {
+    setExpandedItems((prev) =>
+      prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
+    );
   };
-  
+
   const isContentCompleted = (contentItem) => {
     const schoolCourse = schoolCourses;
     if (!schoolCourse?.completed_contents) return false;
-
-    // Check direct completion
-    const isDirectCompleted = schoolCourse?.completed_contents.some(
+    return schoolCourse?.completed_contents.some(
       (c) => c.content?._id === contentItem?.mainContent?._id
     );
-    if (isDirectCompleted) return true;
-
-    // // Check subcontent completion
-    // if (contentItem.subContents?.length > 0) {
-    //   const subIds = contentItem.subContents.map((sub) => sub._id);
-    //   return subIds.every((subId) =>
-    //     studentCourse.completed_contents.some((c) => c.content._id === subId)
-    //   );
-    // }
-
-    return false;
   };
 
   const getIcon = (item) => {
-    // Circular container style
     const iconContainer = {
       display: 'flex',
       alignItems: 'center',
@@ -55,85 +44,33 @@ const CourseContentsCard = ({
       flexShrink: 0,
     };
 
-    // Check completion status first - shows checkmark if completed
     if (isContentCompleted(item)) {
       return (
-        <Stack
-          sx={{
-            ...iconContainer,
-            backgroundColor: '#4CAF5020',
-            '&:hover': { backgroundColor: '#4CAF5030' },
-          }}
-        >
-          <DoneIcon
-            sx={{
-              width: 26,
-              height: 26,
-              color: '#4CAF50',
-            }}
-          />
+        <Stack sx={{ ...iconContainer, backgroundColor: '#4CAF5020' }}>
+          <DoneIcon sx={{ width: 26, height: 26, color: '#4CAF50' }} />
         </Stack>
       );
     }
 
-    // Video content
     if (item?.mainContent?.video_url) {
       return (
-        <Stack
-          sx={{
-            ...iconContainer,
-            backgroundColor: '#1A447B20',
-            '&:hover': { backgroundColor: '#1A447B30' },
-          }}
-        >
-          <PlayArrowIcon
-            sx={{
-              width: 26,
-              height: 26,
-              color: '#1A447B',
-            }}
-          />
+        <Stack sx={{ ...iconContainer, backgroundColor: '#1A447B20' }}>
+          <PlayArrowIcon sx={{ width: 26, height: 26, color: '#1A447B' }} />
         </Stack>
       );
     }
 
-    // PDF content
     if (item?.mainContent?.pdf_url) {
       return (
-        <Stack
-          sx={{
-            ...iconContainer,
-            backgroundColor: '#1A447B20',
-            '&:hover': { backgroundColor: '#1A447B30' },
-          }}
-        >
-          <StickyNote2Icon
-            sx={{
-              width: 26,
-              height: 26,
-              color: '#1A447B',
-            }}
-          />
+        <Stack sx={{ ...iconContainer, backgroundColor: '#1A447B20' }}>
+          <StickyNote2Icon sx={{ width: 26, height: 26, color: '#1A447B' }} />
         </Stack>
       );
     }
 
-    // Default content (book icon)
     return (
-      <Stack
-        sx={{
-          ...iconContainer,
-          backgroundColor: '#1976d220',
-          '&:hover': { backgroundColor: '#1976d230' },
-        }}
-      >
-        <MenuBook
-          sx={{
-            width: 26,
-            height: 26,
-            color: '#1976d2',
-          }}
-        />
+      <Stack sx={{ ...iconContainer, backgroundColor: '#1976d220' }}>
+        <MenuBook sx={{ width: 26, height: 26, color: '#1976d2' }} />
       </Stack>
     );
   };
@@ -148,36 +85,46 @@ const CourseContentsCard = ({
           Contents ({schoolContents?.total})
         </Typography>
       </Box>
+
       <Box sx={{ maxHeight: '700px', overflowY: 'auto' }} className="custom-scrollbar">
-        {schoolContents?.contents?.map((item, key) => (
-          <Card
-            key={key}
-            sx={{
-              borderRadius: 0,
-              cursor: 'pointer',
-              border: 'none',
-              boxShadow: 'none',
-              mb: 1.5,
-            }}
-          >
-            <Link style={{ textDecoration: 'none' }}>
+        {schoolContents?.contents?.map((item, key) => {
+          const isLocked = !item?.mainContent?.is_free;
+          const isExpanded = expandedItems.includes(key);
+
+          return (
+            <Card
+              key={key}
+              sx={{
+                borderRadius: 0,
+                border: 'none',
+                boxShadow: 'none',
+                mb: 1.5,
+              }}
+            >
               <Stack
                 alignItems="center"
                 py={1}
                 px={2.5}
-                pr={1.5} // Adjusted padding for spacing from the right
+                pr={1.5}
                 justifyContent="space-between"
                 direction="row"
-                onClick={() => onContentClick(item?.mainContent?._id)}
-                sx={{ backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent' }}
-                width="100%"
+                sx={{
+                  backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent',
+                }}
               >
-                {/* Left Content */}
+                {/* Content Info (clickable if not locked) */}
                 <Stack
                   alignItems="center"
                   flexDirection="row"
                   gap={0.5}
-                  sx={{ flexGrow: 1, overflow: 'hidden' }}
+                  sx={{
+                    flexGrow: 1,
+                    overflow: 'hidden',
+                    cursor: isLocked ? 'not-allowed' : 'pointer',
+                  }}
+                  onClick={() => {
+                    if (!isLocked) onContentClick(item?.mainContent?._id);
+                  }}
                 >
                   {getIcon(item)}
                   <Stack
@@ -192,123 +139,133 @@ const CourseContentsCard = ({
                         whiteSpace: 'nowrap',
                         overflow: 'hidden',
                         textOverflow: 'ellipsis',
-                        maxWidth: '200px', // Set a reasonable max width
+                        maxWidth: '200px',
                       }}
                     >
                       {item?.mainContent?.title}
                     </Typography>
 
-                    {/* Icons below the title */}
-                    {!item?.subContents?.length > 0 && (
-                      <Stack alignItems="center" flexDirection="row" gap={1}>
-                        {item?.mainContent?.is_youtube && (
-                          <PlayCircle sx={{ color: '#12121299', fontSize: 18 }} />
-                        )}
-                        {item?.mainContent?.is_pdf && (
-                          <TextSnippet sx={{ color: '#12121299', fontSize: 18 }} />
-                        )}
-                      </Stack>
-                    )}
+                    <Stack direction="row" alignItems="center" gap={1}>
+                      {!item?.subContents?.length > 0 && item?.mainContent?.is_youtube && (
+                        <PlayCircle sx={{ color: '#12121299', fontSize: 18 }} />
+                      )}
+                      {!item?.subContents?.length > 0 && item?.mainContent?.is_pdf && (
+                        <TextSnippet sx={{ color: '#12121299', fontSize: 18 }} />
+                      )}
+                      {isLocked && <LockIcon sx={{ color: '#808080' }} fontSize="small" />}
+                    </Stack>
                   </Stack>
                 </Stack>
 
-                {/* Expand/Collapse Button */}
+                {/* Expand Button (always clickable if subContents exist) */}
                 {item?.subContents?.length > 0 && (
-                  <IconButton onClick={() => toggleDescription(key)} sx={{ ml: 1 }}>
-                    {expanded[key] ? <ExpandLess /> : <ExpandMore />}
+                  <IconButton onClick={() => toggleExpand(key)} size="small">
+                    <ExpandMore
+                      sx={{
+                        transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
+                        transition: 'transform 0.2s ease',
+                      }}
+                    />
                   </IconButton>
                 )}
               </Stack>
-            </Link>
 
-            {/* Sub content */}
-            {expanded[key] && (
-              <Box>
-                {item?.subContents?.map((subItem, subKey) => {
-                  const isSubCompleted =
-                    schoolCourses?.completed_contents?.some(
-                      (c) => c.content?._id === subItem?._id
-                    );
+              {/* Expandable Sub-Contents */}
+              {item?.subContents?.length > 0 && (
+                <Collapse in={isExpanded} timeout="auto" unmountOnExit>
+                  <Box>
+                    {item?.subContents?.map((subItem, subKey) => {
+                      const isSubLocked = !subItem?.is_free;
+                      const isSubCompleted = schoolCourses?.completed_contents?.some(
+                        (c) => c.content?._id === subItem?._id
+                      );
 
-                  return (
-                    <Link key={subKey} style={{ textDecoration: 'none' }}>
-                      <Stack
-                        direction="row"
-                        alignItems="center"
-                        mb={1.3}
-                        py={1.5}
-                        px={2.3}
-                        onClick={() => onContentClick(subItem?._id)}
-                        sx={{
-                          backgroundColor: Id === subItem?._id ? '#EFF1F4' : 'transparent',
-                          ml: 6,
-                          pl: 2,
-                          pr: 2,
-                        }}
-                      >
-                        {/* Icon Container */}
-                        <Stack
-                          sx={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            width: 34,
-                            height: 34,
-                            borderRadius: '50%',
-                            mr: 1.5,
+                      return (
+                        <Link
+                          key={subKey}
+                          style={{
+                            textDecoration: 'none',
+                            pointerEvents: isSubLocked ? 'none' : 'auto',
                           }}
                         >
-                          {isSubCompleted ? (
-                            <DoneIcon
+                          <Stack
+                            direction="row"
+                            alignItems="center"
+                            mb={1.3}
+                            py={1.5}
+                            px={2.3}
+                            onClick={() => {
+                              if (!isSubLocked) onContentClick(subItem?._id);
+                            }}
+                            sx={{
+                              backgroundColor: Id === subItem?._id ? '#EFF1F4' : 'transparent',
+                              ml: 6,
+                              pl: 2,
+                              pr: 2,
+                              cursor: isSubLocked ? 'not-allowed' : 'pointer',
+                              borderRadius: 1,
+                              transition: 'background-color 0.2s',
+                              '&:hover': {
+                                backgroundColor: isSubLocked ? 'transparent' : '#F5F7FA',
+                              },
+                            }}
+                          >
+                            <Stack
                               sx={{
-                                width: 26,
-                                height: 26,
-                                color: '#4CAF50',
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                width: 34,
+                                height: 34,
+                                borderRadius: '50%',
+                                mr: 1.5,
                               }}
-                            />
-                          ) : (
-                            <MenuBook
-                              sx={{
-                                width: 26,
-                                height: 26,
-                                color: '#1A447B',
-                              }}
-                            />
-                          )}
-                        </Stack>
+                            >
+                              {isSubCompleted ? (
+                                <DoneIcon sx={{ width: 26, height: 26, color: '#4CAF50' }} />
+                              ) : (
+                                <MenuBook sx={{ width: 26, height: 26, color: '#1A447B' }} />
+                              )}
+                            </Stack>
 
-                        <Typography
-                          sx={{
-                            color: 'black',
-                            fontSize: 14,
-                            whiteSpace: 'nowrap',
-                            overflow: 'hidden',
-                            textOverflow: 'ellipsis',
-                            maxWidth: 'calc(100% - 40px)',
-                            ml: 1,
-                          }}
-                        >
-                          {subItem?.title}
-                        </Typography>
-                      </Stack>
-                    </Link>
-                  );
-                })}
-              </Box>
-            )}
-          </Card>
-        ))}
+                            <Typography
+                              sx={{
+                                color: isSubLocked ? '#B0B0B0' : 'black',
+                                fontSize: 14,
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                                maxWidth: 'calc(100% - 70px)',
+                                ml: 1,
+                              }}
+                            >
+                              {subItem?.title}
+                            </Typography>
+
+                            {isSubLocked && (
+                              <LockIcon sx={{ color: '#808080', ml: 'auto' }} fontSize="small" />
+                            )}
+                          </Stack>
+                        </Link>
+                      );
+                    })}
+                  </Box>
+                </Collapse>
+              )}
+            </Card>
+          );
+        })}
       </Box>
     </Box>
   );
 };
 
-export default CourseContentsCard;
-
 CourseContentsCard.propTypes = {
   courseDetails: PropTypes.any,
   schoolContents: PropTypes.any,
   schoolCourses: PropTypes.any,
-  onContentClick: PropTypes.any,
+  onContentClick: PropTypes.func,
   Id: PropTypes.any,
 };
+
+export default CourseContentsCard;
