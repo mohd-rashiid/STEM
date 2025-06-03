@@ -68,9 +68,10 @@ export const createCourse = createAsyncThunk(
 
 export const getCourseDetails = createAsyncThunk(
   'course/single',
-  async ({ CourseId, dispatch }) => {
+  
+  async ({ courseId, dispatch }) => {
     try {
-      const response = await get(`/course/admin/${CourseId}`);
+      const response = await get(`/course/admin/${courseId}`);
       if (response) {
         return response;
       }

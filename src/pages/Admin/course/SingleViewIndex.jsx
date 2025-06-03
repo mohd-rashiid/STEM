@@ -26,7 +26,7 @@ export default function CourseSingleView() {
 
   useEffect(() => {
     const credentials = {
-      CourseId: params.id,
+      courseId: params.id,
       dispatch,
     };
     dispatch(getCourseDetails(credentials));

@@ -122,7 +122,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   useEffect(() => {
     if (params?.id) {
       const credentials = {
-        CourseId: params?.id,
+        courseId: params?.id,
       };
       dispatch(getCourseDetails(credentials));
     }
