@@ -1,4 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
+import moment from 'moment';
 import { m } from 'framer-motion';
 import PropType from 'prop-types';
 // import { Link } from 'react-router-dom';
@@ -61,6 +62,7 @@ export default function SchoolContentView({ minimal }) {
     // schoolCourses,
     studentLoading,
     courseData,
+    schoolUserProfile,
   } = useSelector((state) => ({
     schoolcontentDetails: state.content.schoolcontentDetails,
     academyContents: state.content.academyContents,
@@ -69,8 +71,19 @@ export default function SchoolContentView({ minimal }) {
     schoolCourses: state.school.schoolCourses,
     studentLoading: state.student.loading,
     courseData: state.schoolCourse.schoolCourseDetails,
+    schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
   }));
 
+  // console.log('schoolUserProfile',schoolUserProfile);
+  const isSubscribed = schoolUserProfile?.current_subscription?.payment_status === 'paid';
+  const today = new Date();
+  const todayDate = moment(today).format('DD-MM-yyyy');
+  const endDate = moment(schoolUserProfile?.current_subscription?.end_date).format('DD-MM-yyyy');
+
+  const parseDate = (dateString) => {
+    const [day, month, year] = dateString.split('-');
+    return new Date(year, month - 1, day);
+  };
   const courseDetails = schoolcontentDetails?.content?.course;
   // const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
   // const [pageContent, setPageContent] = useState(1);
@@ -191,216 +204,216 @@ export default function SchoolContentView({ minimal }) {
 
   // Handle next content navigation
   // Handle next content navigation (skip locked contents)
-// Handle next content navigation (skip locked contents)
-const handleNext = () => {
-  let nextContentIndex = currentContentIndex;
-  let nextSubIndex = currentSubContentIndex;
-  let found = false;
+  // Handle next content navigation (skip locked contents)
+  const handleNext = () => {
+    let nextContentIndex = currentContentIndex;
+    let nextSubIndex = currentSubContentIndex;
+    let found = false;
 
-  // First try to find next accessible content within current content's subcontents
-  if (currentSubContentIndex !== -1) {
-    const currentContent = sortedContents[currentContentIndex];
-    for (let i = currentSubContentIndex + 1; i < currentContent.subContents.length; i += 1) {
-      if (currentContent.subContents[i].is_free) {
-        nextSubIndex = i;
-        found = true;
-        break;
+    // First try to find next accessible content within current content's subcontents
+    if (currentSubContentIndex !== -1) {
+      const currentContent = sortedContents[currentContentIndex];
+      for (let i = currentSubContentIndex + 1; i < currentContent.subContents.length; i += 1) {
+        if (currentContent.subContents[i].is_free) {
+          nextSubIndex = i;
+          found = true;
+          break;
+        }
       }
     }
-  }
 
-  // If not found in current subcontents, look in next main contents
-  if (!found) {
-    for (let i = currentContentIndex + 1; i < sortedContents.length; i += 1) {
-      const content = sortedContents[i];
-      
-      // Check main content first
-      if (content.mainContent.is_free) {
-        nextContentIndex = i;
-        nextSubIndex = -1;
-        found = true;
-        break;
-      }
-      
-      // If main content is locked, check subcontents
-      for (let j = 0; j < content.subContents.length; j += 1) {
-        if (content.subContents[j].is_free) {
+    // If not found in current subcontents, look in next main contents
+    if (!found) {
+      for (let i = currentContentIndex + 1; i < sortedContents.length; i += 1) {
+        const content = sortedContents[i];
+
+        // Check main content first
+        if (content.mainContent.is_free) {
           nextContentIndex = i;
-          nextSubIndex = j;
+          nextSubIndex = -1;
+          found = true;
+          break;
+        }
+
+        // If main content is locked, check subcontents
+        for (let j = 0; j < content.subContents.length; j += 1) {
+          if (content.subContents[j].is_free) {
+            nextContentIndex = i;
+            nextSubIndex = j;
+            found = true;
+            break;
+          }
+        }
+        if (found) break;
+      }
+    }
+
+    if (found) {
+      const nextContent = sortedContents[nextContentIndex];
+      const newContentId =
+        nextSubIndex === -1
+          ? nextContent.mainContent._id
+          : nextContent.subContents[nextSubIndex]._id;
+
+      setContentId(newContentId);
+      setCurrentContentIndex(nextContentIndex);
+      setCurrentSubContentIndex(nextSubIndex);
+    }
+  };
+
+  // Handle previous content navigation (skip locked contents)
+  const handlePrevious = () => {
+    let prevContentIndex = currentContentIndex;
+    let prevSubIndex = currentSubContentIndex;
+    let found = false;
+
+    // First try to find previous accessible content within current content's subcontents
+    if (currentSubContentIndex !== -1) {
+      const currentContent = sortedContents[currentContentIndex];
+      for (let i = currentSubContentIndex - 1; i >= 0; i -= 1) {
+        if (currentContent.subContents[i].is_free) {
+          prevSubIndex = i;
           found = true;
           break;
         }
       }
-      if (found) break;
     }
-  }
 
-  if (found) {
-    const nextContent = sortedContents[nextContentIndex];
-    const newContentId = nextSubIndex === -1 
-      ? nextContent.mainContent._id 
-      : nextContent.subContents[nextSubIndex]._id;
-    
-    setContentId(newContentId);
-    setCurrentContentIndex(nextContentIndex);
-    setCurrentSubContentIndex(nextSubIndex);
-  }
-};
+    // If not found in current subcontents, look in previous main contents
+    if (!found) {
+      for (let i = currentContentIndex - 1; i >= 0; i -= 1) {
+        const content = sortedContents[i];
 
-// Handle previous content navigation (skip locked contents)
-const handlePrevious = () => {
-  let prevContentIndex = currentContentIndex;
-  let prevSubIndex = currentSubContentIndex;
-  let found = false;
+        // Check subcontents first (from last to first)
+        for (let j = content.subContents.length - 1; j >= 0; j -= 1) {
+          if (content.subContents[j].is_free) {
+            prevContentIndex = i;
+            prevSubIndex = j;
+            found = true;
+            break;
+          }
+        }
 
-  // First try to find previous accessible content within current content's subcontents
-  if (currentSubContentIndex !== -1) {
-    const currentContent = sortedContents[currentContentIndex];
-    for (let i = currentSubContentIndex - 1; i >= 0; i -= 1) {
-      if (currentContent.subContents[i].is_free) {
-        prevSubIndex = i;
-        found = true;
-        break;
-      }
-    }
-  }
-
-  // If not found in current subcontents, look in previous main contents
-  if (!found) {
-    for (let i = currentContentIndex - 1; i >= 0; i -= 1) {
-      const content = sortedContents[i];
-      
-      // Check subcontents first (from last to first)
-      for (let j = content.subContents.length - 1; j >= 0; j -= 1) {
-        if (content.subContents[j].is_free) {
+        // If no accessible subcontents, check main content
+        if (!found && content.mainContent.is_free) {
           prevContentIndex = i;
-          prevSubIndex = j;
+          prevSubIndex = -1;
           found = true;
           break;
         }
+        if (found) break;
       }
-      
-      // If no accessible subcontents, check main content
-      if (!found && content.mainContent.is_free) {
-        prevContentIndex = i;
-        prevSubIndex = -1;
-        found = true;
-        break;
-      }
-      if (found) break;
     }
-  }
 
-  if (found) {
-    const prevContent = sortedContents[prevContentIndex];
-    const newContentId = prevSubIndex === -1 
-      ? prevContent.mainContent._id 
-      : prevContent.subContents[prevSubIndex]._id;
-    
-    setContentId(newContentId);
-    setCurrentContentIndex(prevContentIndex);
-    setCurrentSubContentIndex(prevSubIndex);
-  }
-};
+    if (found) {
+      const prevContent = sortedContents[prevContentIndex];
+      const newContentId =
+        prevSubIndex === -1
+          ? prevContent.mainContent._id
+          : prevContent.subContents[prevSubIndex]._id;
 
-// Get title for next accessible content
-const getNextContentTitle = () => {
-  for (let i = currentContentIndex; i < sortedContents.length; i += 1) {
-    const content = sortedContents[i];
-    
-    // Start checking from next subcontent if we're in the same main content
-    const startSubIndex = (i === currentContentIndex) ? currentSubContentIndex + 1 : 0;
-    
-    // Check subcontents first
-    for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
-      if (content?.subContents[j].is_free) {
-        return content?.subContents[j].title;
+      setContentId(newContentId);
+      setCurrentContentIndex(prevContentIndex);
+      setCurrentSubContentIndex(prevSubIndex);
+    }
+  };
+
+  // Get title for next accessible content
+  const getNextContentTitle = () => {
+    for (let i = currentContentIndex; i < sortedContents.length; i += 1) {
+      const content = sortedContents[i];
+
+      // Start checking from next subcontent if we're in the same main content
+      const startSubIndex = i === currentContentIndex ? currentSubContentIndex + 1 : 0;
+
+      // Check subcontents first
+      for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
+        if (content?.subContents[j].is_free) {
+          return content?.subContents[j].title;
+        }
+      }
+
+      // Check main content if we're not in the same main content
+      if (i !== currentContentIndex && content?.mainContent.is_free) {
+        return content?.mainContent.title;
       }
     }
-    
-    // Check main content if we're not in the same main content
-    if (i !== currentContentIndex && content?.mainContent.is_free) {
-      return content?.mainContent.title;
-    }
-  }
-  return "No more accessible content";
-};
+    return 'No more accessible content';
+  };
 
-// Get title for previous accessible content
-const getPreviousContentTitle = () => {
-  for (let i = currentContentIndex; i >= 0; i -= 1) {
-    const content = sortedContents[i];
-    
-    // Start checking from previous subcontent if we're in the same main content
-    const startSubIndex = (i === currentContentIndex) 
-      ? currentSubContentIndex - 1 
-      : content.subContents.length - 1;
-    
-    // Check subcontents first
-    for (let j = startSubIndex; j >= 0; j -= 1) {
-      if (content.subContents[j].is_free) {
-        return content.subContents[j].title;
+  // Get title for previous accessible content
+  const getPreviousContentTitle = () => {
+    for (let i = currentContentIndex; i >= 0; i -= 1) {
+      const content = sortedContents[i];
+
+      // Start checking from previous subcontent if we're in the same main content
+      const startSubIndex =
+        i === currentContentIndex ? currentSubContentIndex - 1 : content.subContents.length - 1;
+
+      // Check subcontents first
+      for (let j = startSubIndex; j >= 0; j -= 1) {
+        if (content.subContents[j].is_free) {
+          return content.subContents[j].title;
+        }
+      }
+
+      // Check main content if we're not in the same main content
+      if (i !== currentContentIndex && content.mainContent.is_free) {
+        return content.mainContent.title;
       }
     }
-    
-    // Check main content if we're not in the same main content
-    if (i !== currentContentIndex && content.mainContent.is_free) {
-      return content.mainContent.title;
-    }
-  }
-  return "No previous accessible content";
-};
+    return 'No previous accessible content';
+  };
 
   // Check if next button should be disabled
-// Check if next button should be disabled
-const isNextDisabled = () => {
-  // Check if there are any accessible contents after current position
-  for (let i = currentContentIndex; i < sortedContents.length; i += 1) {
-    const content = sortedContents[i];
-    
-    // Start checking from next subcontent if we're in the same main content
-    const startSubIndex = (i === currentContentIndex) ? currentSubContentIndex + 1 : 0;
-    
-    // Check subcontents
-    for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
-      if (content?.subContents[j].is_free) {
-        return false;
-      }
-    }
-    
-    // Check main content if we're not in the same main content
-    if (i !== currentContentIndex && content.mainContent.is_free) {
-      return false;
-    }
-  }
-  return true;
-};
+  // Check if next button should be disabled
+  const isNextDisabled = () => {
+    // Check if there are any accessible contents after current position
+    for (let i = currentContentIndex; i < sortedContents.length; i += 1) {
+      const content = sortedContents[i];
 
-// Check if previous button should be disabled
-const isPreviousDisabled = () => {
-  // Check if there are any accessible contents before current position
-  for (let i = currentContentIndex; i >= 0; i -= 1) {
-    const content = sortedContents[i];
-    
-    // Start checking from previous subcontent if we're in the same main content
-    const startSubIndex = (i === currentContentIndex) 
-      ? currentSubContentIndex - 1 
-      : content.subContents.length - 1;
-    
-    // Check subcontents
-    for (let j = startSubIndex; j >= 0; j -= 1) {
-      if (content.subContents[j].is_free) {
+      // Start checking from next subcontent if we're in the same main content
+      const startSubIndex = i === currentContentIndex ? currentSubContentIndex + 1 : 0;
+
+      // Check subcontents
+      for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
+        if (content?.subContents[j].is_free) {
+          return false;
+        }
+      }
+
+      // Check main content if we're not in the same main content
+      if (i !== currentContentIndex && content.mainContent.is_free) {
         return false;
       }
     }
-    
-    // Check main content if we're not in the same main content
-    if (i !== currentContentIndex && content.mainContent.is_free) {
-      return false;
+    return true;
+  };
+
+  // Check if previous button should be disabled
+  const isPreviousDisabled = () => {
+    // Check if there are any accessible contents before current position
+    for (let i = currentContentIndex; i >= 0; i -= 1) {
+      const content = sortedContents[i];
+
+      // Start checking from previous subcontent if we're in the same main content
+      const startSubIndex =
+        i === currentContentIndex ? currentSubContentIndex - 1 : content.subContents.length - 1;
+
+      // Check subcontents
+      for (let j = startSubIndex; j >= 0; j -= 1) {
+        if (content.subContents[j].is_free) {
+          return false;
+        }
+      }
+
+      // Check main content if we're not in the same main content
+      if (i !== currentContentIndex && content.mainContent.is_free) {
+        return false;
+      }
     }
-  }
-  return true;
-};
+    return true;
+  };
   // Handle content card click
   const handleContentClick = (Id) => {
     setContentId(Id);
@@ -485,7 +498,7 @@ const isPreviousDisabled = () => {
             <Stack mt={2} mx={2}>
               <Stack alignItems="center" flexDirection="column" justifyContent="space-between">
                 <Stack
-                  flexDirection={{ xs: 'column', sm: 'row' }} // column on mobile, row on larger screens
+                  flexDirection={{ xs: 'column', sm: 'row' }}
                   alignItems="center"
                   justifyContent="space-between"
                   gap={2}
