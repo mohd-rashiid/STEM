@@ -1,4 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
+import moment from 'moment';
 import { m } from 'framer-motion';
 import PropType from 'prop-types';
 // import { Link } from 'react-router-dom';
@@ -193,9 +194,12 @@ export default function SchoolContentView({ minimal }) {
     setSortedContents(schoolContentsAll?.contents || []);
   }, [schoolContentsAll]);
 
+
+   const isSubscribed =
+      schoolUserProfile?.current_subscription?.payment_status === 'paid' &&
+      moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
   // Handle next content navigation
-  // Handle next content navigation (skip locked contents)
-  // Handle next content navigation (skip locked contents)
+  
   const handleNext = () => {
     let nextContentIndex = currentContentIndex;
     let nextSubIndex = currentSubContentIndex;
@@ -205,7 +209,7 @@ export default function SchoolContentView({ minimal }) {
     if (currentSubContentIndex !== -1) {
       const currentContent = sortedContents[currentContentIndex];
       for (let i = currentSubContentIndex + 1; i < currentContent.subContents.length; i += 1) {
-        if (currentContent.subContents[i].is_free) {
+        if (currentContent.subContents[i].is_free ||isSubscribed) {
           nextSubIndex = i;
           found = true;
           break;
@@ -219,7 +223,7 @@ export default function SchoolContentView({ minimal }) {
         const content = sortedContents[i];
 
         // Check main content first
-        if (content.mainContent.is_free) {
+        if (content.mainContent.is_free || isSubscribed) {
           nextContentIndex = i;
           nextSubIndex = -1;
           found = true;
@@ -228,7 +232,7 @@ export default function SchoolContentView({ minimal }) {
 
         // If main content is locked, check subcontents
         for (let j = 0; j < content.subContents.length; j += 1) {
-          if (content.subContents[j].is_free) {
+          if (content.subContents[j].is_free || isSubscribed) {
             nextContentIndex = i;
             nextSubIndex = j;
             found = true;
@@ -262,7 +266,7 @@ export default function SchoolContentView({ minimal }) {
     if (currentSubContentIndex !== -1) {
       const currentContent = sortedContents[currentContentIndex];
       for (let i = currentSubContentIndex - 1; i >= 0; i -= 1) {
-        if (currentContent.subContents[i].is_free) {
+        if (currentContent.subContents[i].is_free || isSubscribed) {
           prevSubIndex = i;
           found = true;
           break;
@@ -277,7 +281,7 @@ export default function SchoolContentView({ minimal }) {
 
         // Check subcontents first (from last to first)
         for (let j = content.subContents.length - 1; j >= 0; j -= 1) {
-          if (content.subContents[j].is_free) {
+          if (content.subContents[j].is_free || isSubscribed)  {
             prevContentIndex = i;
             prevSubIndex = j;
             found = true;
@@ -286,7 +290,7 @@ export default function SchoolContentView({ minimal }) {
         }
 
         // If no accessible subcontents, check main content
-        if (!found && content.mainContent.is_free) {
+        if (!found && content.mainContent.is_free || isSubscribed) {
           prevContentIndex = i;
           prevSubIndex = -1;
           found = true;
@@ -319,13 +323,13 @@ export default function SchoolContentView({ minimal }) {
 
       // Check subcontents first
       for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
-        if (content?.subContents[j].is_free) {
+        if (content?.subContents[j].is_free || isSubscribed) {
           return content?.subContents[j].title;
         }
       }
 
       // Check main content if we're not in the same main content
-      if (i !== currentContentIndex && content?.mainContent.is_free) {
+      if (i !== currentContentIndex && content?.mainContent.is_free || isSubscribed) {
         return content?.mainContent.title;
       }
     }
@@ -343,13 +347,13 @@ export default function SchoolContentView({ minimal }) {
 
       // Check subcontents first
       for (let j = startSubIndex; j >= 0; j -= 1) {
-        if (content.subContents[j].is_free) {
+        if (content.subContents[j].is_free || isSubscribed) {
           return content.subContents[j].title;
         }
       }
 
       // Check main content if we're not in the same main content
-      if (i !== currentContentIndex && content.mainContent.is_free) {
+      if (i !== currentContentIndex && content.mainContent.is_free || isSubscribed) {
         return content.mainContent.title;
       }
     }
@@ -368,13 +372,13 @@ export default function SchoolContentView({ minimal }) {
 
       // Check subcontents
       for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
-        if (content?.subContents[j].is_free) {
+        if (content?.subContents[j].is_free || isSubscribed) {
           return false;
         }
       }
 
       // Check main content if we're not in the same main content
-      if (i !== currentContentIndex && content.mainContent.is_free) {
+      if (i !== currentContentIndex && content.mainContent.is_free || isSubscribed) {
         return false;
       }
     }
@@ -393,13 +397,13 @@ export default function SchoolContentView({ minimal }) {
 
       // Check subcontents
       for (let j = startSubIndex; j >= 0; j -= 1) {
-        if (content.subContents[j].is_free) {
+        if (content.subContents[j].is_free || isSubscribed) {
           return false;
         }
       }
 
       // Check main content if we're not in the same main content
-      if (i !== currentContentIndex && content.mainContent.is_free) {
+      if (i !== currentContentIndex && content.mainContent.is_free || isSubscribed) {
         return false;
       }
     }

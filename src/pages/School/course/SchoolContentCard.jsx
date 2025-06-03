@@ -20,21 +20,16 @@ const CourseContentsCard = ({
 }) => {
   const [expandedItems, setExpandedItems] = useState([]);
 
-  const isSubscribed = studentProfile?.current_subscription?.payment_status === 'paid';
-  const today = new Date();
-  const todayDate = moment(today).format('DD-MM-yyyy');
-  const endDate = moment(studentProfile?.current_subscription?.end_date).format('DD-MM-yyyy');
-
-  const parseDate = (dateString) => {
-    const [day, month, year] = dateString.split('-');
-    return new Date(year, month - 1, day);
-  };
+  const isSubscribed =
+    studentProfile?.current_subscription?.payment_status === 'paid' &&
+    moment().isBefore(moment(studentProfile?.current_subscription?.end_date));
 
   const toggleExpand = (index) => {
     setExpandedItems((prev) =>
       prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
     );
   };
+  
 
   const isContentCompleted = (contentItem) => {
     const schoolCourse = schoolCourses;
@@ -100,8 +95,8 @@ const CourseContentsCard = ({
 
       <Box sx={{ maxHeight: '700px', overflowY: 'auto' }} className="custom-scrollbar">
         {schoolContents?.contents?.map((item, key) => {
-          const isLocked = !item?.mainContent?.is_free;
           const isExpanded = expandedItems.includes(key);
+          const isLocked = !item?.mainContent?.is_free && !isSubscribed;
 
           return (
             <Card
@@ -124,7 +119,7 @@ const CourseContentsCard = ({
                   backgroundColor: Id === item?.mainContent?._id ? '#EFF1F4' : 'transparent',
                 }}
               >
-                {/* Content Info (clickable if not locked) */}
+                {/* Content Info */}
                 <Stack
                   alignItems="center"
                   flexDirection="row"
@@ -158,10 +153,10 @@ const CourseContentsCard = ({
                     </Typography>
 
                     <Stack direction="row" alignItems="center" gap={1}>
-                      {!item?.subContents?.length > 0 && item?.mainContent?.is_youtube && (
+                      {!item?.subContents?.length && item?.mainContent?.is_youtube && (
                         <PlayCircle sx={{ color: '#12121299', fontSize: 18 }} />
                       )}
-                      {!item?.subContents?.length > 0 && item?.mainContent?.is_pdf && (
+                      {!item?.subContents?.length && item?.mainContent?.is_pdf && (
                         <TextSnippet sx={{ color: '#12121299', fontSize: 18 }} />
                       )}
                       {isLocked && <LockIcon sx={{ color: '#808080' }} fontSize="small" />}
@@ -169,7 +164,7 @@ const CourseContentsCard = ({
                   </Stack>
                 </Stack>
 
-                {/* Expand Button (always clickable if subContents exist) */}
+                {/* Expand Button */}
                 {item?.subContents?.length > 0 && (
                   <IconButton onClick={() => toggleExpand(key)} size="small">
                     <ExpandMore
@@ -182,12 +177,12 @@ const CourseContentsCard = ({
                 )}
               </Stack>
 
-              {/* Expandable Sub-Contents */}
+              {/* Sub Contents */}
               {item?.subContents?.length > 0 && (
                 <Collapse in={isExpanded} timeout="auto" unmountOnExit>
                   <Box>
                     {item?.subContents?.map((subItem, subKey) => {
-                      const isSubLocked = !subItem?.is_free;
+                      const isSubLocked = !subItem?.is_free && !isSubscribed;
                       const isSubCompleted = schoolCourses?.completed_contents?.some(
                         (c) => c.content?._id === subItem?._id
                       );
