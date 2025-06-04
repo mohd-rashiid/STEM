@@ -34,6 +34,7 @@ import Iconify from 'src/components/iconify';
 import FormProvider from 'src/components/hook-form/form-provider';
 import { RHFEditor, RHFTextField } from 'src/components/hook-form';
 import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+import { activeSnack } from 'src/server/store/common';
 
 import SupportMaterial from './SupportMaterial';
 
@@ -47,7 +48,6 @@ CreateLabModelDialog.propTypes = {
 const initial = {
   description: '',
   curriculum_data: '',
-  // lab_cost: '',
   name: '',
   base_price: '',
   price: '',
@@ -65,15 +65,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
   const [labImagePreview, setLabImagePreview] = useState([]);
-  // const [labEquipmentImagePreview, setLabEquipmentImagePreview] = useState([]);
-
-  // const setLabEquipmentImagePreviews = (index, imageUrl) => {
-  //   setLabEquipmentImagePreview(prevState => {
-  //     const updatedPreviews = [...prevState];
-  //     updatedPreviews[index] = imageUrl;
-  //     return updatedPreviews;
-  //   });
-  // };
+  // const [equipmentError, setEquipmentError] = useState(null);
 
   const validateBasePrice = (value, context) => {
     const { price } = context.parent;
@@ -117,20 +109,22 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     curriculum_data: Yup.string(),
     title: Yup.string().nullable().required('Title is required'),
     lab_cost: Yup.string().nullable().required('Lab Cost is required'),
-    equipment_list: Yup.lazy(() =>
-      Yup.array().of(
+    equipment_list: Yup.array()
+      .of(
         Yup.object({
           name: Yup.string().required('Equipment Name is required'),
           description: Yup.string(),
         })
       )
-    ),
+      .min(1, 'At least one equipment is required')
+      .required('Equipment list is required'),
   });
 
   const handleClose = () => {
     setOpen(false);
     setOpenLabModelId({});
     handleClear();
+    // setEquipmentError(null);
   };
 
   const { loading, error } = useSelector((state) => ({
@@ -158,9 +152,8 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     control,
     handleSubmit,
     formState: { isSubmitting, errors },
+    trigger,
   } = methods;
-
-  console.log('errors', errors);
 
   const { fields, append, remove } = useFieldArray({
     control,
@@ -176,10 +169,12 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
 
   const handleRemove = (index) => {
     remove(index);
+    trigger('equipment_list'); // Trigger validation after removal
   };
 
   const handleClear = () => {
     reset(initial);
+    // setEquipmentError(null);
   };
 
   useEffect(() => {
@@ -212,9 +207,29 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
       });
     }
   }, [isUpdate]);
+  console.log('errors:', errors);
+
+  useEffect(() => {
+    if (errors.equipment_list) {
+      // setEquipmentError(errors.equipment_list.message);
+      dispatch(activeSnack({ type: 'error', message: 'Equipment Name is required' }));
+    }
+  }, [dispatch,errors]);
 
   const onSubmit = async (formData, e) => {
     e?.preventDefault();
+
+    // Check equipment list errors
+
+    // Check individual equipment name errors
+    // if (formData.equipment_list.some((item) => !item.name)) {
+    //   const errorMsg = 'Equipment Name is required for all items';
+    //   setEquipmentError(errorMsg);
+    //   dispatch(activeSnack({ type: 'error', message: errorMsg }));
+    //   return;
+    // }
+
+    // setEquipmentError(null);
 
     const credentialsCreate = {
       state: {
@@ -279,7 +294,6 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
       <Dialog
         fullScreen={fullScreen}
         open={open}
-        // onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
         className="width-full-modal"
       >
@@ -288,28 +302,6 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
           sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
         >
           {isUpdate?._id ? 'Update Lab Model' : 'Create Lab Model'}
-          {/* {isUpdate?._id && (
-            <Stack spacing={2} display="flex" alignItems="center" flexDirection="row">
-              <Button autoFocus onClick={handleClose}>
-                Close
-              </Button>
-              <LoadingButton
-                sx={{
-                  backgroundColor: colors.green,
-                  color: 'white',
-                  padding: '5px 20px',
-                }}
-                size="small"
-                type="submit"
-                variant="contained"
-                color="info"
-                loading={loading || isSubmitting}
-                autoFocus
-              >
-                Save Changes
-              </LoadingButton>
-            </Stack>
-          )} */}
         </DialogTitle>
         <DialogContent sx={{ minWidth: '450px', pb: isUpdate?._id ? 5 : 0 }}>
           <FormProvider methods={methods} onSubmit={handleSubmit((value, e) => onSubmit(value, e))}>
@@ -435,9 +427,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                       imagesPreview={labImagePreview}
                       title="Upload Image"
                       isMultiple
-                      // isLogo={true}
                       imageSize={4}
-                      // isUpdate={isUpdateData}
                     />
                   </Stack>
                 </Stack>
@@ -494,6 +484,12 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                   Equipment Details
                 </Typography>
 
+                {/* {equipmentError && (
+                  <Alert severity="error" sx={{ mb: 2 }}>
+                    {equipmentError}
+                  </Alert>
+                )} */}
+
                 <Box sx={{ py: 1 }}>
                   <Stack
                     divider={<Divider flexItem sx={{ borderStyle: 'dashed' }} />}
@@ -513,6 +509,8 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                               label="Name"
                               InputLabelProps={{ shrink: true }}
                               sx={{ width: '35%' }}
+                              error={!!errors?.equipment_list?.[index]?.name}
+                              helperText={errors?.equipment_list?.[index]?.name?.message}
                             />
 
                             <RHFTextField
@@ -522,17 +520,6 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
                               InputLabelProps={{ shrink: true }}
                               sx={{ width: '35%' }}
                             />
-                            {/* <FileUploadCustom
-                              key={`fileUpload-${index}`} // Key added to ensure proper rendering
-                              uploadUrl="stemxpert"
-                              setImagesPreview={(imageUrl) => setLabEquipmentImagePreviews(index, imageUrl)}
-                              imagesPreview={labEquipmentImagePreview[index]}
-                              title="Upload Image"
-                              isMultiple
-                              // isLogo={true}
-                              imageSize={4}
-                              // isUpdate={isUpdateData}
-                            /> */}
 
                             <IconButton
                               size="small"

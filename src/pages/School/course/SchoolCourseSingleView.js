@@ -75,6 +75,7 @@ export default function SchoolCourseSingleView({ minimal }) {
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
   const course = courseDetails?.school_class?.class?.course;
+  
 
   const [pageContent, setPageContent] = useState(1);
   const [openModal, setOpenModal] = useState(false);
@@ -106,9 +107,12 @@ export default function SchoolCourseSingleView({ minimal }) {
   }, [dispatch, params?.id]);
 
   useEffect(() => {
+    
+    localStorage.setItem('schoolcourseId', courseDetails?._id);
+
     settings.onUpdate('themeLayout', settings.themeLayout === 'vertical' ? 'mini' : 'vertical');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [courseDetails]);
   //   useEffect(() => {
   //     if (courseDetails?._id && token) {pminz
   //       const credentials = {
@@ -253,6 +257,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                     academyContents={academyContents}
                     courseDetails={course}
                     previewContents={previewContents}
+                    schoolCourse={courseDetails}
                   />
                 </Grid>
               </Container>
