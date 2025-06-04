@@ -8,7 +8,7 @@ import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
 import { useTheme } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
-// import DownloadIcon from '@mui/icons-material/Download';
+import DownloadIcon from '@mui/icons-material/Download';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import {
   Box,
@@ -22,7 +22,7 @@ import {
 } from '@mui/material';
 
 import Iconify from 'src/components/iconify';
-// import { useSettingsContext } from 'src/components/settings';
+import { useSettingsContext } from 'src/components/settings';
 import FormProvider from 'src/components/hook-form';
 
 import { bulkUploadSchoolStudents } from 'src/server/api/school';
@@ -35,7 +35,7 @@ CreateBulkStudentDialog.propTypes = {
 };
 
 export default function CreateBulkStudentDialog({ open, setOpen }) {
-  // const settings = useSettingsContext();
+  const settings = useSettingsContext();
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
@@ -141,14 +141,14 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
     onDrop: readUploadFile,
   });
 
-  // const handleDownloadSample = () => {
-  //   const sampleData = [{ Name: 'John Doe', Email: 'john@example.com' }];
+  const handleDownloadSample = () => {
+    const sampleData = [{ Name: '', Email: '' }];
 
-  //   const worksheet = xlsx.utils.json_to_sheet(sampleData);
-  //   const workbook = xlsx.utils.book_new();
-  //   xlsx.utils.book_append_sheet(workbook, worksheet, 'Students');
-  //   xlsx.writeFile(workbook, 'Bulk_Student_Sample.xlsx');
-  // };
+    const worksheet = xlsx.utils.json_to_sheet(sampleData);
+    const workbook = xlsx.utils.book_new();
+    xlsx.utils.book_append_sheet(workbook, worksheet, 'Students');
+    xlsx.writeFile(workbook, 'Bulk_Student_Sample.xlsx');
+  };
 
   return (
     <Dialog
@@ -192,8 +192,8 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
                   >
                     Upload Excel
                   </Button>
-                </div>
-                {/* <Typography
+                 </div>
+                <Typography
                   ml={1}
                   component="button"
                   onClick={handleDownloadSample}
@@ -205,7 +205,7 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
                 >
                   <DownloadIcon fontSize="small" />
                   download sample
-                </Typography> */}
+                </Typography> 
               </Stack>
               {successMsg && (
                 <Typography
