@@ -198,6 +198,7 @@ export default function SchoolContentView({ minimal }) {
    const isSubscribed =
       schoolUserProfile?.current_subscription?.payment_status === 'paid' &&
       moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
+      
   // Handle next content navigation
   
   const handleNext = () => {
