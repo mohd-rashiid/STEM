@@ -28,7 +28,8 @@ export default function TabContent({
     schoolcontentDetails: state.content.schoolcontentDetails,
   }));
 
-  const schoolCourseId = schoolCourses?.schoolCourses?.[0]?._id;
+  const schoolCourseId = schoolCourses?._id;
+  
   const contentId = schoolcontentDetails?.content?._id;
 
   const [numPages, setNumPages] = useState(null);
@@ -65,7 +66,7 @@ export default function TabContent({
         const allCompleted = subIds.every(
           (subId) =>
             completedContents.some((c) => c.content === subId) || // Current subcontent
-            schoolCourses?.schoolCourses?.[0]?.completed_contents?.some(
+            schoolCourses?.completed_contents?.some(
               (c) => c.content._id === subId
             )
         );

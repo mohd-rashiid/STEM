@@ -8,7 +8,7 @@ export default function Youtube({ link, onStateChange }) {
   const opts = {
     playerVars: {
       autoplay: 0,
-      controls: 0,
+      controls: 1,
       modestbranding: 1,
       rel: 0,
       disablekb: 1,

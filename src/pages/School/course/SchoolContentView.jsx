@@ -1,4 +1,5 @@
 /* eslint-disable no-unsafe-optional-chaining */
+import moment from 'moment';
 import { m } from 'framer-motion';
 import PropType from 'prop-types';
 // import { Link } from 'react-router-dom';
@@ -35,9 +36,11 @@ import {
   getallContentsWithsubcontentsSchool,
   getSchoolCourseContentDetails,
 } from 'src/server/api/content';
-import { getSchoolCourses } from 'src/server/api/school';
+// import { getSchoolCourses } from 'src/server/api/school';
 
 import DashboardLoading from 'src/components/loading/DashboardLoading';
+
+import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
 
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 import TabContent from '../SessionView/TabContentSchool';
@@ -56,8 +59,10 @@ export default function SchoolContentView({ minimal }) {
     loading,
     // academyContents,
     schoolContentsAll,
-    schoolCourses,
+    // schoolCourses,
     studentLoading,
+    courseData,
+    schoolUserProfile,
   } = useSelector((state) => ({
     schoolcontentDetails: state.content.schoolcontentDetails,
     academyContents: state.content.academyContents,
@@ -65,9 +70,11 @@ export default function SchoolContentView({ minimal }) {
     loading: state.content.loading,
     schoolCourses: state.school.schoolCourses,
     studentLoading: state.student.loading,
+    courseData: state.schoolCourse.schoolCourseDetails,
+    schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
   }));
 
-  // console.log('academyContents', academyContents);
+  // console.log('schoolUserProfile',schoolUserProfile);
 
   const courseDetails = schoolcontentDetails?.content?.course;
   // const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
@@ -80,24 +87,75 @@ export default function SchoolContentView({ minimal }) {
   const [contentId, setContentId] = useState(null);
   const [currentSubContentIndex, setCurrentSubContentIndex] = useState(-1);
 
+  // Remove the separate useEffect for localStorage and combine it
   useEffect(() => {
-    settings.onUpdate('themeLayout', 'mini' );
+    settings.onUpdate('themeLayout', 'mini');
+
+    // Get ID from localStorage first
+    const storedID = localStorage.getItem('schoolcourseId');
+    if (!storedID) {
+      console.error('No schoolCourseId found ');
+      // Handle error case (maybe redirect or show error)
+      return;
+    }
+    const credentials = {
+      schoolCourseId: storedID, // Use the ID we just got
+      dispatch,
+    };
+    dispatch(getSchoolCourseDetails(credentials));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [dispatch]);
+
+
+  const isSubscribed =
+    schoolUserProfile?.current_subscription?.payment_status === 'paid' &&
+    moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
+
+  const findFirstAccessibleContent = useCallback(() => {
+    if (!schoolContentsAll?.contents) return null;
+
+    for (let i = 0; i < schoolContentsAll.contents.length; i += 1) {
+      const content = schoolContentsAll.contents[i];
+
+      // Check main content first
+      if (content.mainContent && (content.mainContent.is_free || isSubscribed)) {
+        return content.mainContent._id;
+      }
+
+      // Then check subcontents
+      for (let j = 0; j < content.subContents.length; j += 1) {
+        if (content.subContents[j].is_free || isSubscribed) {
+          return content.subContents[j]._id;
+        }
+      }
+    }
+
+    return null; // No accessible content found
+  }, [schoolContentsAll, isSubscribed]);
   // Set initial contentId to the first content's ID
   useEffect(() => {
     if (schoolContentsAll?.contents?.length > 0 && !contentId) {
-      setContentId(schoolContentsAll.contents[0]?.mainContent?._id);
+      const accessibleContentId = findFirstAccessibleContent();
+      if (accessibleContentId) {
+        setContentId(accessibleContentId);
+      }
     }
-  }, [schoolContentsAll, contentId]);
+  }, [schoolContentsAll, contentId, findFirstAccessibleContent]);
+
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const checkIfMaincontentVideo = useCallback(() =>
-    schoolContentsAll?.contents?.some(
-      (content) => content.mainContent?._id === contentId && content.subContents.length > 0
-    )
-  );
-  const hasSubContents = checkIfMaincontentVideo();
+  const checkIfMaincontentVideo = useCallback(() => {
+    if (!contentId) return false;
+
+    return schoolContentsAll?.contents?.some(
+      (content) =>
+        content.mainContent?._id === contentId &&
+        content.subContents.length > 0 &&
+        (content.mainContent.is_free || isSubscribed)
+    );
+  }, [contentId, schoolContentsAll, isSubscribed]);
+
+    const hasSubContents = checkIfMaincontentVideo();
 
   useEffect(() => {
     if (hasSubContents) {
@@ -136,11 +194,11 @@ export default function SchoolContentView({ minimal }) {
   }, [contentId, sortedContents]);
 
   // Fetch student courses and content data
-  useEffect(() => {
-    const filterData = { course: params?.id };
-    const credentials = { search: '', page: '', limit: '', state: { filterData } };
-    dispatch(getSchoolCourses(credentials));
-  }, [dispatch, params?.id]);
+  // useEffect(() => {
+  //   const filterData = { course: params?.id };
+  //   const credentials = { search: '', page: '', limit: '', state: { filterData } };
+  //   dispatch(getSchoolCourses(credentials));
+  // }, [dispatch, params?.id]);
 
   // useEffect(() => {
   //   if (params?.id) {
@@ -172,88 +230,220 @@ export default function SchoolContentView({ minimal }) {
     setSortedContents(schoolContentsAll?.contents || []);
   }, [schoolContentsAll]);
 
+
+  console.log('isSubscribed', isSubscribed);
+
   // Handle next content navigation
+
   const handleNext = () => {
-    const currentContent = sortedContents[currentContentIndex];
-    const subContents = currentContent?.subContents || [];
+    let nextContentIndex = currentContentIndex;
+    let nextSubIndex = currentSubContentIndex;
+    let found = false;
 
-    if (currentSubContentIndex === -1) {
-      if (subContents.length > 0) {
-        setCurrentSubContentIndex(0);
-        setContentId(subContents[0]._id);
-      } else if (currentContentIndex < sortedContents.length - 1) {
-        const nextContent = sortedContents[currentContentIndex + 1];
-        setContentId(nextContent.mainContent._id);
-        setCurrentContentIndex((prev) => prev + 1);
+    // First try to find next accessible content within current content's subcontents
+    if (currentSubContentIndex !== -1) {
+      const currentContent = sortedContents[currentContentIndex];
+      for (let i = currentSubContentIndex + 1; i < currentContent.subContents.length; i += 1) {
+        if (currentContent.subContents[i].is_free || isSubscribed) {
+          nextSubIndex = i;
+          found = true;
+          break;
+        }
       }
-    } else if (currentSubContentIndex < subContents.length - 1) {
-      const nextSubIndex = currentSubContentIndex + 1;
+    }
+
+    // If not found in current subcontents, look in next main contents
+    if (!found) {
+      for (let i = currentContentIndex + 1; i < sortedContents.length; i += 1) {
+        const content = sortedContents[i];
+
+        // Check main content first
+        if (content.mainContent.is_free || isSubscribed) {
+          nextContentIndex = i;
+          nextSubIndex = -1;
+          found = true;
+          break;
+        }
+
+        // If main content is locked, check subcontents
+        for (let j = 0; j < content.subContents.length; j += 1) {
+          if (content.subContents[j].is_free || isSubscribed) {
+            nextContentIndex = i;
+            nextSubIndex = j;
+            found = true;
+            break;
+          }
+        }
+        if (found) break;
+      }
+    }
+
+    if (found) {
+      const nextContent = sortedContents[nextContentIndex];
+      const newContentId =
+        nextSubIndex === -1
+          ? nextContent.mainContent._id
+          : nextContent.subContents[nextSubIndex]._id;
+
+      setContentId(newContentId);
+      setCurrentContentIndex(nextContentIndex);
       setCurrentSubContentIndex(nextSubIndex);
-      setContentId(subContents[nextSubIndex]._id);
-    } else if (currentContentIndex < sortedContents.length - 1) {
-      const nextContent = sortedContents[currentContentIndex + 1];
-      setContentId(nextContent.mainContent._id);
-      setCurrentContentIndex((prev) => prev + 1);
-      setCurrentSubContentIndex(-1);
     }
   };
 
-  // Handle previous content navigation
+  // Handle previous content navigation (skip locked contents)
   const handlePrevious = () => {
-    const currentContent = sortedContents[currentContentIndex];
-    const subContents = currentContent?.subContents || [];
+    let prevContentIndex = currentContentIndex;
+    let prevSubIndex = currentSubContentIndex;
+    let found = false;
 
-    if (currentSubContentIndex > 0) {
-      const prevSubIndex = currentSubContentIndex - 1;
-      setCurrentSubContentIndex(prevSubIndex);
-      setContentId(subContents[prevSubIndex]._id);
-    } else if (currentSubContentIndex === 0) {
-      setCurrentSubContentIndex(-1);
-      setContentId(currentContent.mainContent._id);
-    } else if (currentContentIndex > 0) {
-      const prevContent = sortedContents[currentContentIndex - 1];
-      const prevSubs = prevContent.subContents || [];
-      if (prevSubs.length > 0) {
-        setCurrentContentIndex((prev) => prev - 1);
-        setCurrentSubContentIndex(prevSubs.length - 1);
-        setContentId(prevSubs[prevSubs.length - 1]._id);
-      } else {
-        setContentId(prevContent.mainContent._id);
-        setCurrentContentIndex((prev) => prev - 1);
+    // First try to find previous accessible content within current content's subcontents
+    if (currentSubContentIndex !== -1) {
+      const currentContent = sortedContents[currentContentIndex];
+      for (let i = currentSubContentIndex - 1; i >= 0; i -= 1) {
+        if (currentContent.subContents[i].is_free || isSubscribed) {
+          prevSubIndex = i;
+          found = true;
+          break;
+        }
       }
     }
+
+    // If not found in current subcontents, look in previous main contents
+    if (!found) {
+      for (let i = currentContentIndex - 1; i >= 0; i -= 1) {
+        const content = sortedContents[i];
+
+        // Check subcontents first (from last to first)
+        for (let j = content.subContents.length - 1; j >= 0; j -= 1) {
+          if (content.subContents[j].is_free || isSubscribed) {
+            prevContentIndex = i;
+            prevSubIndex = j;
+            found = true;
+            break;
+          }
+        }
+
+        // If no accessible subcontents, check main content
+        if ((!found && content.mainContent.is_free) || isSubscribed) {
+          prevContentIndex = i;
+          prevSubIndex = -1;
+          found = true;
+          break;
+        }
+        if (found) break;
+      }
+    }
+
+    if (found) {
+      const prevContent = sortedContents[prevContentIndex];
+      const newContentId =
+        prevSubIndex === -1
+          ? prevContent.mainContent._id
+          : prevContent.subContents[prevSubIndex]._id;
+
+      setContentId(newContentId);
+      setCurrentContentIndex(prevContentIndex);
+      setCurrentSubContentIndex(prevSubIndex);
+    }
   };
 
-  // Get title for next content
+  // Get title for next accessible content
   const getNextContentTitle = () => {
-    const currentContent = sortedContents[currentContentIndex];
-    const subContents = currentContent?.subContents || [];
+    for (let i = currentContentIndex; i < sortedContents.length; i += 1) {
+      const content = sortedContents[i];
 
-    if (currentSubContentIndex === -1) {
-      return subContents[0]?.title || sortedContents[currentContentIndex + 1]?.mainContent?.title;
+      // Start checking from next subcontent if we're in the same main content
+      const startSubIndex = i === currentContentIndex ? currentSubContentIndex + 1 : 0;
+
+      // Check subcontents first
+      for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
+        if (content?.subContents[j].is_free || isSubscribed) {
+          return content?.subContents[j].title;
+        }
+      }
+
+      // Check main content if we're not in the same main content
+      if ((i !== currentContentIndex && content?.mainContent.is_free) || isSubscribed) {
+        return content?.mainContent.title;
+      }
     }
-    if (currentSubContentIndex < subContents.length - 1) {
-      return subContents[currentSubContentIndex + 1]?.title;
-    }
-    return sortedContents[currentContentIndex + 1]?.mainContent?.title;
+    return 'No more accessible content';
   };
 
-  // Get title for previous content
+  // Get title for previous accessible content
   const getPreviousContentTitle = () => {
-    const currentContent = sortedContents[currentContentIndex];
-    const subContents = currentContent?.subContents || [];
+    for (let i = currentContentIndex; i >= 0; i -= 1) {
+      const content = sortedContents[i];
 
-    if (currentSubContentIndex > 0) {
-      return subContents[currentSubContentIndex - 1]?.title;
+      // Start checking from previous subcontent if we're in the same main content
+      const startSubIndex =
+        i === currentContentIndex ? currentSubContentIndex - 1 : content.subContents.length - 1;
+
+      // Check subcontents first
+      for (let j = startSubIndex; j >= 0; j -= 1) {
+        if (content.subContents[j].is_free || isSubscribed) {
+          return content.subContents[j].title;
+        }
+      }
+
+      // Check main content if we're not in the same main content
+      if ((i !== currentContentIndex && content.mainContent.is_free) || isSubscribed) {
+        return content.mainContent.title;
+      }
     }
-    if (currentSubContentIndex === 0) {
-      return currentContent.mainContent.title;
-    }
-    const prevContent = sortedContents[currentContentIndex - 1];
-    const prevSubs = prevContent?.subContents || [];
-    return prevSubs[prevSubs.length - 1]?.title || prevContent?.mainContent?.title;
+    return 'No previous accessible content';
   };
 
+  // Check if next button should be disabled
+  // Check if next button should be disabled
+  const isNextDisabled = () => {
+    // Check if there are any accessible contents after current position
+    for (let i = currentContentIndex; i < sortedContents.length; i += 1) {
+      const content = sortedContents[i];
+
+      // Start checking from next subcontent if we're in the same main content
+      const startSubIndex = i === currentContentIndex ? currentSubContentIndex + 1 : 0;
+
+      // Check subcontents
+      for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
+        if (content?.subContents[j].is_free || isSubscribed) {
+          return false;
+        }
+      }
+
+      // Check main content if we're not in the same main content
+      if ((i !== currentContentIndex && content.mainContent.is_free) || isSubscribed) {
+        return false;
+      }
+    }
+    return true;
+  };
+
+  // Check if previous button should be disabled
+  const isPreviousDisabled = () => {
+    // Check if there are any accessible contents before current position
+    for (let i = currentContentIndex; i >= 0; i -= 1) {
+      const content = sortedContents[i];
+
+      // Start checking from previous subcontent if we're in the same main content
+      const startSubIndex =
+        i === currentContentIndex ? currentSubContentIndex - 1 : content.subContents.length - 1;
+
+      // Check subcontents
+      for (let j = startSubIndex; j >= 0; j -= 1) {
+        if (content.subContents[j].is_free || isSubscribed) {
+          return false;
+        }
+      }
+
+      // Check main content if we're not in the same main content
+      if ((i !== currentContentIndex && content.mainContent.is_free) || isSubscribed) {
+        return false;
+      }
+    }
+    return true;
+  };
   // Handle content card click
   const handleContentClick = (Id) => {
     setContentId(Id);
@@ -297,11 +487,12 @@ export default function SchoolContentView({ minimal }) {
         >
           <Box sx={{ border: '1px solid #E9ECEE', borderRadius: 2, minHeight: '500px' }}>
             <CourseContentsCard
-              schoolCourses={schoolCourses}
+              schoolCourses={courseData}
               courseDetails={courseDetails}
               schoolContents={schoolContentsAll}
               onContentClick={handleContentClick}
               Id={contentId}
+              studentProfile={schoolUserProfile}
             />
           </Box>
         </Grid>
@@ -338,7 +529,7 @@ export default function SchoolContentView({ minimal }) {
             <Stack mt={2} mx={2}>
               <Stack alignItems="center" flexDirection="column" justifyContent="space-between">
                 <Stack
-                  flexDirection={{ xs: 'column', sm: 'row' }} // column on mobile, row on larger screens
+                  flexDirection={{ xs: 'column', sm: 'row' }}
                   alignItems="center"
                   justifyContent="space-between"
                   gap={2}
@@ -387,20 +578,18 @@ export default function SchoolContentView({ minimal }) {
                     mt={{ xs: 2, sm: 0 }}
                   >
                     {/* Previous Button */}
+                    {/* Previous Button */}
                     <NavigationButton
                       label="Previous"
                       isMobile={isMobile}
                       onClick={handlePrevious}
-                      disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
+                      disabled={isPreviousDisabled()}
                       getTitle={getPreviousContentTitle}
                       icon={
                         <SkipPreviousIcon
                           fontSize="small"
                           sx={{
-                            color:
-                              currentContentIndex <= 0 && currentSubContentIndex <= 0
-                                ? '#ACACAC'
-                                : '#121212',
+                            color: isPreviousDisabled() ? '#ACACAC' : '#121212',
                           }}
                         />
                       }
@@ -411,22 +600,13 @@ export default function SchoolContentView({ minimal }) {
                       label="Next"
                       isMobile={isMobile}
                       onClick={handleNext}
-                      disabled={
-                        currentContentIndex === sortedContents.length - 1 &&
-                        currentSubContentIndex ===
-                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                      }
+                      disabled={isNextDisabled()}
                       getTitle={getNextContentTitle}
                       icon={
                         <SkipNextIcon
                           fontSize="small"
                           sx={{
-                            color:
-                              currentContentIndex === sortedContents.length - 1 &&
-                              currentSubContentIndex ===
-                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
-                                ? '#ACACAC'
-                                : '#121212',
+                            color: isNextDisabled() ? '#ACACAC' : '#121212',
                           }}
                         />
                       }
@@ -444,19 +624,29 @@ export default function SchoolContentView({ minimal }) {
                   </Stack>
                 )}
 
-                {loading ? (
+                {loading && (
                   <Stack sx={{ mt: 2, minHeight: '100vh' }}>
                     <DashboardLoading />
                   </Stack>
-                ) : (
+                )}
+
+                {!loading && contentId && (
                   <TabContent
                     activeTab={activeTab}
                     isMaincontentVideo={checkIfMaincontentVideo}
-                    schoolCourses={schoolCourses}
+                    schoolCourses={courseData}
                     schoolContentsAll={schoolContentsAll}
                     handleNext={handleNext}
                     getTitle={getNextContentTitle}
                   />
+                )}
+
+                {!loading && !contentId && (
+                  <Stack sx={{ mt: 4 }} alignItems="center">
+                    <Typography variant="h6">
+                      No accessible content available.
+                    </Typography>
+                  </Stack>
                 )}
               </Stack>
             </Stack>
