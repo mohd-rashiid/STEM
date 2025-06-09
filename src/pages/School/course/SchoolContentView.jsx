@@ -460,13 +460,13 @@ export default function SchoolContentView({ minimal }) {
   if (schoolcontentDetails?.content?.pdf_url) {
     TABS.push({
       value: 'document',
-      label: 'Study Materials',
+      label: 'Trainer PPT',
       icon: <DescriptionIcon fontSize="small" />,
     });
   }
   TABS.push({
     value: 'activity_sheet',
-    label: 'Activity Sheet',
+    label: 'Trainer Material',
     icon: <AssignmentIcon fontSize="small" />,
   });
   return (

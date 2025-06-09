@@ -16,12 +16,11 @@ import CourseListView from '../courses';
 import AcademyHero from './academy-hero';
 import PopupBanner from './popup-banner';
 
-
 export default function AcademyLandingView() {
   const isWeb = useResponsive('up', 'sm');
   const dispatch = useDispatch();
-    const settings = useSettingsContext();
-  
+  const settings = useSettingsContext();
+
   // const { token } = useGetToken(TOKEN_PREFIX);
 
   const { courseList, loading, courseCategoriesList, settingsDetails, gradeFilter, searchCourse } =
@@ -100,56 +99,63 @@ export default function AcademyLandingView() {
     dispatch(getAllCoursesCategories(credentials));
   }, [courseCategoriesList?.total, dispatch]);
 
-    useEffect(() => {
-    settings.onUpdate('themeLayout', settings.themeLayout === 'vertical' );
+  useEffect(() => {
+    settings.onUpdate('themeLayout', settings.themeLayout === 'vertical');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    
-      <Container
-        maxWidth="xl"
-        component="main"
-        sx={{ display: 'flex', width: '100%', height: '100%' }}
-      >
-        {showPopup && bannerImageUrl && isSiteWide && (
-          <PopupBanner
-            open={showPopup}
-            onClose={() => setShowPopup(false)}
-            imageUrl={bannerImageUrl}
-          />
-        )}
+    <Container
+      maxWidth="xl"
+      component="main"
+      sx={{ display: 'flex', width: '100%', height: '100%' }}
+    >
+      {showPopup && bannerImageUrl && isSiteWide && (
+        <PopupBanner
+          open={showPopup}
+          onClose={() => setShowPopup(false)}
+          imageUrl={bannerImageUrl}
+        />
+      )}
 
-        {isWeb && (
-          <Box sx={{ width: '20%' }}>
-            <Sidebar
-              courseCategoriesList={courseCategoriesList}
-              selectedCourseCategory={selectedCourseCategory}
-              setSelectedCourseCategory={setSelectedCourseCategory}
-            />
-          </Box>
-        )}
-
+      {isWeb && (
         <Box
           sx={{
-            width: isWeb ? '80%' : '100%',
-            p: isWeb ? 2 : 0,
-            height: '100%',
-            mt: isWeb ? 0 : 6.5,
+            width: '20%',
+            position: 'sticky',
+            py:3,
+            top: 110,
+            alignSelf: 'flex-start', // ensure no alignment conflict in parent flex
           }}
         >
-          <AcademyHero />
-          <CourseListView
-            courseList={courseList}
+          <Sidebar
             courseCategoriesList={courseCategoriesList}
             selectedCourseCategory={selectedCourseCategory}
             setSelectedCourseCategory={setSelectedCourseCategory}
-            coursePage={coursePage}
-            settingsDetails={settingsDetails}
-            setCoursePage={setCoursePage}
-            handileSetPage={handileSetPage}
-            loading={loading}
           />
         </Box>
-      </Container>
+      )}
+
+      <Box
+        sx={{
+          width: isWeb ? '80%' : '100%',
+          p: isWeb ? 2 : 0,
+          height: '100%',
+          mt: isWeb ? 0 : 6.5,
+        }}
+      >
+        <AcademyHero />
+        <CourseListView
+          courseList={courseList}
+          courseCategoriesList={courseCategoriesList}
+          selectedCourseCategory={selectedCourseCategory}
+          setSelectedCourseCategory={setSelectedCourseCategory}
+          coursePage={coursePage}
+          settingsDetails={settingsDetails}
+          setCoursePage={setCoursePage}
+          handileSetPage={handileSetPage}
+          loading={loading}
+        />
+      </Box>
+    </Container>
   );
 }

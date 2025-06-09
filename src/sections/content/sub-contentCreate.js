@@ -37,6 +37,7 @@ CreateSubContentDialog.propTypes = {
   contentId: PropTypes.any,
   handleToggleCollabse: PropTypes.any,
   setOpenSubContentId: PropTypes.any,
+  isAcademyCourse: PropTypes.any,
 };
 
 export default function CreateSubContentDialog({
@@ -46,6 +47,7 @@ export default function CreateSubContentDialog({
   contentId,
   handleToggleCollabse,
   setOpenSubContentId,
+  isAcademyCourse,
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
@@ -54,7 +56,6 @@ export default function CreateSubContentDialog({
   const { loading } = useSelector((state) => ({
     loading: state.country.loading,
   }));
-  console.log('isUpdate sub conten', isUpdate);
   const handleClose = () => {
     setOpen(false);
     setOpenSubContentId('');
@@ -345,7 +346,9 @@ export default function CreateSubContentDialog({
         <Grid container spacing={1.5}>
           <Grid item md={6} lg={12}>
             <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2 }}>
-              Upload Study Material
+
+              {isAcademyCourse?'Upload Study Material':'Upload PDF'}
+              
             </Typography>
 
             <PdfUploadCustom
@@ -364,6 +367,7 @@ export default function CreateSubContentDialog({
           <Grid item md={6} lg={12}>
             <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 2 }}>
               Upload Training PDF
+            
             </Typography>
             <PdfUploadCustom
               uploadUrl="stemxpert"

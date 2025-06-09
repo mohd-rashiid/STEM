@@ -136,6 +136,7 @@ export default function CollapsibleTableRow({
           open={openCreateSubContentDialog}
           contentId={row}
           handleToggleCollabse={handleToggleCollabse}
+          isAcademyCourse={isAcademyCourse}
         />
       )}
 
