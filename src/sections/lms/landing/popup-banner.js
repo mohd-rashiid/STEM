@@ -10,6 +10,7 @@ export default function PopupBanner({ open, onClose, imageUrl }) {
     <Dialog
       open={open}
       onClose={onClose}
+      onClick={onClose}
       maxWidth="sm"
       fullWidth
       PaperProps={{
@@ -30,6 +31,7 @@ export default function PopupBanner({ open, onClose, imageUrl }) {
           alignItems: 'center',
           justifyContent: 'center',
         }}
+
       >
         <IconButton
           onClick={onClose}

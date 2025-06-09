@@ -112,6 +112,7 @@ export function CollapsibleTable({ CourseDetails }) {
           setOpenContentId={setOpenContentId}
           setOpen={setOpenCreateContentDialog}
           open={openCreateContentDialog}
+          isAcademyCourse={isAcademyCourse}
         />
       )}
       <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>

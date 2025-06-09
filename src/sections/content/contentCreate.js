@@ -35,9 +35,16 @@ CreateContentDialog.propTypes = {
   setOpen: PropTypes.func,
   setOpenContentId: PropTypes.func,
   isUpdate: PropTypes.object,
+  isAcademyCourse: PropTypes.any,
 };
 
-export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenContentId }) {
+export default function CreateContentDialog({
+  open,
+  setOpen,
+  isUpdate,
+  setOpenContentId,
+  isAcademyCourse,
+}) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const params = useParams();
@@ -354,7 +361,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         <Grid container spacing={1.5}>
           <Grid item md={6} lg={12}>
             <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 1.5 }}>
-              Upload Study Material
+              {isAcademyCourse ? 'Upload Study Material' : 'Upload PDF'}
             </Typography>
 
             <PdfUploadCustom
@@ -372,7 +379,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
           </Grid>
           <Grid item md={6} lg={12}>
             <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 1.5 }}>
-              Upload Training PDF
+               Upload Training PDF
             </Typography>
             <PdfUploadCustom
               uploadUrl="stemxpert"

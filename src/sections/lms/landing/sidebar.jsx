@@ -49,11 +49,16 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
   return (
     <Box
       sx={{
-        overflow: 'hidden',
-        position: 'sticky',
+       
         top: 120,
         zIndex: 1,
         mb: 6,
+        maxHeight: '100vh',
+        overflowY: 'auto',
+        scrollbarWidth: 'none',
+        '&::-webkit-scrollbar': {
+          display: 'none',
+        },
       }}
     >
       <Stack>
