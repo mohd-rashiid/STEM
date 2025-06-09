@@ -75,7 +75,7 @@ export default function SchoolContentView({ minimal }) {
   }));
 
   // console.log('schoolUserProfile',schoolUserProfile);
- 
+
   const courseDetails = schoolcontentDetails?.content?.course;
   // const courseTitle = academycontentDetails?.content?.course?.title.replace(/\s+/g, '-');
   // const [pageContent, setPageContent] = useState(1);
@@ -106,20 +106,56 @@ export default function SchoolContentView({ minimal }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch]);
 
+
+  const isSubscribed =
+    schoolUserProfile?.current_subscription?.payment_status === 'paid' &&
+    moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
+
+  const findFirstAccessibleContent = useCallback(() => {
+    if (!schoolContentsAll?.contents) return null;
+
+    for (let i = 0; i < schoolContentsAll.contents.length; i += 1) {
+      const content = schoolContentsAll.contents[i];
+
+      // Check main content first
+      if (content.mainContent && (content.mainContent.is_free || isSubscribed)) {
+        return content.mainContent._id;
+      }
+
+      // Then check subcontents
+      for (let j = 0; j < content.subContents.length; j += 1) {
+        if (content.subContents[j].is_free || isSubscribed) {
+          return content.subContents[j]._id;
+        }
+      }
+    }
+
+    return null; // No accessible content found
+  }, [schoolContentsAll, isSubscribed]);
   // Set initial contentId to the first content's ID
   useEffect(() => {
     if (schoolContentsAll?.contents?.length > 0 && !contentId) {
-      setContentId(schoolContentsAll.contents[0]?.mainContent?._id);
+      const accessibleContentId = findFirstAccessibleContent();
+      if (accessibleContentId) {
+        setContentId(accessibleContentId);
+      }
     }
-  }, [schoolContentsAll, contentId]);
+  }, [schoolContentsAll, contentId, findFirstAccessibleContent]);
+
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  const checkIfMaincontentVideo = useCallback(() =>
-    schoolContentsAll?.contents?.some(
-      (content) => content.mainContent?._id === contentId && content.subContents.length > 0
-    )
-  );
-  const hasSubContents = checkIfMaincontentVideo();
+  const checkIfMaincontentVideo = useCallback(() => {
+    if (!contentId) return false;
+
+    return schoolContentsAll?.contents?.some(
+      (content) =>
+        content.mainContent?._id === contentId &&
+        content.subContents.length > 0 &&
+        (content.mainContent.is_free || isSubscribed)
+    );
+  }, [contentId, schoolContentsAll, isSubscribed]);
+
+    const hasSubContents = checkIfMaincontentVideo();
 
   useEffect(() => {
     if (hasSubContents) {
@@ -195,12 +231,10 @@ export default function SchoolContentView({ minimal }) {
   }, [schoolContentsAll]);
 
 
-   const isSubscribed =
-      schoolUserProfile?.current_subscription?.payment_status === 'paid' &&
-      moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
-      
+  console.log('isSubscribed', isSubscribed);
+
   // Handle next content navigation
-  
+
   const handleNext = () => {
     let nextContentIndex = currentContentIndex;
     let nextSubIndex = currentSubContentIndex;
@@ -210,7 +244,7 @@ export default function SchoolContentView({ minimal }) {
     if (currentSubContentIndex !== -1) {
       const currentContent = sortedContents[currentContentIndex];
       for (let i = currentSubContentIndex + 1; i < currentContent.subContents.length; i += 1) {
-        if (currentContent.subContents[i].is_free ||isSubscribed) {
+        if (currentContent.subContents[i].is_free || isSubscribed) {
           nextSubIndex = i;
           found = true;
           break;
@@ -282,7 +316,7 @@ export default function SchoolContentView({ minimal }) {
 
         // Check subcontents first (from last to first)
         for (let j = content.subContents.length - 1; j >= 0; j -= 1) {
-          if (content.subContents[j].is_free || isSubscribed)  {
+          if (content.subContents[j].is_free || isSubscribed) {
             prevContentIndex = i;
             prevSubIndex = j;
             found = true;
@@ -291,7 +325,7 @@ export default function SchoolContentView({ minimal }) {
         }
 
         // If no accessible subcontents, check main content
-        if (!found && content.mainContent.is_free || isSubscribed) {
+        if ((!found && content.mainContent.is_free) || isSubscribed) {
           prevContentIndex = i;
           prevSubIndex = -1;
           found = true;
@@ -330,7 +364,7 @@ export default function SchoolContentView({ minimal }) {
       }
 
       // Check main content if we're not in the same main content
-      if (i !== currentContentIndex && content?.mainContent.is_free || isSubscribed) {
+      if ((i !== currentContentIndex && content?.mainContent.is_free) || isSubscribed) {
         return content?.mainContent.title;
       }
     }
@@ -354,7 +388,7 @@ export default function SchoolContentView({ minimal }) {
       }
 
       // Check main content if we're not in the same main content
-      if (i !== currentContentIndex && content.mainContent.is_free || isSubscribed) {
+      if ((i !== currentContentIndex && content.mainContent.is_free) || isSubscribed) {
         return content.mainContent.title;
       }
     }
@@ -379,7 +413,7 @@ export default function SchoolContentView({ minimal }) {
       }
 
       // Check main content if we're not in the same main content
-      if (i !== currentContentIndex && content.mainContent.is_free || isSubscribed) {
+      if ((i !== currentContentIndex && content.mainContent.is_free) || isSubscribed) {
         return false;
       }
     }
@@ -404,7 +438,7 @@ export default function SchoolContentView({ minimal }) {
       }
 
       // Check main content if we're not in the same main content
-      if (i !== currentContentIndex && content.mainContent.is_free || isSubscribed) {
+      if ((i !== currentContentIndex && content.mainContent.is_free) || isSubscribed) {
         return false;
       }
     }
@@ -590,11 +624,13 @@ export default function SchoolContentView({ minimal }) {
                   </Stack>
                 )}
 
-                {loading ? (
+                {loading && (
                   <Stack sx={{ mt: 2, minHeight: '100vh' }}>
                     <DashboardLoading />
                   </Stack>
-                ) : (
+                )}
+
+                {!loading && contentId && (
                   <TabContent
                     activeTab={activeTab}
                     isMaincontentVideo={checkIfMaincontentVideo}
@@ -603,6 +639,14 @@ export default function SchoolContentView({ minimal }) {
                     handleNext={handleNext}
                     getTitle={getNextContentTitle}
                   />
+                )}
+
+                {!loading && !contentId && (
+                  <Stack sx={{ mt: 4 }} alignItems="center">
+                    <Typography variant="h6">
+                      No accessible content available.
+                    </Typography>
+                  </Stack>
                 )}
               </Stack>
             </Stack>
