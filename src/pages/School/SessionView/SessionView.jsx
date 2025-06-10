@@ -394,7 +394,7 @@ export default function SessionView({ minimal }) {
                           key={key}
                           // to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
                           to={paths?.dashboard?.session_view(item?._id)}
-                          state={{ schoolCourseId: item?.course?._id, page: pageContent }}
+                          state={{ schoolCourseId: school_course_id, page: pageContent }}
                           style={{ textDecoration: 'none' }}
                         >
                           <Card
