@@ -44,7 +44,7 @@ import CollapsibleTableRow from './collabsable-Table-Row';
 // ----------------------------------------------------------------------
 
 export function CollapsibleTable({ CourseDetails }) {
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt',defaultRowsPerPage: 10 });
   const dispatch = useDispatch();
   const params = useParams();
   const [tableData, setTableData] = useState([]);
