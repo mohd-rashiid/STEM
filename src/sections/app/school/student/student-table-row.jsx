@@ -38,7 +38,7 @@ export default function StudentTableRow({ row, selected }) {
         <TableCell align="start">{email}</TableCell>
         <TableCell align="start">{school_class?.title}</TableCell>
         <TableCell align="start">{school_division?.title}</TableCell>
-        <TableCell align="center">{formatDate(createdAt)}</TableCell>
+        <TableCell align="start">{formatDate(createdAt)}</TableCell>
 
         <TableCell align="start">
           <IconButton onClick={() => setOpenCreateModal(true)}>

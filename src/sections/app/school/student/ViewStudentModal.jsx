@@ -38,26 +38,24 @@ export default function ViewStudentModal({ open, onClose, data }) {
           <DetailItem icon="solar:user-bold" value={name} />
           <DetailItem icon="solar:letter-bold" value={email} />
 
-          {/* Inline Class & Division row without icons */}
-          {/* Inline Class & Division row */}
-          <Stack direction="row" spacing={2} alignItems="center">
-            {/* Class with icon */}
-            <Stack direction="row" spacing={2} alignItems="center">
+          {/* Inline Class & Division row with spacing and alignment */}
+          <Stack direction="row" alignItems="center">
+            <Stack direction="row" spacing={1.5} alignItems="center">
               <Iconify icon="solar:book-bold" width={27} />
               <Typography variant="body2">
-                <strong>Class:</strong>{' '}
+                <strong>Class :</strong>{' '}
                 {school_class?.title || <span style={{ color: '#999' }}>—</span>}
               </Typography>
             </Stack>
 
-            {/* Division without icon */}
-            <Typography variant="body2">
-              <strong>Division:</strong>{' '}
+            <Typography variant="body2" sx={{ ml: 2 }}>
+              <strong>Division :</strong>{' '}
               {school_division?.title || <span style={{ color: '#999' }}>—</span>}
             </Typography>
           </Stack>
 
-          <DetailItem icon="solar:calendar-bold" value={formatDate(createdAt)} />
+          {/* Date Added */}
+          <DetailItem icon="solar:calendar-bold" value={`Joined on : ${formatDate(createdAt)}`} />
         </Stack>
       </DialogContent>
     </Dialog>

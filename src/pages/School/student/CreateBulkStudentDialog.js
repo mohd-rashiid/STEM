@@ -142,7 +142,7 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
   });
 
   const handleDownloadSample = () => {
-    const sampleData = [{ Name: '', Email: '' }];
+    const sampleData = [{No:'', Name: '', Email: '' }];
 
     const worksheet = xlsx.utils.json_to_sheet(sampleData);
     const workbook = xlsx.utils.book_new();
