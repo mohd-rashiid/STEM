@@ -81,7 +81,7 @@ export default function MiniImageCarousel({ instagramData }) {
     { img: `/assets/imagesWeb/Home/instagram.png`, link: 'https://www.instagram.com/stem_xpert' },
     {
       img: `/assets/imagesWeb/Home/whatsapp.png`,
-      link: 'https://api.whatsapp.com/send?phone=+91 9400451133',
+       link: 'https://api.whatsapp.com/send?phone=919400451133'
     },
   ];
 
