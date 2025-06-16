@@ -53,7 +53,7 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
         top: 120,
         zIndex: 1,
         mb: 6,
-        maxHeight: '100vh',
+        maxHeight: '75vh',
         overflowY: 'auto',
         scrollbarWidth: 'none',
         '&::-webkit-scrollbar': {
