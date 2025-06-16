@@ -225,7 +225,7 @@ export default function SessionView({ minimal }) {
           Go back to courses
         </Button>
         <Grid container flexDirection={isMobile ? 'column' : 'row'}>
-          <Grid md="9" mb={2}>
+          <Grid md="8" mb={2}>
             <Box display="flex" justifyContent="space-between" alignItems="center">
               <Typography fontSize={24} fontWeight={700}>
                 {contentDetails?.title}
@@ -289,7 +289,7 @@ export default function SessionView({ minimal }) {
             </Stack>
           </Grid>
 
-          <Grid md="3" px={1}>
+          <Grid md="4" px={1}>
             <Scrollbar sx={{ maxHeight: '700px' }}>
               {contentLoading ? (
                 <Paper
