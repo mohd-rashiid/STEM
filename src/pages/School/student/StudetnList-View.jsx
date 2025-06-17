@@ -44,7 +44,7 @@ import CreateBulkStudentDialog from './CreateBulkStudentDialog';
 export default function StudentSchoolView() {
   const dispatch = useDispatch();
   //   const settings = useSettingsContext();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
 
   const { loading, studentList, schoolDivision, schoolClassList } = useSelector((state) => ({
     loading: state.resource.loading,

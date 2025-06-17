@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDropzone } from 'react-dropzone';
 import { useDispatch, useSelector } from 'react-redux';
+  import * as xlsx from 'xlsx';
 
 import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';
@@ -39,9 +40,6 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const dispatch = useDispatch();
-  // eslint-disable-next-line global-require
-  const xlsx = require('xlsx');
-
   const [uploadedExcelDataAsJson, setUploadedExcelDataAsJson] = useState([]);
   const [successMsg, setSuccessMsg] = useState('');
   const [selectedClass, setSelectedClass] = useState(null);
@@ -90,7 +88,8 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
   const optionDivision = (schoolDivision?.schoolDivisions || []).map((div) => ({
     label: div?.title,
     value: div?._id,
-  }));  
+  }));
+
   const onSubmit = handleSubmit(async () => {
     if (!selectedClass || !selectedDivision) return;
 
@@ -142,8 +141,7 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
   });
 
   const handleDownloadSample = () => {
-    const sampleData = [{No:'', Name: '', Email: '' }];
-
+    const sampleData = [{ No: '', Name: '', Email: '' }];
     const worksheet = xlsx.utils.json_to_sheet(sampleData);
     const workbook = xlsx.utils.book_new();
     xlsx.utils.book_append_sheet(workbook, worksheet, 'Students');
@@ -192,11 +190,16 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
                   >
                     Upload Excel
                   </Button>
-                 </div>
+                </div>
+
+                {/* ✅ FIXED DOWNLOAD BUTTON */}
                 <Typography
                   ml={1}
-                  component="button"
-                  onClick={handleDownloadSample}
+                  component="span"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleDownloadSample();
+                  }}
                   variant="body2"
                   display="flex"
                   alignItems="center"
@@ -205,8 +208,9 @@ export default function CreateBulkStudentDialog({ open, setOpen }) {
                 >
                   <DownloadIcon fontSize="small" />
                   download sample
-                </Typography> 
+                </Typography>
               </Stack>
+
               {successMsg && (
                 <Typography
                   variant="body2"
