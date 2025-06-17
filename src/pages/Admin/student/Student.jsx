@@ -176,6 +176,10 @@ export default function Student() {
     selectedStudent?.value,
   ]);
 
+  console.log('studentsCourses?.studentCourses',studentsCourses?.studentCourses);
+    console.log('dirct',studentsList?.students);
+
+  
   useEffect(() => {
     if (type === 'COURSE') {
       setTableData(studentsCourses?.studentCourses);

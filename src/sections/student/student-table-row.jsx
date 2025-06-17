@@ -41,7 +41,7 @@ export default function StudentTableRow({
   rowsPerPage,
   tab,
 }) {
-  const { name, phone, email, _id, createdAt, country_code } = row;
+  const { name, phone, email, _id, createdAt, country_code, student } = row;
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -66,6 +66,9 @@ export default function StudentTableRow({
     });
     // handleCloseMenu();
   };
+
+const getStudentId = () => student?._id || _id;
+  
   return (
     <>
       <TableRow hover selected={selected}>
@@ -143,7 +146,7 @@ export default function StudentTableRow({
           <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem> */}
-        <MenuItem onClick={() => handleViewClick(_id)}>
+        <MenuItem onClick={() => handleViewClick(getStudentId())}>
           <Iconify icon="solar:eye-bold" />
           View
         </MenuItem>
