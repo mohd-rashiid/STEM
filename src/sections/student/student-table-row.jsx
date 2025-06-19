@@ -8,7 +8,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Tooltip,Divider, Typography, ListItemText } from '@mui/material';
+import { Tooltip, Divider, Typography, ListItemText } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 

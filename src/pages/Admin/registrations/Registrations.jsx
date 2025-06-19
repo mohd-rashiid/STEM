@@ -50,8 +50,7 @@ export default function Registrations() {
   // const router = useRouter();
   const confirm = useBoolean();
   const theme = useTheme();
-    const { isDetailsReadAllowed} = usePermission('REGISTRATION');
-  
+  const { isDetailsReadAllowed } = usePermission('REGISTRATION');
 
   const [tableData, setTableData] = useState([]);
   const [searchText, setSearchText] = useState('');
@@ -323,7 +322,7 @@ export default function Registrations() {
                   <TableBody>
                     {tableData?.map((row) => (
                       <RegistrationsTableRow
-                      isDetailsReadAllowed={isDetailsReadAllowed}
+                        isDetailsReadAllowed={isDetailsReadAllowed}
                         key={row._id}
                         row={row}
                         selected={table.selected.includes(row._id)}

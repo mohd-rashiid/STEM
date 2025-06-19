@@ -185,7 +185,7 @@ export default function SubscriptionView() {
     setOpenDeleteConfirmDialog(true);
   };
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
@@ -377,7 +377,7 @@ export default function SubscriptionView() {
             dateFilter={{ state: sortDate, setState: setSortDate }}
             paymentStatus={paymentStatus}
             setPaymentStatus={setPaymentStatus}
-          // add other filters dropdown
+            // add other filters dropdown
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
@@ -429,12 +429,12 @@ export default function SubscriptionView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                // onSelectAllRows={(checked) =>
-                //   table.onSelectAllRows(
-                //     checked,
-                //     tableData.map((row) => row.id)
-                //   )
-                // }
+                  // onSelectAllRows={(checked) =>
+                  //   table.onSelectAllRows(
+                  //     checked,
+                  //     tableData.map((row) => row.id)
+                  //   )
+                  // }
                 />
                 {loading ? (
                   <TableBody>

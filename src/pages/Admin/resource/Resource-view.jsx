@@ -132,7 +132,7 @@ export default function ResourceView() {
     setOpenDeleteConfirmDialog(true);
   };
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);

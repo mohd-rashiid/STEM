@@ -202,7 +202,7 @@ export default function Student() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -401,14 +401,14 @@ export default function Student() {
                 value={tab.value}
                 label={tab.label}
                 iconPosition="end"
-              // icon={
-              //   <Label
-              //     variant={((tab.value === 'all' || tab.value === tab) && 'filled') || 'soft'}
-              //     color={tab.color}
-              //   >
-              //     {tab.count}
-              //   </Label>
-              // }
+                // icon={
+                //   <Label
+                //     variant={((tab.value === 'all' || tab.value === tab) && 'filled') || 'soft'}
+                //     color={tab.color}
+                //   >
+                //     {tab.count}
+                //   </Label>
+                // }
               />
             ))}
           </Tabs>

@@ -247,8 +247,8 @@ export default function OtherProducts() {
                 <TableBody>
                   {tableData.map((row) => (
                     <OtherProductsTableRow
-                    isDetailsReadAllowed={isDetailsReadAllowed}
-                     isUpdateAllowed={isUpdateAllowed}
+                      isDetailsReadAllowed={isDetailsReadAllowed}
+                      isUpdateAllowed={isUpdateAllowed}
                       key={row._id}
                       row={row}
                       selected={table.selected.includes(row._id)}

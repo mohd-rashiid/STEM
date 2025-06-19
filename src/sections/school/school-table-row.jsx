@@ -65,7 +65,6 @@ export default function SchoolTableRow({
     });
   };
 
-
   return (
     <>
       <TableRow hover selected={selected}>

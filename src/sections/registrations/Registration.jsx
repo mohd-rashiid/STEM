@@ -33,8 +33,8 @@ export default function RegistrationsTableRow({ row, selected, type, tab, isDeta
     title,
   } = row;
 
-  console.log('isDetailsReadAllowed',isDetailsReadAllowed);
-  
+  console.log('isDetailsReadAllowed', isDetailsReadAllowed);
+
   const { role } = useGetRoles();
 
   const formattedCountryCode = country_code?.startsWith('+')
@@ -131,7 +131,7 @@ export default function RegistrationsTableRow({ row, selected, type, tab, isDeta
                   variant="soft"
                   sx={{
                     backgroundColor: '#EAF4FF',
-                    color: isDetailsReadAllowed?'blue':'gray',
+                    color: isDetailsReadAllowed ? 'blue' : 'gray',
                     textTransform: 'none',
                     Px: 10,
                     cursor: 'pointer',

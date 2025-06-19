@@ -168,7 +168,7 @@ export default function OtherProductsTableRow({
                   variant="soft"
                   sx={{
                     backgroundColor: '#EAF4FF',
-                    color: isDetailsReadAllowed?'blue':'gray',
+                    color: isDetailsReadAllowed ? 'blue' : 'gray',
                     textTransform: 'none',
                     p: 1,
                     cursor: isDetailsReadAllowed ? 'pointer' : 'not-allowed',
@@ -213,7 +213,7 @@ export default function OtherProductsTableRow({
                   variant="soft"
                   sx={{
                     backgroundColor: '#EAF4FF',
-                    color: isUpdateAllowed?'blue':'gray',
+                    color: isUpdateAllowed ? 'blue' : 'gray',
                     textTransform: 'none',
                     p: 1,
                     cursor: isUpdateAllowed ? 'pointer' : 'not-allowed',
