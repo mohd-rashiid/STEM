@@ -368,7 +368,7 @@ export default function SchoolContentView({ minimal }) {
         return content?.mainContent.title;
       }
     }
-    return 'No more accessible content';
+    return 'Access denied';
   };
 
   // Get title for previous accessible content
@@ -392,7 +392,7 @@ export default function SchoolContentView({ minimal }) {
         return content.mainContent.title;
       }
     }
-    return 'No previous accessible content';
+    return 'Access denied';
   };
 
   // Check if next button should be disabled
