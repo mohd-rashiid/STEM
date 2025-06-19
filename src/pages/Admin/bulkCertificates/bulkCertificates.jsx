@@ -12,6 +12,8 @@ import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '
 
 import { paths } from 'src/routes/routes/paths';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { getAllBulkCertificates } from 'src/server/api/bulkCertificate';
 
 import Label from 'src/components/label';
@@ -28,7 +30,6 @@ import {
 import BulkCertificateToolbar from 'src/sections/common/BulkCertificate/bulkCertificateToolbar';
 import BulkCertificateTableRow from 'src/sections/common/BulkCertificate/bulkCertificateTableRow';
 import CreateBulkCertificateDialog from 'src/sections/common/BulkCertificate/CreateBulkCertificateDialog';
-import { usePermission } from 'src/hooks/useHandlePermission';
 
 export default function BulkCertificates() {
   const dispatch = useDispatch();
@@ -130,13 +131,13 @@ export default function BulkCertificates() {
         action={
           <Stack spacing={2} flexDirection="row" alignItems="center">
             {isCreateAllowed && (
-            <Button
-              onClick={handleCreate}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              Create Bulk Certificate
-            </Button>
+              <Button
+                onClick={handleCreate}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                Create Bulk Certificate
+              </Button>
             )}
           </Stack>
         }

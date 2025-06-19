@@ -13,6 +13,7 @@ import {
   Stack,
   Paper,
   Button,
+  Tooltip,
   TableRow,
   TableBody,
   TableCell,
@@ -23,8 +24,9 @@ import {
   TableContainer,
   // TablePagination,
   CircularProgress,
-  Tooltip,
 } from '@mui/material';
+
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 // import Label from 'src/components/label/Label';
 import { getAllSchool } from 'src/server/api/school';
@@ -42,7 +44,6 @@ import ListHead from 'src/sections/common/ListHead';
 import ListToolbar from 'src/sections/common/ListToolbar';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import CreateSchoolUserDialog from 'src/sections/schoolUser/SchoolUserCreate';
-import { usePermission } from 'src/hooks/useHandlePermission';
 
 // ----------------------------------------------------------------------
 
@@ -440,9 +441,7 @@ export default function SchoolUser() {
 
                         <TableCell align="right">
                           <Stack direction="row" alignItems="center" justifyContent="end">
-                            <Tooltip
-                              title={isUpdateAllowed ? 'Edit' : "You don't have permission"}
-                            >
+                            <Tooltip title={isUpdateAllowed ? 'Edit' : "You don't have permission"}>
                               <span>
                                 <IconButton
                                   disabled={!isUpdateAllowed}

@@ -12,17 +12,18 @@ import {
   CardMedia,
   Typography,
   Pagination,
+  IconButton,
   CardContent,
   paginationClasses,
-  IconButton,
 } from '@mui/material';
+
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { deleteSession, getAllSessions } from 'src/server/api/session';
 
 import Iconify from 'src/components/iconify';
 import TextMaxLine from 'src/components/text-max-line';
 import { ConfirmDialog } from 'src/components/custom-dialog';
-import { usePermission } from 'src/hooks/useHandlePermission';
 
 import session from '../../assets/labModel/session.png';
 

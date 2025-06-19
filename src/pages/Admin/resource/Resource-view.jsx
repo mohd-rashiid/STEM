@@ -18,6 +18,8 @@ import { deleteResource, getAllResources } from 'src/server/api/resource';
 
 import { Box, Pagination, CircularProgress, paginationClasses } from '@mui/material';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import Iconify from 'src/components/iconify';
 import { useTable } from 'src/components/table';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -29,7 +31,6 @@ import ResourceItem from 'src/sections/Resource/resource-item';
 import ResourceCrudDialog from 'src/sections/Resource/ResourceCrud';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import ResourceTableToolbar from 'src/sections/Resource/resource-table-toolbar';
-import { usePermission } from 'src/hooks/useHandlePermission';
 
 // ----------------------------------------------------------------------
 
@@ -131,7 +132,7 @@ export default function ResourceView() {
     setOpenDeleteConfirmDialog(true);
   };
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);

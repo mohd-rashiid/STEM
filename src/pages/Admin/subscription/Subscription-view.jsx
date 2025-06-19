@@ -27,6 +27,8 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import { Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { deleteSubscriptionList, getAllSubscriptionList } from 'src/server/api/subscription';
 
 import Iconify from 'src/components/iconify';
@@ -49,7 +51,6 @@ import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import SubscriptionCrud from 'src/sections/subscription/SubscriptionCrud';
 import SubscriptionTableRow from 'src/sections/subscription/subscription-table-row';
 import SubscriptionTableToolbar from 'src/sections/subscription/subscription-table-toolbar';
-import { usePermission } from 'src/hooks/useHandlePermission';
 
 // ----------------------------------------------------------------------
 
@@ -184,7 +185,7 @@ export default function SubscriptionView() {
     setOpenDeleteConfirmDialog(true);
   };
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
@@ -320,13 +321,13 @@ export default function SubscriptionView() {
                 </Button>
               )}
               {isCreateAllowed && (
-              <Button
-                onClick={() => setOpenSubscriptionDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                Add Subscription
-              </Button>
+                <Button
+                  onClick={() => setOpenSubscriptionDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  Add Subscription
+                </Button>
               )}
             </Stack>
           }
@@ -376,7 +377,7 @@ export default function SubscriptionView() {
             dateFilter={{ state: sortDate, setState: setSortDate }}
             paymentStatus={paymentStatus}
             setPaymentStatus={setPaymentStatus}
-            // add other filters dropdown
+          // add other filters dropdown
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
@@ -428,12 +429,12 @@ export default function SubscriptionView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
                 {loading ? (
                   <TableBody>

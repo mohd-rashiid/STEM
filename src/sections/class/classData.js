@@ -12,9 +12,9 @@ import {
   CardMedia,
   Typography,
   Pagination,
+  IconButton,
   CardContent,
   paginationClasses,
-  IconButton,
 } from '@mui/material';
 
 import { deleteClass } from 'src/server/api/class';

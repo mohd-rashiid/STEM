@@ -19,6 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { getAllSchoolV3 } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -37,8 +38,6 @@ import {
   TableSelectedAction,
   TablePaginationCustom,
 } from 'src/components/table';
-
-import { usePermission } from 'src/hooks/useHandlePermission';
 
 import SchoolTableRow from 'src/sections/school/school-table-row';
 import CreateSchoolDialog from 'src/sections/school/CreateSchoolDialog';
@@ -365,12 +364,12 @@ export default function EarningListView() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
                 {loading ? (
                   <TableBody>

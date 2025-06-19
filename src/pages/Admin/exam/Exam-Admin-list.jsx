@@ -32,6 +32,8 @@ import {
   CircularProgress,
 } from '@mui/material';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { getAllExams } from 'src/server/api/exam';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
@@ -53,7 +55,6 @@ import {
   TableSelectedAction,
   TablePaginationCustom,
 } from 'src/components/table';
-import { usePermission } from 'src/hooks/useHandlePermission';
 
 import ExamTableRow from 'src/sections/exam/exam-table-row';
 import CreateExamDialog from 'src/sections/exam/examCreate';
@@ -226,7 +227,7 @@ export default function Exams() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -494,12 +495,12 @@ export default function Exams() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
                 {loading && (
                   <TableBody>
