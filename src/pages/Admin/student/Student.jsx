@@ -105,6 +105,7 @@ export default function Student() {
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Registered Date' },
     { id: 'name', label: 'Name' },
+    { id: 'school', label: 'School' },
     { id: 'phone', label: 'Phone' },
     { id: 'email', label: 'Email' },
     { id: '' },
@@ -114,6 +115,7 @@ export default function Student() {
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Start Date' },
     { id: 'contact', label: 'Contact' },
+    { id: 'school', label: 'School' },
     { id: 'course_name', label: 'Course Name' },
     { id: '' },
   ];
@@ -176,10 +178,9 @@ export default function Student() {
     selectedStudent?.value,
   ]);
 
-  console.log('studentsCourses?.studentCourses',studentsCourses?.studentCourses);
-    console.log('dirct',studentsList?.students);
+  console.log('studentsCourses?.studentCourses', studentsCourses?.studentCourses);
+  console.log('dirct', studentsList?.students);
 
-  
   useEffect(() => {
     if (type === 'COURSE') {
       setTableData(studentsCourses?.studentCourses);

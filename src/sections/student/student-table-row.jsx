@@ -41,7 +41,10 @@ export default function StudentTableRow({
   rowsPerPage,
   tab,
 }) {
-  const { name, phone, email, _id, createdAt, country_code, student } = row;
+  const { name, phone, email, _id, createdAt, country_code,school, student } = row;
+
+  console.log('school',school);
+  
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -106,12 +109,16 @@ const getStudentId = () => student?._id || _id;
               />
             </TableCell>
             <TableCell align="left">
+              <Typography variant="body2">{school?.name || '---'}</Typography>
+            </TableCell>
+            <TableCell align="left">
               <Typography variant="body2">{row?.course?.title || '---'}</Typography>
             </TableCell>
           </>
         ) : (
           <>
             <TableCell>{name || '---'}</TableCell>
+            <TableCell>{school?.name || '---'}</TableCell>
             <TableCell align="left">
               <Typography variant="body2">{phoneNumber || '---'}</Typography>
             </TableCell>

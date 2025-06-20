@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { useNavigate } from 'react-router';
+import { useNavigate } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -16,16 +15,18 @@ import {
   LinearProgress,
   Tabs,
   Tab,
+  Snackbar,
+  Alert,
 } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
-
 import { getSchoolStudentCourses, getStudentCourses } from 'src/server/api/student';
 import exclusiveImage from 'src/assets/other/imageExclusive.svg';
 
 import Label from 'src/components/label';
 import Image from 'src/components/image';
 import EmptyContent from 'src/components/empty-content';
+import { activeSnack } from 'src/server/store/common';
 
 const ITEMS_PER_PAGE = 8;
 
@@ -42,6 +43,7 @@ export default function StudentCourses() {
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
   const [activeTab, setActiveTab] = useState('academy'); // academy | school
+  const [snackbar, setSnackbar] = useState({ open: false, message: '' });
 
   useEffect(() => {
     const credentials = {
@@ -78,15 +80,27 @@ export default function StudentCourses() {
     navigate(paths.public.academy_landing);
   };
 
+  const handleSingleView = (item) => {
+    if (item?.school?.is_subscribed) {
+      dispatch(activeSnack({ type: 'warning', message: 'Course is Locked' }));
+      return;
+    }
+
+    navigate(paths.public.course_view(item?.course?.title.replace(/\s+/g, '-')));
+  };
+
+  const handleCloseSnackbar = () => {
+    setSnackbar({ open: false, message: '' });
+  };
+
   const currentData =
     activeTab === 'academy' ? studentCourses?.studentCourses : schoolCourses?.studentCourses;
-
   const total = activeTab === 'academy' ? studentCourses?.total || 0 : schoolCourses?.total || 0;
-
   const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
 
   return (
     <Box sx={{ p: { xs: 2, md: 5 }, background: '#f8f9fc', minHeight: '100vh' }}>
+      {/* Top Header */}
       <Box
         sx={{
           maxWidth: 1000,
@@ -119,6 +133,7 @@ export default function StudentCourses() {
         </Stack>
       </Box>
 
+      {/* Card Wrapper */}
       <Box
         sx={{
           maxWidth: 1000,
@@ -130,16 +145,10 @@ export default function StudentCourses() {
         }}
       >
         {/* Tabs */}
-        <Tabs
-          value={activeTab}
-          onChange={handleTabChange}
-          sx={{ mb: 2 }}
-          indicatorColor="primary"
-        >
+        <Tabs value={activeTab} onChange={handleTabChange} sx={{ mb: 2 }} indicatorColor="primary">
           <Tab label="Academy Courses" value="academy" />
           <Tab label="School Courses" value="school" />
         </Tabs>
-
         {/* Search */}
         <TextField
           sx={{
@@ -162,31 +171,31 @@ export default function StudentCourses() {
               <EmptyContent filled title="No enrolled courses" sx={{ py: 10 }} />
             </Grid>
           ) : (
-            currentData?.map((course) => (
-              <Grid item xs={12} sm={6} md={3} key={course.id}>
-                <Card
-                  sx={{
-                    borderRadius: 2,
-                    boxShadow: 1,
-                    overflow: 'hidden',
-                    transition: '0.3s',
-                    '&:hover': { boxShadow: 4 },
-                    height: '100%',
-                    display: 'flex',
-                    flexDirection: 'column',
-                  }}
-                >
-                  <Link
-                    to={paths.public.course_view(course?.course?.title.replace(/\s+/g, '-'))}
-                    style={{ textDecoration: 'unset', flexGrow: 1 }}
+            currentData?.map((courseItem) => {
+              const { course, id, completion_percentage } = courseItem;
+              return (
+                <Grid item xs={12} sm={6} md={3} key={id}>
+                  <Card
+                    sx={{
+                      borderRadius: 2,
+                      boxShadow: 1,
+                      overflow: 'hidden',
+                      transition: '0.3s',
+                      '&:hover': { boxShadow: 4 },
+                      height: '100%',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      cursor: 'pointer',
+                    }}
+                    onClick={() => handleSingleView(courseItem)}
                   >
                     <CardMedia
                       component="img"
                       height="180"
-                      image={course?.course?.images?.[0]?.url}
+                      image={course?.images?.[0]?.url}
                       alt={course.title}
                     />
-                    {course?.course?.is_exclusive && (
+                    {course?.is_exclusive && (
                       <Image
                         alt="exclusive badge"
                         src={exclusiveImage}
@@ -199,6 +208,7 @@ export default function StudentCourses() {
                         }}
                       />
                     )}
+
                     <Box
                       sx={{
                         mt: 2.5,
@@ -209,9 +219,9 @@ export default function StudentCourses() {
                         gap: 0.5,
                       }}
                     >
-                      {course?.course?.grades?.length > 0 && (
+                      {course?.grades?.length > 0 && (
                         <Stack direction="row" spacing={0.5} sx={{ flexWrap: 'wrap' }}>
-                          {course?.course?.grades.map((grade, index) => (
+                          {course?.grades.map((grade, index) => (
                             <Box key={index} sx={{ minWidth: 50 }}>
                               <Label
                                 variant="soft"
@@ -252,7 +262,7 @@ export default function StudentCourses() {
 
                       <LinearProgress
                         variant="determinate"
-                        value={course.completion_percentage}
+                        value={completion_percentage}
                         sx={{
                           height: 5,
                           borderRadius: 1,
@@ -270,13 +280,13 @@ export default function StudentCourses() {
                           marginTop: 0.5,
                         }}
                       >
-                        {Math.ceil(course.completion_percentage)}% completed
+                        {Math.ceil(completion_percentage)}% completed
                       </Typography>
                     </CardContent>
-                  </Link>
-                </Card>
-              </Grid>
-            ))
+                  </Card>
+                </Grid>
+              );
+            })
           )}
         </Grid>
       </Box>
@@ -290,6 +300,18 @@ export default function StudentCourses() {
           className="custom-pagination"
         />
       </Stack>
+
+      {/* Snackbar */}
+      <Snackbar
+        open={snackbar.open}
+        autoHideDuration={3000}
+        onClose={handleCloseSnackbar}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+      >
+        <Alert severity="warning" onClose={handleCloseSnackbar} variant="filled">
+          {snackbar.message}
+        </Alert>
+      </Snackbar>
     </Box>
   );
 }
