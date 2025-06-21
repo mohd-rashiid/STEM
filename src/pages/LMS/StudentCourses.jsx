@@ -81,7 +81,7 @@ export default function StudentCourses() {
   };
 
   const handleSingleView = (item) => {
-    if (item?.school?.is_subscribed) {
+    if (!item?.school?.is_subscribed) {
       dispatch(activeSnack({ type: 'warning', message: 'Course is Locked' }));
       return;
     }
