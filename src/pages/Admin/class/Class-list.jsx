@@ -31,7 +31,7 @@ export default function ClassList() {
   const [classData, setClassData] = useState({});
   const [openCreateSessionDialog, setOpenCreateSessionDialog] = useState(false);
   const [sessionData, setSessionData] = useState({});
-  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed } = usePermission('CLASS');
+  const { isCreateAllowed } = usePermission('CLASS');
 
 
   const { classes, labModel, sessionList } = useSelector((state) => ({
