@@ -23,7 +23,7 @@ export const RESOURCE_DELETE_URL = '/file/v5/admin/delete';
 export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL;
 
 const axios = axiosApi.create({
-  baseURL: env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL,
+  baseURL: env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL,
 });
 
 axios.interceptors.request.use(

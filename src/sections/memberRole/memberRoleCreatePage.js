@@ -42,16 +42,13 @@ NewMemberRolePage.propTypes = {
 };
 
 export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
-  // const theme = useTheme();
-  // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { memberRoleDetails, loading } = useSelector((state) => ({
     loading: state?.memberRole?.loading,
     memberRoleDetails: state?.memberRole?.memberRoleDetails,
   }));
-  console.log('memberRoleDetails>>>>', memberRoleDetails);
+  
   const params = useParams();
   const navigate = useNavigate();
-
   const dispatch = useDispatch();
 
   useEffect(() => {
@@ -80,7 +77,6 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     () => ({
       title: memberRoleDetails?.title || '',
       description: memberRoleDetails?.description || '',
-
       options: memberRoleDetails?.options?.length
         ? memberRoleDetails.options.map((credential) => ({
             module: credential.module || '',
@@ -111,9 +107,9 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     handleSubmit,
     watch,
     control,
-
     formState: { isSubmitting },
   } = methods;
+  
   const {
     fields: fieldsCredentials,
     append: appendCredentials,
@@ -125,10 +121,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
   }, [defaultValues, reset]);
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log('form submit datas =>', data);
-
     const createCredentials = { state: { ...data }, dispatch, navigate };
-
     const updateCredentials = {
       state: { ...data },
       memberRoleId: memberRoleDetails?._id,
@@ -138,10 +131,8 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
 
     if (memberRoleDetails?._id) {
       dispatch(updateMemberRoleDetails(updateCredentials));
-      console.log('updateCredentials>>>>>', updateCredentials);
     } else {
       dispatch(createMemberRole(createCredentials));
-      console.log('createCredentials>>>>>', createCredentials);
     }
   });
 
@@ -193,6 +184,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
   ];
 
   const options = watch('options');
+  
   return (
     <Box>
       <MetaHelmet title="Member Role CRUD" />
@@ -207,7 +199,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
           sx={{ mb: { xs: 3, md: 5 } }}
         />
 
-        <Card sx={{ px: 4, pb: 4, width: { xs: '85%', xl: '100%' } }}>
+        <Card sx={{ px: 4, pb: 4, width: { xs: '85%', xl: '90%' } }}>
           <FormProvider methods={methods} onSubmit={onSubmit}>
             <Stack spacing={3} sx={{ pt: 3 }} className="memberRole">
               {/* Title & Description */}
@@ -236,12 +228,8 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                 Permissions
                 <Divider sx={{ mt: 1 }} />
               </Typography>
-              <Grid
-                container
-                maxWidth="xl"
-                spacing={1}
-                sx={{ display: 'flex', flexDirection: 'row' }}
-              >
+              
+              <Grid container spacing={2}>
                 {fieldsCredentials?.map((item, index) => {
                   const selectedModules = options
                     .map((p, i) => i !== index && p.module)
@@ -250,30 +238,18 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                   const filteredOptions = moduleOption.filter(
                     (option) => !selectedModules.includes(option.value)
                   );
-                  // const nonCrudModules = ['ORDER', 'USER', 'DASHBOARD'];
-                  // const selectedModule = options?.[index]?.module;
-                  // const isNonCrudModule = nonCrudModules.includes(selectedModule);
-                  // console.log('isNonCrudModule:', isNonCrudModule);
-                  // const isModuleSelected = selectedModule !== '';
 
                   return (
-                    <Grid
-                      item
-                      xs={12}
-                      sm={6}
-                      md={4}
-                      xl={2}
-                      sx={{ display: 'flex', flexDirection: 'row' }}
-                    >
+                    <Grid item xs={12} sm={6} md={4} lg={3} key={item.id}>
                       <Card
                         sx={{
                           p: 2,
                           position: 'relative',
                           backgroundColor: 'rgb(245, 245, 245)',
-                          mb: 2,
+                          height: '100%',
                         }}
                       >
-                        <Stack key={item.id}>
+                        <Stack>
                           <RHFSelect
                             required
                             name={`options[${index}].module`}
@@ -287,82 +263,61 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                             ))}
                           </RHFSelect>
                           <Stack direction="row" gap={8} mt={1}>
-                            <Stack className="1st">
-                              <Stack className="custom-checkbox">
-                                <RHFCheckbox
-                                  label="View all list"
-                                  disabled
-                                  name={`options[${index}].is_list_read_option_allowed`}
-                                />
-                              </Stack>
-                              <Stack className="custom-checkbox">
-                                <RHFCheckbox
-                                  label="View single"
-                                  name={`options[${index}].is_details_read_option_allowed`}
-                                />
-                              </Stack>
-                              <Stack className="custom-checkbox">
-                                <RHFCheckbox
-                                  // disabled={isModuleSelected && isNonCrudModule}
-                                  label="Create"
-                                  name={`options[${index}].is_create_option_allowed`}
-                                  TypographyProps={{ style: { fontSize: '14px' } }}
-                                />
-                              </Stack>
+                            <Stack>
+                              <RHFCheckbox
+                                label="View all list"
+                                disabled
+                                name={`options[${index}].is_list_read_option_allowed`}
+                              />
+                              <RHFCheckbox
+                                label="View single"
+                                name={`options[${index}].is_details_read_option_allowed`}
+                              />
+                              <RHFCheckbox
+                                label="Create"
+                                name={`options[${index}].is_create_option_allowed`}
+                              />
                             </Stack>
-                            <Stack className="2nd">
-                              <Stack className="custom-checkbox">
-                                <RHFCheckbox
-                                  // disabled={isModuleSelected && isNonCrudModule}
-                                  label="Update"
-                                  name={`options[${index}].is_update_option_allowed`}
-                                />
-                              </Stack>
-                              <Stack className="custom-checkbox">
-                                <RHFCheckbox
-                                  // disabled={isModuleSelected && isNonCrudModule}
-                                  label="Delete"
-                                  name={`options[${index}].is_delete_option_allowed`}
-                                />
-                              </Stack>{' '}
+                            <Stack>
+                              <RHFCheckbox
+                                label="Update"
+                                name={`options[${index}].is_update_option_allowed`}
+                              />
+                              <RHFCheckbox
+                                label="Delete"
+                                name={`options[${index}].is_delete_option_allowed`}
+                              />
                             </Stack>
                           </Stack>
                         </Stack>
-                        <Stack
-                          alignItems="end"
-                          position="absolute"
-                          right="16px"
-                          bottom="13px"
-                          justifyContent="flex-end"
-                          className="deleteIcon"
-                        >
+                        <Box sx={{ position: 'absolute', right: 8, bottom: 8 }}>
                           <Tooltip title="Delete Permission">
                             <IconButton
                               onClick={() => handleRemove(index)}
                               color="error"
-                              className="remove-button"
                               sx={{
                                 width: 30,
                                 height: 30,
                                 border: '.5px solid #e5e5e5',
-                                // backgroundColor: 'rgba(0, 0, 0, 0.48)',
                               }}
                             >
                               <Iconify icon="solar:trash-bin-trash-bold" />
                             </IconButton>
                           </Tooltip>
-                        </Stack>
+                        </Box>
                       </Card>
                     </Grid>
                   );
                 })}
+                
                 {options.length < moduleOption.length && (
-                  <Grid item xs={12} sm={6} md={4}>
+                  <Grid item xs={12} sm={6} md={4} lg={3}>
                     <Box
+                      onClick={handleAdd}
                       sx={{
                         p: 5,
-                        width: { xs: '250px', xl: '230px' },
-                        height: '188px',
+                        height: '100%',
+                        minHeight: '188px',
                         outline: 'none',
                         borderRadius: '16px',
                         cursor: 'pointer',
@@ -372,28 +327,20 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                         border: (theme) => `1px dashed ${alpha(theme.palette.grey[500], 0.2)}`,
                         transition: (theme) => theme.transitions.create(['opacity', 'padding']),
                         '&:hover': { opacity: 0.72 },
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
                       }}
                     >
-                      <Stack
-                        height="100%"
-                        spacing={3}
-                        onClick={handleAdd}
-                        alignItems="center"
-                        justifyContent="center"
-                        flexWrap="wrap"
-                      >
-                        <Stack spacing={0.5} alignItems="center" sx={{ color: 'text.disabled' }}>
-                          {/* <Iconify icon="eva:cloud-upload-fill" width={40} /> */}
-                          <Iconify icon="eva:plus-fill" width={40} />
-                          <Typography variant="body2" textAlign="center">
-                            Permissions
-                          </Typography>
-                        </Stack>
+                      <Stack spacing={0.5} alignItems="center" sx={{ color: 'text.disabled' }}>
+                        <Iconify icon="eva:plus-fill" width={40} />
+                        <Typography variant="body2">Add Permission</Typography>
                       </Stack>
                     </Box>
                   </Grid>
                 )}
               </Grid>
+              
               <Divider />
               <Stack direction="row" justifyContent="end" mx={2} my={2}>
                 <LoadingButton
@@ -409,7 +356,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                     '&:hover': { backgroundColor: '#e6951e' },
                   }}
                 >
-                  Save{' '}
+                  Save
                 </LoadingButton>
               </Stack>
             </Stack>
