@@ -23,6 +23,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
@@ -63,6 +64,8 @@ export default function StudentCertificateList({ studentId }) {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+  const { isCreateAllowed, isUpdateAllowed, isDeleteAllowed } =
+    usePermission('STUDENT_CERTIFICATE');
 
   const [selectedStudent, setSelectedStudent] = useState('');
   const [selectedExam, setSelectedExam] = useState('');
@@ -123,8 +126,6 @@ export default function StudentCertificateList({ studentId }) {
     studentId,
     selectedCourse?.value,
   ]);
-
-  console.log('studentCertificates', studentCertificates);
 
   useEffect(() => {
     if (studentCertificates) {
@@ -359,13 +360,15 @@ export default function StudentCertificateList({ studentId }) {
                         </CSVLink>
                       </Button>
                     )}
-                  <Button
-                    onClick={() => setOpenCreateCertificateDialog(true)}
-                    variant="contained"
-                    startIcon={<Iconify icon="mingcute:add-line" />}
-                  >
-                    Create Certificate
-                  </Button>
+                  {isCreateAllowed && (
+                    <Button
+                      onClick={() => setOpenCreateCertificateDialog(true)}
+                      variant="contained"
+                      startIcon={<Iconify icon="mingcute:add-line" />}
+                    >
+                      Create Certificate
+                    </Button>
+                  )}
                 </Stack>
               )}
             </>
@@ -462,6 +465,8 @@ export default function StudentCertificateList({ studentId }) {
                 <TableBody>
                   {(tableData || []).map((row, index) => (
                     <StudentCertificateTableRow
+                      isUpdateAllowed={isUpdateAllowed}
+                      isDeleteAllowed={isDeleteAllowed}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}

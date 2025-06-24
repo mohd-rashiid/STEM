@@ -12,6 +12,8 @@ import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '
 
 import { paths } from 'src/routes/routes/paths';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { getAllBulkCertificates } from 'src/server/api/bulkCertificate';
 
 import Label from 'src/components/label';
@@ -49,6 +51,7 @@ export default function BulkCertificates() {
   const [type, setType] = useState('');
   const [sort, setSort] = useState('');
   const [openCreateDialog, setOpenCreateDialog] = useState(false);
+  const { isCreateAllowed } = usePermission('BULK_CERTIFICATE');
 
   const TABLE_HEAD = [
     { id: 'title', label: 'Title' },
@@ -127,13 +130,15 @@ export default function BulkCertificates() {
         links={[{ name: 'Dashboard', href: paths.dashboard.root }, { name: 'Bulk Certificate' }]}
         action={
           <Stack spacing={2} flexDirection="row" alignItems="center">
-            <Button
-              onClick={handleCreate}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              Create Bulk Certificate
-            </Button>
+            {isCreateAllowed && (
+              <Button
+                onClick={handleCreate}
+                variant="contained"
+                startIcon={<Iconify icon="mingcute:add-line" />}
+              >
+                Create Bulk Certificate
+              </Button>
+            )}
           </Stack>
         }
         sx={{ mb: { xs: 3, md: 5 } }}

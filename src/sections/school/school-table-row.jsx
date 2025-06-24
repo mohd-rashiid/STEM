@@ -3,12 +3,12 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import { LoadingButton } from '@mui/lab';
-import { Tooltip, Typography } from '@mui/material';
 import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
+import { Tooltip, Typography } from '@mui/material';
 import ListItemText from '@mui/material/ListItemText';
 
 // import { useRouter } from 'src/routes/hooks';
@@ -64,8 +64,6 @@ export default function SchoolTableRow({
       state: id,
     });
   };
-
-  console.log('isDetailsReadAllowed', isDetailsReadAllowed);
 
   return (
     <>

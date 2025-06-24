@@ -667,7 +667,7 @@ const adminRoutes = [
   { path: 'student-exams', element: <StudentExams /> },
 
   { path: 'course-orders', element: <CourseOrders /> },
-  { path: 'resource', element: <ResourceView /> },
+  { path: 'resources', element: <ResourceView /> },
 
   { path: 'course-order/:id', element: <OrderSingleView /> },
   { path: 'subscription', element: <SubscriptionView /> },
@@ -738,7 +738,7 @@ const memberRoutes = [
   { path: 'student-exams', element: <StudentExams /> },
 
   { path: 'course-orders', element: <CourseOrders /> },
-  { path: 'resource', element: <ResourceView /> },
+  { path: 'resources', element: <ResourceView /> },
 
   { path: 'course-order/:id', element: <OrderSingleView /> },
   { path: 'subscription', element: <SubscriptionView /> },

@@ -3,13 +3,12 @@ import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 // import Checkbox from '@mui/material/Checkbox';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Typography, ListItemText } from '@mui/material';
+import { Tooltip, Divider, Typography, ListItemText } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -40,6 +39,8 @@ export default function StudentTableRow({
   page,
   rowsPerPage,
   tab,
+  isDetailsReadAllowed,
+  isDeleteAllowed,
 }) {
   const { name, phone, email, _id, createdAt, country_code } = row;
   // const navigate = useNavigate();
@@ -119,7 +120,7 @@ export default function StudentTableRow({
           </>
         )}
 
-        {role === 'super_admin' && (
+        {(role === 'super_admin' || role === 'member') && (
           <TableCell align="right" sx={{ px: 1 }}>
             <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
               <Iconify icon="eva:more-vertical-fill" />
@@ -143,22 +144,32 @@ export default function StudentTableRow({
           <Iconify icon="solar:pen-bold" />
           Edit
         </MenuItem> */}
-        <MenuItem onClick={() => handleViewClick(_id)}>
-          <Iconify icon="solar:eye-bold" />
-          View
-        </MenuItem>
+
+        <Tooltip title={isDetailsReadAllowed ? 'View Details' : "You don't have permission"}>
+          <span>
+            <MenuItem disabled={!isDetailsReadAllowed} onClick={() => handleViewClick(_id)}>
+              <Iconify icon="solar:eye-bold" />
+              View
+            </MenuItem>
+          </span>
+        </Tooltip>
         <Divider sx={{ borderStyle: 'dashed' }} />
 
-        <MenuItem
-          onClick={() => {
-            confirm.onTrue();
-            popover.onClose();
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          <Iconify icon="solar:trash-bin-trash-bold" />
-          Delete
-        </MenuItem>
+        <Tooltip title={isDeleteAllowed ? 'Delete' : "You don't have permission"}>
+          <span>
+            <MenuItem
+              disabled={!isDeleteAllowed}
+              onClick={() => {
+                confirm.onTrue();
+                popover.onClose();
+              }}
+              sx={{ color: 'error.main' }}
+            >
+              <Iconify icon="solar:trash-bin-trash-bold" />
+              Delete
+            </MenuItem>
+          </span>
+        </Tooltip>
       </CustomPopover>
 
       <ConfirmDialog
@@ -190,4 +201,6 @@ StudentTableRow.propTypes = {
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
   tab: PropTypes.any,
+  isDetailsReadAllowed: PropTypes.any,
+  isDeleteAllowed: PropTypes.any,
 };

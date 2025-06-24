@@ -27,6 +27,8 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import { Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { deleteSubscriptionList, getAllSubscriptionList } from 'src/server/api/subscription';
 
 import Iconify from 'src/components/iconify';
@@ -61,6 +63,8 @@ export default function SubscriptionView() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+  const { isCreateAllowed } = usePermission('SUBSCRIPTION');
+
   // const { role } = useGetRoles();
   const [selectedSchool, setSelectedSchool] = useState('');
   // const [selectedExam, setSelectedExam] = useState('');
@@ -316,13 +320,15 @@ export default function SubscriptionView() {
                   </CSVLink>
                 </Button>
               )}
-              <Button
-                onClick={() => setOpenSubscriptionDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                Add Subscription
-              </Button>
+              {isCreateAllowed && (
+                <Button
+                  onClick={() => setOpenSubscriptionDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  Add Subscription
+                </Button>
+              )}
             </Stack>
           }
           sx={{

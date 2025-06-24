@@ -6,6 +6,8 @@ import { Box, Stack, Button, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { getClasses } from 'src/server/api/class';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllSessions } from 'src/server/api/session';
@@ -20,7 +22,6 @@ import ClassDialog from 'src/sections/class/ClassDialog';
 import SessionList from 'src/sections/class/sessionList';
 import ClassToolBar from 'src/sections/class/ClassToolbar';
 import SessionDialog from 'src/sections/class/SessionDialog';
-import { usePermission } from 'src/hooks/useHandlePermission';
 
 // ----------------------------------------------------------------------
 
@@ -32,7 +33,6 @@ export default function ClassList() {
   const [openCreateSessionDialog, setOpenCreateSessionDialog] = useState(false);
   const [sessionData, setSessionData] = useState({});
   const { isCreateAllowed } = usePermission('CLASS');
-
 
   const { classes, labModel, sessionList } = useSelector((state) => ({
     loading: state.certificateTemplate.loading,
@@ -261,6 +261,8 @@ export default function ClassList() {
         </Stack>
         <ClassToolBar filterData={filterData} />
         <ClassData
+          isUpdateAllowed={isUpdateAllowed}
+          isDeleteAllowed={isDeleteAllowed}
           classes={classes}
           handleEditClass={handleEditClass}
           page={pageClass}
