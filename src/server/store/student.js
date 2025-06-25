@@ -3,6 +3,8 @@ import { createSlice } from '@reduxjs/toolkit';
 import { covertToJSON } from '../../utils/stateToJson';
 import {
   createStudent,
+  createCompletedStudentCourseContent,
+  createStudentCourse,
   deleteStudent,
   getAllStudents,
   getOrderDetails,
@@ -10,14 +12,12 @@ import {
   getStudentCourses,
   getAllGradesPublic,
   getSchoolStudentCourses,
-  createStudentCourse,
   getCheckIscompleted,
   updateStudentDetails,
   getAllStudentResourses,
   getAllStudentCertificate,
   getStudentCoursesForAdmin,
   getAllStudentCourseOrders,
-  createCompletedStudentCourseContent,
 } from '../api/student';
 
 export const studentSlice = createSlice({
@@ -34,7 +34,7 @@ export const studentSlice = createSlice({
     checkIscompleted: {},
     studentDetails: {},
     studentCourses: {},
-    schoolCourses:{},
+    schoolCourses: {},
     orderDitails: {},
     studentCoursesDetails: {},
     adminStudentCourse: {},
@@ -150,7 +150,7 @@ export const studentSlice = createSlice({
       state.error = action.error;
     },
 
-       // get all  school student courses
+    // get all  school student courses
     [getSchoolStudentCourses.pending]: (state) => {
       state.loading = true;
     },
@@ -163,7 +163,6 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
 
     // get single students details
     [getStudentDetails.pending]: (state) => {

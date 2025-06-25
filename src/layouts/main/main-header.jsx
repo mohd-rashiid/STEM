@@ -27,6 +27,7 @@ import LogoAcademy from 'src/components/logo/logoAcademy';
 
 import CourseSearchBar from 'src/sections/lms/searchbar';
 import CourseSearchDropdown from 'src/sections/lms/searchbar/CourseSearhDropdown';
+import logoAcademy from 'src/assets/logo/Academy_logo.png'
 
 import NavMobile from './nav/mobile';
 import { HEADER } from '../config-layout';
@@ -34,6 +35,7 @@ import { navConfig } from './config-navigation';
 import LoginButton from '../common/login-button';
 import HeaderShadow from '../common/header-shadow';
 import AccountPopover from '../common/account-popover';
+
 // ----------------------------------------------------------------------
 
 export default function MainHeader({ noBanner }) {
@@ -189,6 +191,9 @@ export default function MainHeader({ noBanner }) {
           }}
         >
           <LogoAcademy />
+
+          {/* <Box component="img" src={logoAcademy} alt="Academy Logo" sx={{ height: 190 }} /> */}
+
 
           {/* Desktop Search */}
           {mdUp &&

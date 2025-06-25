@@ -99,7 +99,7 @@ export default function LoginView({ role }) {
   const renderHeadAcademy = (
     <Stack spacing={0.5} sx={{ mb: 2 }}>
       <Typography color={colors.stem_blue} variant="h4">
-        Login in to STEM-Xpert academy
+        Log in to STEM Academy
       </Typography>
 
       <Typography

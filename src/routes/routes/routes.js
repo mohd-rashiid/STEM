@@ -453,10 +453,9 @@ const publicRoutes = [
       <RegisterLayout
         name="Academy"
         image={AcademyBg}
-        text="Get the Complete Solution for STEM Education, Coding, Robotics, AI, IoT,
-       and more. Our programs help students learn important
-       skills for the future, making technology easy
-        to understand and use."
+        text="Join the future of STEM learning — Coding, Robotics, AI, IoT, and more. Register now to gain
+              real-world tech skills with hands-on courses designed to make learning smart, simple, and
+              future-focused."
         route={paths.public.academy_login}
       >
         <AcademyRegistrationView />
@@ -862,7 +861,7 @@ const schoolUserRoutes = [
   },
   {
     path: 'course/content/:id',
-    element: <SchoolContentView/>,
+    element: <SchoolContentView />,
   },
   {
     path: 'session/:id',
@@ -880,7 +879,7 @@ const schoolUserRoutes = [
     path: 'resource',
     element: <ResourceSchoolView />,
   },
-   {
+  {
     path: 'student',
     element: <StudentSchoolView />,
   },

@@ -65,20 +65,21 @@ export default function AcademyHero() {
                 flexWrap="wrap"
                 justifyContent={mobile ? 'center' : 'flex-start'}
               >
-                <TextAnimate typography="h3" text="Complete" />
-                <TextAnimate typography="h3" text="solution" />
-                <TextAnimate typography="h3" text="for" />
+                <TextAnimate typography="h3" text="The" />
+                <TextAnimate typography="h3" text="Ultimate" />
+                <TextAnimate typography="h3" text="STEM" />
+                <TextAnimate typography="h3" text=" Learning Hub" />
+                {/* <TextAnimate typography="h3" text="for" /> */}
               </Stack>
-              <Stack
+              {/* <Stack
                 spacing={1.5}
                 display="inline-flex"
                 direction="row"
                 sx={{ color: colors.stem_blue }}
                 justifyContent={mobile ? 'center' : 'flex-start'}
               >
-                <TextAnimate typography="h3" text="STEM" />
-                <TextAnimate typography="h3" text="Education" />
-              </Stack>
+                
+              </Stack> */}
               <Stack
                 spacing={1.5}
                 display="inline-flex"
@@ -136,9 +137,8 @@ export default function AcademyHero() {
                       textAlign: mobile ? 'center' : 'left',
                     }}
                   >
-                    Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in
-                    interactive, skill-centric learning. Tailored for K-12 students, graduates,
-                    educators, and professionals alike.
+                    Step into the world of STEM — code, build, and innovate with skill-based
+                    learning for students, educators, and future tech leaders.
                   </Typography>
                 </Box>
               </m.div>

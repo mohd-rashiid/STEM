@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux';
 
 import { RouterLink } from 'src/routes/components';
 
-import academyLogo from 'src/assets/logo/Academy_logo.png.png';
+// import academyLogo from 'src/assets/logo/Academy_logo.png.png';
 
 import Logo from 'src/components/logo';
 
@@ -73,16 +73,24 @@ export default function RegisterLayout({ children, image, name, text, route }) {
             }}
           >
             {name === 'Academy' ? (
-              <CardMedia
-                component="img"
-                image={academyLogo}
-                alt="Academy Logo"
-                sx={{
-                  width: '382px',
-                  height: 'auto',
-                  mb: 1,
-                }}
-              />
+              <>
+                  {/* {name === 'Academy' ? (
+              // <CardMedia
+              //   component="img"
+              //   image={academyLogo}
+              //   alt="Academy Logo"
+              //   sx={{
+              //     width: '382px',
+              //     height: 'auto',
+              //     mb: 1,
+              //   }}
+              // /> */}
+                Create your{' '}
+                <Box component="span" sx={{ color: 'orange' }}>
+                  STEM Academy 
+                </Box>{' '}
+                 account
+              </>
             ) : (
               `Register as a ${name}`
             )}
