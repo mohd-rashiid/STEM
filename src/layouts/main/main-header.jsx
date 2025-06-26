@@ -27,7 +27,7 @@ import LogoAcademy from 'src/components/logo/logoAcademy';
 
 import CourseSearchBar from 'src/sections/lms/searchbar';
 import CourseSearchDropdown from 'src/sections/lms/searchbar/CourseSearhDropdown';
-import logoAcademy from 'src/assets/logo/Academy_logo.png'
+// import logoAcademy from 'src/assets/logo/Academy_logo.png'
 
 import NavMobile from './nav/mobile';
 import { HEADER } from '../config-layout';

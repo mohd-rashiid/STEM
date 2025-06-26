@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 
 import Link from '@mui/material/Link';
 import Stack from '@mui/material/Stack';
-import { Box, Grid, Button, CardMedia, Typography } from '@mui/material'; // Import CardMedia
+import { Box, Grid, Button, Typography } from '@mui/material'; // Import CardMedia
 import { useSelector } from 'react-redux';
 
 import { RouterLink } from 'src/routes/components';

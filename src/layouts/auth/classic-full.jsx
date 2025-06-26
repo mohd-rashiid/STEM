@@ -59,8 +59,8 @@ export default function AuthClassicLayoutFull({ children, image, role }) {
       <Typography variant="h3" sx={{ textAlign: 'start', color: colors.white }}>
         STEM Academy by <span style={{ color: colors.stem_orange }}>STEM-Xpert</span>&nbsp;
         <br />
-        Your Gateway to Next-Gen Learning Master Coding,
-        <br /> Robotics, AI, IoT & more — all from one powerful platform.
+        Your Gateway to Next-Gen Learning,
+        <br /> Master Coding,Robotics, AI, IoT & more — all from one powerful platform.
       </Typography>
     </Stack>
   );

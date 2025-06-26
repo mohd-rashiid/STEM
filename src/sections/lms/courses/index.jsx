@@ -38,7 +38,7 @@ export default function CourseListView({
         <Typography sx={{ fontWeight: 'bold' }}>
           {selectedCourseCategory?.description
             ? selectedCourseCategory?.description
-            : 'Explore Coding, Robotics, AI, IoT, STEM and beyond, immerse yourself in interactive, skill-centric learning. Tailored for K-12 students, graduates, educators, and professionals alike.'}
+            : 'From curiosity to creation — explore STEM with hands-on courses in coding, robotics, AI & more for future-ready minds.'}
         </Typography>
       </Box>
 
