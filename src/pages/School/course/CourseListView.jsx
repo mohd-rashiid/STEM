@@ -66,6 +66,7 @@ export default function CourseListView({ minimal, partnerId }) {
     schoolDivision: state.schoolDivision.schoolDivisions,
   }));
 
+
   const [type, setType] = useState('');
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedDivision, setSelectedDivision] = useState('');
@@ -79,8 +80,6 @@ export default function CourseListView({ minimal, partnerId }) {
 
   const [tableData, setTableData] = useState([]);
   const totalPage = schoolCourse?.total;
-
-  console.log('sorttab', sortValue);
 
   const TABLE_HEAD = [
     { id: 'title', label: 'Course Name' },

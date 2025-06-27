@@ -17,6 +17,9 @@ import {
 import { usePathname } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
+// <<<<<<< development
+// import MetaHead from 'src/utils/metaHead';
+// =======
 import { frontEndUrl } from 'src/server/api/http';
 import MetaHead from 'src/layouts/Helmet/metaHead';
 
@@ -175,20 +178,38 @@ export default function LabPage() {
       <MetaHead
         title="Robotics, AI & Tinkering Labs | STEM Lab for Schools"
         description="Set up Robotics, ATL, and STEM Labs in schools with STEM-Xpert. Empower students with hands-on STEM activities in AI, Robotics, and Innovation. Explore now!"
+// <<<<<<< development
+//         keywords="robotics lab setup, tinkering lab, atal tinkering lab, atl lab, STEM activities for students, stem lab, ai lab, robotics lab, robotics lab for schools, stem labs in schools"
+//         h1="Transform Learning with Robotics & STEM Labs in Schools"
+//         h2="Hands-On STEM Activities with Robotics & AI Labs"
+// =======
         keywords="robotics lab setup, tinkering lab, atal tinkering lab, atl lab, STEM activities for students, stem lab, ai lab, robotics lab, robotics lab for schools, stem labs in schools
 "
         openGraph={{
           title: 'Robotics & STEM Lab Setup for Schools | ATL & Tinkering Labs',
           description:
             'Set up Robotics, STEM, and ATL Labs in schools with STEM-Xpert. Our labs inspire innovation with hands-on STEM activities in Robotics, AI, and Tinkering. Empower students to excel in 21st-century skills with cutting-edge learning spaces tailored for schools. Partner with us to transform education!',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+            alt: 'Robotics Lab Setup for Schools with STEM Activities',
+          },
+
         }}
         twitter={{
           title: 'Set Up Robotics, AI, and Coding Labs in Schools with STEM-Xpert',
           description:
-            'STEM-Xpert offers STEM Labs, Robotics, AI, and Coding courses for students and graduates. Empower young minds with hands-on innovation and 21st-century skills. Transform learning today!',
+            "Bring Robotics, AI, Coding, and more to your school with STEM-Xpert's STEM & ATL Labs. Inspire students with hands-on activities and cutting-edge learning spaces. Transform education today!",
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
         }}
-        canonical={canonicalUrl}
-      />{' '}
+      />
+// =======
+//             'STEM-Xpert offers STEM Labs, Robotics, AI, and Coding courses for students and graduates. Empower young minds with hands-on innovation and 21st-century skills. Transform learning today!',
+//         }}
+//         canonical={canonicalUrl}
+//       />{' '}
+// >>>>>>> stem-prod
       {/* main content */}
       <StyledRoot>
         {isMobile === true ? (

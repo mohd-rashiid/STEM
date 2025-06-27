@@ -26,7 +26,10 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
-import { bulkUploadCertificate, getAllLmsExamCertificate } from 'src/server/api/lmsExamCertificate';
+import {
+  bulkUploadCertificateV5,
+  getAllLmsExamCertificate,
+} from 'src/server/api/lmsExamCertificate';
 
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
@@ -58,7 +61,7 @@ export default function StudentCertificateList({ studentId }) {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 5 });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
 
   const [selectedStudent, setSelectedStudent] = useState('');
@@ -121,7 +124,6 @@ export default function StudentCertificateList({ studentId }) {
     selectedCourse?.value,
   ]);
 
-  console.log('studentCertificates', studentCertificates);
 
   useEffect(() => {
     if (studentCertificates) {
@@ -267,7 +269,7 @@ export default function StudentCertificateList({ studentId }) {
         },
         dispatch,
       };
-      dispatch(bulkUploadCertificate(credentials));
+      dispatch(bulkUploadCertificateV5(credentials));
     }
   }, [dispatch, uploadedExcelDataAsJson]);
 

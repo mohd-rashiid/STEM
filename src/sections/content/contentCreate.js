@@ -8,14 +8,17 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
+import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
 // @mui
 import {
+  Grid,
   Stack,
   Dialog,
   Button,
   Switch,
   Typography,
+  IconButton,
   DialogTitle,
   DialogContent,
 } from '@mui/material';
@@ -24,17 +27,24 @@ import {
 
 import { createContent, updateContentDetails } from 'src/server/api/content';
 
-import { PdfUploadCustom } from 'src/components/CustomFields/PdfUpload';
-import FormProvider, { RHFEditor, RHFTextField } from 'src/components/hook-form';
+import { PdfUploadCustom } from 'src/components/CustomFields/pdfUploadNew';
+import FormProvider, { RHFEditor, RHFCheckbox, RHFTextField } from 'src/components/hook-form';
 
 CreateContentDialog.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
   setOpenContentId: PropTypes.func,
   isUpdate: PropTypes.object,
+  isAcademyCourse: PropTypes.any,
 };
 
-export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenContentId }) {
+export default function CreateContentDialog({
+  open,
+  setOpen,
+  isUpdate,
+  setOpenContentId,
+  isAcademyCourse,
+}) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const params = useParams();
@@ -64,12 +74,17 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   };
 
   const ContentSchema = Yup.object().shape({
-    title: Yup.string().required(),
+    title: Yup.string().required('Title is required'),
     description: Yup.string(),
     priority: Yup.number(),
     type: Yup.string(),
-    video_url: Yup.string(),
+    video_url: Yup.string().when('is_preview', {
+      is: true,
+      then: (schema) => schema.required('Video URL is required for preview content'),
+      otherwise: (schema) => schema,
+    }),
     is_youtube: Yup.bool(),
+    is_preview: Yup.boolean(),
   });
 
   const defaultValues = useMemo(() => {
@@ -82,6 +97,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         video_url: isUpdate?.video_url || '',
         is_youtube: isUpdate?.is_youtube || true,
         is_free: isFree || true,
+        is_preview: isUpdate?.is_preview,
       };
     }
     return {
@@ -101,6 +117,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
     isUpdate?.type,
     isUpdate?.video_url,
     isUpdate?.is_youtube,
+    isUpdate?.is_preview,
     isFree,
   ]);
 
@@ -130,6 +147,7 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
 
   const {
     reset,
+    watch,
     handleSubmit,
     formState: { isSubmitting },
   } = methods;
@@ -187,6 +205,8 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
   useEffect(() => {
     reset({});
   }, [reset]);
+
+  const is_preview = watch('is_preview');
 
   const isUpdateData = !!isUpdate?._id;
   const updateContentWhenFileChange = (newFileId, type, newImageObj) => {
@@ -257,15 +277,23 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
 
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
-      <Stack flexDirection="row" spacing={1.5}>
-        <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
-          <Typography>Free Content</Typography>
-          <Switch
-            name="is_free"
-            label="Free Content"
-            checked={isFree}
-            onChange={handleStatusChange}
-          />
+      <Stack spacing={1.5}>
+        <Stack flexDirection="row" alignItems="center" justifyContent="space-between">
+          <Stack direction="row" alignItems="center">
+            <Typography>Free Content</Typography>
+            <Switch
+              name="is_free"
+              label="Free Content"
+              checked={isFree}
+              onChange={handleStatusChange}
+            />
+          </Stack>
+          <Stack direction="row" alignItems="center" justifyContent="center" spacing={0.5}>
+            <RHFCheckbox name="is_preview" sx={{ p: 0, m: 0, width: 'auto' }} />
+            <Typography variant="body2" color="text.primary">
+              Is Preview
+            </Typography>
+          </Stack>
         </Stack>
 
         {/* <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -274,63 +302,103 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         </Stack> */}
       </Stack>
 
-      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-      </Stack>
+      {/* {is_preview ? (
+        <>
+          <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+            <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
+          </Stack>
+          <Stack>
+            <RHFTextField
+              name="video_url"
+              label="Youtube Video Id"
+              type="text"
+              placeholder="Youtube video url"
+              required={watch('is_preview')}
+            />
+          </Stack>
+        </>
+      ) : ( */}
+      <>
+        <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+          <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
+        </Stack>
+        <Stack spacing={1.5}>
+          <Grid container spacing={1.5}>
+            <Grid item xs={12} md={6}>
+              <RHFTextField
+                name="priority"
+                label="Priority"
+                type="number"
+                placeholder="Priority"
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <RHFTextField
+                name="video_url"
+                label="YouTube Id"
+                type="text"
+                placeholder="YouTube video URL"
+                fullWidth
+                required={is_preview}
+              />
+            </Grid>
+          </Grid>
+        </Stack>
+        <Stack spacing={1.5}>
+          {/* <RHFTextField
+      name="description"
+      type="text"
+      placeholder="Description"
+      label="Description"
+      multiline
+      rows={4}
+    /> */}
+          <Typography variant="subtitle2">Description</Typography>
+          <RHFEditor simple name="description" />
+        </Stack>
 
-      <Stack spacing={1.5}>
-        {/* <RHFTextField
-          name="description"
-          type="text"
-          placeholder="Description"
-          label="Description"
-          multiline
-          rows={4}
-        /> */}
-        <Typography variant="subtitle2">Description</Typography>
-        <RHFEditor simple name="description" />
-      </Stack>
-      <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-        <RHFTextField
-          name="priority"
-          label="Priority"
-          type="number"
-          placeholder="Priority"
-          sx={{ width: '50%' }}
-        />
-        <RHFTextField
-          name="video_url"
-          label="Youtube Video Id"
-          type="text"
-          placeholder="Youtube video url"
-        />
-      </Stack>
+        <Grid container spacing={1.5}>
+          <Grid item md={6} lg={12}>
+            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 1.5 }}>
+              {isAcademyCourse ? 'Upload Study Material' : 'Upload PDF'}
+            </Typography>
 
-      <Stack spacing={1.5} sx={{ flexDirection: 'column' }}>
-        <PdfUploadCustom
-          uploadUrl="/stemxpert"
-          setImagesPreview={setPdfPreview}
-          imagesPreview={pdfPreview}
-          title="Upload Pdf"
-          // isMultiple
-          onChangeUpdate={updateContentWhenFileChange}
-          isUpdate={isUpdateData}
-          // isLogo={true}
-          imageSize={4}
-        />
-        <PdfUploadCustom
-          uploadUrl="stemxpert"
-          setImagesPreview={setTrainingPdfPreview}
-          imagesPreview={trainingPdfPreview}
-          title="Upload Training PDF"
-          onChangeUpdate={updateContentWhenMaterialChange}
-          isUpdate={isUpdateData}
-          // isMultiple
-          // isLogo={true}
-          imageSize={4}
-          // isUpdate={isUpdateData}
-        />
-      </Stack>
+            <PdfUploadCustom
+              uploadUrl=""
+              setImagesPreview={setPdfPreview}
+              imagesPreview={pdfPreview}
+              title="Upload Pdf"
+              // isMultiple
+              onChangeUpdate={updateContentWhenFileChange}
+              isUpdate={isUpdateData}
+              // isLogo={true}
+              imageSize={4}
+              width="100%"
+            />
+          </Grid>
+          <Grid item md={6} lg={12}>
+            <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 1.5 }}>
+               Upload Training PDF
+            </Typography>
+            <PdfUploadCustom
+              uploadUrl="stemxpert"
+              setImagesPreview={setTrainingPdfPreview}
+              imagesPreview={trainingPdfPreview}
+              title="Upload Training PDF"
+              onChangeUpdate={updateContentWhenMaterialChange}
+              isUpdate={isUpdateData}
+              // isMultiple
+              // isLogo={true}
+              imageSize={4}
+              width="100%"
+              // isUpdate={isUpdateData}
+            />
+          </Grid>
+        </Grid>
+      </>
+      {/* )} */}
+
       <Stack
         direction="row"
         justifyContent="end"
@@ -364,6 +432,13 @@ export default function CreateContentDialog({ open, setOpen, isUpdate, setOpenCo
         // onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
+        <IconButton
+          aria-label="close"
+          onClick={handleClose}
+          sx={{ position: 'absolute', top: 0, right: 0, m: 1 }}
+        >
+          <CloseIcon sx={{ fontSize: '20px' }} />
+        </IconButton>
         <DialogTitle id="responsive-dialog-title">
           {isUpdate?._id ? 'Update Content' : 'Create Content'}
         </DialogTitle>

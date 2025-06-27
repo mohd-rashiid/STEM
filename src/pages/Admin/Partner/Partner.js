@@ -61,7 +61,7 @@ import CreatePartnerDialog from 'src/sections/partner/CreatePartnerDialog';
 export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
 
   const theme = useTheme();
 
@@ -129,7 +129,7 @@ export default function PartnerPage() {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit: storedRowsPerPage || limit,
+      limit: storedRowsPerPage || table.rowsPerPage,
       type: sortType,
       partner_type: selectedPartnerType?.value,
       country: selectedCountry?.value,
@@ -150,6 +150,7 @@ export default function PartnerPage() {
     selectedState?.value,
     selectedDistrict?.value,
     selectedTaluk?.value,
+    table.rowsPerPage,
   ]);
 
   const handleClose = () => {
@@ -158,7 +159,7 @@ export default function PartnerPage() {
       page: page + 1,
       search: searchText,
       dispatch,
-      limit: storedRowsPerPage || limit,
+      limit: storedRowsPerPage || table.rowsPerPage,
       type: sortType,
       partner_type: selectedPartnerType?.value,
       country: selectedCountry?.value,
@@ -255,7 +256,7 @@ export default function PartnerPage() {
       count: partnersList?.partnerTypeCounts?.subHeadPartnerCount,
     },
     {
-      label: 'Affiliates',
+      label: 'Company Promoter',
       value: 'affiliate',
       color: 'warning',
       count: partnersList?.partnerTypeCounts?.affiliatePartnerCount,
@@ -608,9 +609,14 @@ export default function PartnerPage() {
                           {type === 'sub_head' && (
                             <Chip label="Sub Partner" color="warning" size="small" />
                           )}
-                          {type !== 'country_head' && type !== 'sub_head' && (
-                            <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
+                          {type === 'affiliate' && (
+                            <Chip label="Company Promoter" color="warning" size="small" />
                           )}
+                          {type !== 'country_head' &&
+                            type !== 'sub_head' &&
+                            type !== 'affiliate' && (
+                              <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
+                            )}
                         </TableCell>
                         <TableCell align="left">{head_partner?.name || '---'}</TableCell>
                         <TableCell align="left">{country?.name || other_country}</TableCell>

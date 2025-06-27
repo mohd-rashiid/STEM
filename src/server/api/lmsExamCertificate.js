@@ -135,12 +135,73 @@ export const createCertificate = createAsyncThunk(
     }
   }
 );
+export const createCertificateV5 = createAsyncThunk(
+  'certificate/createV5',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const URL = `/student-certificate/v5/admin/manual`;
+      const response = await post(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        const cred = {
+          page: 1,
+          limit: sessionStorage.getItem(`rowsPerPage_admin-studentCertificate`),
+          dispatch,
+        };
+        dispatch(getAllLmsExamCertificate(cred));
+        dispatch(activeSnack({ type: 'success', message: 'Certificate Created successfully!!' }));
+        return response;
+      }
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
 
 export const bulkUploadCertificate = createAsyncThunk(
   'certificate/bulk',
   async ({ state, dispatch, handleClose }) => {
     try {
       const URL = `/student-certificate/admin/bulk`;
+      const response = await post(URL, state);
+      if (response) {
+        if (handleClose) {
+          handleClose();
+        }
+        const cred = {
+          page: 1,
+          limit: sessionStorage.getItem(`rowsPerPage_admin-studentCertificate`),
+          dispatch,
+        };
+        dispatch(getAllLmsExamCertificate(cred));
+        dispatch(
+          activeSnack({
+            type: 'warning',
+            duration: 10000,
+            message:
+              `${response?.message} Refresh list after some times` ||
+              'Certificate Created successfully!!',
+          })
+        );
+        return response;
+      }
+      return response;
+    } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const bulkUploadCertificateV5 = createAsyncThunk(
+  'certificate/bulkV5',
+  async ({ state, dispatch, handleClose }) => {
+    try {
+      const URL = `/student-certificate/v5/admin/bulk`;
       const response = await post(URL, state);
       if (response) {
         if (handleClose) {

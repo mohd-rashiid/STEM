@@ -52,7 +52,7 @@ function MobileFooter({ company, quick }) {
             <Grid item xs={12} md={6}>
               <Stack spacing={1} mb={2}>
                 <img
-                  className="footerlogo"
+                  // className="footerlogo"
                   src="/assets/logo-black.png"
                   alt="Logo"
                   style={{ height: '80px', width: '100%', objectFit: 'contain', marginRight: 2 }}

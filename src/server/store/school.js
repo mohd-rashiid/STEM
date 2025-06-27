@@ -12,6 +12,12 @@ import {
   CheckPartnerCode,
   emailVerifySchool,
   updateSchoolDetails,
+  getSchoolCourses,
+  createCompletedSchoolCourseContent,
+  getAllStudents,
+  createSchoolStudent,
+  updateStudentDetails,
+  bulkUploadSchoolStudents
 } from '../api/school';
 
 export const schoolSlice = createSlice({
@@ -25,6 +31,11 @@ export const schoolSlice = createSlice({
     checkPartnerCodes: {},
     staffDropList: [],
     schoolDetails: {},
+    schoolCourses: {},
+    studentList:{},
+    studentDetails: {},
+    students: {},
+    schoolCoursesDetails:{},
     userData: {},
   },
   reducers: {
@@ -109,6 +120,32 @@ export const schoolSlice = createSlice({
       state.error = action.error;
     },
 
+
+    // create schoolStudent details
+
+    [createSchoolStudent.pending]: (state) => {
+      state.loading = true;
+    },
+    [createSchoolStudent.fulfilled]: (state, action) => {
+      const jsonState = covertToJSON(state)?.schools;
+      const newStudentsList = jsonState?.students;
+
+      const modifiedStudentList = {
+        ...jsonState,
+        students: Array.isArray(newStudentsList)
+          ? [action.payload, ...newStudentsList]
+          : [action.payload],
+      };
+      state.loading = false;
+      state.studentDetails = action.payload;
+      state.studentList = modifiedStudentList;
+      state.error = {};
+    },
+    [createSchoolStudent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // get all school
     [getAllSchool.pending]: (state) => {
       state.loading = true;
@@ -122,6 +159,21 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+ // get all student
+    [getAllStudents.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentList = action.payload;
+      state.error = {};
+    },
+    [getAllStudents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
 
     // getAllSchoolV3
     [getAllSchoolV3.pending]: (state) => {
@@ -163,6 +215,21 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+      // update student details
+    [updateStudentDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [updateStudentDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentDetails = action.payload;
+      state.error = {};
+    },
+    [updateStudentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    
     // delete school
     [deleteSchool.pending]: (state) => {
       state.loading = true;
@@ -181,6 +248,47 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+
+    // get all student courses
+    [getSchoolCourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSchoolCourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolCourses = action.payload;
+      state.error = {};
+    },
+    [getSchoolCourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // create completed content
+    [createCompletedSchoolCourseContent.pending]: (state) => {
+      state.loading = true;
+    },
+    [createCompletedSchoolCourseContent.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.schoolCoursesDetails = action.payload;
+    },
+    [createCompletedSchoolCourseContent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+      // bulkupload school students
+    
+        [bulkUploadSchoolStudents.pending]: (state) => {
+          state.loading = true;
+        },
+        [bulkUploadSchoolStudents.fulfilled]: (state, action) => {
+          state.loading = false;
+          state.students = action.payload;
+          state.error = {};
+        },
+        [bulkUploadSchoolStudents.rejected]: (state, action) => {
+          state.loading = false;
+          state.error = action.error;
+        },
   },
 });
 

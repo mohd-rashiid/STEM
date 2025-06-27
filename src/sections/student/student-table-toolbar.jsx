@@ -1,14 +1,19 @@
 // eslint-disable-next-line import/no-duplicates
 import PropTypes from 'prop-types';
-import { useCallback } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 
 import Stack from '@mui/material/Stack';
-import MenuItem from '@mui/material/MenuItem';
+import { Autocomplete } from '@mui/material';
+// import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
 
+import { getAllCourses } from 'src/server/api/courses';
+import { getAllStudents } from 'src/server/api/student';
+
 import Iconify from 'src/components/iconify';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+// import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -18,20 +23,27 @@ export default function StudentTableToolbar({
   //
   isSearchAvailable,
 
-  setSelectedSchool,
+  setSelectedCourse,
+  setSelectedStudent,
 
   dateFilter,
+  tab,
 }) {
-  const popover = usePopover();
+  // const popover = usePopover();
   // const dispatch = useDispatch();
-  // const [schoolSearchText, setSchoolSearchText] = useState('');
+  const [courseSearchText, setCourseSearchText] = useState('');
+  const [studentSearchText, setStudentSearchText] = useState('');
 
-  // const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-  const { state, setState } = dateFilter;
-  // const { schoolList } = useSelector((state) => ({
-  //   schoolList: state.school.school,
-  // }));
+  const { state: stateValue, setState: setStateValue } = dateFilter;
+  const { courseList, studentsList } = useSelector((state) => ({
+    courseList: state.Course.course,
+    studentsList: state.student.students,
+  }));
+
+  console.log('courseList =>', courseList);
+
   // const { role } = useGetRoles();
   const handleFilterName = useCallback(
     (event) => {
@@ -40,41 +52,72 @@ export default function StudentTableToolbar({
     [onFilters]
   );
 
-  // const optionSchool = [
-  //   { label: 'All', value: '' },
-  //   ...(schoolList?.schools || []).map((results) => ({
-  //     label: results?.name,
-  //     value: results?._id,
-  //   })),
-  // ];
+  const optionCourse = [
+    { label: 'All', value: '' },
+    ...(courseList?.courses || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
 
-  // const handleAutocompleteChangeSchool = (e, newValue) => {
-  //   setSelectedSchool(newValue || '');
-  // };
+  const handleAutocompleteChangeCourse = (e, newValue) => {
+    setSelectedCourse(newValue || '');
+  };
 
-  // const handleTextFieldChangeSchool = (event) => {
-  //   setSchoolSearchText(event.target.value);
-  // };
+  const handleTextFieldChangeCourse = (event) => {
+    setCourseSearchText(event.target.value);
+  };
 
-  // useEffect(() => {
-  //   const credentials = {
-  //     page: 1,
-  //     search: schoolSearchText,
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: courseSearchText,
 
-  //     limit: 10,
-  //     partner: '',
-  //     lab_model: '',
-  //     dispatch,
-  //   };
-  //   dispatch(getAllSchool(credentials));
-  // }, [dispatch, schoolSearchText]);
+      limit: 10,
+
+      dispatch,
+    };
+    if (tab === 'COURSE') {
+      dispatch(getAllCourses(credentials));
+    }
+  }, [dispatch, courseSearchText, tab]);
+
+  const optionStudents = [
+    { label: 'All', value: '' },
+    ...(studentsList?.students || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  const handleAutocompleteChangeStudent = (e, newValue) => {
+    setSelectedStudent(newValue || '');
+  };
+
+  const handleTextFieldChangeStudent = (event) => {
+    setStudentSearchText(event.target.value);
+  };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: studentSearchText,
+
+      limit: 10,
+
+      dispatch,
+    };
+    if (tab === 'COURSE') {
+      dispatch(getAllStudents(credentials));
+    }
+  }, [dispatch, studentSearchText, tab]);
 
   return (
     <>
       <Stack
         spacing={2}
         alignItems={{ xs: 'flex-end', md: 'center' }}
-        justifyContent="end"
+        justifyContent={tab === 'COURSE' ? 'space-between' : 'flex-end'}
         direction={{
           xs: 'column',
           md: 'row',
@@ -84,160 +127,13 @@ export default function StudentTableToolbar({
           pr: { xs: 2.5, md: 1 },
         }}
       >
-        <Stack flexDirection="row" lg={6}>
-          <TextField
-            name="date"
-            label="From Date"
-            sx={{ width: '100%', mr: 2 }}
-            size="small"
-            type="date"
-            variant="filled"
-            inputProps={{ maxLength: 4 }}
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setState({
-                ...state,
-                from: e.target.value,
-              })
-            }
-          />
-          <TextField
-            name="date"
-            label="To Date"
-            sx={{ width: '100%' }}
-            size="small"
-            type="date"
-            variant="filled"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setState({
-                ...state,
-                to: e.target.value,
-              })
-            }
-          />
-        </Stack>
-        {/* {role === 'super_admin' && (
-          <Stack lg={3}>
-            <Autocomplete
-              id="school-select-demo"
-              sx={{ width: 300 }}
-              options={optionSchool}
-              autoHighlight
-              size="small"
-              className="small-select"
-              getOptionLabel={(option) => option.label}
-              onChange={handleAutocompleteChangeSchool}
-              renderOption={(props, option) => (
-                <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                  {option.label}
-                </Box>
-              )}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label="School"
-                  onChange={handleTextFieldChangeSchool}
-                  inputProps={{
-                    ...params.inputProps,
-                    autoComplete: 'new-password',
-                  }}
-                />
-              )}
-            />
-          </Stack>
-        )} */}
-
-        {/* <Select
-            value={saleStatus}
-            onChange={handleSaleStatusChange}
-           
-          >
-            {statusOptions.map((option) => (
-              <MenuItem key={option.value} value={option.value}>
-             
-                {option.label}
-              </MenuItem>
-            ))}
-          </Select> */}
-        {/* </FormControl> */}
-        {/* <DatePicker
-          label="Start date"
-          value={filters.startDate}
-          onChange={handleFilterStartDate}
-          slotProps={{ textField: { fullWidth: true } }}
-          sx={{
-            maxWidth: { md: 180 },
-          }}
-        />
-
-        <DatePicker
-          label="End date"
-          value={filters.endDate}
-          onChange={handleFilterEndDate}
-          slotProps={{
-            textField: {
-              fullWidth: true,
-              error: dateError,
-              helperText: dateError && 'End date must be later than start date',
-            },
-          }}
-          sx={{
-            maxWidth: { md: 180 },
-            [`& .${formHelperTextClasses.root}`]: {
-              position: { md: 'absolute' },
-              bottom: { md: -40 },
-            },
-          }}
-        /> */}
-        {/* <Stack flexDirection="row" lg={6}>
-          <TextField
-            name="date"
-            label="From Date"
-            sx={{ width: '100%', mr: 2 }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                from: e.target.value,
-              })
-            }
-          />
-          <TextField
-            name="date"
-            label="To Date"
-            sx={{ width: '100%' }}
-            size="small"
-            type="date"
-            variant="standard"
-            InputLabelProps={{ shrink: true }}
-            onChange={(e) =>
-              setSate({
-                ...sate,
-                to: e.target.value,
-              })
-            }
-          />
-        </Stack> */}
-
-        {isSearchAvailable && (
-          <Stack
-            direction="row"
-            alignItems="center"
-            spacing={2}
-            flexGrow={1}
-            sx={{ width: '100%' }}
-            lg={6}
-          >
+        {isSearchAvailable && tab !== 'COURSE' && (
+          <Stack direction="row" alignItems="center" spacing={2} sx={{ width: 300 }}>
             <TextField
               fullWidth
-              // value={filters.name}
-              className="small-select"
               onChange={handleFilterName}
-              placeholder="Search Student"
+              placeholder="Search Students"
+              size="small"
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
@@ -248,41 +144,63 @@ export default function StudentTableToolbar({
             />
           </Stack>
         )}
+
+        <Stack direction="row" spacing={2} sx={{ flexGrow: tab === 'COURSE' ? 0 : 1 }}>
+          <TextField
+            name="date"
+            label="From Date"
+            size="small"
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) => setStateValue({ ...stateValue, from: e.target.value })}
+            sx={{ width: 180 }}
+          />
+          <TextField
+            name="date"
+            label="To Date"
+            size="small"
+            type="date"
+            variant="filled"
+            InputLabelProps={{ shrink: true }}
+            onChange={(e) => setStateValue({ ...stateValue, to: e.target.value })}
+            sx={{ width: 180 }}
+          />
+        </Stack>
+
+        {tab === 'COURSE' && (
+          <Stack direction="row" spacing={2}>
+            <Autocomplete
+              sx={{ width: 250 }}
+              options={optionCourse}
+              autoHighlight
+              size="small"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeCourse}
+              renderInput={(params) => (
+                <TextField {...params} label="All Course" onChange={handleTextFieldChangeCourse} />
+              )}
+            />
+            <Autocomplete
+              sx={{ width: 250 }}
+              options={optionStudents}
+              autoHighlight
+              size="small"
+              getOptionLabel={(option) => option.label}
+              onChange={handleAutocompleteChangeStudent}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="All Students"
+                  onChange={handleTextFieldChangeStudent}
+                />
+              )}
+            />
+          </Stack>
+        )}
       </Stack>
 
-      <CustomPopover
-        open={popover.open}
-        onClose={popover.onClose}
-        arrow="right-top"
-        sx={{ width: 140 }}
-      >
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:printer-minimalistic-bold" />
-          Print
-        </MenuItem>
-
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:import-bold" />
-          Import
-        </MenuItem>
-
-        <MenuItem
-          onClick={() => {
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:export-bold" />
-          Export
-        </MenuItem>
-      </CustomPopover>
+      {/* Keep the existing CustomPopover */}
     </>
   );
 }
@@ -293,5 +211,7 @@ StudentTableToolbar.propTypes = {
   dateFilter: PropTypes.object,
   onFilters: PropTypes.func,
 
-  setSelectedSchool: PropTypes.any,
+  setSelectedCourse: PropTypes.any,
+  setSelectedStudent: PropTypes.any,
+  tab: PropTypes.any,
 };

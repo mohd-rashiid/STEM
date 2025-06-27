@@ -11,6 +11,8 @@ import TableCell from '@mui/material/TableCell';
 import { Stack, Switch, Typography } from '@mui/material';
 // import ContentCopyIcon from '@mui/icons-material/ContentCopy';
 
+import { isNaN } from 'lodash';
+
 import { paths } from 'src/routes/routes/paths';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -23,20 +25,39 @@ import Label from 'src/components/label/label';
 
 // ----------------------------------------------------------------------
 
-export default function OtherProductsTableRowSaleItem({ row, selected, activeTab }) {
+export default function OtherProductsTableRowSaleItem({
+  row,
+  selected,
+  activeTab,
+  otherProduct,
+  taxPercentage,
+}) {
   const {
     title,
     offer_price,
     price,
-    partner_commission_amount,
-    partner_commission_percentage,
+    // partner_commission_amount,
+    // partner_commission_percentage,
     createdAt,
     is_active,
+    base_price,
   } = row;
   const { partnerDetails } = useSelector((state) => ({
     loading: state.Course.loading,
     partnerDetails: state.partner.profile,
   }));
+
+  const directCommission = otherProduct?.direct_commission;
+  const hierarchyCommission = otherProduct?.hierarchy_commission;
+
+  const valuePrice = offer_price || price;
+  const finalPrice = valuePrice;
+
+  // Calculate without tax price value
+  const priceWithoutTax = finalPrice / (1 + taxPercentage / 100) - base_price;
+
+  const finalDirectCommission = priceWithoutTax * (directCommission / 100);
+  const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);
 
   const { role } = useGetRoles();
   const { enqueueSnackbar } = useSnackbar();
@@ -88,7 +109,6 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
       <TableCell>
         <Typography variant="body2">{title}</Typography>
       </TableCell>
-
       {/* <TableCell align="start">
           <Label
             variant="soft"
@@ -105,18 +125,21 @@ export default function OtherProductsTableRowSaleItem({ row, selected, activeTab
             {category?.toLowerCase()}
           </Label>
         </TableCell> */}
-
       <TableCell align="start">{priceDisplay}</TableCell>
-
-      <TableCell align="left">
+      {/* <TableCell align="left">
         <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
           ₹{partner_commission_amount}{' '}
           <Typography component="span" variant="caption">
             ({partner_commission_percentage?.toFixed(2)}%)
           </Typography>
         </Typography>
+      </TableCell> */}
+      <TableCell>
+        {isNaN(finalDirectCommission) ? 'N/A' : `₹${finalDirectCommission.toFixed(2)}`}
+      </TableCell>{' '}
+      <TableCell>
+        {isNaN(finalHierarchyCommission) ? 'N/A' : `₹${finalHierarchyCommission.toFixed(2)}`}
       </TableCell>
-
       <TableCell align="left">
         <Typography variant="body2">{formattedDate}</Typography>
       </TableCell>
@@ -212,4 +235,6 @@ OtherProductsTableRowSaleItem.propTypes = {
   row: PropTypes.object,
   selected: PropTypes.bool,
   activeTab: PropTypes.any,
+  otherProduct: PropTypes.any,
+  taxPercentage: PropTypes.any,
 };

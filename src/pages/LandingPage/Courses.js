@@ -15,6 +15,9 @@ import {
 
 // import { paths } from 'src/routes/routes/paths';
 
+// <<<<<<< development
+// import MetaHead from 'src/utils/metaHead';
+// =======
 import { usePathname } from 'src/routes/hooks';
 
 import { frontEndUrl } from 'src/server/api/http';
@@ -157,6 +160,20 @@ export default function CoursePage() {
         title="Robotics, AI, Machine Learning, and Coding Courses for Students"
         description="Explore Robotics, AI, Machine Learning, and Coding courses in India for K-12 students. Empower young minds with 21st-century tech skills and innovation!"
         keywords=" 
+// <<<<<<< development
+//         Robotics 
+//         Artificial Intelligence 
+//         Machine Learning 
+//         AI Technology 
+//         Course for Robotics 
+//         Robotics for Kids 
+//         AI and Robotics Courses in India 
+//         Robotics Courses Online 
+//         STEM Courses in India 
+//         Learn Machine Learning "
+//         h1="Robotics, AI, and Coding Courses for K-12 Students"
+//         h2="Learn Robotics, AI, and Coding Designed for K-12 Students"
+// =======
 Robotics, 
 Artificial Intelligence,
 Machine Learning,
@@ -173,11 +190,21 @@ Learn Machine Learning,
           title: 'Robotics, AI, Machine Learning, and Coding Courses for K-12 Students',
           description:
             'Explore Robotics, AI, Machine Learning, and Coding courses for K-12 students in India. Our innovative courses empower young minds with hands-on STEM learning, covering AI technology, robotics for kids, and machine learning. Transform education with cutting-edge programs tailored for students.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+            alt: 'K-12 students learning Robotics and AI in a hands-on course Coding and Machine Learning activities for young innovators Robotics and AI courses designed for K-12 education in India Empowering K-12 students with 21st-century tech skills Interactive STEM courses in Robotics, AI, and Coding for kids',
+          },
+
         }}
         twitter={{
           title: 'Robotics, AI, Machine Learning, and Coding Courses for K-12 Students',
           description:
             'Discover Robotics, AI, Machine Learning, and Coding courses for K-12 students in India. Empower young minds with STEM education, AI technology, robotics for kids, and hands-on innovation skills.',
+          image: {
+            url: '/assets/images/logs/favIcon.png',
+          },
+        }}
+      />
         }}
         canonical={canonicalUrl}
       />{' '}

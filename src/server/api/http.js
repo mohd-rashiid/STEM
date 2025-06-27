@@ -1,19 +1,25 @@
 import axiosApi from 'axios';
 
 // eslint-disable-next-line import/no-cycle
-import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
+import { useGetRoles, useGetToken, useGetOtpToken } from 'src/hooks/useHandleSessions';
 
 export const TOKEN_PREFIX = 'token';
+export const OTPTOKEN_PREFIX = 'otpToken';
 
-const env = 'prod'; // dev prod
+const env = 'dev'; // dev prod
 
 export const frontEndUrlProd = 'https://stem-xpert.com';
 export const frontEndUrlDev = 'https://test.stem-xpert.com';
+
 export const frontEndUrl = env === 'prod' ? frontEndUrlProd : frontEndUrlDev;
 
 export const DEV_BASE_URL = 'https://test.api.stem-xpert.com/';
 export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
-export const LOC_BASE_URL = 'http://192.168.1.37:8000/';
+export const LOC_BASE_URL = 'http://192.168.1.37:8080/';
+
+export const RESOURCE_BASE_URL = '/file/v5/admin/upload/folder';
+export const RESOURCE_DELETE_URL = '/file/v5/admin/delete';
+
 export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL;
 
 const axios = axiosApi.create({
@@ -23,10 +29,12 @@ const axios = axiosApi.create({
 axios.interceptors.request.use(
   (config) => {
     const { token } = useGetToken(TOKEN_PREFIX);
+    const { token: otpToken } = useGetOtpToken(OTPTOKEN_PREFIX);
+
     const { role } = useGetRoles();
 
-    if (token) {
-      config.headers.authorization = `Bearer ${token}`;
+    if (token || otpToken) {
+      config.headers.authorization = otpToken ? `Bearer ${otpToken}` : `Bearer ${token}`;
     }
 
     const handleDashboardApp = () => {

@@ -28,7 +28,7 @@ import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 import { fDate, isAfter } from 'src/utils/format-time';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetailsV2 } from 'src/server/api/excelDownload';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 import { getAllSale, getSinglePartnerSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
@@ -90,6 +90,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item' },
+    { id: 'amount', label: 'Amount(Excl.Tax)' },
     { id: 'saleType', label: 'Sale Type' },
     { id: 'total_price', label: 'Total Price ' },
     { id: 'status', label: 'Status' },
@@ -242,6 +243,9 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
   //       break;
   //   }
   // };
+
+  console.log('dfdfdfdf dsfdfgdhsf dshfjf d');
+
   useEffect(() => {
     if (partnerProfile?.type !== 'affiliate') {
       const credentials = {
@@ -258,7 +262,7 @@ export default function PartnerSaleListView({ minimal, partnerId }) {
         country: '',
         dispatch,
       };
-      dispatch(getExcelDetailsV2(credentials));
+      dispatch(getExcelDetailsV3(credentials));
     }
   }, [
     dispatch,

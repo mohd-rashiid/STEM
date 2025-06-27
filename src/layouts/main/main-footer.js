@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 
 import Container from '@mui/material/Container';
 import TwitterIcon from '@mui/icons-material/Twitter';
@@ -12,7 +12,8 @@ import { useResponsive } from 'src/hooks/use-responsive';
 
 import { colors } from 'src/theme/colors';
 
-import Logo from 'src/components/logo';
+// import Logo from 'src/components/logo';
+import LogoAcademy from 'src/components/logo/logoAcademy';
 // import { useDevice } from '../../hooks/useResponsive';
 // import MobileFooter from './MobileFooter';
 
@@ -99,7 +100,15 @@ const MainFooter = () => {
                         marginLeft: -13,
                       }}
                     /> */}
-                    <Logo
+                    {/* <Logo
+                      theme="dark"
+                      sx={{
+                        zIndex: 9,
+                        // No need for absolute positioning here
+                        m: { xs: 2, md: 5 },
+                      }}
+                    /> */}
+                    <LogoAcademy
                       theme="dark"
                       sx={{
                         zIndex: 9,
@@ -107,23 +116,36 @@ const MainFooter = () => {
                         m: { xs: 2, md: 5 },
                       }}
                     />
+
                     <ul>
                       {/* <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
                         Be sure to take a look at our Terms of Use and Privacy Policy
                       </Typography>
                       <br /> */}
-                      <Typography
-                        sx={{ color: colors.white }}
-                        textAlign={mdUp ? 'flex-start' : 'center'}
+                      <a
+                        style={{ color: '#d9cbcb', textDecoration: 'none' }}
+                        href="tel:9400 451 133"
                       >
-                        +91 9400 451 133
-                      </Typography>
-                      <Typography
-                        sx={{ color: colors.white, fontSize: '14px' }}
-                        textAlign={mdUp ? 'flex-start' : 'center'}
+                        <Typography
+                          sx={{ color: colors.white }}
+                          textAlign={mdUp ? 'flex-start' : 'center'}
+                        >
+                          +91 9400 451 133
+                        </Typography>
+                      </a>
+                      <a
+                        target="_blank"
+                        href="mailto:contact@stem-xpert.com"
+                        style={{ color: '#d9cbcb', textDecoration: 'none' }}
+                        rel="noreferrer"
                       >
-                        contact@stem-xpert.com
-                      </Typography>
+                        <Typography
+                          sx={{ color: colors.white, fontSize: '14px' }}
+                          textAlign={mdUp ? 'flex-start' : 'center'}
+                        >
+                          contact@stem-xpert.com
+                        </Typography>
+                      </a>
                     </ul>
                   </Box>
                 </Grid>
@@ -148,13 +170,20 @@ const MainFooter = () => {
                         // alignItems: 'center',
                         // justifyContent: 'flex-start',
                         paddingBottom: '25px',
-                        marginLeft: 2,
+                        marginLeft: mdUp ? 2 : 0,
                       }}
                     >
                       Company
                     </Typography>
                     {footerCompanyItems?.map((item, key) => (
-                      <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
+                      <a
+                        key={key}
+                        href={item?.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ textDecoration: 'none' }}
+                      >
+                        {' '}
                         <ListItem
                           TextAlign={mdUp ? 'flex-start' : 'center'}
                           sx={{
@@ -171,7 +200,7 @@ const MainFooter = () => {
                             className="footer-item"
                           />
                         </ListItem>
-                      </Link>
+                      </a>
                     ))}
                   </List>
                 </ul>
@@ -188,13 +217,20 @@ const MainFooter = () => {
                         alignItems: 'center',
 
                         paddingBottom: '25px',
-                        marginLeft: 2,
+                        marginLeft: mdUp ? 2 : 0,
                       }}
                     >
                       Quick Links
                     </Typography>
                     {footerQuickItems?.map((item, key) => (
-                      <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
+                      <a
+                        key={key}
+                        href={item?.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{ textDecoration: 'none' }}
+                      >
+                        {' '}
                         <ListItem
                           sx={{
                             display: 'flex',
@@ -210,7 +246,7 @@ const MainFooter = () => {
                             primary={item?.itemName}
                           />
                         </ListItem>
-                      </Link>
+                      </a>
                     ))}
                   </List>
                 </ul>
@@ -239,7 +275,7 @@ const MainFooter = () => {
                   <a
                     href="https://www.facebook.com/StemXpert"
                     target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"
                   >
                     <FacebookIcon sx={{ marginRight: 1 }} />
@@ -247,7 +283,7 @@ const MainFooter = () => {
                   <a
                     href="https://twitter.com/STEMXpert"
                     target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"
                   >
                     {' '}
@@ -256,18 +292,18 @@ const MainFooter = () => {
                   <a
                     href="https://www.linkedin.com/company/techgeniusinnovations/"
                     target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"
                   >
                     <LinkedInIcon sx={{ marginRight: 1 }} />
                   </a>
                   <a
-                    href="https://api.whatsapp.com/send?phone=9400451133"
+                    href="https://api.whatsapp.com/send?phone=919400451133" // todo 
                     target="_blank"
-                    style={{ textDecoration: 'none', color: '#d9cbcb' }}
+                    style={{ textDecoration: 'none', color: 'white' }}
                     rel="noreferrer"
                   >
-                    <WhatsAppIcon sx={{ marginRight: 1 }} />
+                    <WhatsAppIcon sx={{ marginRight: 1 }}  />
                   </a>
                   {/* <YouTubeIcon /> */}
                 </Box>
@@ -287,7 +323,7 @@ const MainFooter = () => {
             <span style={{ color: '#FFFFFFB2' }}>© 2024</span>
             <span style={{ color: '#FFFFFF' }}> www.STEMxpert.com</span>{' '}
             <span style={{ color: '#FFFFFFB2' }}>All rights reserved. Powered by</span>{' '}
-            <span style={{ color: '#FFFFFF' }}>Adox Solutions</span>{' '}
+            <span style={{ color: '#FFFFFF' }}>STEMxpert</span>{' '}
             {/* <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
               {' '}
               osperb

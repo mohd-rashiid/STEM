@@ -1,35 +1,27 @@
-import * as Yup from 'yup';
-import { useForm } from 'react-hook-form';
-import { useDispatch } from 'react-redux';
+import PropTypes from 'prop-types';
 import { useLocation } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
 
-import { LoadingButton } from '@mui/lab';
-import { Box, Card, Grid, Stack, InputLabel, Typography, CardContent } from '@mui/material';
+import { Box, Card, Grid, Stack, Typography, CardContent } from '@mui/material';
 
-import { createCrm } from 'src/server/api/crm';
-
-import { RHFTextField } from 'src/components/hook-form';
-import FormProvider from 'src/components/hook-form/form-provider';
-
-import SubmitSuccessDialog from './submitModal';
+import Bitrix24Form from './BitrixForm';
 import { useDevice } from '../hooks/useResponsive';
 
-function EnquiryForm() {
+function EnquiryForm({ isFormVisible }) {
   const { isMobile } = useDevice();
   const location = useLocation();
-  const dispatch = useDispatch();
+  // const dispatch = useDispatch();
 
-  const crmSchema = Yup.object().shape({
-    name: Yup.string(),
-    phone: Yup.string(),
-    email: Yup.string().email(),
-    subject: Yup.string(),
-  });
+  // const crmSchema = Yup.object().shape({
+  //   name: Yup.string(),
+  //   phone: Yup.string(),
+  //   email: Yup.string().email(),
+  //   subject: Yup.string(),
+  // });
 
-  const [openSuccessModal, setOpenSuccessModal] = useState(false);
+  // const [openSuccessModal, setOpenSuccessModal] = useState(false);
   const [sourceValue, setSourceValue] = useState('');
+  console.log(sourceValue);
 
   useEffect(() => {
     if (location?.pathname === '/college-robotics-ai') {
@@ -43,46 +35,46 @@ function EnquiryForm() {
     }
   }, [location?.pathname]);
 
-  const defaultValues = {
-    name: '',
-    phone: '',
-    email: '',
-    subject: '',
-    source: '',
-  };
+  // const defaultValues = {
+  //   name: '',
+  //   phone: '',
+  //   email: '',
+  //   subject: '',
+  //   source: '',
+  // };
 
-  const methods = useForm({
-    resolver: yupResolver(crmSchema),
-    defaultValues,
-  });
+  // const methods = useForm({
+  //   resolver: yupResolver(crmSchema),
+  //   defaultValues,
+  // });
 
-  const {
-    handleSubmit,
-    reset,
-    formState: { isSubmitting },
-  } = methods;
+  // const {
+  //   // handleSubmit,
+  //   // reset,
+  //   formState: { isSubmitting },
+  // } = methods;
 
-  const handleClear = () => {
-    reset();
-  };
+  // const handleClear = () => {
+  //   reset();
+  // };
 
-  const onSubmit = handleSubmit(async (data) => {
-    const CreateCredentials = {
-      state: { ...data, source: sourceValue },
-      dispatch,
-      handleClear,
-      setOpenSuccessModal,
-    };
-    dispatch(createCrm(CreateCredentials));
-  });
+  // const onSubmit = handleSubmit(async (data) => {
+  //   const CreateCredentials = {
+  //     state: { ...data, source: sourceValue },
+  //     dispatch,
+  //     handleClear,
+  //     setOpenSuccessModal,
+  //   };
+  //   dispatch(createCrm(CreateCredentials));
+  // });
 
-  const onCloseModal = () => {
-    setOpenSuccessModal(false);
-  };
+  // const onCloseModal = () => {
+  //   setOpenSuccessModal(false);
+  // };
 
   return (
     <div>
-      <SubmitSuccessDialog open={openSuccessModal} onClose={onCloseModal} />
+      {/* <SubmitSuccessDialog open={openSuccessModal} onClose={onCloseModal} /> */}
       {isMobile === true ? (
         <Box>
           <Card
@@ -99,7 +91,7 @@ function EnquiryForm() {
           >
             <Grid container spacing={3}>
               {/* Image - col-12 on small screens, col-6 on medium and larger screens */}
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={12}>
                 <CardContent
                   sx={{
                     display: 'flex',
@@ -133,19 +125,26 @@ function EnquiryForm() {
                         }}
                       />
                     </Stack>
-                    <Typography className="enquiry-box-description" textAlign="justify">
+                    <Typography className="enquiry-box-description-mob" textAlign="justify">
                       {`Send our team a quick message with your question, project ideas and we’ll get
                       back to you as soon as possible.We’re pretty responsive and will try to
                       respond in a few hours!`}
                     </Typography>
                   </Stack>
+                  <Stack
+                    pt={2}
+                    sx={{
+                      zIndex: isFormVisible && 9,
+                    }}
+                  >
+                    <Bitrix24Form isFormVisible={isFormVisible} isMobile={isMobile} />
+                  </Stack>{' '}
                 </CardContent>
               </Grid>
 
               {/* Inputs - col-12 on small screens, col-6 on medium and larger screens */}
-              <Grid item xs={12} md={6}>
+              {/* <Grid item xs={12} md={6}>
                 <CardContent className="text-inputs-home">
-                  {/* Add your inputs here */}
                   <FormProvider methods={methods} onSubmit={onSubmit}>
                     <Stack spacing={2}>
                       <Grid padding={1}>
@@ -185,7 +184,6 @@ function EnquiryForm() {
                         />
                       </Grid>
 
-                      {/* Submit Button */}
                       <Stack
                         display="flex"
                         alignItems="center"
@@ -206,7 +204,7 @@ function EnquiryForm() {
                     </Stack>
                   </FormProvider>
                 </CardContent>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Card>
         </Box>
@@ -217,7 +215,7 @@ function EnquiryForm() {
             style={{
               backgroundColor: '#212121',
               border: 'none',
-              height: '600px',
+              // height: '600px',
               borderRadius: '15px',
               padding: '10px',
               margin: '10px',
@@ -227,7 +225,7 @@ function EnquiryForm() {
           >
             <Grid container spacing={3}>
               {/* Image - col-6 */}
-              <Grid item xs={12} md={6}>
+              <Grid item xs={12} md={12}>
                 <CardContent
                   style={{
                     display: 'flex',
@@ -253,7 +251,7 @@ function EnquiryForm() {
                       <img
                         src="/assets/imagesWeb/Home/chat.png"
                         alt="mainimg"
-                        style={{ width: '200px', height: '80%', objectFit: 'contain' }}
+                        style={{ width: '200px', height: 'auto', objectFit: 'contain' }}
                       />
                     </Stack>
                     <Typography className="enquiry-box-description" textAlign="justify">
@@ -262,13 +260,20 @@ function EnquiryForm() {
                       respond in a few hours!
                     </Typography>
                   </Stack>
+                  <Stack
+                    pt={2}
+                    sx={{
+                      zIndex: isFormVisible && 9,
+                    }}
+                  >
+                    <Bitrix24Form isFormVisible={isFormVisible} />
+                  </Stack>{' '}
                 </CardContent>
               </Grid>
 
               {/* Inputs - col-6 */}
-              <Grid item xs={12} md={6}>
+              {/* <Grid item xs={12} md={6}>
                 <CardContent className="text-inputs-home">
-                  {/* Add your inputs here */}
                   <FormProvider methods={methods} onSubmit={onSubmit}>
                     <Grid padding={1}>
                       <InputLabel>Name</InputLabel>
@@ -306,12 +311,10 @@ function EnquiryForm() {
                         id=""
                         multiline
                         rows={5}
-                        // variant="filled"
                         className="enquiry-form-input-comment"
                       />
                     </Grid>
 
-                    {/* Submit Button */}
                     <Stack
                       display="flex"
                       alignItems="center"
@@ -330,7 +333,7 @@ function EnquiryForm() {
                     </Stack>
                   </FormProvider>
                 </CardContent>
-              </Grid>
+              </Grid> */}
             </Grid>
           </Card>
         </Box>
@@ -340,3 +343,7 @@ function EnquiryForm() {
 }
 
 export default EnquiryForm;
+
+EnquiryForm.propTypes = {
+  isFormVisible: PropTypes.any,
+};

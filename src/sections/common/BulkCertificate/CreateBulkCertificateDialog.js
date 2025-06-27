@@ -14,7 +14,7 @@ import DownloadIcon from '@mui/icons-material/Download';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Box, Stack, Dialog, Typography, DialogTitle, DialogContent } from '@mui/material';
 
-import { createBulkCertificate } from 'src/server/api/bulkCertificate';
+import { createBulkCertificateV5 } from 'src/server/api/bulkCertificate';
 
 import Iconify from 'src/components/iconify';
 import { useSettingsContext } from 'src/components/settings';
@@ -89,7 +89,7 @@ export default function CreateBulkCertificateDialog({ open, setOpen }) {
       handleClose,
       dispatch,
     };
-    dispatch(createBulkCertificate(credentials));
+    dispatch(createBulkCertificateV5(credentials));
   });
 
   const typeValues = [

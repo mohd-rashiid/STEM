@@ -7,9 +7,10 @@ import AcademyLandingView from 'src/sections/lms/landing';
 export default function AcademyLandingPage() {
   return (
     <>
-      <MetaHelmet title="Landing" />
+      <MetaHelmet title="Academy" />
 
       <AcademyLandingView />
     </>
   );
 }
+  
