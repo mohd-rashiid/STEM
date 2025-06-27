@@ -554,27 +554,33 @@ line-height: 30px !important;
     border-radius: 12px;
 
     @media screen and (max-width: 2560px) {
-      width: 1000px;
-      height: 550px;
+      width: 700px;
+      height: 500px;
     }
 
     @media screen and (max-width: 1800px) {
-      width: 750px;
+      width: 700px;
       height: 450px;
     }
 
     @media screen and (max-width: 1440px) {
-      width: 720px;
-      height: 450px;
+      width: 600px;
+      height: 400px;
     }
 
+      @media screen and (max-width: 1310px) {
+      width: 500px;
+      height: 350px;
+    }
+
+
     @media screen and (max-width: 1024px) {
-      width: 650px;
+      width: 550px;
       height: 400px;
     }
 
     @media screen and (max-width: 768px) {
-      width: 500px;
+      width: 550px;
       height: 300px;
     }
   }
@@ -874,4 +880,9 @@ line-height: 30px !important;
   border-radius: 10px; // Match container radius
   overflow: hidden !important;
   transform: translateZ(0); // Fix for border-radius clipping in some browsers
+}
+.footer-list-items {
+  .css-1okii5-MuiTypography-root {
+    font-weight: 400 !important;
+  }
 }

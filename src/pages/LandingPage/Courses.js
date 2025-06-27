@@ -15,7 +15,13 @@ import {
 
 // import { paths } from 'src/routes/routes/paths';
 
-import MetaHead from 'src/utils/metaHead';
+// <<<<<<< development
+// import MetaHead from 'src/utils/metaHead';
+// =======
+import { usePathname } from 'src/routes/hooks';
+
+import { frontEndUrl } from 'src/server/api/http';
+import MetaHead from 'src/layouts/Helmet/metaHead';
 
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
@@ -34,10 +40,8 @@ export default function CoursePage() {
   const handleChange = (event, newAlignment) => {
     setAlignment(newAlignment);
   };
-
-  console.log(alignment);
-
-  console.log(alignment);
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
 
   const courseDetails = [
     {
@@ -156,18 +160,32 @@ export default function CoursePage() {
         title="Robotics, AI, Machine Learning, and Coding Courses for Students"
         description="Explore Robotics, AI, Machine Learning, and Coding courses in India for K-12 students. Empower young minds with 21st-century tech skills and innovation!"
         keywords=" 
-        Robotics 
-        Artificial Intelligence 
-        Machine Learning 
-        AI Technology 
-        Course for Robotics 
-        Robotics for Kids 
-        AI and Robotics Courses in India 
-        Robotics Courses Online 
-        STEM Courses in India 
-        Learn Machine Learning "
-        h1="Robotics, AI, and Coding Courses for K-12 Students"
-        h2="Learn Robotics, AI, and Coding Designed for K-12 Students"
+// <<<<<<< development
+//         Robotics 
+//         Artificial Intelligence 
+//         Machine Learning 
+//         AI Technology 
+//         Course for Robotics 
+//         Robotics for Kids 
+//         AI and Robotics Courses in India 
+//         Robotics Courses Online 
+//         STEM Courses in India 
+//         Learn Machine Learning "
+//         h1="Robotics, AI, and Coding Courses for K-12 Students"
+//         h2="Learn Robotics, AI, and Coding Designed for K-12 Students"
+// =======
+Robotics, 
+Artificial Intelligence,
+Machine Learning,
+AI Technology,
+Course for Robotics, 
+Robotics for Kids, 
+AI and Robotics Courses in India, 
+Robotics Courses Online, 
+STEM Courses in India, 
+Learn Machine Learning, 
+
+      "
         openGraph={{
           title: 'Robotics, AI, Machine Learning, and Coding Courses for K-12 Students',
           description:
@@ -176,6 +194,7 @@ export default function CoursePage() {
             url: '/assets/images/logs/favIcon.png',
             alt: 'K-12 students learning Robotics and AI in a hands-on course Coding and Machine Learning activities for young innovators Robotics and AI courses designed for K-12 education in India Empowering K-12 students with 21st-century tech skills Interactive STEM courses in Robotics, AI, and Coding for kids',
           },
+
         }}
         twitter={{
           title: 'Robotics, AI, Machine Learning, and Coding Courses for K-12 Students',
@@ -186,6 +205,9 @@ export default function CoursePage() {
           },
         }}
       />
+        }}
+        canonical={canonicalUrl}
+      />{' '}
       <StyledRoot>
         {isMobile === true ? (
           <Container className="landgmainsection" maxWidth="lg" sx={{ pt: 2 }}>
@@ -358,7 +380,7 @@ export default function CoursePage() {
                 <Box sx={{ width: '70%', height: '100%', marginBottom: 5 }}>
                   <img
                     src="/assets/imagesWeb/Courses/main-image.png"
-                    alt="mainimg"
+                    alt="K-12 students learning Robotics and AI in a hands-on course"
                     style={{ width: '90%', height: '100%', objectFit: 'contain' }}
                   />
                 </Box>
@@ -411,9 +433,8 @@ export default function CoursePage() {
             alignItems: 'center',
             justifyContent: 'center',
             border: '2px solid',
-            padding: 4,
+            padding: 8, // Increased padding for better spacing
             borderRadius: 45,
-            // width: 300,
           }}
           className="btn-group"
         >
@@ -421,37 +442,35 @@ export default function CoursePage() {
             value={alignment}
             exclusive
             onChange={handleChange}
-            aria-label="Platform"
+            aria-label="Platform Selection"
           >
             <ToggleButton
               id="online"
               value="online"
               className={`lab-switch-button ${alignment === 'online' ? 'active' : ''}`}
-              sx={{ fontSize: isMobile ? 12 : 14 }}
+              sx={{
+                fontSize: isMobile ? 14 : 16, // Increased font size
+                padding: '12px 24px', // Bigger touch target
+                minWidth: 120, // Ensures sufficient width
+                marginRight: 8, // Adds spacing between buttons
+              }}
             >
-              <Link
-                href="/contactUs"
-                target="_blank"
-                style={{ textDecoration: 'none', color: 'white' }}
-                rel="noreferrer"
-              >
-                Online Course
-              </Link>
+              Online Course
             </ToggleButton>
-            {/* <Link to={'#'}> */}
+
             <ToggleButton
               id="offline"
-              style={{ borderRadius: 25, marginLeft: 5 }}
               value="offline"
-              sx={{ fontSize: isMobile ? 12 : 14 }}
               className={`lab-switch-button ${alignment === 'offline' ? 'active' : ''}`}
               onClick={handleClick}
+              sx={{
+                fontSize: isMobile ? 14 : 16, // Increased font size
+                padding: '12px 24px', // Bigger touch target
+                minWidth: 120, // Ensures sufficient width
+              }}
             >
-              {/* <Link className="scroll-smooth" href="#sectionId"> */}
               Offline Centre
-              {/* </Link> */}
             </ToggleButton>
-            {/* </Link> */}
           </ToggleButtonGroup>
         </div>
       </Grid>
@@ -474,7 +493,7 @@ export default function CoursePage() {
                       <Stack>
                         <img
                           src={item?.img}
-                          alt="mainimg"
+                          alt="Coding and Machine Learning activities for young innovators"
                           style={{ width: '120px', height: '100px', objectFit: 'contain' }}
                         />
                       </Stack>
@@ -511,7 +530,7 @@ export default function CoursePage() {
                           <Stack display="flex" padding={3}>
                             <img
                               src={item?.img}
-                              alt="mainimg"
+                              alt="Robotics and AI courses designed for K-12 education in India"
                               style={{ width: '120px', height: '100px', objectFit: 'contain' }}
                             />
                           </Stack>
@@ -541,7 +560,7 @@ export default function CoursePage() {
                             <Stack display="flex" alignItems="center" justifyContent="center">
                               <img
                                 src={item?.img}
-                                alt="mainimg"
+                                alt="Empowering K-12 students with 21st-century tech skills"
                                 style={{ width: '120px', height: '100px', objectFit: 'contain' }}
                               />
                             </Stack>
@@ -617,7 +636,6 @@ export default function CoursePage() {
           </Container>
         </Stack>{' '}
       </section> */}
-
       {isMobile ? (
         <Container>
           <Grid container spacing={1} paddingY={3} className="course-alignment-curriculum">
@@ -630,7 +648,7 @@ export default function CoursePage() {
                         <Stack display="flex" alignItems="center" justifyItems="center">
                           <Stack paddingTop={3} className="img-parent">
                             <img
-                              alt={i?.title}
+                              alt="Interactive STEM courses in Robotics, AI, and Coding for kids"
                               src={i?.img}
                               style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                               className="img-container-course"
@@ -652,7 +670,7 @@ export default function CoursePage() {
                         <Stack display="flex" alignItems="center" justifyItems="center">
                           <Stack paddingTop={3} className="img-parent">
                             <img
-                              alt={i?.title}
+                              alt="Interactive STEM courses in Robotics, AI, and Coding for kids"
                               src={i?.img}
                               style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                               className="img-container-course"
@@ -680,7 +698,7 @@ export default function CoursePage() {
                         <Stack display="flex" alignItems="center" justifyItems="center">
                           <Stack paddingTop={3} className="img-parent">
                             <img
-                              alt={i?.title}
+                              alt="Interactive STEM courses in Robotics, AI, and Coding for kids"
                               src={i?.img}
                               style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                               className="img-container-course"
@@ -702,7 +720,7 @@ export default function CoursePage() {
                         <Stack display="flex" alignItems="center" justifyItems="center">
                           <Stack paddingTop={3} className="img-parent">
                             <img
-                              alt={i?.title}
+                              alt="K-12 students learning Robotics and AI in a hands-on course"
                               src={i?.img}
                               style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                               className="img-container-course"

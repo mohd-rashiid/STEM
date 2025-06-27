@@ -14,9 +14,14 @@ import {
   ToggleButtonGroup,
 } from '@mui/material';
 
+import { usePathname } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-import MetaHead from 'src/utils/metaHead';
+// <<<<<<< development
+// import MetaHead from 'src/utils/metaHead';
+// =======
+import { frontEndUrl } from 'src/server/api/http';
+import MetaHead from 'src/layouts/Helmet/metaHead';
 
 import Form from 'src/sections/landingPage/segment/experienceLabForm';
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
@@ -25,6 +30,8 @@ import VideoCarousel from 'src/sections/landingPage/segment/videoCarousal';
 
 export default function LabPage() {
   const { isMobile } = useDevice();
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
 
   const StyledRoot = styled('div')(({ theme }) => ({
     [theme.breakpoints.up('md')]: {
@@ -171,9 +178,13 @@ export default function LabPage() {
       <MetaHead
         title="Robotics, AI & Tinkering Labs | STEM Lab for Schools"
         description="Set up Robotics, ATL, and STEM Labs in schools with STEM-Xpert. Empower students with hands-on STEM activities in AI, Robotics, and Innovation. Explore now!"
-        keywords="robotics lab setup, tinkering lab, atal tinkering lab, atl lab, STEM activities for students, stem lab, ai lab, robotics lab, robotics lab for schools, stem labs in schools"
-        h1="Transform Learning with Robotics & STEM Labs in Schools"
-        h2="Hands-On STEM Activities with Robotics & AI Labs"
+// <<<<<<< development
+//         keywords="robotics lab setup, tinkering lab, atal tinkering lab, atl lab, STEM activities for students, stem lab, ai lab, robotics lab, robotics lab for schools, stem labs in schools"
+//         h1="Transform Learning with Robotics & STEM Labs in Schools"
+//         h2="Hands-On STEM Activities with Robotics & AI Labs"
+// =======
+        keywords="robotics lab setup, tinkering lab, atal tinkering lab, atl lab, STEM activities for students, stem lab, ai lab, robotics lab, robotics lab for schools, stem labs in schools
+"
         openGraph={{
           title: 'Robotics & STEM Lab Setup for Schools | ATL & Tinkering Labs',
           description:
@@ -182,6 +193,7 @@ export default function LabPage() {
             url: '/assets/images/logs/favIcon.png',
             alt: 'Robotics Lab Setup for Schools with STEM Activities',
           },
+
         }}
         twitter={{
           title: 'Set Up Robotics, AI, and Coding Labs in Schools with STEM-Xpert',
@@ -192,6 +204,12 @@ export default function LabPage() {
           },
         }}
       />
+// =======
+//             'STEM-Xpert offers STEM Labs, Robotics, AI, and Coding courses for students and graduates. Empower young minds with hands-on innovation and 21st-century skills. Transform learning today!',
+//         }}
+//         canonical={canonicalUrl}
+//       />{' '}
+// >>>>>>> stem-prod
       {/* main content */}
       <StyledRoot>
         {isMobile === true ? (
@@ -273,7 +291,7 @@ export default function LabPage() {
                 <Box sx={{ width: '70%', height: '100%' }}>
                   <img
                     src="/assets/imagesWeb/Lab/main-image.png"
-                    alt="mainimg"
+                    alt="Robotics Lab Setup for Schools with STEM Activities"
                     style={{ width: '80%', height: '100%', objectFit: 'contain' }}
                   />
                 </Box>
@@ -317,28 +335,39 @@ export default function LabPage() {
                     </Grid>
                   </Grid>
                 </Stack> */}
-
-                  <Grid display="flex" mt={3}>
-                    <a
-                      href={paths.public.school_login}
+                  <Grid display="flex" mt={3} gap={2}>
+                    {' '}
+                    {/* Added gap for spacing */}
+                    <Button
+                      className="lab-main-button1"
+                      href={paths.public.school_login} // Directly use href inside Button
                       target="_blank"
                       rel="noreferrer"
-                      style={{ textDecoration: 'none', color: 'white' }}
+                      sx={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        fontSize: 16, // Increased font size
+                        padding: '12px 24px', // Increased padding for better touch target
+                        minWidth: 180, // Ensures proper button size
+                      }}
                     >
-                      <Stack>
-                        <Button className="lab-main-button1">Go To School Login</Button>
-                      </Stack>
-                    </a>
-                    <a
-                      style={{ textDecoration: 'none', color: 'white' }}
-                      href={paths.public.school_regstration}
+                      Go To School Login
+                    </Button>
+                    <Button
+                      className="lab-main-button2"
+                      href={paths.public.school_regstration} // Directly use href inside Button
                       target="_blank"
                       rel="noreferrer"
+                      sx={{
+                        textDecoration: 'none',
+                        color: 'white',
+                        fontSize: 16, // Increased font size
+                        padding: '12px 24px', // Bigger touch area
+                        minWidth: 220, // Ensures proper button size
+                      }}
                     >
-                      <Stack ml={2}>
-                        <Button className="lab-main-button2">Experience Lab For Free</Button>
-                      </Stack>
-                    </a>
+                      Experience Lab For Free
+                    </Button>
                   </Grid>
                 </Box>
               </Grid>
@@ -356,7 +385,7 @@ export default function LabPage() {
                 <Box sx={{ width: '50%', height: '100%' }}>
                   <img
                     src="/assets/imagesWeb/Lab/main-image.png"
-                    alt="mainimg"
+                    alt="Robotics Lab Setup for Schools with STEM Activities"
                     style={{ width: '80%', height: '100%', objectFit: 'contain' }}
                   />
                 </Box>
@@ -451,7 +480,7 @@ export default function LabPage() {
                     <Box sx={{ width: '100%', height: '100%' }}>
                       <img
                         src="/assets/imagesWeb/Lab/innovationNew.jpeg"
-                        alt="mainimg"
+                        alt="Robotics Lab Setup for Schools with STEM Activities"
                         style={{ objectFit: 'cover', width: '350px', height: '175px' }}
                       />
                     </Box>
@@ -511,7 +540,7 @@ export default function LabPage() {
                   >
                     <img
                       src="/assets/imagesWeb/Lab/innovationNew.jpeg"
-                      alt="mainimg"
+                      alt="Robotics Lab Setup for Schools with STEM Activities"
                       style={{ objectFit: 'cover', width: '395px', height: '222px' }}
                     />
                   </Box>
@@ -578,7 +607,7 @@ export default function LabPage() {
                     <Box sx={{ width: '100%', height: '100%' }}>
                       <img
                         src="/assets/imagesWeb/Lab/robotics.png"
-                        alt="mainimg"
+                        alt="Robotics Lab Setup for Schools with STEM Activities"
                         style={{ objectFit: 'cover', width: '350px', height: '175px' }}
                       />
                     </Box>
@@ -636,7 +665,7 @@ export default function LabPage() {
                   >
                     <img
                       src="/assets/imagesWeb/Lab/robotics.png"
-                      alt="mainimg"
+                      alt="Robotics Lab Setup for Schools with STEM Activities"
                       style={{ objectFit: 'cover', width: '395px', height: '222px' }}
                     />
                   </Box>
@@ -701,7 +730,7 @@ export default function LabPage() {
                     <Box sx={{ width: '100%', height: '100%' }}>
                       <img
                         src="/assets/imagesWeb/Lab/thinkeringNew.jpeg"
-                        alt="mainimg"
+                        alt="Robotics Lab Setup for Schools with STEM Activities"
                         style={{ objectFit: 'cover', width: '350px', height: '175px' }}
                       />
                     </Box>
@@ -762,7 +791,7 @@ export default function LabPage() {
                   >
                     <img
                       src="/assets/imagesWeb/Lab/thinkeringNew.jpeg"
-                      alt="mainimg"
+                      alt="Robotics Lab Setup for Schools with STEM Activities"
                       style={{ objectFit: 'cover', width: '395px', height: '222px' }}
                     />
                   </Box>
@@ -797,7 +826,6 @@ export default function LabPage() {
           </Card>
         </Box>
       )}
-
       <Stack sx={{ py: isMobile === true ? 0 : 3 }}>
         <Grid>
           <Typography className="course-video-header">How We Work</Typography>
@@ -809,7 +837,6 @@ export default function LabPage() {
       <Stack sx={{ py: 3 }}>
         <Form />
       </Stack>
-
       <Container>
         <Grid container spacing={1} paddingY={5}>
           <Grid item xs={12} md={6}>
@@ -826,7 +853,7 @@ export default function LabPage() {
                       <Stack display="flex" alignItems="center" justifyItems="center">
                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
                           <img
-                            alt={i?.title}
+                            alt="Robotics Lab Setup for Schools with STEM Activities"
                             src={i?.img}
                             style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                             className="img-container-lab-curriculum"
@@ -871,7 +898,7 @@ export default function LabPage() {
               <img
                 src="/assets/imagesWeb/Lab/curriculum.png"
                 style={{ objectFit: 'contain' }}
-                alt="curriculum"
+                alt="Robotics Lab Setup for Schools with STEM Activities"
                 // eslint-disable-next-line no-nested-ternary
                 height={isMobile ? '100%' : alignment === 'innovation' ? '750px' : '600px'}
                 width={isMobile ? '50%' : '70%'}
@@ -898,7 +925,7 @@ export default function LabPage() {
                   mb={3}
                 >
                   <img
-                    alt={i?.title}
+                    alt="Robotics Lab Setup for Schools with STEM Activities"
                     src={i?.img}
                     style={{
                       height: isMobile ? ' 50px' : '100%',
@@ -921,7 +948,7 @@ export default function LabPage() {
                       <Grid display="flex" alignItems="center" justifyContent="center">
                         <Stack paddingTop={3} className="img-parent-feature">
                           <img
-                            alt={i?.title}
+                            alt="Robotics Lab Setup for Schools with STEM Activities"
                             src={i?.img}
                             style={{
                               height: '100%',
@@ -942,7 +969,6 @@ export default function LabPage() {
         </Grid>
       </Container>
       {/* </Container> */}
-
       <Stack padding={isMobile ? 0 : 5} paddingTop={isMobile ? 10 : 10}>
         <Typography className="curriculum-title" style={{ color: '#FFFFFF' }}>
           Lab Equipments
@@ -986,7 +1012,7 @@ export default function LabPage() {
                           <Stack display="flex" alignItems="center" justifyItems="center">
                             <Stack paddingTop={3} className="img-parent">
                               <img
-                                alt={i?.title}
+                                alt="Robotics Lab Setup for Schools with STEM Activities"
                                 src={i?.img}
                                 style={{ height: '70px', width: '100%', objectFit: 'contain' }}
                                 className="img-container-course"
@@ -1012,7 +1038,7 @@ export default function LabPage() {
                   >
                     <img
                       src="/assets/imagesWeb/Lab/box-image.png"
-                      alt="mainimg"
+                      alt="Robotics Lab Setup for Schools with STEM Activities"
                       style={{ width: '100%', objectFit: 'contain' }}
                     />
                   </Box>
@@ -1053,7 +1079,7 @@ export default function LabPage() {
                     <Box display="flex" justifyContent="center">
                       <CardMedia
                         component="img"
-                        alt={i?.title}
+                        alt="Robotics Lab Setup for Schools with STEM Activities"
                         src={i?.img}
                         sx={{ height: '100px', width: '100px', objectFit: 'contain' }}
                         // className="img-container-course"
@@ -1069,7 +1095,6 @@ export default function LabPage() {
           )}
         </Card>
       </Box>
-
       <Grid sx={{ padding: isMobile ? ' ' : 7 }}>
         <Typography className="client-list-header">Our Top Clients</Typography>
       </Grid>
@@ -1085,7 +1110,7 @@ export default function LabPage() {
             <img
               key={index}
               src={url?.url}
-              alt={`mainimg-${index}`}
+              alt="Robotics Lab Setup for Schools with STEM Activities"
               style={{ maxWidth: '100%', height: 'auto' }}
             />
           ))}

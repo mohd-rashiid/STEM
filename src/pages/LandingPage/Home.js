@@ -7,8 +7,14 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { styled } from '@mui/material/styles';
 import { Box, Grid, Stack, Container, Typography } from '@mui/material';
 
-import MetaHead from 'src/utils/metaHead';
+// <<<<<<< development
+// import MetaHead from 'src/utils/metaHead';
 
+// =======
+import { usePathname } from 'src/routes/hooks';
+
+import { frontEndUrl } from 'src/server/api/http';
+import MetaHead from 'src/layouts/Helmet/metaHead';
 import { getSettingsDetails } from 'src/server/api/settings';
 
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
@@ -29,6 +35,8 @@ const StyledRoot = styled('div')(({ theme }) => ({
 export default function HomePage() {
   const { isMobile } = useDevice();
   const dispatch = useDispatch();
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
 
   const [instagramData, setInstagramData] = useState([]);
 
@@ -193,20 +201,34 @@ export default function HomePage() {
       <MetaHead
         title="STEM & Robotics Labs | AI, Coding, and Robotics Courses"
         description="STEM-Xpert offers Robotics & STEM labs for schools and AI, Coding, and Robotics courses for students, graduates, and colleges. Empower innovation!"
-        keywords=" 
-        STEM for Education,
-        STEM Course,
-        STEM and Robotics,
-        Learn STEM,
-        Robotics Artificial Intelligence,
-        Artificial Intelligence Engineering Course,
-        Coding Courses,
-        Coding Classes.
-        STEM Programs in Schools,
-        STEM Education Companies in India,
-        robotics company in india"
-        h1="Robotics Labs, STEM Courses, AI, and Coding for All Learners"
-        h2="Explore STEM Labs, AI, Robotics, and Coding Courses"
+// <<<<<<< development
+//         keywords=" 
+//         STEM for Education,
+//         STEM Course,
+//         STEM and Robotics,
+//         Learn STEM,
+//         Robotics Artificial Intelligence,
+//         Artificial Intelligence Engineering Course,
+//         Coding Courses,
+//         Coding Classes.
+//         STEM Programs in Schools,
+//         STEM Education Companies in India,
+//         robotics company in india"
+//         h1="Robotics Labs, STEM Courses, AI, and Coding for All Learners"
+//         h2="Explore STEM Labs, AI, Robotics, and Coding Courses"
+// =======
+        keywords="STEM for Education,
+STEM Course,
+STEM and Robotics,
+Learn STEM,
+Robotics Artificial Intelligence,
+Artificial Intelligence Engineering Course,
+Coding Courses,
+Coding Classes.
+STEM Programs in Schools,
+STEM Education Companies in India,
+robotics company in india
+"
         openGraph={{
           title: 'STEM-Xpert: Robotics Labs, AI, Coding, and STEM Courses in India',
           description:
@@ -215,6 +237,7 @@ export default function HomePage() {
             url: '/assets/images/logs/favIcon.png',
             alt: 'AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab',
           },
+
         }}
         twitter={{
           title: 'STEM Labs and Robotics, AI, Coding Courses for Students and Graduates',
@@ -224,6 +247,8 @@ export default function HomePage() {
             url: '/assets/images/logs/favIcon.png',
           },
         }}
+        }}
+        canonical={canonicalUrl}
       />
       {/* header */}
       <StyledRoot>
@@ -252,7 +277,10 @@ export default function HomePage() {
           {/* Image Column */}
           <Grid item xs={12} sm={6} className="image-box">
             <Box width="70%" height="100%">
-              <img src="/assets/imagesWeb/Home/chat-bot.png" alt="mainimg" />
+              <img
+                src="/assets/imagesWeb/Home/chat-bot.png"
+                alt="AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab"
+              />
             </Box>
           </Grid>
         </Grid>
@@ -342,7 +370,7 @@ export default function HomePage() {
         >
           <img
             src="/assets/imagesWeb/Courses/mechine.png"
-            alt="mainimg"
+            alt="AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab"
             style={{
               width: '60px',
               height: '50px',
@@ -396,7 +424,7 @@ export default function HomePage() {
                           <Stack>
                             <img
                               src={item?.img}
-                              alt="mainimg"
+                              alt="AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab"
                               style={{ width: '120px', height: '100px', objectFit: 'contain' }}
                             />
                           </Stack>
@@ -492,7 +520,7 @@ export default function HomePage() {
                           <Stack sx={{ minHeight: 120, maxHeight: 150 }}>
                             <img
                               src={item?.img}
-                              alt="mainimg"
+                              alt="AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab"
                               style={{ width: '120px', height: '100px', objectFit: 'contain' }}
                             />
                           </Stack>

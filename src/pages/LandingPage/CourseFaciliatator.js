@@ -17,6 +17,10 @@ import CloseIcon from '@mui/icons-material/Close';
 import { useBoolean } from 'src/hooks/use-boolean';
 
 import MetaHead from 'src/utils/metaHead';
+import { usePathname } from 'src/routes/hooks';
+
+import { frontEndUrl } from 'src/server/api/http';
+import MetaHead from 'src/layouts/Helmet/metaHead';
 
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
@@ -31,6 +35,8 @@ export default function FacilitatorPage() {
     isFormVisible.onFalse();
   };
 
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
   return (
     <>
       <MetaHead
@@ -57,6 +63,7 @@ export default function FacilitatorPage() {
             url: '/assets/images/logs/favIcon.png',
             alt: 'Robotics trainer teaching advanced skills to students Career-focused robotics training courses for engineers Graduates learning robotics and AI through hands-on training Professional robotics trainer guiding students in India Engineers exploring robotics and AI in specialized courses',
           },
+
         }}
         twitter={{
           title: 'Become a Robotics Trainer with Expert Courses for Engineers and Graduates',
@@ -174,6 +181,7 @@ export default function FacilitatorPage() {
             </Grid>
           </Container>
         ) : (
+
           <Grid
             container
             spacing={2}
@@ -230,8 +238,8 @@ export default function FacilitatorPage() {
               <Box sx={{ width: '80%', height: '100%' }}>
                 <img
                   src="/assets/imagesWeb/Faciliatoter/rocket.png"
-                  alt="mainimg"
-                  style={{ width: '60%', height: '100%', objectFit: 'contain' }}
+                  alt="Robotics trainer teaching advanced skills to students"
+                  style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                 />
               </Box>
             </Grid>
@@ -271,8 +279,64 @@ export default function FacilitatorPage() {
             }}
             className="mini-basic-card"
           >
-            {isMobile ? (
-              <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
+// <<<<<<< development
+//             {isMobile ? (
+//               <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
+// =======
+            <Box sx={{ width: '80%', height: '100%' }}>
+              <img
+                src="/assets/imagesWeb/Faciliatoter/rocket.png"
+                alt="Career-focused robotics training courses for engineers"
+                style={{ width: '60%', height: '100%', objectFit: 'contain' }}
+              />
+            </Box>
+          </Grid>
+        </Grid>
+      )}
+      <Container style={{ paddingTop: isMobile ? '' : 50, paddingBottom: isMobile ? 25 : 15 }}>
+        <Stack className={isMobile ? 'enroll-card-mobile' : 'enroll-card'}>
+          <Box>
+            <Stack className="enroll-card-title-layout">
+              <Typography className="enroll-card-title">who can enroll ?</Typography>
+            </Stack>
+            <Stack className="enroll-card-description-parent">
+              <Typography className="enroll-card-description" p={isMobile && 2.5}>
+                Engineering & Science Students: Complement your academic studies with practical
+                skills that set you apart in a competitive job market.
+                <br /> Educators: Enhance your teaching methods and classroom engagement with our
+                comprehensive training program. <br />
+                Tech Enthusiasts: Fuel your passion for technology and robotics by diving into
+                hands-on projects and advanced concepts
+              </Typography>
+            </Stack>
+          </Box>
+        </Stack>
+      </Container>
+      <Stack sx={{ py: isMobile ? '' : 6 }}>
+        <VideoPlayer videoId="th9UOGAhCog" />
+      </Stack>
+      <Box display="flex" alignItems="center" justifyContent="center" padding={2}>
+        <Card
+          sx={{
+            backgroundColor: '#212121',
+            border: 'none',
+            borderRadius: '15px',
+            boxShadow: 'none',
+            height: 'auto',
+            width: 'auto',
+          }}
+          className="mini-basic-card"
+        >
+          {isMobile ? (
+            <Container className="landgmainsection" maxWidth="lg" sx={{ pb: 7, pt: 2 }}>
+              <Grid
+                container
+                spacing={2}
+                className="image-container"
+                sx={{ position: 'relative', minHeight: '200px', display: 'flex', padding: 1 }}
+              >
+                {/* Text Column */}
+// >>>>>>> stem-prod
                 <Grid
                   container
                   spacing={2}
@@ -345,22 +409,63 @@ export default function FacilitatorPage() {
                   className="content-box"
                   sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                 >
-                  <Box
-                    sx={{
-                      width: '100%',
-                      display: '',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      padding: 5,
-                    }}
-                  >
-                    <Typography className="facilitator-box-content-header">
-                      {' '}
-                      STEM Facilitator Basic
-                    </Typography>
-                    <Typography className="facilitator-box-content-sub-header">
-                      Duration: 4 Months
-                    </Typography>
+// <<<<<<< development
+//                   <Box
+//                     sx={{
+//                       width: '100%',
+//                       display: '',
+//                       alignItems: 'center',
+//                       justifyContent: 'center',
+//                       padding: 5,
+//                     }}
+//                   >
+//                     <Typography className="facilitator-box-content-header">
+//                       {' '}
+//                       STEM Facilitator Basic
+//                     </Typography>
+//                     <Typography className="facilitator-box-content-sub-header">
+//                       Duration: 4 Months
+//                     </Typography>
+// =======
+                  <Box sx={{ width: '100%', height: '100%' }}>
+                    <img
+                      src="/assets/imagesWeb/collage/facilitator1.jpeg"
+                      alt="Career-focused robotics training courses for engineers"
+                      style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                    />
+                  </Box>
+                </Grid>
+              </Grid>
+            </Container>
+          ) : (
+            <Grid container spacing={2} className="image-container">
+              {/* Image Column */}
+
+              {/* Text Column */}
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="content-box"
+                sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <Box
+                  sx={{
+                    width: '100%',
+                    display: '',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: 5,
+                  }}
+                >
+                  <Typography className="facilitator-box-content-header">
+                    {' '}
+                    STEM Facilitator Basic
+                  </Typography>
+                  <Typography className="facilitator-box-content-sub-header">
+                    Duration: 4 Months
+                  </Typography>
+// >>>>>>> stem-prod
 
                     <Typography className="facilitator-description">
                       {`
@@ -375,9 +480,56 @@ export default function FacilitatorPage() {
                     gateway to a rewarding career in Robotics and STEM education, promoting STEM literacy and
                     encouraging students to pursue careers in STEM fields.
                     `}
-                    </Typography>
-                  </Box>
-                </Grid>
+
+                  </Typography>
+                </Box>
+              </Grid>
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="image-box"
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
+                  <img
+                    src="/assets/imagesWeb/collage/facilitator1.jpeg"
+                    alt="Engineers exploring robotics and AI in specialized courses"
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  />
+                </Box>
+              </Grid>
+            </Grid>
+          )}
+          <Stack sx={{ padding: '0px 25px 25px 25px' }}>
+            <Typography className="mini-card-curriculum">Curriculum</Typography>
+            <Grid container spacing={0} width="100%">
+              <Grid container spacing={2} className="image-container">
+                {/* Image Column */}
+
+                {/* Text Column */}
+                <Box
+                  item
+                  xs={12}
+                  sm={6}
+                  className="content-box"
+                  sx={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-start' }}
+                >
+                  <ul className="list-items">
+                    <li>Block Coding</li>
+                    <li>Python Coding</li>
+                    <li>Game Development</li>
+                  </ul>
+                  <ul className="list-items">
+                    <li> AI Robotics</li>
+                    <li>Electronics & Paper Circuits</li>
+                    <li>Arduino Circuits Programming</li>
+                  </ul>
+                </Box>
                 <Grid
                   item
                   xs={12}
@@ -391,8 +543,12 @@ export default function FacilitatorPage() {
                 >
                   <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
                     <img
-                      src="/assets/imagesWeb/collage/facilitator1.jpeg"
-                      alt="mainimg"
+// <<<<<<< development
+//                       src="/assets/imagesWeb/collage/facilitator1.jpeg"
+//                       alt="mainimg"
+// =======
+                      src="/assets/imagesWeb/collage/facilitator2.jpeg"
+                      alt="Professional robotics trainer guiding students in India"
                       style={{ width: '100%', height: '100%', objectFit: 'contain' }}
                     />
                   </Box>
@@ -424,6 +580,100 @@ export default function FacilitatorPage() {
                       <li>Arduino Circuits Programming</li>
                     </ul>
                   </Box>
+
+                </Grid>
+
+                {/* Image Column */}
+              </Grid>
+            </Container>
+          ) : (
+            <Grid container spacing={2} className="image-container">
+              {/* Image Column */}
+
+              {/* Text Column */}
+
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="image-box"
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Box sx={{ width: '100%', height: '100%', padding: 3 }}>
+                  <img
+                    src="/assets/imagesWeb/collage/facilitator2.jpeg"
+                    alt="Career-focused robotics training courses for engineers"
+                    style={{ width: '100%', height: '100%', objectFit: 'contain' }}
+                  />
+                </Box>
+              </Grid>
+              <Grid
+                item
+                xs={12}
+                sm={6}
+                className="content-box"
+                sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              >
+                <Box
+                  sx={{
+                    width: '100%',
+                    display: '',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: 5,
+                  }}
+                >
+                  <Typography className="facilitator-box-content-header">
+                    {' '}
+                    STEM Facilitator Advanced
+                  </Typography>
+                  <Typography className="facilitator-box-content-sub-header">
+                    Duration: 3 Months
+                  </Typography>
+
+                  <Typography className="facilitator-description">
+                    The STEM Facilitator Advanced course is designed for aspirants who have
+                    completed the basic course and interested to upskill their knowledge and
+                    expertise to the next level. Training on 3D design, AI, Advanced Ai Robotics,
+                    IoT, PCB printing, advanced Electronics ensures students stay up-to-date with
+                    the latest developments and become well-positioned for a successful career in
+                    the field of STEM education.
+                    <br /> Led by our passionate and experienced instructors, this course offers
+                    hands-on experience, flexible learning options, exciting opportunities to deepen
+                    your understanding of STEM technologies and effective facilitation techniques.
+                    Become a Certified STEM Facilitator and inspire the next generation of
+                    Innovators.
+                  </Typography>
+                </Box>
+              </Grid>
+            </Grid>
+          )}
+          {!isMobile && (
+            <Typography
+              className=""
+              sx={{
+                fontSize: 20,
+                color: '#f1f1f1',
+                marginLeft: 20,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontWeight: 700,
+                paddingBottom: 2,
+              }}
+            >
+              Curriculum
+            </Typography>
+          )}
+          <Stack sx={{ padding: '0px 25px 25px 25px' }}>
+            <Grid container spacing={0} width="100%">
+              <Grid container spacing={2} className="image-container">
+                {/* Text Column */}
+                {!isMobile && (
                   <Grid
                     item
                     xs={12}
@@ -816,20 +1066,36 @@ export default function FacilitatorPage() {
                   )}
                 </Grid>
               </Grid>
-            </Stack>
-          </Card>
-        </Box>
+// <<<<<<< development
+//             </Stack>
+//           </Card>
+//         </Box>
 
-        {isMobile ? (
-          <EnquiryForm isFormVisible={isFormVisible} />
-        ) : (
-          <Container sx={{ px: isMobile ? 0 : 10, py: 4 }}>
-            <EnquiryForm isFormVisible={isFormVisible} />
-          </Container>
-        )}
-        <Stack sx={{ padding: isMobile === true ? '' : 3 }}>
-          <BrandImages />
-        </Stack>
+//         {isMobile ? (
+//           <EnquiryForm isFormVisible={isFormVisible} />
+//         ) : (
+//           <Container sx={{ px: isMobile ? 0 : 10, py: 4 }}>
+//             <EnquiryForm isFormVisible={isFormVisible} />
+//           </Container>
+//         )}
+//         <Stack sx={{ padding: isMobile === true ? '' : 3 }}>
+//           <BrandImages />
+//         </Stack>
+// =======
+            </Grid>
+          </Stack>
+        </Card>
+      </Box>
+      {isMobile ? (
+        <EnquiryForm />
+      ) : (
+        <Container sx={{ px: isMobile ? 0 : 10, py: 4 }}>
+          <EnquiryForm />
+        </Container>
+      )}
+      <Stack sx={{ padding: isMobile === true ? '' : 3 }}>
+        <BrandImages />
+// >>>>>>> stem-prod
       </Stack>
     </>
   );

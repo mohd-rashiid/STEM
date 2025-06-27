@@ -11,9 +11,13 @@ import {
   ToggleButtonGroup,
 } from '@mui/material';
 
-import MetaHead from 'src/utils/metaHead';
+// <<<<<<< development
+// import MetaHead from 'src/utils/metaHead';
+// =======
+import { usePathname } from 'src/routes/hooks';
 
 import { frontEndUrl } from 'src/server/api/http';
+import MetaHead from 'src/layouts/Helmet/metaHead';
 
 import CountryPage from 'src/sections/landingPage/segment/CountryPage';
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
@@ -28,6 +32,8 @@ function PartnerWithUs() {
     console.log(newAlignment);
     setAlignment(newAlignment);
   };
+  const path = usePathname();
+  const canonicalUrl = frontEndUrl + path;
 
   const curriculumImages =
     // alignment === 'innovation'
@@ -174,37 +180,62 @@ function PartnerWithUs() {
       <MetaHead
         title="Partner with Us: AI, Robotics, and Emerging Technologies"
         description="Join our partner program and unlock benefits in AI, robotics, and emerging technologies. Grow your business and become a part of the AI and education revolution."
-        keywords=" 
-        Partner with us
-        Partner program
-        Channel sales
-        Emerging technologies
-        Artificial intelligence in education
-        AI and robotics
-        AI in business
-        Machine learning
-        Robotics emerging technology
-        Partnership in AI"
-        h1="Partner with Us: Drive Growth with AI and Robotics"
-        h2="Explore Our Partner Program in AI and Emerging Technologies"
+// <<<<<<< development
+//         keywords=" 
+//         Partner with us
+//         Partner program
+//         Channel sales
+//         Emerging technologies
+//         Artificial intelligence in education
+//         AI and robotics
+//         AI in business
+//         Machine learning
+//         Robotics emerging technology
+//         Partnership in AI"
+//         h1="Partner with Us: Drive Growth with AI and Robotics"
+//         h2="Explore Our Partner Program in AI and Emerging Technologies"
+//         openGraph={{
+//           title: 'Partner with Us: Unlock Opportunities in AI, Robotics & Technologies',
+//           description:
+//             "Join STEM-Xpert's partner program and explore opportunities in AI, robotics, and emerging technologies. Drive growth through channel sales, global collaborations, and innovative solutions. Be a part of the AI revolution and shape the future of education and business with cutting-edge technologies.",
+//           image: {
+//             url: '/assets/images/logs/favIcon.png',
+//             alt: "Join STEM-Xpert's partner program for AI and robotics Collaborate in emerging technologies and AI education Channel sales opportunities with STEM-Xpert partnerships Grow your business with AI and robotics partnerships STEM-Xpert partner program for innovation and technology",
+//           },
+//         }}
+//         twitter={{
+//           title: 'Partner with Us: AI, Robotics & Emerging Technologies Opportunities',
+//           description:
+//             "Join STEM-Xpert's partner program and unlock growth in AI, robotics, and emerging technologies. Explore sales opportunities, collaborate globally, and innovate for the future of business and education.",
+//           image: {
+//             url: '/assets/images/logs/favIcon.png',
+//           },
+//         }}
+//       />
+// =======
+        keywords="
+Partner with us
+Partner program
+Channel sales
+Emerging technologies
+Artificial intelligence in education
+AI and robotics
+AI in business
+Machine learning
+Robotics emerging technology
+Partnership in AI
+"
         openGraph={{
           title: 'Partner with Us: Unlock Opportunities in AI, Robotics & Technologies',
           description:
-            "Join STEM-Xpert's partner program and explore opportunities in AI, robotics, and emerging technologies. Drive growth through channel sales, global collaborations, and innovative solutions. Be a part of the AI revolution and shape the future of education and business with cutting-edge technologies.",
-          image: {
-            url: '/assets/images/logs/favIcon.png',
-            alt: "Join STEM-Xpert's partner program for AI and robotics Collaborate in emerging technologies and AI education Channel sales opportunities with STEM-Xpert partnerships Grow your business with AI and robotics partnerships STEM-Xpert partner program for innovation and technology",
-          },
+            'Join STEM-Xpert`s partner program and explore opportunities in AI, robotics, and emerging technologies. Drive growth through channel sales, global collaborations, and innovative solutions. Be a part of the AI revolution and shape the future of education and business with cutting-edge technologies.',
         }}
         twitter={{
           title: 'Partner with Us: AI, Robotics & Emerging Technologies Opportunities',
-          description:
-            "Join STEM-Xpert's partner program and unlock growth in AI, robotics, and emerging technologies. Explore sales opportunities, collaborate globally, and innovate for the future of business and education.",
-          image: {
-            url: '/assets/images/logs/favIcon.png',
-          },
+          description: `Join STEM-Xpert's partner program and unlock growth in AI, robotics, and emerging technologies. Explore sales opportunities, collaborate globally, and innovate for the future of business and education.`,
         }}
-      />
+        canonical={canonicalUrl}
+      />{' '}
       <Container maxWidth="xl">
         <Stack px={isMobile ? 2 : 0} py={isMobile ? 0 : 4}>
           <Grid
@@ -259,7 +290,7 @@ function PartnerWithUs() {
               <Box sx={{ width: isMobile ? '100%' : '70%', height: '70%' }}>
                 <img
                   src="/assets/imagesWeb/partner/share.png"
-                  alt="mainimg"
+                  alt="Join STEM-Xpert's partner program for AI and robotics"
                   style={{
                     width: '100%',
                     height: '100%',
@@ -284,7 +315,7 @@ function PartnerWithUs() {
               <img
                 src="/assets/imagesWeb/Lab/main-image.png"
                 style={{ objectFit: 'contain', transform: 'rotateY(180deg)' }}
-                alt="curriculum"
+                alt="Collaborate in emerging technologies and AI education"
                 height={isMobile ? '100%' : '800px'}
                 width={isMobile ? '50%' : '70%'}
               />
@@ -304,7 +335,7 @@ function PartnerWithUs() {
                       <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
                         <Stack paddingTop={3} className="lab-curriculum-img-parent">
                           <img
-                            alt={i?.title}
+                            alt="Channel sales opportunities with STEM-Xpert partnerships"
                             src={i?.img}
                             style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                             className="img-container-lab-curriculum"
@@ -330,7 +361,7 @@ function PartnerWithUs() {
                         <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
                           <Stack paddingTop={3} className="lab-curriculum-img-parent">
                             <img
-                              alt={i?.title}
+                              alt="Grow your business with AI and robotics partnerships"
                               src={i?.img}
                               style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                               className="img-container-lab-curriculum"
@@ -349,7 +380,7 @@ function PartnerWithUs() {
                         <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
                           <Stack paddingTop={3} className="lab-curriculum-img-parent">
                             <img
-                              alt={i?.title}
+                              alt="Grow your business with AI and robotics partnerships"
                               src={i?.img}
                               style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                               className="img-container-lab-curriculum"
@@ -366,11 +397,9 @@ function PartnerWithUs() {
           </Grid>
         </Grid>
       </Container>
-
       <Stack className="franchisee-products-title" py={1}>
         Why Partner with STEM-Xpert?
       </Stack>
-
       {isMobile ? (
         <Grid item container spacing={2} p={1}>
           {partnerDatas.map((item, index) => (
@@ -385,7 +414,7 @@ function PartnerWithUs() {
               >
                 <Box className="lab-curriculum-img-parent" mb={2}>
                   <img
-                    alt={item?.title}
+                    alt="STEM-Xpert partner program for innovation and technology"
                     src={item?.img}
                     style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                     className="img-container-lab-curriculum"
@@ -412,7 +441,7 @@ function PartnerWithUs() {
                 <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
                   <Stack paddingTop={3} className="lab-curriculum-img-parent">
                     <img
-                      alt={item?.title}
+                      alt="STEM-Xpert partner program for innovation and technology"
                       src={item?.img}
                       style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                       className="img-container-lab-curriculum"
@@ -435,7 +464,7 @@ function PartnerWithUs() {
                 <Stack display="flex" alignItems="center" justifyItems="center" px={2}>
                   <Stack paddingTop={3} className="lab-curriculum-img-parent">
                     <img
-                      alt={item?.title}
+                      alt={`Join STEM-Xpert's partner program for AI and robotics`}
                       src={item?.img}
                       style={{ height: '100%', width: '100%', objectFit: 'contain' }}
                       className="img-container-lab-curriculum"
@@ -448,7 +477,6 @@ function PartnerWithUs() {
           </Grid>
         </>
       )}
-
       <Grid
         display="flex"
         alignItems="center"
@@ -515,7 +543,6 @@ function PartnerWithUs() {
           </ToggleButtonGroup>
         </div>
       </Grid>
-
       {alignment === 'affiliateMarketing' && <AffiliatePage featuresBoxes={featuresBoxes} />}
       {alignment === 'learningCenter' && (
         <LearningPage refValue={scrollTargetRef} featuresBoxes={featuresBoxes} />
@@ -530,7 +557,7 @@ function PartnerWithUs() {
         <Box px={isMobile && 1} width="235px">
           <img
             src="/assets/imagesWeb/franchisee/man.jpeg"
-            alt=""
+            alt="Collaborate in emerging technologies and AI education"
             style={{
               objectFit: 'contain',
               height: isMobile ? 'auto' : '350px',

@@ -31,7 +31,6 @@ export default function CertificateVerificationPage() {
   }));
   const [certificateNumber, setCertificateNumber] = useState('');
   const [isVerify, setIsVerify] = useState(false);
-  // const [certificateLoading, setCertificateLoading] = useState(false);
 
   const handleVerify = () => {
     if (certificateNumber) {
@@ -40,33 +39,54 @@ export default function CertificateVerificationPage() {
   };
 
   return (
-    <Container maxWidth="xl">
-      <Box sx={{ width: '100%', minHeight: '55vh', bgcolor: '#F5F8FA', pb: 10 }}>
+    <Container maxWidth="xl" disableGutters>
+      <Box
+        mt={isMobile ? 6 : 0}
+        sx={{ width: '100%', minHeight: '55vh', bgcolor: '#F5F8FA', pb: 10 }}
+      >
         {/* Full-Width Banner Section */}
         <Box
           sx={{
             width: '100%',
-            height: 310,
+            height: { xs: 200, sm: 250, md: 310 },
             backgroundImage: `url(${certificatePageBanner})`,
             backgroundSize: 'cover',
             backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
+            position: 'relative',
+            '&::before': {
+              content: '""',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              bottom: 0,
+              backgroundColor: 'rgba(0, 0, 0, 0.1)',
+            },
           }}
         />
 
-        <Stack direction="row" justifyContent="center" mt={-1.5} px={isMobile ? 2 : 0}>
+        <Stack
+          direction="row"
+          justifyContent="center"
+          mt={{ xs: 3, md: -1.5 }}
+          px={isMobile ? 2 : 0}
+        >
           <Card
             variant="outlined"
             sx={{
               display: 'flex',
               gap: 1,
               p: 1.5,
-              width: 550,
-              // backgroundColor: '#F5F8FA',
+              width: { xs: '100%', sm: 450, md: 550 },
               borderRadius: '12px',
               boxShadow: '0px 1px 2px 0px #6A6A6A29',
+              position: 'relative',
+              zIndex: 1,
+              mt: { xs: -8, sm: -6, md: -4 },
             }}
           >
             <TextField
@@ -75,8 +95,7 @@ export default function CertificateVerificationPage() {
               onChange={(e) => setCertificateNumber(e.target.value)}
               sx={{
                 borderRadius: 1,
-                width: '90%',
-                outline: 'none',
+                width: '100%',
                 bgcolor: '#FFFFFF',
                 height: '50px',
                 '& .MuiInputBase-root': {
@@ -94,49 +113,35 @@ export default function CertificateVerificationPage() {
                 color: '#FFFFFF',
                 height: '50px',
                 minWidth: '80px',
+                whiteSpace: 'nowrap',
               }}
             >
               {loading ? <CircularProgress size={20} sx={{ color: 'white' }} /> : 'Verify'}
             </Button>
           </Card>
         </Stack>
-        {certificateNumber && isVerify ? (
+
+        {certificateNumber && isVerify && (
           <Stack direction="row" justifyContent="center" mt={5} px={isMobile ? 2 : 0}>
             {certificate?.exists ? (
               <Card
                 variant="outlined"
                 sx={{
                   borderRadius: '12px',
-                  width: 550,
+                  width: { xs: '100%', sm: 450, md: 550 },
                   p: '20px',
                 }}
               >
-                {/* {certificateLoading && (
-                <Box
-                  sx={{
-                    background: `linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%)`,
-                    backgroundSize: '400% 100%',
-                    animation: 'gradientLoading 1.5s infinite',
-                    width: 500,
-                    height: 350,
-                    borderRadius: 1,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    '@keyframes gradientLoading': {
-                      '0%': { backgroundPosition: '100% 0' },
-                      '100%': { backgroundPosition: '-100% 0' },
-                    },
-                  }}
-                >
-                  <Typography>Loading certificate...</Typography>
-                </Box>
-              )} */}
                 <CardMedia
                   component="img"
                   src={certificate?.certificate?.image?.url || '/path-to-certificate-image.jpg'}
                   alt="Certificate"
-                  sx={{ width: '100%', borderRadius: 1 }}
+                  sx={{
+                    width: '100%',
+                    borderRadius: 1,
+                    maxHeight: { xs: 300, md: 400 },
+                    objectFit: 'contain',
+                  }}
                 />
                 <Typography display="flex" alignItems="center" pt={2} gap={0.5}>
                   <CardMedia
@@ -156,20 +161,26 @@ export default function CertificateVerificationPage() {
                 variant="outlined"
                 sx={{
                   borderRadius: '12px',
-                  width: 550,
+                  width: { xs: '100%', sm: 450, md: 550 },
                   p: '20px',
                 }}
               >
                 <Box
                   sx={{
                     bgcolor: '#FFF5F5',
+                    display: 'flex',
+                    justifyContent: 'center',
                   }}
                 >
                   <CardMedia
                     component="img"
                     src={noCertificate}
                     alt="No Certificate Found"
-                    sx={{ width: '100%', borderRadius: 1 }}
+                    sx={{
+                      width: '100%',
+                      maxWidth: 300,
+                      borderRadius: 1,
+                    }}
                   />
                 </Box>
                 <Typography display="flex" alignItems="center" pt={2} gap={0.5}>
@@ -184,8 +195,6 @@ export default function CertificateVerificationPage() {
               </Card>
             )}
           </Stack>
-        ) : (
-          ''
         )}
       </Box>
     </Container>

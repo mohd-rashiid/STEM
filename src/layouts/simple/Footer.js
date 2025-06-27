@@ -19,6 +19,8 @@ import {
   CardMedia,
   Typography,
   ListItemText,
+  ListSubheader,
+  ListItemButton,
 } from '@mui/material';
 
 import { getSettingsDetails } from 'src/server/api/settings';
@@ -125,50 +127,64 @@ const Footer = () => {
                           marginLeft: -13,
                         }}
                       />
-                      <ul style={{ paddingLeft: '0px' }}>
-                        {/* <Typography sx={{ color: 'rgba(255, 255, 255, 0.40)' }}>
-                          Be sure to take a look at
-                          <br /> our Terms of Use and Privacy Policy
-                        </Typography> */}
-                        <br />
-                        <Typography sx={{ color: '#d9cbcb' }}>
-                          <a
-                            style={{ color: '#d9cbcb', textDecoration: 'none' }}
-                            href="tel:9400 451 133"
-                          >
-                            +91 9400 451 133
-                          </a>
-                          <br />
-                          <a
-                            target="_blank"
-                            href="mailto:contact@stem-xpert.com"
-                            style={{ color: '#d9cbcb', textDecoration: 'none' }}
-                            rel="noreferrer"
-                          >
-                            contact@stem-xpert.com
-                          </a>
-                        </Typography>
+                      <ul style={{ paddingLeft: '0px', listStyleType: 'none' }}>
+                        <li style={{ marginBottom: '8px' }}>
+                          <Typography component="span" sx={{ color: '#d9cbcb' }}>
+                            {' '}
+                            <a
+                              href="tel:+919400451133"
+                              style={{
+                                color: '#d9cbcb',
+                                textDecoration: 'none',
+                              }}
+                            >
+                              +91 9400 451 133
+                            </a>
+                          </Typography>
+                        </li>
+                        <li>
+                          <Typography component="span" sx={{ color: '#d9cbcb' }}>
+                            <a
+                              href="mailto:contact@stem-xpert.com"
+                              style={{
+                                color: '#d9cbcb',
+                                textDecoration: 'none',
+                              }}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              contact@stem-xpert.com
+                            </a>
+                          </Typography>
+                        </li>
                       </ul>
                     </Box>
                   </Grid>
                 </Grid>
-
-                {/* Quick Links */}
-                <Grid item xs={12} md={2}>
-                  <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin: 0 }}>
-                    <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
-                      <Typography
+                {/* Company Section */}
+                <Grid item xs={12} md={2} className="footer-list-items" p={2}>
+                  <List
+                    dense
+                    sx={{ padding: 0, margin: 0 }}
+                    component="nav"
+                    aria-labelledby="company-list-header"
+                    role="list" // Ensure proper list role
+                  >
+                    {/* Ensure ListSubheader is inside a ListItem */}
+                    <ListItem disablePadding role="none">
+                      <ListSubheader
+                        id="company-list-header"
+                        component="div"
                         sx={{
                           color: '#FFF',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'flex-start',
-                          paddingBottom: '25px',
-                          marginLeft: 2,
+                          fontSize: '16px',
+                          backgroundColor: 'transparent',
+                          paddingLeft: 0,
+                          paddingBottom: '10px',
                         }}
                       >
                         Company
-                      </Typography>
+
                       {footerCompanyItems?.map((item, key) => (
                         <Link
                           key={key}
@@ -177,59 +193,87 @@ const Footer = () => {
                           sx={{ textDecoration: 'none', color: '#d9cbcb' }}
                         >
                           <ListItem
+                      </ListSubheader>
+
+                    </ListItem>
+
+                    {/* Ensure each ListItem has the correct role */}
+                    {footerCompanyItems?.map((item, key) => (
+                      <ListItem key={key} disablePadding role="listitem">
+                        <ListItemButton
+                          component={Link}
+                          to={item?.link}
+                          sx={{
+                            paddingY: '6px',
+                            paddingX: '0px',
+                            '&:hover': { backgroundColor: 'transparent' },
+                          }}
+                        >
+                          <ListItemText
+                            primary={item?.itemName}
                             sx={{
-                              display: 'flex',
-                              alignItems: 'flex-start',
-                              justifyContent: 'flex-start',
-                              paddingBottom: '13px',
+                              color: '#d9cbcb',
+                              fontSize: '14px',
+                              fontWeight: 400,
+                              '&:hover': { color: '#d9cbcb' },
                             }}
-                          >
-                            <ListItemText
-                              className="footer-item"
-                              sx={{ color: '#d9cbcb' }}
-                              primary={item?.itemName}
-                            />
-                          </ListItem>
-                        </Link>
-                      ))}
-                    </List>
-                  </ul>
+                          />
+                        </ListItemButton>
+                      </ListItem>
+                    ))}
+                  </List>
                 </Grid>
-                <Grid item xs={12} md={2}>
-                  <ul style={{ listStyleType: 'none', padding: 0, lineHeight: '30px', margin: 0 }}>
-                    <List dense sx={{ fontSize: 18, fontWeight: 600 }}>
-                      <Typography
+
+                {/* Quick Links Section */}
+                <Grid item xs={12} md={2} className="footer-list-items">
+                  <List
+                    dense
+                    sx={{ padding: 0, margin: 0 }}
+                    component="nav"
+                    aria-labelledby="quick-links-header"
+                    role="list" // Ensure the list is correctly recognized
+                  >
+                    {/* List header should be inside a ListItem with role="none" */}
+                    <ListItem disablePadding role="none">
+                      <ListSubheader
+                        id="quick-links-header"
+                        component="div"
                         sx={{
                           color: '#FFF',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'flex-start',
-                          paddingBottom: '25px',
-                          marginLeft: 2,
+                          fontSize: '16px',
+                          backgroundColor: 'transparent',
+                          paddingLeft: 0,
+                          paddingBottom: '10px',
                         }}
                       >
                         Quick Links
-                      </Typography>
-                      {footerQuickItems?.map((item, key) => (
-                        <Link style={{ textDecoration: 'none' }} key={key} to={item?.link}>
-                          <ListItem
+                      </ListSubheader>
+                    </ListItem>
+
+                    {/* Ensure each ListItem has role="listitem" */}
+                    {footerQuickItems?.map((item, key) => (
+                      <ListItem key={key} disablePadding role="listitem">
+                        <ListItemButton
+                          component={Link}
+                          to={item?.link}
+                          sx={{
+                            paddingY: '6px',
+                            paddingX: '0px',
+                            '&:hover': { backgroundColor: 'transparent' },
+                          }}
+                        >
+                          <ListItemText
+                            primary={item?.itemName}
                             sx={{
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
-                              paddingBottom: '13px',
+                              color: '#d9cbcb',
+                              fontSize: '14px',
+                              '&:hover': { color: '#d9cbcb' },
                             }}
-                          >
-                            <ListItemText
-                              className="footer-item"
-                              sx={{ color: '#d9cbcb' }}
-                              primary={item?.itemName}
-                            />
-                          </ListItem>
-                        </Link>
-                      ))}
-                    </List>
-                  </ul>
+                          />
+                        </ListItemButton>
+                      </ListItem>
+                    ))}
+                  </List>
                 </Grid>
 
                 {/* Social Links */}
@@ -268,7 +312,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#25d366', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={whatsapp} alt="" />
+                        <CardMedia component="img" src={whatsapp} alt="whatsapp" />
                       </a>
                     )}
                     {socialLinks?.instagram && (
@@ -279,7 +323,7 @@ const Footer = () => {
                         rel="noreferrer"
                       >
                         {/* <InstagramIcon fontSize="large" className="instagram-gradient" /> */}
-                        <CardMedia component="img" src={instagram} alt="" />
+                        <CardMedia component="img" src={instagram} alt="instagram" />
                       </a>
                     )}
                     {socialLinks?.facebook && (
@@ -293,7 +337,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#316FF6', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={faceBook} alt="" />
+                        <CardMedia component="img" src={faceBook} alt="facebook" />
                       </a>
                     )}
                     {socialLinks?.youtube && (
@@ -307,7 +351,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#FF0000', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={youtube} alt="" />
+                        <CardMedia component="img" src={youtube} alt="youtube" />
                       </a>
                     )}
                     {socialLinks?.telegram && (
@@ -321,7 +365,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#229ED9', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={telegram} alt="" />
+                        <CardMedia component="img" src={telegram} alt="telegram" />
                       </a>
                     )}
                     {socialLinks?.x && (
@@ -335,7 +379,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={twitter} alt="" />
+                        <CardMedia component="img" src={twitter} alt="x" />
                       </a>
                     )}
                     {socialLinks?.linkedIn && (
@@ -349,7 +393,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#0077B5', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={linkedin} alt="" />
+                        <CardMedia component="img" src={linkedin} alt="linkedin" />
                       </a>
                     )}
                   </Box>

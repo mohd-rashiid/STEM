@@ -311,6 +311,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
       search: searchTextTaluk,
       dispatch,
       limit: 10,
+      district: selectedDistrict?.value,
     };
     dispatch(getAllTaluk(credentials));
   }, [dispatch, selectedState.value, selectedDistrict.value, searchTextTaluk]);

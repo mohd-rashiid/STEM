@@ -271,7 +271,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#25d366', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={whatsapp} alt="" />
+                        <CardMedia component="img" src={whatsapp} alt="whatsapp" />
                       </a>
                     )}
                     {socialLinks?.instagram && (
@@ -282,7 +282,7 @@ const Footer = () => {
                         rel="noreferrer"
                       >
                         {/* <InstagramIcon fontSize="large" className="instagram-gradient" /> */}
-                        <CardMedia component="img" src={instagram} alt="" />
+                        <CardMedia component="img" src={instagram} alt="instagram" />
                       </a>
                     )}
                     {socialLinks?.facebook && (
@@ -296,7 +296,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#316FF6', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={faceBook} alt="" />
+                        <CardMedia component="img" src={faceBook} alt="facebook" />
                       </a>
                     )}
                     {socialLinks?.youtube && (
@@ -310,7 +310,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#FF0000', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={youtube} alt="" />
+                        <CardMedia component="img" src={youtube} alt="youtube" />
                       </a>
                     )}
                     {socialLinks?.telegram && (
@@ -324,7 +324,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#229ED9', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={telegram} alt="" />
+                        <CardMedia component="img" src={telegram} alt="telegram" />
                       </a>
                     )}
                     {socialLinks?.x && (
@@ -338,7 +338,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={twitter} alt="" />
+                        <CardMedia component="img" src={twitter} alt="x" />
                       </a>
                     )}
                     {socialLinks?.linkedIn && (
@@ -352,7 +352,7 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#0077B5', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={linkedin} alt="" />
+                        <CardMedia component="img" src={linkedin} alt="linkedin" />
                       </a>
                     )}
                   </Box>
