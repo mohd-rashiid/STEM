@@ -142,7 +142,7 @@ export default function EmailOtpForm({ name }) {
   };
 
   const renderProfile = (
-    <Card sx={{ mb: 5, width: isMobile ? 400 : 450 }}>
+    <Card sx={{ mb: 5, width: isMobile ? 350 : 450 }}>
       {!mdUp && <CardHeader title="Details" />}
 
       <Stack spacing={3} sx={{ p: 3 }}>

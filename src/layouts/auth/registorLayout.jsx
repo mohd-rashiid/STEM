@@ -10,9 +10,10 @@ import { RouterLink } from 'src/routes/components';
 // import academyLogo from 'src/assets/logo/Academy_logo.png.png';
 
 import Logo from 'src/components/logo';
-
+import { useLocation } from 'react-router-dom';
 import EmailOtpForm from 'src/sections/auth/email-otp-form';
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
+import LogoAcademy from 'src/components/logo/logoAcademy';
 
 import Footer from '../main/footer';
 
@@ -21,17 +22,23 @@ export default function RegisterLayout({ children, image, name, text, route }) {
   const { otpData } = useSelector((state) => ({
     otpData: state.auth.otpData?.response,
   }));
+  const location = useLocation();
+  const isAcademyPath = location.pathname === '/academy-registration';
 
   const renderLogo = (
     <Grid container spacing={2} alignItems="center" justifyContent="space-between">
       <Grid item>
-        <Logo
-          color="light"
-          sx={{
-            zIndex: 9,
-            m: { xs: 2, md: 5 },
-          }}
-        />
+        {isAcademyPath ? (
+          <LogoAcademy sx={{ ml: 3 }} />
+        ) : (
+          <Logo
+            color="light"
+            sx={{
+              zIndex: 9,
+              m: { xs: 2, md: 5 },
+            }}
+          />
+        )}
       </Grid>
       <Grid item sx={{ m: { xs: 2, md: 5 } }}>
         <Link href={route} component={RouterLink}>
@@ -74,7 +81,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
           >
             {name === 'Academy' ? (
               <>
-                  {/* {name === 'Academy' ? (
+                {/* {name === 'Academy' ? (
               // <CardMedia
               //   component="img"
               //   image={academyLogo}
@@ -87,9 +94,9 @@ export default function RegisterLayout({ children, image, name, text, route }) {
               // /> */}
                 Create your{' '}
                 <Box component="span" sx={{ color: 'orange' }}>
-                  STEM Academy 
+                  STEM Academy
                 </Box>{' '}
-                 account
+                account
               </>
             ) : (
               `Register as a ${name}`
@@ -102,7 +109,7 @@ export default function RegisterLayout({ children, image, name, text, route }) {
               pt: 1,
               px: isMobile ? 1 : 0,
               textAlign: 'justify',
-              width: '400px',
+              width: isMobile ? '300px' : '400px',
             }}
             color="white"
           >

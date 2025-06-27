@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
-import { Box, Stack, Typography, CardContent } from '@mui/material';
+import { Box, Stack, Typography, CardContent,useMediaQuery } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -14,7 +14,9 @@ import { varFade, MotionContainer } from 'src/components/animate';
 
 export default function AcademyHero() {
   const mobile = useResponsive('down', 'md');
+  const isBelow425 = useMediaQuery('(max-width:370px)');
 
+  
   return (
     <Box
       sx={{
@@ -49,6 +51,7 @@ export default function AcademyHero() {
             }}
           >
             <Box
+              className="hero-text"
               sx={{
                 width: '100%',
                 maxWidth: mobile ? '100%' : '80%',
@@ -58,10 +61,13 @@ export default function AcademyHero() {
               }}
             >
               <Stack
-                spacing={1.5}
+                spacing={mobile ? 0.5 : 1.5}
                 display="inline-flex"
                 direction="row"
-                sx={{ color: colors.stem_blue }}
+                sx={{
+                  color: colors.stem_blue,
+                  lineHeight: mobile ? '26px' : 1.3, // Set consistent line height
+                }}
                 flexWrap="wrap"
                 justifyContent={mobile ? 'center' : 'flex-start'}
               >
@@ -69,7 +75,6 @@ export default function AcademyHero() {
                 <TextAnimate typography="h3" text="Ultimate" />
                 <TextAnimate typography="h3" text="STEM" />
                 <TextAnimate typography="h3" text=" Learning Hub" />
-                {/* <TextAnimate typography="h3" text="for" /> */}
               </Stack>
               {/* <Stack
                 spacing={1.5}
@@ -111,6 +116,7 @@ export default function AcademyHero() {
                 </m.div>
                 <m.div variants={varFade().inRight}>
                   <Typography
+                    lineHeight =  {isBelow425&&'10px' }// Set consistent line height
                     variant={mobile ? 'h4' : 'h3'}
                     sx={{
                       color: colors.stem_orange,

@@ -323,7 +323,7 @@ const MainFooter = () => {
             <span style={{ color: '#FFFFFFB2' }}>© 2024</span>
             <span style={{ color: '#FFFFFF' }}> www.STEMxpert.com</span>{' '}
             <span style={{ color: '#FFFFFFB2' }}>All rights reserved. Powered by</span>{' '}
-            <span style={{ color: '#FFFFFF' }}>Adox Solutions</span>{' '}
+            <span style={{ color: '#FFFFFF' }}>STEMxpert</span>{' '}
             {/* <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
               {' '}
               osperb
