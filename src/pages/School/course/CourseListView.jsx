@@ -66,7 +66,6 @@ export default function CourseListView({ minimal, partnerId }) {
     schoolDivision: state.schoolDivision.schoolDivisions,
   }));
 
-
   const [type, setType] = useState('');
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedDivision, setSelectedDivision] = useState('');

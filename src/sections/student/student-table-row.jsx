@@ -41,10 +41,10 @@ export default function StudentTableRow({
   rowsPerPage,
   tab,
 }) {
-  const { name, phone, email, _id, createdAt, country_code,school, student } = row;
+  const { name, phone, email, _id, createdAt, country_code, school, student } = row;
 
-  console.log('school',school);
-  
+  console.log('school', school);
+
   // const navigate = useNavigate();
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -70,8 +70,8 @@ export default function StudentTableRow({
     // handleCloseMenu();
   };
 
-const getStudentId = () => student?._id || _id;
-  
+  const getStudentId = () => student?._id || _id;
+
   return (
     <>
       <TableRow hover selected={selected}>

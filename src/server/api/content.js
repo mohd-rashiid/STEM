@@ -15,7 +15,7 @@ export const createContent = createAsyncThunk(
           handleToggleCollabse();
         }
         handleClose();
-        handleClear();        
+        handleClear();
         dispatch(activeSnack({ type: 'success', message: 'Content created successfully' }));
         const credentials = {
           courseId: response?.course,
@@ -23,7 +23,7 @@ export const createContent = createAsyncThunk(
           dispatch,
         };
         dispatch(getAllBulkContents(credentials));
-        dispatch(getCourseDetails(credentials))
+        dispatch(getCourseDetails(credentials));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
@@ -57,9 +57,8 @@ export const getAllBulkContents = createAsyncThunk(
   'content-bulk/list',
   async ({ page, search, limit, courseId, school, dispatch }) => {
     try {
-
       console.log('fdfdfdf fdfd');
-      
+
       const response = await get(
         `/content/admin/bulk/all?page=${page || 1}&search=${search || ''}&limit=${
           limit || 5

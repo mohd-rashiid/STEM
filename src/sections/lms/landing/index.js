@@ -122,7 +122,7 @@ export default function AcademyLandingView() {
           sx={{
             width: '20%',
             position: 'sticky',
-            py:3,
+            py: 3,
             top: 110,
             alignSelf: 'flex-start', // ensure no alignment conflict in parent flex
           }}
