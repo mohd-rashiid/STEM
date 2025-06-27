@@ -14,13 +14,13 @@ import {
   ToggleButtonGroup,
 } from '@mui/material';
 
-import { usePathname } from 'src/routes/hooks';
+// import { usePathname } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 // <<<<<<< development
 // import MetaHead from 'src/utils/metaHead';
 // =======
-import { frontEndUrl } from 'src/server/api/http';
+// import { frontEndUrl } from 'src/server/api/http';
 import MetaHead from 'src/layouts/Helmet/metaHead';
 
 import Form from 'src/sections/landingPage/segment/experienceLabForm';
@@ -30,8 +30,8 @@ import VideoCarousel from 'src/sections/landingPage/segment/videoCarousal';
 
 export default function LabPage() {
   const { isMobile } = useDevice();
-  const path = usePathname();
-  const canonicalUrl = frontEndUrl + path;
+  // const path = usePathname();
+  // const canonicalUrl = frontEndUrl + path;
 
   const StyledRoot = styled('div')(({ theme }) => ({
     [theme.breakpoints.up('md')]: {
@@ -204,12 +204,12 @@ export default function LabPage() {
           },
         }}
       />
-// =======
+{/* // =======
 //             'STEM-Xpert offers STEM Labs, Robotics, AI, and Coding courses for students and graduates. Empower young minds with hands-on innovation and 21st-century skills. Transform learning today!',
 //         }}
 //         canonical={canonicalUrl}
 //       />{' '}
-// >>>>>>> stem-prod
+// >>>>>>> stem-prod */}
       {/* main content */}
       <StyledRoot>
         {isMobile === true ? (

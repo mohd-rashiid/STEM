@@ -7,10 +7,6 @@ import React, { Fragment, useState, useEffect } from 'react';
 import { styled } from '@mui/material/styles';
 import { Box, Grid, Stack, Container, Typography } from '@mui/material';
 
-// <<<<<<< development
-// import MetaHead from 'src/utils/metaHead';
-
-// =======
 import { usePathname } from 'src/routes/hooks';
 
 import { frontEndUrl } from 'src/server/api/http';
@@ -201,22 +197,6 @@ export default function HomePage() {
       <MetaHead
         title="STEM & Robotics Labs | AI, Coding, and Robotics Courses"
         description="STEM-Xpert offers Robotics & STEM labs for schools and AI, Coding, and Robotics courses for students, graduates, and colleges. Empower innovation!"
-// <<<<<<< development
-//         keywords=" 
-//         STEM for Education,
-//         STEM Course,
-//         STEM and Robotics,
-//         Learn STEM,
-//         Robotics Artificial Intelligence,
-//         Artificial Intelligence Engineering Course,
-//         Coding Courses,
-//         Coding Classes.
-//         STEM Programs in Schools,
-//         STEM Education Companies in India,
-//         robotics company in india"
-//         h1="Robotics Labs, STEM Courses, AI, and Coding for All Learners"
-//         h2="Explore STEM Labs, AI, Robotics, and Coding Courses"
-// =======
         keywords="STEM for Education,
 STEM Course,
 STEM and Robotics,
@@ -233,20 +213,11 @@ robotics company in india
           title: 'STEM-Xpert: Robotics Labs, AI, Coding, and STEM Courses in India',
           description:
             'STEM-Xpert sets up Robotics & STEM Labs and offers AI, Coding, and Robotics courses for school students, college students, and graduates. Empower young minds with hands-on innovation for a tech-driven future!',
-          image: {
-            url: '/assets/images/logs/favIcon.png',
-            alt: 'AI and Coding courses for students and graduates, Students exploring Robotics and AI in a STEM Lab',
-          },
-
         }}
         twitter={{
           title: 'STEM Labs and Robotics, AI, Coding Courses for Students and Graduates',
           description:
             'STEM-Xpert offers STEM Labs, Robotics, AI, and Coding courses for students and graduates. Empower young minds with hands-on innovation and 21st-century skills. Transform learning today!',
-          image: {
-            url: '/assets/images/logs/favIcon.png',
-          },
-        }}
         }}
         canonical={canonicalUrl}
       />
