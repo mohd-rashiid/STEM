@@ -862,7 +862,7 @@ const schoolUserRoutes = [
   },
   {
     path: 'course/content/:id',
-    element: <SchoolContentView/>,
+    element: <SchoolContentView />,
   },
   {
     path: 'session/:id',
@@ -880,7 +880,7 @@ const schoolUserRoutes = [
     path: 'resource',
     element: <ResourceSchoolView />,
   },
-   {
+  {
     path: 'student',
     element: <StudentSchoolView />,
   },
