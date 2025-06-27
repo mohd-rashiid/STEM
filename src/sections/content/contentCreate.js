@@ -379,7 +379,7 @@ export default function CreateContentDialog({
           </Grid>
           <Grid item md={6} lg={12}>
             <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 1.5 }}>
-               Upload Training PDF
+              Upload Training PDF
             </Typography>
             <PdfUploadCustom
               uploadUrl="stemxpert"

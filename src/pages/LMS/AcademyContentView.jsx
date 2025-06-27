@@ -67,8 +67,6 @@ export default function AcademyContentView({ minimal }) {
 
   // console.log('academyContents', academyContents);
 
-  
-
   const courseDetails = academycontentDetails?.content?.course;
   const courseTitle = academycontentDetails?.content?.course?.title?.replace(/\s+/g, '-');
   // const [pageContent, setPageContent] = useState(1);

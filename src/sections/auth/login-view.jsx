@@ -71,7 +71,7 @@ export default function LoginView({ role }) {
       state: loginFormData,
       dispatch,
       navigate,
-      isExam: isAcadamyExam ||'',
+      isExam: isAcadamyExam || '',
     };
 
     switch (role) {

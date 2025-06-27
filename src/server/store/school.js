@@ -17,7 +17,7 @@ import {
   getAllStudents,
   createSchoolStudent,
   updateStudentDetails,
-  bulkUploadSchoolStudents
+  bulkUploadSchoolStudents,
 } from '../api/school';
 
 export const schoolSlice = createSlice({
@@ -32,10 +32,10 @@ export const schoolSlice = createSlice({
     staffDropList: [],
     schoolDetails: {},
     schoolCourses: {},
-    studentList:{},
+    studentList: {},
     studentDetails: {},
     students: {},
-    schoolCoursesDetails:{},
+    schoolCoursesDetails: {},
     userData: {},
   },
   reducers: {
@@ -120,7 +120,6 @@ export const schoolSlice = createSlice({
       state.error = action.error;
     },
 
-
     // create schoolStudent details
 
     [createSchoolStudent.pending]: (state) => {
@@ -160,7 +159,7 @@ export const schoolSlice = createSlice({
       state.error = action.error;
     },
 
- // get all student
+    // get all student
     [getAllStudents.pending]: (state) => {
       state.loading = true;
     },
@@ -173,7 +172,6 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
 
     // getAllSchoolV3
     [getAllSchoolV3.pending]: (state) => {
@@ -216,7 +214,7 @@ export const schoolSlice = createSlice({
       state.error = action.error;
     },
 
-      // update student details
+    // update student details
     [updateStudentDetails.pending]: (state) => {
       state.loading = true;
     },
@@ -229,7 +227,7 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-    
+
     // delete school
     [deleteSchool.pending]: (state) => {
       state.loading = true;
@@ -275,20 +273,20 @@ export const schoolSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-      // bulkupload school students
-    
-        [bulkUploadSchoolStudents.pending]: (state) => {
-          state.loading = true;
-        },
-        [bulkUploadSchoolStudents.fulfilled]: (state, action) => {
-          state.loading = false;
-          state.students = action.payload;
-          state.error = {};
-        },
-        [bulkUploadSchoolStudents.rejected]: (state, action) => {
-          state.loading = false;
-          state.error = action.error;
-        },
+    // bulkupload school students
+
+    [bulkUploadSchoolStudents.pending]: (state) => {
+      state.loading = true;
+    },
+    [bulkUploadSchoolStudents.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.students = action.payload;
+      state.error = {};
+    },
+    [bulkUploadSchoolStudents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
   },
 });
 

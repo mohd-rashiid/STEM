@@ -346,9 +346,7 @@ export default function CreateSubContentDialog({
         <Grid container spacing={1.5}>
           <Grid item md={6} lg={12}>
             <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2 }}>
-
-              {isAcademyCourse?'Upload Study Material':'Upload PDF'}
-              
+              {isAcademyCourse ? 'Upload Study Material' : 'Upload PDF'}
             </Typography>
 
             <PdfUploadCustom
@@ -367,7 +365,6 @@ export default function CreateSubContentDialog({
           <Grid item md={6} lg={12}>
             <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 2 }}>
               Upload Training PDF
-            
             </Typography>
             <PdfUploadCustom
               uploadUrl="stemxpert"

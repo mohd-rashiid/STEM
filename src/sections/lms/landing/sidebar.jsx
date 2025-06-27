@@ -49,7 +49,6 @@ const Sidebar = ({ courseCategoriesList, setSelectedCourseCategory }) => {
   return (
     <Box
       sx={{
-       
         top: 120,
         zIndex: 1,
         mb: 6,

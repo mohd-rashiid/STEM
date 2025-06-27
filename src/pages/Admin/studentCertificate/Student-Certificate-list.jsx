@@ -124,7 +124,6 @@ export default function StudentCertificateList({ studentId }) {
     selectedCourse?.value,
   ]);
 
-
   useEffect(() => {
     if (studentCertificates) {
       setTableData(studentCertificates?.studentCertificates);

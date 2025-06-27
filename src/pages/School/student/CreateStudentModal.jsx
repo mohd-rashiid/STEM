@@ -62,7 +62,7 @@ export default function CreateStudentModal({ open, onClose, isUpdate }) {
 
   // When class changes, fetch divisions
   useEffect(() => {
-    if (open && selectedClass?.value) {        
+    if (open && selectedClass?.value) {
       dispatch(
         getAllSchoolDivision({
           page: 1,
@@ -72,7 +72,7 @@ export default function CreateStudentModal({ open, onClose, isUpdate }) {
         })
       );
     }
-  }, [dispatch,open, selectedClass?.value]);
+  }, [dispatch, open, selectedClass?.value]);
 
   // When isUpdate is present, reset form with those values
   useEffect(() => {
@@ -99,7 +99,7 @@ export default function CreateStudentModal({ open, onClose, isUpdate }) {
         );
       }
     }
-  }, [isUpdate,open, reset, dispatch]);
+  }, [isUpdate, open, reset, dispatch]);
 
   const onSubmit = async () => {
     const data = methods.getValues();
@@ -221,11 +221,7 @@ export default function CreateStudentModal({ open, onClose, isUpdate }) {
         </DialogContent>
         <DialogActions>
           <Button onClick={onClose}>Cancel</Button>
-          <LoadingButton
-            variant="contained"
-            onClick={handleSubmit(onSubmit)}
-            loading={loading}
-          >
+          <LoadingButton variant="contained" onClick={handleSubmit(onSubmit)} loading={loading}>
             {isUpdate ? 'Update' : 'Create'}
           </LoadingButton>
         </DialogActions>

@@ -17,7 +17,7 @@ import {
   getallContentsWithsubcontents,
   getallContentsWithsubcontentsSchool,
   getAcademyCourseContentDetails,
-  getSchoolCourseContentDetails
+  getSchoolCourseContentDetails,
 } from '../api/content';
 // import { covertToJSON } from '../../utils/stateToJson';
 
@@ -276,8 +276,8 @@ export const contentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-    
-     // public academy
+
+    // public academy
     [getSchoolCourseContentDetails.pending]: (state) => {
       state.loading = true;
     },

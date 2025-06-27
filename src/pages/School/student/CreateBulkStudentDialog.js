@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { useDropzone } from 'react-dropzone';
 import { useDispatch, useSelector } from 'react-redux';
-  import * as xlsx from 'xlsx';
+import * as xlsx from 'xlsx';
 
 import { LoadingButton } from '@mui/lab';
 import Button from '@mui/material/Button';

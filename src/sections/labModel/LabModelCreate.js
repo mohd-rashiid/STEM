@@ -214,7 +214,7 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
       // setEquipmentError(errors.equipment_list.message);
       dispatch(activeSnack({ type: 'error', message: 'Equipment Name is required' }));
     }
-  }, [dispatch,errors]);
+  }, [dispatch, errors]);
 
   const onSubmit = async (formData, e) => {
     e?.preventDefault();

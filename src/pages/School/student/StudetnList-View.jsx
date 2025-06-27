@@ -21,7 +21,7 @@ import Scrollbar from 'src/components/scrollbar';
 // import { useBoolean } from 'src/hooks/use-boolean';
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 // import { useSettingsContext } from 'src/components/settings';
-import {getAllStudents } from 'src/server/api/school';
+import { getAllStudents } from 'src/server/api/school';
 import { getAllSchoolDivision } from 'src/server/api/schoolDivision';
 import { getAllSchoolClass } from 'src/server/api/schoolClass';
 // import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
@@ -67,8 +67,7 @@ export default function StudentSchoolView() {
   const [sortDate, setSortDate] = useState({ from: '', to: '' });
 
   const [openCreateModal, setOpenCreateModal] = useState(false);
-    const [openCreateDialog, setOpenCreateDialog] = useState(false);
-  
+  const [openCreateDialog, setOpenCreateDialog] = useState(false);
 
   const TABLE_HEAD = [
     { id: 'name', label: 'Name' },
@@ -208,12 +207,7 @@ export default function StudentSchoolView() {
   //     { label: 'Student', key: 'student' },
   //   ];
 
-
-
-
-  
-
-    const handleCreate = () => {
+  const handleCreate = () => {
     setOpenCreateDialog(true);
   };
   return (
@@ -247,7 +241,7 @@ export default function StudentSchoolView() {
               variant="contained"
               startIcon={<Iconify icon="mingcute:add-line" />}
             >
-             Bulk Students
+              Bulk Students
             </Button>
             <Button variant="contained" onClick={() => setOpenCreateModal(true)}>
               New Student
