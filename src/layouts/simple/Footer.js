@@ -184,17 +184,7 @@ const Footer = () => {
                         }}
                       >
                         Company
-
-                      {footerCompanyItems?.map((item, key) => (
-                        <Link
-                          key={key}
-                          component="button"
-                          onClick={() => window.open(item?.link, '_blank', 'noopener,noreferrer')}
-                          sx={{ textDecoration: 'none', color: '#d9cbcb' }}
-                        >
-                          <ListItem
                       </ListSubheader>
-
                     </ListItem>
 
                     {/* Ensure each ListItem has the correct role */}
