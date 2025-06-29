@@ -57,7 +57,7 @@ export default function Member() {
   // const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage:  10 });
   const confirm = useBoolean();
 
   const [selectedClass, setSelectedClass] = useState('');

@@ -10,7 +10,6 @@ import DoneIcon from '@mui/icons-material/Done';
 import { useTheme } from '@mui/material/styles';
 import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
-// @mui
 import {
   Box,
   Grid,
@@ -25,10 +24,6 @@ import {
   Autocomplete,
   DialogContent,
 } from '@mui/material';
-
-// import { CountryCode } from '../../pickup-location/sections/CRUD/countryValues';
-
-// components
 
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 
@@ -51,16 +46,11 @@ MemberDialog.propTypes = {
 export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMemberId }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  // school
-  const [selectedMemberRole, setSelectedMemberRole] = useState('');
+  const [selectedMemberRole, setSelectedMemberRole] = useState(null);
   const [memberRoleSearchText, setMemberRoleSearchText] = useState('');
-
   const [countryCode, setCountryCode] = useState('91');
-
   const { isMobile } = useDevice();
 
-  console.log(isUpdate, 'isUpdate>>>>>>>');
-  console.log(selectedMemberRole, 'selectedMemberRole>>>>>');
   const handleClose = () => {
     setOpen(false);
     setOpenMemberId({});
@@ -121,8 +111,6 @@ export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMem
     reset,
     handleSubmit,
     watch,
-
-    // control,
     formState: { isSubmitting },
   } = methods;
 
@@ -135,7 +123,6 @@ export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMem
   };
 
   const onSubmit = handleSubmit(async (data) => {
-    console.log(data, 'DDDAATTAAA');
     const createCredentials = {
       state: {
         ...data,
@@ -162,48 +149,54 @@ export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMem
     };
 
     if (isUpdate?._id) {
-      console.log(updateCredentials);
-
       dispatch(updateMemberDetails(updateCredentials));
     } else {
-      console.log(createCredentials);
       dispatch(createMember(createCredentials));
     }
   });
 
-  // member role
-  const handleEntersMemberRole = (textEntered) => {
-    setMemberRoleSearchText(textEntered);
-  };
+  // Member role search with debounce
   useEffect(() => {
-    const credentials = {
-      page: '',
-      search: memberRoleSearchText,
-      dispatch,
-      limit: '',
-      sort: '',
-    };
-    dispatch(getAllMemberRoleList(credentials));
+    const timer = setTimeout(() => {
+      const credentials = {
+        page: '',
+        search: memberRoleSearchText,
+        dispatch,
+        limit: 10,
+        sort: '',
+      };
+      dispatch(getAllMemberRoleList(credentials));
+    }, 300);
+
+    return () => clearTimeout(timer);
   }, [dispatch, memberRoleSearchText]);
 
-  const handleMemberRoleAutocompleteChange = (e, newValue) => {
-    setSelectedMemberRole(newValue || '');
+  const handleMemberRoleInputChange = (event, value) => {
+    setMemberRoleSearchText(value);
   };
+
+  const handleMemberRoleChange = (event, newValue) => {
+    setSelectedMemberRole(newValue);
+  };
+
   const optionMemberRole = [
-    { label: 'All', value: '' },
     ...(memberRoles?.memberRoles || []).map((results) => ({
       label: results?.title,
       value: results?._id,
     })),
   ];
+
   useEffect(() => {
-    if (isUpdate?._id) {
+    if (isUpdate?._id && isUpdate.member_role) {
       setSelectedMemberRole({
-        label: isUpdate.member_role?.title,
-        value: isUpdate.member_role?._id,
+        label: isUpdate.member_role.title,
+        value: isUpdate.member_role._id,
       });
+    } else {
+      setSelectedMemberRole(null);
     }
   }, [isUpdate]);
+
   const email = watch('email');
   useEffect(() => {
     if (email && email !== isUpdate?.email) {
@@ -216,7 +209,7 @@ export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMem
       dispatch(checkMemberEmailValid(createCredentials));
     }
   }, [dispatch, email, isUpdate?.email]);
-  console.log('isEmailValid', isEmailValid);
+
   return (
     <div>
       <Dialog
@@ -295,39 +288,6 @@ export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMem
               </Grid>
               <Grid item xs={6} md={6}>
                 <Stack spacing={1.5} className="member">
-                  {/* <Autocomplete
-                    id="memberRole-select-demo"
-                    options={optionMemberRole}
-                    autoHighlight
-                    size="small"
-                    className="small-select"
-                    getOptionLabel={(option) => option.label}
-                    defaultValue={
-                      selectedMemberRole?.value
-                        ? selectedMemberRole
-                        : {
-                            label: 'select member role...',
-                            value: '',
-                          }
-                    }
-                    onChange={handleMemberRoleAutocompleteChange}
-                    renderOption={(props, option) => (
-                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                        {option?.label}
-                      </Box>
-                    )}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label="Member Role"
-                        onChange={handleEntersMemberRole}
-                        inputProps={{
-                          ...params.inputProps,
-                          autoComplete: 'new-password',
-                        }}
-                      />
-                    )}
-                  /> */}
                   <Autocomplete
                     id="memberRole-select-demo"
                     options={optionMemberRole}
@@ -336,12 +296,10 @@ export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMem
                     required
                     className="small-select"
                     getOptionLabel={(option) => option.label || ''}
-                    value={
-                      selectedMemberRole?.value !== undefined
-                        ? selectedMemberRole
-                        : { label: 'select member role...', value: '' }
-                    }
-                    onChange={handleMemberRoleAutocompleteChange}
+                    value={selectedMemberRole}
+                    onChange={handleMemberRoleChange}
+                    onInputChange={handleMemberRoleInputChange}
+                    inputValue={memberRoleSearchText}
                     renderOption={(props, option) => (
                       <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
                         {option?.label}
@@ -351,7 +309,6 @@ export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMem
                       <TextField
                         {...params}
                         label="Member Role"
-                        onChange={handleEntersMemberRole}
                         inputProps={{
                           ...params.inputProps,
                           autoComplete: 'new-password',
@@ -438,7 +395,7 @@ export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMem
                   {isUpdate?._id ? 'Update ' : 'Create '}
                 </LoadingButton>
               </Stack>
-            </Stack>{' '}
+            </Stack>
           </FormProvider>
         </DialogContent>
       </Dialog>

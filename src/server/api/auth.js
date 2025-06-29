@@ -181,6 +181,9 @@ export const memberLoginApi = createAsyncThunk(
     try {
       const response = await post('member/login', state);
 
+      console.log('response',response);
+      
+
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       if (response) {
         dispatch(getMemberProfile({ enqueueSnackbar }));

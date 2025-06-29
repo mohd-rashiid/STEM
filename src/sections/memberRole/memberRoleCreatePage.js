@@ -115,7 +115,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     append: appendCredentials,
     remove: removeCredentials,
   } = useFieldArray({ control, name: 'options' });
-
+  
   useEffect(() => {
     reset(defaultValues);
   }, [defaultValues, reset]);
@@ -180,7 +180,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     { label: 'Session', value: 'SESSION' },
     { label: 'School Class', value: 'SCHOOL_CLASS' },
     { label: 'School Division', value: 'SCHOOL_DIVISION' },
-    { label: 'School Course', value: 'SCHOOL_COURSE' },
+    // { label: 'School Course', value: 'SCHOOL_COURSE' },
   ];
 
   const options = watch('options');
