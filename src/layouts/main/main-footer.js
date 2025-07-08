@@ -2,11 +2,28 @@ import React from 'react';
 // import { Link } from 'react-router-dom';
 
 import Container from '@mui/material/Container';
-import TwitterIcon from '@mui/icons-material/Twitter';
-import FacebookIcon from '@mui/icons-material/Facebook';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
-import { Box, Grid, List, Stack, ListItem, Typography, ListItemText } from '@mui/material';
+// import TwitterIcon from '@mui/icons-material/Twitter';
+// import FacebookIcon from '@mui/icons-material/Facebook';
+// import LinkedInIcon from '@mui/icons-material/LinkedIn';
+// import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+// import youtube from 'src/assets/icons/socialIcons/youtube.png';
+import twitter from 'src/assets/icons/socialIcons/twitter.png';
+import whatsapp from 'src/assets/icons/socialIcons/whatsapp.png';
+import faceBook from 'src/assets/icons/socialIcons/facebook.png';
+// import telegram from 'src/assets/icons/socialIcons/telegram.png';
+import linkedin from 'src/assets/icons/socialIcons/linkedin.png';
+// import instagram from 'src/assets/icons/socialIcons/instagram.png';
+
+import {
+  Box,
+  Grid,
+  List,
+  Stack,
+  ListItem,
+  Typography,
+  ListItemText,
+  CardMedia,
+} from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -14,6 +31,7 @@ import { colors } from 'src/theme/colors';
 
 // import Logo from 'src/components/logo';
 import LogoAcademy from 'src/components/logo/logoAcademy';
+import WhatsappIcon from 'src/sections/landingPage/segment/WhatsappIcon';
 // import { useDevice } from '../../hooks/useResponsive';
 // import MobileFooter from './MobileFooter';
 
@@ -267,48 +285,72 @@ const MainFooter = () => {
                 >
                   Follow Us!
                 </Typography>
+
                 <Box
                   justifyContent={mdUp ? 'flex-start' : 'center'}
                   sx={{ display: 'flex', alignItems: 'center', color: colors.white }}
                 >
-                  {/* <InstagramIcon sx={{ marginRight: 1 }} /> */}
-                  <a
-                    href="https://www.facebook.com/StemXpert"
-                    target="_blank"
-                    style={{ textDecoration: 'none', color: 'white' }}
-                    rel="noreferrer"
-                  >
-                    <FacebookIcon sx={{ marginRight: 1 }} />
-                  </a>
-                  <a
-                    href="https://twitter.com/STEMXpert"
-                    target="_blank"
-                    style={{ textDecoration: 'none', color: 'white' }}
-                    rel="noreferrer"
-                  >
-                    {' '}
-                    <TwitterIcon sx={{ marginRight: 1 }} />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/company/techgeniusinnovations/"
-                    target="_blank"
-                    style={{ textDecoration: 'none', color: 'white' }}
-                    rel="noreferrer"
-                  >
-                    <LinkedInIcon sx={{ marginRight: 1 }} />
-                  </a>
-                  <a
-                    href="https://api.whatsapp.com/send?phone=919400451133" // todo
-                    target="_blank"
-                    style={{ textDecoration: 'none', color: 'white' }}
-                    rel="noreferrer"
-                  >
-                    <WhatsAppIcon sx={{ marginRight: 1 }} />
-                  </a>
-                  {/* <YouTubeIcon /> */}
+                  <Stack direction="row" spacing={2} alignItems="center">
+                    <a
+                      href="https://www.facebook.com/StemXpert"
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: 'white' }}
+                      rel="noreferrer"
+                    >
+                      <CardMedia
+                        component="img"
+                        src={faceBook}
+                        sx={{ width: 20, height: 20, mb: 1 }}
+                        alt="facebook"
+                      />
+                    </a>
+
+                    <a
+                      href="https://twitter.com/STEMXpert"
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: 'white' }}
+                      rel="noreferrer"
+                    >
+                      <CardMedia
+                        component="img"
+                        src={twitter}
+                        sx={{ width: 20, height: 20, mb: 1 }}
+                        alt="twitter"
+                      />
+                    </a>
+
+                    <a
+                      href="https://www.linkedin.com/company/techgeniusinnovations/"
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: 'white' }}
+                      rel="noreferrer"
+                    >
+                      <CardMedia
+                        component="img"
+                        src={linkedin}
+                        sx={{ width: 20, height: 20, mb: 1 }}
+                        alt="linkedin"
+                      />
+                    </a>
+
+                    <a
+                      href="https://api.whatsapp.com/send?phone=919400451133"
+                      target="_blank"
+                      style={{ textDecoration: 'none', color: 'white' }}
+                      rel="noreferrer"
+                    >
+                      <CardMedia
+                        component="img"
+                        src={whatsapp}
+                        sx={{ width: 20, height: 20, mb: 1 }}
+                        alt="whatsapp"
+                      />
+                    </a>
+                  </Stack>
                 </Box>
               </Grid>
             </Grid>
+             <WhatsappIcon link='919400451133' />
           </Container>
         </footer>
 
@@ -320,10 +362,10 @@ const MainFooter = () => {
           sx={{ backgroundColor: colors.stem_blue }}
         >
           <Typography className="footer-copyrights">
-            <span style={{ color: '#FFFFFFB2' }}>© 2024</span>
-            <span style={{ color: '#FFFFFF' }}> www.STEMxpert.com</span>{' '}
+            <span style={{ color: '#FFFFFFB2' }}>© 2025</span>
+            <span style={{ color: '#FFFFFF' }}> www.STEM-xpert.com</span>{' '}
             <span style={{ color: '#FFFFFFB2' }}>All rights reserved. Powered by</span>{' '}
-            <span style={{ color: '#FFFFFF' }}>STEMxpert</span>{' '}
+            <span style={{ color: '#FFFFFF' }}>STEM-Xpert</span>{' '}
             {/* <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
               {' '}
               osperb

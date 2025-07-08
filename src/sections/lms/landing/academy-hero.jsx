@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
-import { Box, Stack, Typography, CardContent,useMediaQuery } from '@mui/material';
+import { Box, Stack, Typography, CardContent } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -14,9 +14,8 @@ import { varFade, MotionContainer } from 'src/components/animate';
 
 export default function AcademyHero() {
   const mobile = useResponsive('down', 'md');
-  const isBelow425 = useMediaQuery('(max-width:370px)');
+  // const isBelow425 = useMediaQuery('(max-width:370px)');
 
-  
   return (
     <Box
       sx={{
@@ -37,14 +36,12 @@ export default function AcademyHero() {
           }}
         >
           {/* Left Side: Hero Text and Animation */}
-
           <Box
             py={mobile ? 7 : 5}
             px={mobile ? 3 : 6}
             sx={{
               display: 'flex',
               flexDirection: 'column',
-              // justifyContent: 'center',
               alignItems: 'center',
               width: '100%',
               textAlign: mobile ? 'center' : 'left',
@@ -60,13 +57,28 @@ export default function AcademyHero() {
                 alignItems: mobile ? 'center' : 'flex-start',
               }}
             >
+              {/* Tagline */}
+              <m.div variants={varFade().inRight}>
+                <Typography
+                  variant="h6"
+                  sx={{
+                    color: '#FF5A3C', // Reddish-orange from logo
+                    fontWeight: 'bold',
+                    mb: 1,
+                  }}
+                >
+                  TINKER. CODER. MAKER.
+                </Typography>
+              </m.div>
+
+              {/* Main Heading */}
               <Stack
                 spacing={mobile ? 0.5 : 1.5}
                 display="inline-flex"
                 direction="row"
                 sx={{
                   color: colors.stem_blue,
-                  lineHeight: mobile ? '26px' : 1.3, // Set consistent line height
+                  lineHeight: mobile ? '26px' : 1.3,
                 }}
                 flexWrap="wrap"
                 justifyContent={mobile ? 'center' : 'flex-start'}
@@ -74,59 +86,11 @@ export default function AcademyHero() {
                 <TextAnimate typography="h3" text="The" />
                 <TextAnimate typography="h3" text="Ultimate" />
                 <TextAnimate typography="h3" text="STEM" />
-                <TextAnimate typography="h3" text=" Learning Hub" />
+                <TextAnimate typography="h3" text="Learning" />
+                <TextAnimate typography="h3" text="Hub" />
               </Stack>
-              {/* <Stack
-                spacing={1.5}
-                display="inline-flex"
-                direction="row"
-                sx={{ color: colors.stem_blue }}
-                justifyContent={mobile ? 'center' : 'flex-start'}
-              >
-                
-              </Stack> */}
-              <Stack
-                spacing={1.5}
-                display="inline-flex"
-                direction="row"
-                flexWrap="wrap"
-                justifyContent={mobile ? 'center' : 'flex-start'}
-              >
-                <m.div variants={varFade().inRight}>
-                  <Typography
-                    variant={mobile ? 'h4' : 'h3'}
-                    sx={{
-                      color: colors.stem_orange,
-                      fontWeight: 'fontWeightSemiBold',
-                    }}
-                  >
-                    Coding,
-                  </Typography>
-                </m.div>
-                <m.div variants={varFade().inRight}>
-                  <Typography
-                    variant={mobile ? 'h4' : 'h3'}
-                    sx={{
-                      color: colors.stem_orange,
-                      fontWeight: 'fontWeightSemiBold',
-                    }}
-                  >
-                    Robotics,
-                  </Typography>
-                </m.div>
-                <m.div variants={varFade().inRight}>
-                  <Typography
-                    lineHeight =  {isBelow425&&'10px' }// Set consistent line height
-                    variant={mobile ? 'h4' : 'h3'}
-                    sx={{
-                      color: colors.stem_orange,
-                      fontWeight: 'fontWeightSemiBold',
-                    }}
-                  >
-                    AI, IoT & more
-                  </Typography>
-                </m.div>
-              </Stack>
+
+              {/* Updated Paragraph */}
               <m.div variants={varFade().inRight}>
                 <Box
                   sx={{
@@ -140,11 +104,13 @@ export default function AcademyHero() {
                       color: '#989898',
                       fontWeight: 600,
                       lineHeight: '1.8',
-                      textAlign: mobile ? 'center' : 'left',
+                      textAlign: 'justify', 
                     }}
                   >
-                    Step into the world of STEM — code, build, and innovate with skill-based
-                    learning for students, educators, and future tech leaders.
+                    Explore the future with hands-on learning in Tinkering, AI, Robotics, IoT, and
+                    Coding — built for school students, college learners, graduates, working
+                    professionals, educators, and lifelong learners ready to innovate, upskill, and
+                    lead in tomorrow’s tech-driven world.
                   </Typography>
                 </Box>
               </m.div>

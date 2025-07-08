@@ -55,8 +55,8 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
             ref={ref}
             component="div"
             sx={{
-              width: 160,
-              height: 100, // large logo height
+              width: 220,
+              height: 180, // large logo height
               display: 'inline-flex',
               alignItems: 'center',
               ...sx,
