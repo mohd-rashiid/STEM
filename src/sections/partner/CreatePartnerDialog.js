@@ -405,9 +405,9 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
   const otherCountry = watch('other_country');
 
   useEffect(() => {
-// <<<<<<< development
-//     const credentials = { page: 1, search: searchTextTaluk, dispatch, limit: 10 };
-// =======
+    // <<<<<<< development
+    //     const credentials = { page: 1, search: searchTextTaluk, dispatch, limit: 10 };
+    // =======
     const credentials = {
       page: 1,
       search: searchTextTaluk,

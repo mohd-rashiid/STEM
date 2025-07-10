@@ -140,41 +140,48 @@ export default function VideoCarousel({ videoId, videoId2, videoId3 }) {
     { id: videoId3 },
     { id: videoId },
     { id: videoId2 },
-  ].filter(item => item.id);
+  ].filter((item) => item.id);
 
   return (
     <Container maxWidth="xl" sx={{ py: 4 }}>
-      <Box sx={{
-        position: 'relative',
-        '& .slick-slide': {
-          px: 2,
-          boxSizing: 'border-box',
-        },
-        '& .slick-list': {
-          mx: -2,
-        }
-      }}>
+      <Box
+        sx={{
+          position: 'relative',
+          '& .slick-slide': {
+            px: 2,
+            boxSizing: 'border-box',
+          },
+          '& .slick-list': {
+            mx: -2,
+          },
+        }}
+      >
         <Slider {...getCarouselSettings()}>
           {videoCarouselItems.map((item, index) => (
-            <Box key={index} sx={{ 
-              px: 1,
-              height: '100%',
-            }}>
-              <Box sx={{
-                position: 'relative',
-                paddingBottom: '56.25%',
-                height: 0,
-                overflow: 'hidden',
-                borderRadius: 2,
-                // boxShadow: 3,
-                '& iframe': {
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  width: '100%',
-                  height: '100%',
-                }
-              }}>
+            <Box
+              key={index}
+              sx={{
+                px: 1,
+                height: '100%',
+              }}
+            >
+              <Box
+                sx={{
+                  position: 'relative',
+                  paddingBottom: '56.25%',
+                  height: 0,
+                  overflow: 'hidden',
+                  borderRadius: 2,
+                  // boxShadow: 3,
+                  '& iframe': {
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    width: '100%',
+                    height: '100%',
+                  },
+                }}
+              >
                 <YouTube
                   videoId={item.id}
                   opts={youtubeOpts}

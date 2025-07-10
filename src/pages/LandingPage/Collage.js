@@ -140,7 +140,11 @@ export default function CollagePage() {
               xs={12}
               sm={6}
               className="content-box"
-              sx={{ display: 'flex', alignItems: 'center', justifyContent: isMobile ? 'flex-start' : 'center' }}
+              sx={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: isMobile ? 'flex-start' : 'center',
+              }}
             >
               <Box sx={{ width: '100%' }}>
                 <Typography
@@ -152,12 +156,15 @@ export default function CollagePage() {
                     pb: 2,
                   }}
                 >
-                  Explore The World of Emerging Technologies an Exclusive Program for college students
+                  Explore The World of Emerging Technologies an Exclusive Program for college
+                  students
                 </Typography>
-                <Typography className={isMobile ? "course-subtitle-mobile" : "lab-image-container-1"}>
+                <Typography
+                  className={isMobile ? 'course-subtitle-mobile' : 'lab-image-container-1'}
+                >
                   This course enhances the Engineering and Science skills for College Students,
-                  preparing them for the career challenges and futuristic opportunities in
-                  Robotics, AI, Coding, 3D Design, and Electronics.
+                  preparing them for the career challenges and futuristic opportunities in Robotics,
+                  AI, Coding, 3D Design, and Electronics.
                 </Typography>
               </Box>
             </Grid>
@@ -182,12 +189,18 @@ export default function CollagePage() {
 
       {/* After Main Content */}
       <Stack display="flex" alignItems="center" justifyContent="center" padding={isMobile ? 2 : 3}>
-        <Typography className={isMobile ? 'collage-after-main-content-mobile' : 'collage-after-main-content'}>
+        <Typography
+          className={isMobile ? 'collage-after-main-content-mobile' : 'collage-after-main-content'}
+        >
           For Engineering, Diploma, Computer Science graduates
         </Typography>
       </Stack>
       <Stack display="flex" alignItems="center" justifyContent="center" padding={5}>
-        <Typography className={isMobile ? 'collage-internship-experience-mobile' : 'collage-internship-experience'}>
+        <Typography
+          className={
+            isMobile ? 'collage-internship-experience-mobile' : 'collage-internship-experience'
+          }
+        >
           Get experience before you graduate
         </Typography>
       </Stack>
@@ -267,7 +280,10 @@ export default function CollagePage() {
                   <li>Python Coding</li>
                   <li>Arduino Circuits Programming</li>
                 </ul>
-                <ul className="list-items" style={{ paddingLeft: isMobile ? '4px' : '35px', width: '215px' }}>
+                <ul
+                  className="list-items"
+                  style={{ paddingLeft: isMobile ? '4px' : '35px', width: '215px' }}
+                >
                   <li>Artificial Intelligence (AI)</li>
                   <li>Robotics Programming</li>
                   <li>Internet of Things (IoT)</li>
@@ -323,7 +339,13 @@ export default function CollagePage() {
       </Box>
 
       {/* Advanced Internship Card */}
-      <Box display="flex" alignItems="center" justifyContent="center" padding={2} flexDirection="row-reverse">
+      <Box
+        display="flex"
+        alignItems="center"
+        justifyContent="center"
+        padding={2}
+        flexDirection="row-reverse"
+      >
         <Card
           sx={{
             backgroundColor: '#212121',
@@ -363,13 +385,18 @@ export default function CollagePage() {
                 <Typography className="collage-description">
                   <ul className="ul-advanced">
                     <li style={{ paddingBottom: 5 }}>
-                      Dive deeper into all areas of emerging technologies including pcb designing and printing, 3D Printing etc along with advanced knowledge in Artificial Intelligence, Robotics and Python coding concepts allowing students to achieve a comprehensive understanding and mastery of advanced concepts and tools
+                      Dive deeper into all areas of emerging technologies including pcb designing
+                      and printing, 3D Printing etc along with advanced knowledge in Artificial
+                      Intelligence, Robotics and Python coding concepts allowing students to achieve
+                      a comprehensive understanding and mastery of advanced concepts and tools
                     </li>
                     <li style={{ paddingBottom: 5 }}>
-                      Provide opportunities for students to work on complex projects that simulate real-world challenges, encouraging creativity and innovation
+                      Provide opportunities for students to work on complex projects that simulate
+                      real-world challenges, encouraging creativity and innovation
                     </li>
                     <li style={{ paddingBottom: 5 }}>
-                      Encourage students to explore the latest advancements in emerging technologies through independent research, promoting a forward-thinking mindset
+                      Encourage students to explore the latest advancements in emerging technologies
+                      through independent research, promoting a forward-thinking mindset
                     </li>
                   </ul>
                 </Typography>
@@ -440,7 +467,10 @@ export default function CollagePage() {
                       <li>Arduino Circuits Programming</li>
                       <li>Robotics Programming</li>
                     </ul>
-                    <ul className="list-items" style={{ paddingLeft: isMobile ? '4px' : '35px', width: '230px' }}>
+                    <ul
+                      className="list-items"
+                      style={{ paddingLeft: isMobile ? '4px' : '35px', width: '230px' }}
+                    >
                       <li>Artificial Intelligence (AI)</li>
                       <li>PCB Fabrication</li>
                       <li>Internet of Things (IoT)</li>
@@ -492,7 +522,9 @@ export default function CollagePage() {
           {featuresBoxes.map((i, k) => (
             <Grid key={k} item sm={6} md={6} xs={12}>
               <Box paddingTop={1}>
-                <Stack className={isMobile ? 'feature-collage-boxes-mobile' : 'feature-collage-boxes'}>
+                <Stack
+                  className={isMobile ? 'feature-collage-boxes-mobile' : 'feature-collage-boxes'}
+                >
                   <Grid display="flex" alignItems="center" justifyContent="space-between">
                     <Stack paddingTop={!isMobile && 3} className="img-parent-collage">
                       <img
