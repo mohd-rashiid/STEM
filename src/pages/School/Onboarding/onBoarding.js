@@ -171,12 +171,12 @@ export default function OnBoarding() {
     const credentials = {
       page: 1,
       search: '',
-      limit: 10,
+      limit: labModel?.total || 10,
       school: '',
       dispatch,
     };
     dispatch(getAllLabModel(credentials));
-  }, [dispatch]);
+  }, [dispatch, labModel?.total]);
 
   useEffect(() => {
     if (activeStep === 1 && !selectedLabModel?.defaultSession?._id) {

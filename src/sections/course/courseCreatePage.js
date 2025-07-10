@@ -618,8 +618,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
               id="lab-model-select"
               options={optionLabModel}
               autoHighlight
-              value={defaultLabModel}
-              defaultValue={defaultLabModel}
+              value={selectedLabModel}
               getOptionLabel={(option) => option.label}
               onChange={handleAutocompleteChangeLabmodel}
               renderOption={(props, option) => (

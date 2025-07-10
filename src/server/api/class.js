@@ -22,6 +22,7 @@ export const getAllClasses = createAsyncThunk(
     }
   }
 );
+
 export const getClasses = createAsyncThunk(
   'class/school-user/all',
   async ({ page, search, limit, labModel, session, dispatch }) => {
