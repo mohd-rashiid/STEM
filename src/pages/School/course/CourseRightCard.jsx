@@ -60,7 +60,7 @@ export default function SchoolCourseRightCard({
   //     dispatch(createStudentCourse(credentials));
   //   }
   // };
-  
+
   const contnentView = (courseId) => {
     navigate(paths.dashboard.course_content_view(courseId));
   };

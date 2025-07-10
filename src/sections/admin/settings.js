@@ -89,7 +89,7 @@ export default function SettingsForm() {
       },
       social_links: {
         whatsapp: settingsDetails?.social_links?.whatsapp,
-        
+
         instagram: settingsDetails?.social_links?.instagram,
         facebook: settingsDetails?.social_links?.facebook,
         linkedIn: settingsDetails?.social_links?.linkedIn,
@@ -266,7 +266,7 @@ export default function SettingsForm() {
             <Stack spacing={1.5}>
               <RHFTextField
                 InputLabelProps={{ shrink: true }}
-                type='number'
+                type="number"
                 name="social_links.whatsapp"
                 label="Whatsapp Number"
               />

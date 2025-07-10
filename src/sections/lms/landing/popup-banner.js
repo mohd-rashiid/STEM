@@ -31,7 +31,6 @@ export default function PopupBanner({ open, onClose, imageUrl }) {
           alignItems: 'center',
           justifyContent: 'center',
         }}
-
       >
         <IconButton
           onClick={onClose}

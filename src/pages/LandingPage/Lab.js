@@ -178,11 +178,11 @@ export default function LabPage() {
       <MetaHead
         title="Robotics, AI & Tinkering Labs | STEM Lab for Schools"
         description="Set up Robotics, ATL, and STEM Labs in schools with STEM-Xpert. Empower students with hands-on STEM activities in AI, Robotics, and Innovation. Explore now!"
-// <<<<<<< development
-//         keywords="robotics lab setup, tinkering lab, atal tinkering lab, atl lab, STEM activities for students, stem lab, ai lab, robotics lab, robotics lab for schools, stem labs in schools"
-//         h1="Transform Learning with Robotics & STEM Labs in Schools"
-//         h2="Hands-On STEM Activities with Robotics & AI Labs"
-// =======
+        // <<<<<<< development
+        //         keywords="robotics lab setup, tinkering lab, atal tinkering lab, atl lab, STEM activities for students, stem lab, ai lab, robotics lab, robotics lab for schools, stem labs in schools"
+        //         h1="Transform Learning with Robotics & STEM Labs in Schools"
+        //         h2="Hands-On STEM Activities with Robotics & AI Labs"
+        // =======
         keywords="robotics lab setup, tinkering lab, atal tinkering lab, atl lab, STEM activities for students, stem lab, ai lab, robotics lab, robotics lab for schools, stem labs in schools
 "
         openGraph={{
@@ -193,7 +193,6 @@ export default function LabPage() {
             url: '/assets/images/logs/favIcon.png',
             alt: 'Robotics Lab Setup for Schools with STEM Activities',
           },
-
         }}
         twitter={{
           title: 'Set Up Robotics, AI, and Coding Labs in Schools with STEM-Xpert',
@@ -204,7 +203,7 @@ export default function LabPage() {
           },
         }}
       />
-{/* // =======
+      {/* // =======
 //             'STEM-Xpert offers STEM Labs, Robotics, AI, and Coding courses for students and graduates. Empower young minds with hands-on innovation and 21st-century skills. Transform learning today!',
 //         }}
 //         canonical={canonicalUrl}

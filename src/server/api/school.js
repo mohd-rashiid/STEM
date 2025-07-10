@@ -381,7 +381,7 @@ export const updateStudentDetails = createAsyncThunk(
 );
 export const bulkUploadSchoolStudents = createAsyncThunk(
   'school-students/bulk',
-  async ({ state, dispatch , handleClose}) => {
+  async ({ state, dispatch, handleClose }) => {
     try {
       const URL = `/student/school/bulk`;
       const response = await post(URL, state);

@@ -29,7 +29,6 @@ const CourseContentsCard = ({
       prev.includes(index) ? prev.filter((i) => i !== index) : [...prev, index]
     );
   };
-  
 
   const isContentCompleted = (contentItem) => {
     const schoolCourse = schoolCourses;

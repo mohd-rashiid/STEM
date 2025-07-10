@@ -75,7 +75,6 @@ export default function SchoolCourseSingleView({ minimal }) {
   const isEnrolled = enrollCheck?.is_enrolled;
   const courseTitle = params?.title?.replace(/-/g, ' ');
   const course = courseDetails?.school_class?.class?.course;
-  
 
   const [pageContent, setPageContent] = useState(1);
   const [openModal, setOpenModal] = useState(false);
@@ -107,7 +106,6 @@ export default function SchoolCourseSingleView({ minimal }) {
   }, [dispatch, params?.id]);
 
   useEffect(() => {
-    
     localStorage.setItem('schoolcourseId', courseDetails?._id);
 
     settings.onUpdate('themeLayout', settings.themeLayout === 'vertical' ? 'mini' : 'vertical');
@@ -238,7 +236,7 @@ export default function SchoolCourseSingleView({ minimal }) {
                       learningOutcomes={course?.learning_outcomes}
                     />
                     <ContentList
-                     isSchool='school'
+                      isSchool="school"
                       isEnrolled={isEnrolled}
                       isStudent
                       sessionData={academyContents}

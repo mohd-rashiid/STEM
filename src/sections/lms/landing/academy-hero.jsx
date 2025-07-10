@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
-import { Box, Stack, Typography, CardContent,useMediaQuery } from '@mui/material';
+import { Box, Stack, Typography, CardContent, useMediaQuery } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -16,7 +16,6 @@ export default function AcademyHero() {
   const mobile = useResponsive('down', 'md');
   const isBelow425 = useMediaQuery('(max-width:370px)');
 
-  
   return (
     <Box
       sx={{
@@ -116,7 +115,7 @@ export default function AcademyHero() {
                 </m.div>
                 <m.div variants={varFade().inRight}>
                   <Typography
-                    lineHeight =  {isBelow425&&'10px' }// Set consistent line height
+                    lineHeight={isBelow425 && '10px'} // Set consistent line height
                     variant={mobile ? 'h4' : 'h3'}
                     sx={{
                       color: colors.stem_orange,

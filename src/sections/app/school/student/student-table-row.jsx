@@ -55,11 +55,7 @@ export default function StudentTableRow({ row, selected }) {
         onClose={() => setOpenCreateModal(false)}
       />
 
-      <ViewStudentModal
-        open={openViewModal}
-        data={row}
-        onClose={() => setOpenViewModal(false)}
-      />
+      <ViewStudentModal open={openViewModal} data={row} onClose={() => setOpenViewModal(false)} />
     </>
   );
 }

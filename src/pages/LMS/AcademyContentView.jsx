@@ -67,8 +67,6 @@ export default function AcademyContentView({ minimal }) {
 
   // console.log('academyContents', academyContents);
 
-  
-
   const courseDetails = academycontentDetails?.content?.course;
   const courseTitle = academycontentDetails?.content?.course?.title?.replace(/\s+/g, '-');
   // const [pageContent, setPageContent] = useState(1);
@@ -326,7 +324,6 @@ export default function AcademyContentView({ minimal }) {
               <Typography fontSize={24} fontWeight={700}>
                 {academycontentDetails?.content?.main_content?.title ||
                   academycontentDetails?.content?.title}
-
               </Typography>
             </Box>
 

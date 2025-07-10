@@ -106,7 +106,6 @@ export default function SchoolContentView({ minimal }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dispatch]);
 
-
   const isSubscribed =
     schoolUserProfile?.current_subscription?.payment_status === 'paid' &&
     moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
@@ -142,7 +141,6 @@ export default function SchoolContentView({ minimal }) {
     }
   }, [schoolContentsAll, contentId, findFirstAccessibleContent]);
 
-
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const checkIfMaincontentVideo = useCallback(() => {
     if (!contentId) return false;
@@ -155,7 +153,7 @@ export default function SchoolContentView({ minimal }) {
     );
   }, [contentId, schoolContentsAll, isSubscribed]);
 
-    const hasSubContents = checkIfMaincontentVideo();
+  const hasSubContents = checkIfMaincontentVideo();
 
   useEffect(() => {
     if (hasSubContents) {
@@ -229,7 +227,6 @@ export default function SchoolContentView({ minimal }) {
   useEffect(() => {
     setSortedContents(schoolContentsAll?.contents || []);
   }, [schoolContentsAll]);
-
 
   console.log('isSubscribed', isSubscribed);
 
@@ -643,9 +640,7 @@ export default function SchoolContentView({ minimal }) {
 
                 {!loading && !contentId && (
                   <Stack sx={{ mt: 4 }} alignItems="center">
-                    <Typography variant="h6">
-                      No accessible content available.
-                    </Typography>
+                    <Typography variant="h6">No accessible content available.</Typography>
                   </Stack>
                 )}
               </Stack>

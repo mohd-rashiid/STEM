@@ -491,10 +491,10 @@ input {
   }
 }
 @media screen and (max-width: 425px) {
-  .hero-text
-.css-vje4cz,.css-vje4cz{
-line-height: 30px !important;
-}   
+  .hero-text .css-vje4cz,
+  .css-vje4cz {
+    line-height: 30px !important;
+  }
 }
 
 @media screen and (max-width: 1200px) {
@@ -568,11 +568,10 @@ line-height: 30px !important;
       height: 400px;
     }
 
-      @media screen and (max-width: 1310px) {
+    @media screen and (max-width: 1310px) {
       width: 500px;
       height: 350px;
     }
-
 
     @media screen and (max-width: 1024px) {
       width: 550px;

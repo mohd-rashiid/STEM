@@ -28,7 +28,6 @@ import { paths } from 'src/routes/routes/paths';
 import EmptyContent from 'src/components/empty-content';
 import PreviewModal from 'src/sections/lms/courses/PreviewModal';
 
-
 const ContentList = ({
   sessionData,
   schoolCourseData,
@@ -61,8 +60,7 @@ const ContentList = ({
   };
 
   const handleContentViewClick = (id) => {
-      navigate(paths.dashboard.course_content_view(id));
- 
+    navigate(paths.dashboard.course_content_view(id));
   };
 
   const contentToShow = showAll ? sessionData?.contents : sessionData?.contents?.slice(0, 3);
