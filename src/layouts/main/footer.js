@@ -271,7 +271,12 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#25d366', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={whatsapp} alt="whatsapp" />
+                        <CardMedia
+                          component="img"
+                          src={whatsapp}
+                          alt="whatsapp"
+                          sx={{ width: 20, height: 20, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.instagram && (
@@ -282,7 +287,12 @@ const Footer = () => {
                         rel="noreferrer"
                       >
                         {/* <InstagramIcon fontSize="large" className="instagram-gradient" /> */}
-                        <CardMedia component="img" src={instagram} alt="instagram" />
+                        <CardMedia
+                          component="img"
+                          src={instagram}
+                          alt="instagram"
+                          sx={{ width: 20, height: 20, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.facebook && (
@@ -296,7 +306,12 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#316FF6', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={faceBook} alt="facebook" />
+                        <CardMedia
+                          component="img"
+                          src={faceBook}
+                          alt="facebook"
+                          sx={{ width: 20, height: 20, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.youtube && (
@@ -310,7 +325,12 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#FF0000', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={youtube} alt="youtube" />
+                        <CardMedia
+                          component="img"
+                          src={youtube}
+                          alt="youtube"
+                          sx={{ width: 20, height: 20, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.telegram && (
@@ -324,7 +344,12 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#229ED9', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={telegram} alt="telegram" />
+                        <CardMedia
+                          component="img"
+                          src={telegram}
+                          alt="telegram"
+                          sx={{ width: 20, height: 20, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.x && (
@@ -338,7 +363,12 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={twitter} alt="x" />
+                        <CardMedia
+                          component="img"
+                          src={twitter}
+                          alt="x"
+                          sx={{ width: 20, height: 20, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.linkedIn && (
@@ -352,7 +382,12 @@ const Footer = () => {
                           fontSize="large"
                           sx={{ color: '#0077B5', borderRadius: '7px' }}
                         /> */}
-                        <CardMedia component="img" src={linkedin} alt="linkedin" />
+                        <CardMedia
+                          component="img"
+                          src={linkedin}
+                          alt="linkedin"
+                          sx={{ width: 20, height: 20, mb: 1 }}
+                        />
                       </a>
                     )}
                   </Box>
@@ -369,8 +404,16 @@ const Footer = () => {
             sx={{ backgroundColor: '#1A1A1A' }}
           >
             <Typography className="footer-copyrights">
-              <span style={{ color: '#767676' }}>© 2024</span>
-              <span style={{ color: '#A9A9A9' }}> www.STEMxpert.com</span>{' '}
+              <span style={{ color: '#767676' }}>© {new Date().getFullYear()}</span>
+              <a
+                href="https://www.STEM-xpert.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#A9A9A9', textDecoration: 'none', marginLeft: 4, marginRight: 4 }}
+              >
+                {' '}
+                www.STEM-xpert.com
+              </a>{' '}
               <span style={{ color: '#767676' }}>All rights reserved. Powered by</span>{' '}
               <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
                 {' '}
