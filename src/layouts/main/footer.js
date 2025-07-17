@@ -267,10 +267,6 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <WhatsAppIcon
-                          fontSize="large"
-                          sx={{ color: '#25d366', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           src={whatsapp}
@@ -286,7 +282,6 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <InstagramIcon fontSize="large" className="instagram-gradient" /> */}
                         <CardMedia
                           component="img"
                           src={instagram}
@@ -302,10 +297,6 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <FacebookIcon
-                          fontSize="large"
-                          sx={{ color: '#316FF6', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           src={faceBook}
@@ -321,10 +312,6 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <YouTubeIcon
-                          fontSize="large"
-                          sx={{ color: '#FF0000', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           src={youtube}
@@ -340,10 +327,6 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <TelegramIcon
-                          fontSize="large"
-                          sx={{ color: '#229ED9', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           src={telegram}
@@ -359,10 +342,6 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <XIcon
-                          fontSize="large"
-                          sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           src={twitter}
@@ -378,10 +357,6 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <LinkedInIcon
-                          fontSize="large"
-                          sx={{ color: '#0077B5', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           src={linkedin}
@@ -393,7 +368,6 @@ const Footer = () => {
                   </Box>
                 </Grid>
               </Grid>
-              {/* <WhatsAppIcon link={socialLinks?.whatsapp} isWeb /> */}
             </Container>
           </footer>
           <Stack

@@ -319,10 +319,6 @@ const MainFooter = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <WhatsAppIcon
-                          fontSize="large"
-                          sx={{ color: '#25d366', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           src={whatsapp}
@@ -338,7 +334,6 @@ const MainFooter = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <InstagramIcon fontSize="large" className="instagram-gradient" /> */}
                         <CardMedia
                           component="img"
                           sx={{ width: 20, height: 20, mb: 1 }}
@@ -354,10 +349,6 @@ const MainFooter = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <FacebookIcon
-                          fontSize="large"
-                          sx={{ color: '#316FF6', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           sx={{ width: 20, height: 20, mb: 1 }}
@@ -373,10 +364,6 @@ const MainFooter = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <YouTubeIcon
-                          fontSize="large"
-                          sx={{ color: '#FF0000', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           sx={{ width: 20, height: 20, mb: 1 }}
@@ -392,10 +379,6 @@ const MainFooter = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <TelegramIcon
-                          fontSize="large"
-                          sx={{ color: '#229ED9', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           sx={{ width: 20, height: 20, mb: 1 }}
@@ -411,10 +394,6 @@ const MainFooter = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <XIcon
-                          fontSize="large"
-                          sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           sx={{ width: 20, height: 20, mb: 1 }}
@@ -430,10 +409,6 @@ const MainFooter = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <LinkedInIcon
-                          fontSize="large"
-                          sx={{ color: '#0077B5', borderRadius: '7px' }}
-                        /> */}
                         <CardMedia
                           component="img"
                           sx={{ width: 20, height: 20, mb: 1 }}
@@ -470,10 +445,6 @@ const MainFooter = () => {
             </a>{' '}
             <span style={{ color: '#FFFFFFB2' }}>All rights reserved. Powered by</span>{' '}
             <span style={{ color: '#FFFFFF' }}>STEM-Xpert</span>{' '}
-            {/* <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
-              {' '}
-              osperb
-            </a> */}
           </Typography>
         </Stack>
       </>

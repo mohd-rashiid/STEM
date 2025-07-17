@@ -60,7 +60,7 @@ export default function AcademyHero() {
               {/* Tagline */}
               <m.div variants={varFade().inRight}>
                 <Typography
-                  variant="h6"
+                  variant="h3"
                   sx={{
                     color: '#FF5A3C', // Reddish-orange from logo
                     fontWeight: 'bold',
