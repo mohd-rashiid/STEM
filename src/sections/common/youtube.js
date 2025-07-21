@@ -60,11 +60,11 @@ export default function Youtube({ link, onStateChange }) {
           sx={{
             paddingLeft: { xs: '0', sm: '16px' },
             paddingRight: { xs: '0', sm: '16px' },
-            backgroundColor: 'blue',
+            // backgroundColor: 'blue',
           }}
         >
           <Grid container direction="row" width="100%" bgcolor="green" className="bg-color">
-            <Grid className="react-player" width="100%" bgcolor="red">
+            <Grid className="react-player" width="100%" >
               <YouTube
                 videoId={link}
                 id={link}
