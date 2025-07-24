@@ -1,4 +1,4 @@
-import moment from 'moment';
+// import moment from 'moment';
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
@@ -8,7 +8,7 @@ import PlayArrowIcon from '@mui/icons-material/PlayArrow';
 import StickyNote2Icon from '@mui/icons-material/StickyNote2';
 import LockIcon from '@mui/icons-material/Lock';
 import { Box, Card, Stack, Typography, IconButton, Collapse } from '@mui/material';
-import { MenuBook, PlayCircle, TextSnippet, ExpandMore } from '@mui/icons-material';
+import { MenuBook, PlayCircle, TextSnippet, ExpandMore, ExpandLess } from '@mui/icons-material';
 
 const CourseContentsCard = ({
   courseDetails,
@@ -16,13 +16,14 @@ const CourseContentsCard = ({
   schoolCourses,
   onContentClick,
   studentProfile,
+  isSubscribed,
   Id,
 }) => {
   const [expandedItems, setExpandedItems] = useState([]);
 
-  const isSubscribed =
-    studentProfile?.current_subscription?.payment_status === 'paid' &&
-    moment().isBefore(moment(studentProfile?.current_subscription?.end_date));
+  // const isSubscribed = true
+  //   // studentProfile?.current_subscription?.payment_status === 'paid' &&
+  //   // moment().isBefore(moment(studentProfile?.current_subscription?.end_date));
 
   const toggleExpand = (index) => {
     setExpandedItems((prev) =>
@@ -94,8 +95,10 @@ const CourseContentsCard = ({
 
       <Box sx={{ maxHeight: '700px', overflowY: 'auto' }} className="custom-scrollbar">
         {schoolContents?.contents?.map((item, key) => {
+          // Main content lock logic
+          const isMainFree = item?.mainContent?.is_free;
+          const isMainLocked = !isSubscribed && !isMainFree;
           const isExpanded = expandedItems.includes(key);
-          const isLocked = !item?.mainContent?.is_free && !isSubscribed;
 
           return (
             <Card
@@ -126,10 +129,10 @@ const CourseContentsCard = ({
                   sx={{
                     flexGrow: 1,
                     overflow: 'hidden',
-                    cursor: isLocked ? 'not-allowed' : 'pointer',
+                    cursor: isMainLocked ? 'not-allowed' : 'pointer',
                   }}
                   onClick={() => {
-                    if (!isLocked) onContentClick(item?.mainContent?._id);
+                    if (!isMainLocked) onContentClick(item?.mainContent?._id);
                   }}
                 >
                   {getIcon(item)}
@@ -158,7 +161,7 @@ const CourseContentsCard = ({
                       {!item?.subContents?.length && item?.mainContent?.is_pdf && (
                         <TextSnippet sx={{ color: '#12121299', fontSize: 18 }} />
                       )}
-                      {isLocked && <LockIcon sx={{ color: '#808080' }} fontSize="small" />}
+                      {isMainLocked && <LockIcon sx={{ color: '#808080' }} fontSize="small" />}
                     </Stack>
                   </Stack>
                 </Stack>
@@ -166,12 +169,7 @@ const CourseContentsCard = ({
                 {/* Expand Button */}
                 {item?.subContents?.length > 0 && (
                   <IconButton onClick={() => toggleExpand(key)} size="small">
-                    <ExpandMore
-                      sx={{
-                        transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)',
-                        transition: 'transform 0.2s ease',
-                      }}
-                    />
+                    {isExpanded ? <ExpandLess /> : <ExpandMore />}
                   </IconButton>
                 )}
               </Stack>
@@ -181,7 +179,9 @@ const CourseContentsCard = ({
                 <Collapse in={isExpanded} timeout="auto" unmountOnExit>
                   <Box>
                     {item?.subContents?.map((subItem, subKey) => {
-                      const isSubLocked = !subItem?.is_free && !isSubscribed;
+                      // Subcontent lock logic
+                      const isSubFree = subItem?.is_free;
+                      const isSubLocked = !isSubscribed && !isSubFree;
                       const isSubCompleted = schoolCourses?.completed_contents?.some(
                         (c) => c.content?._id === subItem?._id
                       );
@@ -272,6 +272,7 @@ CourseContentsCard.propTypes = {
   schoolCourses: PropTypes.any,
   onContentClick: PropTypes.func,
   studentProfile: PropTypes.any,
+  isSubscribed: PropTypes.any,
   Id: PropTypes.any,
 };
 

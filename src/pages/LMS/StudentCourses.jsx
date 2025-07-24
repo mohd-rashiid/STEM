@@ -80,13 +80,27 @@ export default function StudentCourses() {
     navigate(paths.public.academy_landing);
   };
 
+  // const handleSingleView = (item) => {
+  //   if (item?.school) {
+  //     if (!item?.school?.is_subscribed) {
+  //       dispatch(activeSnack({ type: 'warning', message: 'Course is Locked' }));
+  //       return;
+  //     }
+  //   }
+
+  //   navigate(paths.public.course_view(item?.course?.title.replace(/\s+/g, '-')));
+  // };
+
   const handleSingleView = (item) => {
-    if (!item?.school?.is_subscribed) {
+    if (item?.school && !item.school.is_subscribed) {
       dispatch(activeSnack({ type: 'warning', message: 'Course is Locked' }));
       return;
     }
 
-    navigate(paths.public.course_view(item?.course?.title.replace(/\s+/g, '-')));
+    const courseTitle = item?.course?.title?.trim();
+
+    const formattedTitle = courseTitle.replace(/\s+/g, '-');
+    navigate(paths.public.course_view(formattedTitle));
   };
 
   const handleCloseSnackbar = () => {

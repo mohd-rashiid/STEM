@@ -231,40 +231,57 @@ export default function SchoolContentView({ minimal }) {
   console.log('isSubscribed', isSubscribed);
 
   // Handle next content navigation
-
   const handleNext = () => {
+    if (isSubscribed) {
+      // If subscribed, go to next content/subcontent in order, no skipping
+      const currentContent = sortedContents[currentContentIndex];
+      const subContents = currentContent?.subContents || [];
+      if (currentSubContentIndex === -1) {
+        if (subContents.length > 0) {
+          setCurrentSubContentIndex(0);
+          setContentId(subContents[0]._id);
+        } else if (currentContentIndex < sortedContents.length - 1) {
+          const nextContent = sortedContents[currentContentIndex + 1];
+          setContentId(nextContent.mainContent._id);
+          setCurrentContentIndex((prev) => prev + 1);
+        }
+      } else if (currentSubContentIndex < subContents.length - 1) {
+        const nextSubIndex = currentSubContentIndex + 1;
+        setCurrentSubContentIndex(nextSubIndex);
+        setContentId(subContents[nextSubIndex]._id);
+      } else if (currentContentIndex < sortedContents.length - 1) {
+        const nextContent = sortedContents[currentContentIndex + 1];
+        setContentId(nextContent.mainContent._id);
+        setCurrentContentIndex((prev) => prev + 1);
+        setCurrentSubContentIndex(-1);
+      }
+      return;
+    }
+    // Not subscribed: skip locked content
     let nextContentIndex = currentContentIndex;
     let nextSubIndex = currentSubContentIndex;
     let found = false;
-
-    // First try to find next accessible content within current content's subcontents
     if (currentSubContentIndex !== -1) {
       const currentContent = sortedContents[currentContentIndex];
       for (let i = currentSubContentIndex + 1; i < currentContent.subContents.length; i += 1) {
-        if (currentContent.subContents[i].is_free || isSubscribed) {
+        if (currentContent.subContents[i].is_free) {
           nextSubIndex = i;
           found = true;
           break;
         }
       }
     }
-
-    // If not found in current subcontents, look in next main contents
     if (!found) {
       for (let i = currentContentIndex + 1; i < sortedContents.length; i += 1) {
         const content = sortedContents[i];
-
-        // Check main content first
-        if (content.mainContent.is_free || isSubscribed) {
+        if (content.mainContent.is_free) {
           nextContentIndex = i;
           nextSubIndex = -1;
           found = true;
           break;
         }
-
-        // If main content is locked, check subcontents
         for (let j = 0; j < content.subContents.length; j += 1) {
-          if (content.subContents[j].is_free || isSubscribed) {
+          if (content.subContents[j].is_free) {
             nextContentIndex = i;
             nextSubIndex = j;
             found = true;
@@ -274,55 +291,71 @@ export default function SchoolContentView({ minimal }) {
         if (found) break;
       }
     }
-
     if (found) {
       const nextContent = sortedContents[nextContentIndex];
       const newContentId =
         nextSubIndex === -1
           ? nextContent.mainContent._id
           : nextContent.subContents[nextSubIndex]._id;
-
       setContentId(newContentId);
       setCurrentContentIndex(nextContentIndex);
       setCurrentSubContentIndex(nextSubIndex);
     }
   };
 
-  // Handle previous content navigation (skip locked contents)
+  // Handle previous content navigation
   const handlePrevious = () => {
+    if (isSubscribed) {
+      // If subscribed, go to previous content/subcontent in order, no skipping
+      const currentContent = sortedContents[currentContentIndex];
+      const subContents = currentContent?.subContents || [];
+      if (currentSubContentIndex > 0) {
+        const prevSubIndex = currentSubContentIndex - 1;
+        setCurrentSubContentIndex(prevSubIndex);
+        setContentId(subContents[prevSubIndex]._id);
+      } else if (currentSubContentIndex === 0) {
+        setCurrentSubContentIndex(-1);
+        setContentId(currentContent.mainContent._id);
+      } else if (currentContentIndex > 0) {
+        const prevContent = sortedContents[currentContentIndex - 1];
+        const prevSubs = prevContent.subContents || [];
+        if (prevSubs.length > 0) {
+          setCurrentContentIndex((prev) => prev - 1);
+          setCurrentSubContentIndex(prevSubs.length - 1);
+          setContentId(prevSubs[prevSubs.length - 1]._id);
+        } else {
+          setContentId(prevContent.mainContent._id);
+          setCurrentContentIndex((prev) => prev - 1);
+        }
+      }
+      return;
+    }
+    // Not subscribed: skip locked content
     let prevContentIndex = currentContentIndex;
     let prevSubIndex = currentSubContentIndex;
     let found = false;
-
-    // First try to find previous accessible content within current content's subcontents
     if (currentSubContentIndex !== -1) {
       const currentContent = sortedContents[currentContentIndex];
       for (let i = currentSubContentIndex - 1; i >= 0; i -= 1) {
-        if (currentContent.subContents[i].is_free || isSubscribed) {
+        if (currentContent.subContents[i].is_free) {
           prevSubIndex = i;
           found = true;
           break;
         }
       }
     }
-
-    // If not found in current subcontents, look in previous main contents
     if (!found) {
       for (let i = currentContentIndex - 1; i >= 0; i -= 1) {
         const content = sortedContents[i];
-
-        // Check subcontents first (from last to first)
         for (let j = content.subContents.length - 1; j >= 0; j -= 1) {
-          if (content.subContents[j].is_free || isSubscribed) {
+          if (content.subContents[j].is_free) {
             prevContentIndex = i;
             prevSubIndex = j;
             found = true;
             break;
           }
         }
-
-        // If no accessible subcontents, check main content
-        if ((!found && content.mainContent.is_free) || isSubscribed) {
+        if (!found && content.mainContent.is_free) {
           prevContentIndex = i;
           prevSubIndex = -1;
           found = true;
@@ -331,14 +364,12 @@ export default function SchoolContentView({ minimal }) {
         if (found) break;
       }
     }
-
     if (found) {
       const prevContent = sortedContents[prevContentIndex];
       const newContentId =
         prevSubIndex === -1
           ? prevContent.mainContent._id
           : prevContent.subContents[prevSubIndex]._id;
-
       setContentId(newContentId);
       setCurrentContentIndex(prevContentIndex);
       setCurrentSubContentIndex(prevSubIndex);
@@ -347,99 +378,222 @@ export default function SchoolContentView({ minimal }) {
 
   // Get title for next accessible content
   const getNextContentTitle = () => {
-    for (let i = currentContentIndex; i < sortedContents.length; i += 1) {
-      const content = sortedContents[i];
-
-      // Start checking from next subcontent if we're in the same main content
-      const startSubIndex = i === currentContentIndex ? currentSubContentIndex + 1 : 0;
-
-      // Check subcontents first
-      for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
-        if (content?.subContents[j].is_free || isSubscribed) {
-          return content?.subContents[j].title;
+    if (isSubscribed) {
+      const currentContent = sortedContents[currentContentIndex];
+      if (!currentContent) return '';
+      const subContents = currentContent.subContents || [];
+      if (currentSubContentIndex === -1) {
+        return subContents[0]?.title || sortedContents[currentContentIndex + 1]?.mainContent?.title;
+      }
+      if (currentSubContentIndex < subContents.length - 1) {
+        return subContents[currentSubContentIndex + 1]?.title;
+      }
+      return sortedContents[currentContentIndex + 1]?.mainContent?.title;
+    }
+    // Not subscribed: skip locked content
+    const currentContent = sortedContents[currentContentIndex];
+    if (!currentContent) return '';
+    const subContents = currentContent.subContents || [];
+    if (currentSubContentIndex === -1) {
+      for (let i = 0; i < subContents.length; i += 1) {
+        if (subContents[i].is_free) {
+          return subContents[i].title;
         }
       }
-
-      // Check main content if we're not in the same main content
-      if ((i !== currentContentIndex && content?.mainContent.is_free) || isSubscribed) {
-        return content?.mainContent.title;
+      for (let i = currentContentIndex + 1; i < sortedContents.length; i += 1) {
+        const nextContent = sortedContents[i];
+        if (nextContent.mainContent.is_free) {
+          return nextContent.mainContent.title;
+        }
+        for (let j = 0; j < nextContent.subContents.length; j += 1) {
+          if (nextContent.subContents[j].is_free) {
+            return nextContent.subContents[j].title;
+          }
+        }
+      }
+    } else {
+      for (let i = currentSubContentIndex + 1; i < subContents.length; i += 1) {
+        if (subContents[i].is_free) {
+          return subContents[i].title;
+        }
+      }
+      for (let i = currentContentIndex + 1; i < sortedContents.length; i += 1) {
+        const nextContent = sortedContents[i];
+        if (nextContent.mainContent.is_free) {
+          return nextContent.mainContent.title;
+        }
+        for (let j = 0; j < nextContent.subContents.length; j += 1) {
+          if (nextContent.subContents[j].is_free) {
+            return nextContent.subContents[j].title;
+          }
+        }
       }
     }
-    return 'Access denied';
+    return '';
   };
 
   // Get title for previous accessible content
   const getPreviousContentTitle = () => {
-    for (let i = currentContentIndex; i >= 0; i -= 1) {
-      const content = sortedContents[i];
-
-      // Start checking from previous subcontent if we're in the same main content
-      const startSubIndex =
-        i === currentContentIndex ? currentSubContentIndex - 1 : content.subContents.length - 1;
-
-      // Check subcontents first
-      for (let j = startSubIndex; j >= 0; j -= 1) {
-        if (content.subContents[j].is_free || isSubscribed) {
-          return content.subContents[j].title;
+    if (isSubscribed) {
+      const currentContent = sortedContents[currentContentIndex];
+      if (!currentContent) return '';
+      const subContents = currentContent.subContents || [];
+      if (currentSubContentIndex > 0) {
+        return subContents[currentSubContentIndex - 1]?.title;
+      }
+      if (currentSubContentIndex === 0) {
+        return currentContent.mainContent.title;
+      }
+      const prevContent = sortedContents[currentContentIndex - 1];
+      const prevSubs = prevContent?.subContents || [];
+      return prevSubs[prevSubs.length - 1]?.title || prevContent?.mainContent?.title;
+    }
+    // Not subscribed: skip locked content
+    const currentContent = sortedContents[currentContentIndex];
+    if (!currentContent) return '';
+    const subContents = currentContent.subContents || [];
+    if (currentSubContentIndex > 0) {
+      for (let i = currentSubContentIndex - 1; i >= 0; i -= 1) {
+        if (subContents[i].is_free) {
+          return subContents[i].title;
         }
       }
-
-      // Check main content if we're not in the same main content
-      if ((i !== currentContentIndex && content.mainContent.is_free) || isSubscribed) {
-        return content.mainContent.title;
+      if (currentContent.mainContent.is_free) {
+        return currentContent.mainContent.title;
+      }
+    } else if (currentSubContentIndex === 0) {
+      if (currentContent.mainContent.is_free) {
+        return currentContent.mainContent.title;
       }
     }
-    return 'Access denied';
+    for (let i = currentContentIndex - 1; i >= 0; i -= 1) {
+      const prevContent = sortedContents[i];
+      for (let j = prevContent.subContents.length - 1; j >= 0; j -= 1) {
+        if (prevContent.subContents[j].is_free) {
+          return prevContent.subContents[j].title;
+        }
+      }
+      if (prevContent.mainContent.is_free) {
+        return prevContent.mainContent.title;
+      }
+    }
+    return '';
   };
 
-  // Check if next button should be disabled
-  // Check if next button should be disabled
+  // Update navigation disabling logic
   const isNextDisabled = () => {
-    // Check if there are any accessible contents after current position
-    for (let i = currentContentIndex; i < sortedContents.length; i += 1) {
-      const content = sortedContents[i];
-
-      // Start checking from next subcontent if we're in the same main content
-      const startSubIndex = i === currentContentIndex ? currentSubContentIndex + 1 : 0;
-
-      // Check subcontents
-      for (let j = startSubIndex; j < content?.subContents.length; j += 1) {
-        if (content?.subContents[j].is_free || isSubscribed) {
-          return false;
+    if (isSubscribed) {
+      // Only disable if at very end
+      if (sortedContents.length === 0) return true;
+      const currentContent = sortedContents[currentContentIndex];
+      if (!currentContent) return true;
+      const subContents = currentContent.subContents || [];
+      if (currentSubContentIndex === -1 && subContents.length > 0) return false;
+      if (currentSubContentIndex < subContents.length - 1) return false;
+      if (currentContentIndex < sortedContents.length - 1) return false;
+      return true;
+    }
+    // Not subscribed: skip locked content
+    let found = false;
+    const currentContent = sortedContents[currentContentIndex];
+    if (!currentContent) return true;
+    const subContents = currentContent.subContents || [];
+    if (currentSubContentIndex === -1) {
+      for (let i = 0; i < subContents.length; i += 1) {
+        if (subContents[i].is_free) {
+          found = true;
+          break;
         }
       }
-
-      // Check main content if we're not in the same main content
-      if ((i !== currentContentIndex && content.mainContent.is_free) || isSubscribed) {
-        return false;
+      if (!found) {
+        for (let i = currentContentIndex + 1; i < sortedContents.length; i += 1) {
+          const nextContent = sortedContents[i];
+          if (nextContent.mainContent.is_free) {
+            found = true;
+            break;
+          }
+          for (let j = 0; j < nextContent.subContents.length; j += 1) {
+            if (nextContent.subContents[j].is_free) {
+              found = true;
+              break;
+            }
+          }
+          if (found) break;
+        }
+      }
+    } else {
+      for (let i = currentSubContentIndex + 1; i < subContents.length; i += 1) {
+        if (subContents[i].is_free) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) {
+        for (let i = currentContentIndex + 1; i < sortedContents.length; i += 1) {
+          const nextContent = sortedContents[i];
+          if (nextContent.mainContent.is_free) {
+            found = true;
+            break;
+          }
+          for (let j = 0; j < nextContent.subContents.length; j += 1) {
+            if (nextContent.subContents[j].is_free) {
+              found = true;
+              break;
+            }
+          }
+          if (found) break;
+        }
       }
     }
-    return true;
+    return !found;
   };
 
-  // Check if previous button should be disabled
   const isPreviousDisabled = () => {
-    // Check if there are any accessible contents before current position
-    for (let i = currentContentIndex; i >= 0; i -= 1) {
-      const content = sortedContents[i];
-
-      // Start checking from previous subcontent if we're in the same main content
-      const startSubIndex =
-        i === currentContentIndex ? currentSubContentIndex - 1 : content.subContents.length - 1;
-
-      // Check subcontents
-      for (let j = startSubIndex; j >= 0; j -= 1) {
-        if (content.subContents[j].is_free || isSubscribed) {
-          return false;
+    if (isSubscribed) {
+      // Only disable if at very start
+      if (sortedContents.length === 0) return true;
+      if (
+        currentContentIndex === 0 &&
+        (currentSubContentIndex === -1 || currentSubContentIndex === 0)
+      )
+        return true;
+      return false;
+    }
+    let found = false;
+    const currentContent = sortedContents[currentContentIndex];
+    if (!currentContent) return true;
+    const subContents = currentContent.subContents || [];
+    if (currentSubContentIndex > 0) {
+      for (let i = currentSubContentIndex - 1; i >= 0; i -= 1) {
+        if (subContents[i].is_free) {
+          found = true;
+          break;
         }
       }
-
-      // Check main content if we're not in the same main content
-      if ((i !== currentContentIndex && content.mainContent.is_free) || isSubscribed) {
-        return false;
+      if (!found && currentContent.mainContent.is_free) {
+        found = true;
+      }
+    } else if (currentSubContentIndex === 0) {
+      if (currentContent.mainContent.is_free) {
+        found = true;
       }
     }
-    return true;
+    if (!found) {
+      for (let i = currentContentIndex - 1; i >= 0; i -= 1) {
+        const prevContent = sortedContents[i];
+        for (let j = prevContent.subContents.length - 1; j >= 0; j -= 1) {
+          if (prevContent.subContents[j].is_free) {
+            found = true;
+            break;
+          }
+        }
+        if (!found && prevContent.mainContent.is_free) {
+          found = true;
+        }
+        if (found) break;
+      }
+    }
+    return !found;
   };
   // Handle content card click
   const handleContentClick = (Id) => {
@@ -490,6 +644,7 @@ export default function SchoolContentView({ minimal }) {
               onContentClick={handleContentClick}
               Id={contentId}
               studentProfile={schoolUserProfile}
+              isSubscribed={isSubscribed}
             />
           </Box>
         </Grid>
