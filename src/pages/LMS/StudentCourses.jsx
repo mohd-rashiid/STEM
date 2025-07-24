@@ -91,6 +91,8 @@ export default function StudentCourses() {
   //   navigate(paths.public.course_view(item?.course?.title.replace(/\s+/g, '-')));
   // };
 
+
+  
   const handleSingleView = (item) => {
     if (item?.school && !item.school.is_subscribed) {
       dispatch(activeSnack({ type: 'warning', message: 'Course is Locked' }));
