@@ -110,11 +110,6 @@ export default function SchoolContentView({ minimal }) {
     schoolUserProfile?.current_subscription?.payment_status === 'paid' &&
     moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
 
-
-    console.log('isSubscribed=>>>>', isSubscribed);
-
-
-
   const findFirstAccessibleContent = useCallback(() => {
     if (!schoolContentsAll?.contents) return null;
 
@@ -232,7 +227,6 @@ export default function SchoolContentView({ minimal }) {
   useEffect(() => {
     setSortedContents(schoolContentsAll?.contents || []);
   }, [schoolContentsAll]);
-
 
   // Handle next content navigation
   const handleNext = () => {
