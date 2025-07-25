@@ -33,6 +33,7 @@ export default function SchoolDashboardCard({ post }) {
     const [day, month, year] = dateString.split('-');
     return new Date(year, month - 1, day); // month is zero-based
   };
+  
 
   const date = parseDate(todayDate);
   const end = parseDate(endDate);
