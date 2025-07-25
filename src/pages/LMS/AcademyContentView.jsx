@@ -324,7 +324,6 @@ export default function AcademyContentView({ minimal }) {
               <Typography fontSize={24} fontWeight={700}>
                 {academycontentDetails?.content?.main_content?.title ||
                   academycontentDetails?.content?.title}
-
               </Typography>
             </Box>
 

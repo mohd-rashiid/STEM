@@ -11,12 +11,14 @@ import BrandImages from 'src/sections/landingPage/segment/BrandImages';
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
 import EnquiryForm from 'src/sections/landingPage/segment/enquiryForm';
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
+import { useBoolean } from 'src/hooks/use-boolean';
 
 export default function FacilitatorPage() {
   const isMobiles = useDevice();
   const isMobile = isMobiles?.isMobile;
   const path = usePathname();
   const canonicalUrl = frontEndUrl + path;
+  const isFormVisible = useBoolean(false);
   return (
     <>
       <MetaHead
@@ -749,10 +751,10 @@ Robotics Jobs in India"
         </Card>
       </Box>
       {isMobile ? (
-        <EnquiryForm />
+        <EnquiryForm isFormVisible={isFormVisible} />
       ) : (
         <Container sx={{ px: isMobile ? 0 : 10, py: 4 }}>
-          <EnquiryForm />
+          <EnquiryForm isFormVisible={isFormVisible} />
         </Container>
       )}
       <Stack sx={{ padding: isMobile === true ? '' : 3 }}>

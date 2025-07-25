@@ -231,8 +231,22 @@ function MobileFooter({ company, quick }) {
         {/* Footer Copyrights */}
         <Box display="flex" alignItems="center" justifyContent="center" padding={3}>
           <Typography className="footer-copyrights">
-            <span style={{ color: '#767676', fontSize: 14 }}>© 2024</span>
-            <span style={{ color: '#A9A9A9', fontSize: 12 }}> www.STEM-xpert.com</span>{' '}
+            <span style={{ color: '#767676', fontSize: 14 }}>© {new Date().getFullYear()}</span>
+            <a
+              href="https://www.STEM-xpert.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                color: '#A9A9A9',
+                fontSize: 12,
+                textDecoration: 'none',
+                marginLeft: 4,
+                marginRight: 4,
+              }}
+            >
+              {' '}
+              www.STEM-xpert.com
+            </a>{' '}
             <span style={{ color: '#767676', fontSize: 12 }}>
               All rights reserved.
               <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>

@@ -190,12 +190,9 @@ export default function MainHeader({ noBanner }) {
             justifyContent: 'space-between',
           }}
         >
-          
-          
           <LogoAcademy />
-      
-          {/* <Box component="img" src={logoAcademy} alt="Academy Logo" sx={{ height: 190 }} /> */}
 
+          {/* <Box component="img" src={logoAcademy} alt="Academy Logo" sx={{ height: 190 }} /> */}
 
           {/* Desktop Search */}
           {mdUp &&

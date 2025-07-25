@@ -60,7 +60,7 @@ export default function AcademyHero() {
               {/* Tagline */}
               <m.div variants={varFade().inRight}>
                 <Typography
-                  variant="h6"
+                  variant="h3"
                   sx={{
                     color: '#FF5A3C', // Reddish-orange from logo
                     fontWeight: 'bold',
@@ -104,7 +104,7 @@ export default function AcademyHero() {
                       color: '#989898',
                       fontWeight: 600,
                       lineHeight: '1.8',
-                      textAlign: 'justify', 
+                      textAlign: 'justify',
                     }}
                   >
                     Explore the future with hands-on learning in Tinkering, AI, Robotics, IoT, and
