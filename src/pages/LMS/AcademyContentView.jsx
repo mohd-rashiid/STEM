@@ -40,6 +40,7 @@ import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 import CourseContentsCard from 'src/sections/lms/courses/SinglViewContentCard';
+import { clearAcademyContents } from 'src/server/store/content';
 
 import TabContent from '../School/SessionView/TabContent';
 
@@ -149,6 +150,8 @@ export default function AcademyContentView({ minimal }) {
   //     );
   //   }
   // }, [dispatch, params?.id, pageContent]);
+
+ useEffect(() => () => dispatch(clearAcademyContents()), [dispatch]);
 
   useEffect(() => {
     if (contentId) {

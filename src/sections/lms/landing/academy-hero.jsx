@@ -58,18 +58,19 @@ export default function AcademyHero() {
               }}
             >
               {/* Tagline */}
-              <m.div variants={varFade().inRight}>
-                <Typography
-                  variant="h3"
-                  sx={{
-                    color: '#FF5A3C', // Reddish-orange from logo
-                    fontWeight: 'bold',
-                    mb: 1,
-                  }}
-                >
-                  TINKER. CODER. MAKER.
-                </Typography>
-              </m.div>
+                <m.div variants={varFade().inRight}>
+                  <Typography
+                    variant="h3"
+                    sx={{
+                      color: '#FF5A3C', // Reddish-orange from logo
+                      fontWeight: 'bold',
+                      mb: 1,
+                      ml: mobile ? 0 : 7.5
+                    }}
+                  >
+                    TINKER. CODER. MAKER.
+                  </Typography>
+                </m.div>
 
               {/* Main Heading */}
               <Stack

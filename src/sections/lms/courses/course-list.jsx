@@ -41,9 +41,11 @@ export default function CourseList({
           lg: 'repeat(4, 1fr)',
         }}
       >
-        {course?.map((item) => (
-          <CourseItem key={item._id} settingsDetails={settingsDetails} course={item} />
-        ))}
+        {course?.map((item) =>
+          item.is_active ? (
+            <CourseItem key={item._id} settingsDetails={settingsDetails} course={item} />
+          ) : null
+        )}
       </Box>
     </>
   );

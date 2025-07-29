@@ -110,6 +110,9 @@ export default function SchoolContentView({ minimal }) {
     schoolUserProfile?.current_subscription?.payment_status === 'paid' &&
     moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
 
+
+    console.log('isSubscribed',isSubscribed);
+    
   const findFirstAccessibleContent = useCallback(() => {
     if (!schoolContentsAll?.contents) return null;
 

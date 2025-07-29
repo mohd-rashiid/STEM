@@ -1,4 +1,3 @@
-import moment from 'moment';
 import { useNavigate } from 'react-router-dom';
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
@@ -93,29 +92,17 @@ export default function StudentCourses() {
   // };
 
   const handleSingleView = (item) => {
-    const today = new Date();
-    const todayDate = moment(today).format('DD-MM-yyyy');
-    const endDate = moment(item?.school?.current_subscription?.end_date).format('DD-MM-yyyy');
-
-    const parseDate = (dateString) => {
-      const [day, month, year] = dateString.split('-');
-      return new Date(year, month - 1, day); // month is zero-based
-    };
-    const date = parseDate(todayDate);
-    const end = parseDate(endDate);
-    const isSubscribed =
-    item?.school && item?.school?.current_subscription?.payment_status === 'paid' && end > date;
-
-
-    if (isSubscribed === false) {
-      dispatch(activeSnack({ type: 'warning', message: 'Course is Locked' }));
+    const courseTitle = item?.course?.title?.trim();
+    const formattedTitle = courseTitle.replace(/\s+/g, '-');
+    if (!item?.school && !item?.school?.current_subscription?.payment_status) {
+      navigate(paths.public.course_view(formattedTitle));
       return;
     }
-
-    const courseTitle = item?.course?.title?.trim();
-
-    const formattedTitle = courseTitle.replace(/\s+/g, '-');
-    navigate(paths.public.course_view(formattedTitle));
+    if (item?.school?.current_subscription &&item?.school?.current_subscription?.payment_status === 'paid') {
+      navigate(paths.public.course_view(formattedTitle));
+      return;
+    }
+    dispatch(activeSnack({ type: 'warning', message: 'Course is Locked' }));
   };
 
   const handleCloseSnackbar = () => {

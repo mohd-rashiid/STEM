@@ -302,7 +302,7 @@ const Footer = () => {
                           component="img"
                           src={whatsapp}
                           alt="whatsapp"
-                          sx={{ width: 20, height: 20, mb: 1 }}
+                          sx={{ width: 22, height: 22, mb: 1 }}
                         />
                       </a>
                     )}
@@ -317,7 +317,7 @@ const Footer = () => {
                           component="img"
                           src={instagram}
                           alt="instagram"
-                          sx={{ width: 20, height: 20, mb: 1 }}
+                          sx={{ width: 22, height: 22, mb: 1 }}
                         />
                       </a>
                     )}
@@ -332,7 +332,7 @@ const Footer = () => {
                           component="img"
                           src={faceBook}
                           alt="facebook"
-                          sx={{ width: 20, height: 20, mb: 1 }}
+                          sx={{ width: 22, height: 22, mb: 1 }}
                         />
                       </a>
                     )}
@@ -347,7 +347,7 @@ const Footer = () => {
                           component="img"
                           src={youtube}
                           alt="youtube"
-                          sx={{ width: 20, height: 20, mb: 1 }}
+                          sx={{ width: 22, height: 22, mb: 1 }}
                         />
                       </a>
                     )}
@@ -362,7 +362,7 @@ const Footer = () => {
                           component="img"
                           src={telegram}
                           alt="telegram"
-                          sx={{ width: 20, height: 20, mb: 1 }}
+                          sx={{ width: 22, height: 22, mb: 1 }}
                         />
                       </a>
                     )}
@@ -377,7 +377,7 @@ const Footer = () => {
                           component="img"
                           src={twitter}
                           alt="x"
-                          sx={{ width: 20, height: 20, mb: 1 }}
+                          sx={{ width: 22, height: 22, mb: 1 }}
                         />
                       </a>
                     )}
@@ -392,7 +392,7 @@ const Footer = () => {
                           component="img"
                           src={linkedin}
                           alt="linkedin"
-                          sx={{ width: 20, height: 20, mb: 1 }}
+                          sx={{ width: 22, height: 22, mb: 1 }}
                         />
                       </a>
                     )}
