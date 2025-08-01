@@ -12,6 +12,7 @@ import { RouterLink } from 'src/routes/components';
 import logoWhitePng from 'src/assets/logo/logo_white.png';
 import logoSmDarkPng from 'src/assets/logo/logo_sm_dark.png';
 import logoSmWhitePng from 'src/assets/logo/logo_sm_white.png';
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 import logoAcademy from 'src/assets/logo/Academy_logo.png';
 
 import Image from '../image';
@@ -21,6 +22,8 @@ import { useSettingsContext } from '../settings';
 
 const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, ref) => {
   const settings = useSettingsContext();
+  const { isMobile } = useDevice();
+
   // const location = useLocation();
   // const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
 
@@ -45,7 +48,7 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
       ) : (
         <Box
           sx={{
-            height: 120, // wrapper fixed height
+            height:  isMobile ? 40 :80, // wrapper fixed height
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'flex-start',
@@ -56,7 +59,7 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
             component="div"
             sx={{
               width: 220,
-              height: 180, // large logo height
+              height: isMobile ? 40 : 80, // large logo height
               display: 'inline-flex',
               alignItems: 'center',
               ...sx,
