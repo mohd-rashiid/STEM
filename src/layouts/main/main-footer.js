@@ -2,10 +2,10 @@ import React, { useEffect } from 'react';
 // import { Link } from 'react-router-dom';
 
 import Container from '@mui/material/Container';
-// import TwitterIcon from '@mui/icons-material/Twitter';
-// import FacebookIcon from '@mui/icons-material/Facebook';
-// import LinkedInIcon from '@mui/icons-material/LinkedIn';
-// import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+import TwitterIcon from '@mui/icons-material/Twitter';
+import FacebookIcon from '@mui/icons-material/Facebook';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import youtube from 'src/assets/icons/socialIcons/youtube.png';
 import twitter from 'src/assets/icons/socialIcons/twitter.png';
 import whatsapp from 'src/assets/icons/socialIcons/whatsapp.png';
@@ -308,111 +308,41 @@ const MainFooter = () => {
                     lg: `repeat(5, 1fr)`,
                   }}
                 >
-                  {socialLinks?.whatsapp_chanel && (
-                    <a
-                      href={socialLinks?.whatsapp_chanel}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <CardMedia
-                        component="img"
-                        src={whatsapp}
-                        alt="whatsapp"
-                        sx={{ width: 22, height: 22, mb: 1 }}
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.instagram && (
-                    <a
-                      href={socialLinks?.instagram}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <CardMedia
-                        component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
-                        src={instagram}
-                        alt="instagram"
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.facebook && (
-                    <a
-                      href={socialLinks?.facebook}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <CardMedia
-                        component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
-                        src={faceBook}
-                        alt="facebook"
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.youtube && (
-                    <a
-                      href={socialLinks?.youtube}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <CardMedia
-                        component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
-                        src={youtube}
-                        alt="youtube"
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.telegram && (
-                    <a
-                      href={socialLinks?.telegram}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <CardMedia
-                        component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
-                        src={telegram}
-                        alt="telegram"
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.x && (
-                    <a
-                      href={socialLinks?.x}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <CardMedia
-                        component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
-                        src={twitter}
-                        alt="x"
-                      />
-                    </a>
-                  )}
-                  {socialLinks?.linkedIn && (
-                    <a
-                      href={socialLinks?.linkedIn}
-                      target="_blank"
-                      style={{ textDecoration: 'none', color: '#d9cbcb' }}
-                      rel="noreferrer"
-                    >
-                      <CardMedia
-                        component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
-                        src={linkedin}
-                        alt="linkedin"
-                      />
-                    </a>
-                  )}
+                  {/* <InstagramIcon sx={{ marginRight: 1 }} /> */}
+                  <a
+                    href="https://www.facebook.com/StemXpert"
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: 'white' }}
+                    rel="noreferrer"
+                  >
+                    <FacebookIcon sx={{ marginRight: 1 }} />
+                  </a>
+                  <a
+                    href="https://twitter.com/STEMXpert"
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: 'white' }}
+                    rel="noreferrer"
+                  >
+                    {' '}
+                    <TwitterIcon sx={{ marginRight: 1 }} />
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/company/techgeniusinnovations/"
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: 'white' }}
+                    rel="noreferrer"
+                  >
+                    <LinkedInIcon sx={{ marginRight: 1 }} />
+                  </a>
+                  <a
+                    href="https://api.whatsapp.com/send?phone=919400451133" // todo
+                    target="_blank"
+                    style={{ textDecoration: 'none', color: 'white' }}
+                    rel="noreferrer"
+                  >
+                    <WhatsAppIcon sx={{ marginRight: 1 }} />
+                  </a>
+                  {/* <YouTubeIcon /> */}
                 </Box>
               </Grid>
             </Grid>

@@ -231,6 +231,8 @@ export default function SchoolContentView({ minimal }) {
     setSortedContents(schoolContentsAll?.contents || []);
   }, [schoolContentsAll]);
 
+  // console.log('isSubscribed', isSubscribed);
+
   // Handle next content navigation
   const handleNext = () => {
     if (isSubscribed) {
