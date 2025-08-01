@@ -18,7 +18,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
 
 import { isAfter } from 'src/utils/format-time';
 
@@ -50,7 +50,7 @@ export default function SubPartnerEarningList({ filterData }) {
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const identifier = 'earning';
   const confirm = useBoolean();
-  const { role } = useGetRoles();
+  // const { role } = useGetRoles();
 
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
@@ -59,22 +59,26 @@ export default function SubPartnerEarningList({ filterData }) {
     earningList: state.earning.subPartnerEarning,
   }));
 
+  console.log('earningList', earningList);
+
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
-    { id: 'sale_type', label: 'Sale Value' },
+    { id: 'sale_item', label: 'Sale Item' },
+    { id: 'sale_type', label: 'Sale Value (Excl.Tax)' },
     { id: 'commission', label: 'Commission' },
+    { id: 'partner', label: 'Partner' },
     { id: 'status', label: 'Status' },
   ];
 
-  if (partnerType === 'country_head' || role === 'super_admin') {
-    TABLE_HEAD.splice(
-      4,
-      0,
-      { id: 'partner_name', label: 'Partner' },
-      { id: 'partner_type', label: 'Partner Type' }
-    );
-  }
+  // if (partnerType === 'country_head' || role === 'super_admin') {
+  //   TABLE_HEAD.splice(
+  //     4,
+  //     0,
+  //     { id: 'partner_name', label: 'Partner' },
+  //     { id: 'partner_type', label: 'Partner Type' }
+  //   );
+  // }
 
   const [selectedPartner, setSelectedPartner] = useState();
   const [selectedPartnerType, setSelectedPartnerType] = useState();
@@ -129,7 +133,7 @@ export default function SubPartnerEarningList({ filterData }) {
   const notFound = (!tableData?.length && canReset) || !tableData?.length;
 
   const TABS = [
-    { value: '', label: 'All', color: 'default', count: earningList?.count?.allCount ?? 0 },
+    { value: '', label: 'All', color: 'default', count: earningList?.total ?? 0 },
     {
       value: 'pending',
       label: 'Pending',
@@ -208,7 +212,7 @@ export default function SubPartnerEarningList({ filterData }) {
             variant="filled"
             size="small"
             sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-            label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount || 0} `}
+            label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount?.toFixed(2) || 0} `}
           />
         </Stack>
 

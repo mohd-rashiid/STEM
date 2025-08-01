@@ -11,6 +11,9 @@ import {
   ToggleButtonGroup,
 } from '@mui/material';
 
+// <<<<<<< development
+// import MetaHead from 'src/utils/metaHead';
+// =======
 import { usePathname } from 'src/routes/hooks';
 
 import { frontEndUrl } from 'src/server/api/http';
@@ -177,6 +180,39 @@ function PartnerWithUs() {
       <MetaHead
         title="Partner with Us: AI, Robotics, and Emerging Technologies"
         description="Join our partner program and unlock benefits in AI, robotics, and emerging technologies. Grow your business and become a part of the AI and education revolution."
+        // <<<<<<< development
+        //         keywords="
+        //         Partner with us
+        //         Partner program
+        //         Channel sales
+        //         Emerging technologies
+        //         Artificial intelligence in education
+        //         AI and robotics
+        //         AI in business
+        //         Machine learning
+        //         Robotics emerging technology
+        //         Partnership in AI"
+        //         h1="Partner with Us: Drive Growth with AI and Robotics"
+        //         h2="Explore Our Partner Program in AI and Emerging Technologies"
+        //         openGraph={{
+        //           title: 'Partner with Us: Unlock Opportunities in AI, Robotics & Technologies',
+        //           description:
+        //             "Join STEM-Xpert's partner program and explore opportunities in AI, robotics, and emerging technologies. Drive growth through channel sales, global collaborations, and innovative solutions. Be a part of the AI revolution and shape the future of education and business with cutting-edge technologies.",
+        //           image: {
+        //             url: '/assets/images/logs/favIcon.png',
+        //             alt: "Join STEM-Xpert's partner program for AI and robotics Collaborate in emerging technologies and AI education Channel sales opportunities with STEM-Xpert partnerships Grow your business with AI and robotics partnerships STEM-Xpert partner program for innovation and technology",
+        //           },
+        //         }}
+        //         twitter={{
+        //           title: 'Partner with Us: AI, Robotics & Emerging Technologies Opportunities',
+        //           description:
+        //             "Join STEM-Xpert's partner program and unlock growth in AI, robotics, and emerging technologies. Explore sales opportunities, collaborate globally, and innovate for the future of business and education.",
+        //           image: {
+        //             url: '/assets/images/logs/favIcon.png',
+        //           },
+        //         }}
+        //       />
+        // =======
         keywords="
 Partner with us
 Partner program
@@ -475,7 +511,7 @@ Partnership in AI
               sx={{ fontSize: isMobile ? 10 : 14 }}
             >
               {/* <a href="#sectionId" style={{ textDecoration: 'none', color: 'white' }}> */}
-              Affiliate Marketing
+              Company Promoter Marketing
               {/* </a> */}
             </ToggleButton>
             {/* <Link to={'#'}> */}

@@ -116,6 +116,7 @@ export const ResourceFileUpload = ({
       setImageUploading({ ...imageUploading, num: 0 });
       return;
     }
+    
 
     const { size, sizeInKb } = bytesToSize(files[0]?.size);
 
@@ -130,7 +131,7 @@ export const ResourceFileUpload = ({
 
         formData.append('file', file);
         // Debugging: Log the file and FormData content
-        // console.log('Appending file to FormData:', file, file1, formData);
+        console.log('Appending file to FormData:', file, formData);
 
         // Assuming post is a function that makes an API request
         axios

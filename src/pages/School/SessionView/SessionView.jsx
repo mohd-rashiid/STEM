@@ -40,7 +40,9 @@ import { createCompletedContent, getSchoolCourseDetails } from 'src/server/api/s
 import Scrollbar from 'src/components/scrollbar';
 import { useSettingsContext } from 'src/components/settings';
 
-import TabContent from './TabContent';
+import TabContentSchool from './TabContentSchool';
+
+// import TabContent from './TabContent';
 
 export default function SessionView({ minimal }) {
   const dispatch = useDispatch();
@@ -62,6 +64,8 @@ export default function SessionView({ minimal }) {
       schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
       schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
     }));
+
+  console.log('contentDetails', contentDetails);
 
   const [pageContent, setPageContent] = useState(1);
   const totalContent = contents?.total;
@@ -285,7 +289,7 @@ export default function SessionView({ minimal }) {
                   <Tab key={tab.value} value={tab.value} label={tab.label} />
                 ))}
               </Tabs>
-              <TabContent activeTab={activeTab} />
+              <TabContentSchool contentDetails={contentDetails} activeTab={activeTab} />
             </Stack>
           </Grid>
 

@@ -156,7 +156,7 @@ export default function RegistrationView() {
                         </Typography>
                         <Typography
                           variant="body2"
-                          color="black"
+                          color={settings?.themeMode !== 'dark' && 'black'}
                           sx={{ flexGrow: 1, textAlign: 'right' }}
                         >
                           {handleFieldValue(item?.default_field) ||
@@ -178,7 +178,7 @@ export default function RegistrationView() {
                             </Typography>
                             <Typography
                               variant="body2"
-                              color="black"
+                              color={settings?.themeMode !== 'dark' && 'black'}
                               sx={{ flexGrow: 1, textAlign: 'right' }}
                             >
                               {data?.value}

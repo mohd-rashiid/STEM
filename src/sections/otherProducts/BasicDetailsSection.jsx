@@ -99,28 +99,34 @@ export default function BasicDetailsSection({
       </Stack>
 
       {isPaymentRequired && (
-        <Stack>
-          <Grid item container spacing={2}>
-            <Grid item md={3}>
-              <RHFTextField name="price" type="number" label="Price" />
+        <Stack spacing={2}>
+          <Grid container spacing={2}>
+            {/* First row */}
+            <Grid item md={4}>
+              <RHFTextField name="base_price" type="number" label="Country Partner Base Price" />
             </Grid>
-            <Grid item md={3}>
-              <RHFTextField name="offer_price" type="number" label="Offer Price" />
+            <Grid item md={4}>
+              <RHFTextField name="price" type="number" label="MRP for User" />
             </Grid>
-            <Grid item md={3}>
+            <Grid item md={4}>
+              <RHFTextField name="offer_price" type="number" label="Offer Price for User" />
+            </Grid>
+
+            {/* Second row */}
+            {/* <Grid item md={4}>
               <RHFTextField
                 name="partner_commission_percentage"
                 type="number"
                 label="Partner Commission Percentage"
               />
             </Grid>
-            <Grid item md={3}>
+            <Grid item md={4}>
               <RHFTextField
                 name="partner_commission_amount"
                 type="number"
                 label="Partner Commission Amount"
               />
-            </Grid>
+            </Grid> */}
           </Grid>
         </Stack>
       )}

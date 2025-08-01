@@ -298,11 +298,12 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <WhatsAppIcon
-                          fontSize="large"
-                          sx={{ color: '#25d366', borderRadius: '7px' }}
-                        /> */}
-                        <CardMedia component="img" src={whatsapp} alt="whatsapp" />
+                        <CardMedia
+                          component="img"
+                          src={whatsapp}
+                          alt="whatsapp"
+                          sx={{ width: 22, height: 22, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.instagram && (
@@ -312,8 +313,12 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <InstagramIcon fontSize="large" className="instagram-gradient" /> */}
-                        <CardMedia component="img" src={instagram} alt="instagram" />
+                        <CardMedia
+                          component="img"
+                          src={instagram}
+                          alt="instagram"
+                          sx={{ width: 22, height: 22, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.facebook && (
@@ -323,11 +328,12 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <FacebookIcon
-                          fontSize="large"
-                          sx={{ color: '#316FF6', borderRadius: '7px' }}
-                        /> */}
-                        <CardMedia component="img" src={faceBook} alt="facebook" />
+                        <CardMedia
+                          component="img"
+                          src={faceBook}
+                          alt="facebook"
+                          sx={{ width: 22, height: 22, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.youtube && (
@@ -337,11 +343,12 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <YouTubeIcon
-                          fontSize="large"
-                          sx={{ color: '#FF0000', borderRadius: '7px' }}
-                        /> */}
-                        <CardMedia component="img" src={youtube} alt="youtube" />
+                        <CardMedia
+                          component="img"
+                          src={youtube}
+                          alt="youtube"
+                          sx={{ width: 22, height: 22, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.telegram && (
@@ -351,11 +358,12 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <TelegramIcon
-                          fontSize="large"
-                          sx={{ color: '#229ED9', borderRadius: '7px' }}
-                        /> */}
-                        <CardMedia component="img" src={telegram} alt="telegram" />
+                        <CardMedia
+                          component="img"
+                          src={telegram}
+                          alt="telegram"
+                          sx={{ width: 22, height: 22, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.x && (
@@ -365,11 +373,12 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <XIcon
-                          fontSize="large"
-                          sx={{ color: 'white', backgroundColor: 'black', borderRadius: '7px' }}
-                        /> */}
-                        <CardMedia component="img" src={twitter} alt="x" />
+                        <CardMedia
+                          component="img"
+                          src={twitter}
+                          alt="x"
+                          sx={{ width: 22, height: 22, mb: 1 }}
+                        />
                       </a>
                     )}
                     {socialLinks?.linkedIn && (
@@ -379,11 +388,12 @@ const Footer = () => {
                         style={{ textDecoration: 'none', color: '#d9cbcb' }}
                         rel="noreferrer"
                       >
-                        {/* <LinkedInIcon
-                          fontSize="large"
-                          sx={{ color: '#0077B5', borderRadius: '7px' }}
-                        /> */}
-                        <CardMedia component="img" src={linkedin} alt="linkedin" />
+                        <CardMedia
+                          component="img"
+                          src={linkedin}
+                          alt="linkedin"
+                          sx={{ width: 22, height: 22, mb: 1 }}
+                        />
                       </a>
                     )}
                   </Box>
@@ -394,8 +404,16 @@ const Footer = () => {
           </footer>
           <Stack display="flex" alignItems="center" justifyContent="center" padding={2}>
             <Typography className="footer-copyrights">
-              <span style={{ color: '#d9cbcb' }}>© 2024</span>
-              <span style={{ color: '#d9cbcb' }}> www.STEM-xpert.com</span>{' '}
+              <span style={{ color: '#d9cbcb' }}>© {new Date().getFullYear()}</span>
+              <a
+                href="https://www.STEM-xpert.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#d9cbcb', textDecoration: 'none', marginLeft: 4, marginRight: 4 }}
+              >
+                {' '}
+                www.STEM-xpert.com
+              </a>{' '}
               <span style={{ color: '#d9cbcb' }}>All rights reserved. Powered by</span>{' '}
               <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
                 {' '}

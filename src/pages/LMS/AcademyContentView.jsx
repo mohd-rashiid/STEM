@@ -1,308 +1,551 @@
+/* eslint-disable no-unsafe-optional-chaining */
+import { m } from 'framer-motion';
 import PropType from 'prop-types';
-// eslint-disable-next-line import/no-extraneous-dependencies
-import parse from 'html-react-parser';
 import { Link } from 'react-router-dom';
-import { useParams } from 'react-router';
-import { useTheme } from '@emotion/react';
-import { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
+import { useState, useEffect, useCallback } from 'react';
 
-// import LockIcon from '@mui/icons-material/Lock';
+import HomeIcon from '@mui/icons-material/Home';
+import SkipNextIcon from '@mui/icons-material/SkipNext';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-import TextSnippetIcon from '@mui/icons-material/TextSnippet';
+import AssignmentIcon from '@mui/icons-material/Assignment';
+import DescriptionIcon from '@mui/icons-material/Description';
+import SkipPreviousIcon from '@mui/icons-material/SkipPrevious';
 import {
   Box,
   Tab,
   Grid,
-  Card,
   Tabs,
   Stack,
-  alpha,
-  Container,
+  Button,
+  CardMedia,
   Typography,
-  Pagination,
-  paginationClasses,
+  IconButton,
+  LinearProgress,
 } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
+import BookImage from 'src/assets/other/book_open.png';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAcademyContentDetails, getAcademyContentsByCourse } from 'src/server/api/content';
+import { getStudentCourses } from 'src/server/api/student';
+import {
+  // getAcademyCourseContents,
+  getallContentsWithsubcontents,
+  getAcademyCourseContentDetails,
+} from 'src/server/api/content';
 
-import Scrollbar from 'src/components/scrollbar';
-import { useSettingsContext } from 'src/components/settings';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
+
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
+import CourseContentsCard from 'src/sections/lms/courses/SinglViewContentCard';
+import { clearAcademyContents } from 'src/server/store/content';
 
 import TabContent from '../School/SessionView/TabContent';
 
 export default function AcademyContentView({ minimal }) {
   const dispatch = useDispatch();
   const params = useParams();
-  const theme = useTheme();
-  const settings = useSettingsContext();
+  const navigate = useNavigate();
+  const { isMobile } = useDevice();
 
-  const { contentDetails, contents, loading } = useSelector((state) => ({
-    contentDetails: state.content.contentDetails,
-    contents: state.content.contents,
+  const {
+    academycontentDetails,
+    loading,
+    // academyContents,
+    academyContentsAll,
+    studentCourses,
+    studentLoading,
+  } = useSelector((state) => ({
+    academycontentDetails: state.content.academycontentDetails,
+    academyContents: state.content.academyContents,
+    academyContentsAll: state.content.academyContentsAll,
     loading: state.content.loading,
+    studentCourses: state.student.studentCourses,
+    studentLoading: state.student.loading,
   }));
 
-  const courseDetails = contentDetails?.course;
+  // console.log('academyContents', academyContents);
 
-  const [pageContent, setPageContent] = useState(1);
-  const totalContent = contents?.total;
-  const totalClassCount = Math.ceil(totalContent / 10);
-
+  const courseDetails = academycontentDetails?.content?.course;
+  const courseTitle = academycontentDetails?.content?.course?.title?.replace(/\s+/g, '-');
+  // const [pageContent, setPageContent] = useState(1);
+  // const totalContent = academyContentsAll?.total;
+  // const totalClassCount = Math.ceil(totalContent / 10);
   const [activeTab, setActiveTab] = useState('video');
+  const [sortedContents, setSortedContents] = useState([]);
+  const [currentContentIndex, setCurrentContentIndex] = useState(-1);
+  const [contentId, setContentId] = useState(null);
+  const [currentSubContentIndex, setCurrentSubContentIndex] = useState(-1);
+
+  // Set initial contentId to the first content's ID
+  useEffect(() => {
+    if (academyContentsAll?.contents?.length > 0 && !contentId) {
+      setContentId(academyContentsAll.contents[0]?.mainContent?._id);
+    }
+  }, [academyContentsAll, contentId]);
+
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const checkIfMaincontentVideo = useCallback(() =>
+    academyContentsAll?.contents?.some(
+      (content) => content.mainContent?._id === contentId && content.subContents.length > 0
+    )
+  );
+  const hasSubContents = checkIfMaincontentVideo();
 
   useEffect(() => {
-    if (contentDetails?.video_url) {
+    if (hasSubContents) {
+      setActiveTab('document');
+    } else if (academycontentDetails?.content?.video_url) {
       setActiveTab('video');
-    }
-    if (!contentDetails?.video_url && contentDetails?.pdf_url) {
+    } else {
       setActiveTab('document');
     }
-    if (
-      !contentDetails?.video_url &&
-      !contentDetails?.pdf_url &&
-      contentDetails?.training_pdf_url
-    ) {
-      setActiveTab('document');
-    }
-  }, [contentDetails?.pdf_url, contentDetails?.training_pdf_url, contentDetails?.video_url]);
-
+  }, [contentId, hasSubContents, academycontentDetails?.content?.video_url]);
+  // Update currentContentIndex and currentSubContentIndex when contentId changes
   useEffect(() => {
-    const credentials = {
-      contentId: params?.id,
-      dispatch,
-    };
-    dispatch(getAcademyContentDetails(credentials));
+    if (contentId && sortedContents.length > 0) {
+      let foundContentIndex = -1;
+      let foundSubIndex = -1;
+
+      sortedContents.forEach((content, index) => {
+        if (content.mainContent._id === contentId) {
+          foundContentIndex = index;
+          foundSubIndex = -1;
+        } else {
+          content.subContents.forEach((sub, subIndex) => {
+            if (sub._id === contentId) {
+              foundContentIndex = index;
+              foundSubIndex = subIndex;
+            }
+          });
+        }
+      });
+
+      if (foundContentIndex !== -1) {
+        setCurrentContentIndex(foundContentIndex);
+        setCurrentSubContentIndex(foundSubIndex);
+      }
+    }
+  }, [contentId, sortedContents]);
+
+  // Fetch student courses and content data
+  useEffect(() => {
+    const filterData = { course: params?.id };
+    const credentials = { search: '', page: '', limit: '', state: { filterData } };
+    dispatch(getStudentCourses(credentials));
   }, [dispatch, params?.id]);
 
-  useEffect(() => {
-    if (courseDetails?._id) {
-      const credentials = {
-        page: pageContent,
-        search: '',
-        limit: 10,
-        courseId: courseDetails?._id,
-        dispatch,
-      };
-      dispatch(getAcademyContentsByCourse(credentials));
-    }
-  }, [dispatch, contentDetails, courseDetails?._id, pageContent]);
+  // useEffect(() => {
+  //   if (params?.id) {
+  //     dispatch(
+  //       getAcademyCourseContents({
+  //         page: pageContent,
+  //         search: '',
+  //         limit: 10,
+  //         courseId: params?.id,
+  //         dispatch,
+  //       })
+  //     );
+  //   }
+  // }, [dispatch, params?.id, pageContent]);
+
+ useEffect(() => () => dispatch(clearAcademyContents()), [dispatch]);
 
   useEffect(() => {
-    if (contentDetails?.video_url || contentDetails?.video_url?.length > 0) {
-      setActiveTab('video');
-    } else if (contentDetails?.pdf_url && contentDetails?.pdf_url?.length > 0) {
-      setActiveTab('document');
-    } else {
-      setActiveTab('training');
+    if (contentId) {
+      dispatch(getAcademyCourseContentDetails({ contentId, dispatch }));
     }
-  }, [contentDetails?.pdf_url, contentDetails?.training_pdf_url, contentDetails?.video_url]);
+  }, [dispatch, contentId]);
 
-  // const filteredContents = contents?.contents?.filter((item) => item?._id !== contentDetails?._id);
+  useEffect(() => {
+    if (params?.id) {
+      dispatch(getallContentsWithsubcontents({ courseId: params?.id, dispatch }));
+    }
+  }, [params?.id, dispatch]);
+
+  useEffect(() => {
+    setSortedContents(academyContentsAll?.contents || []);
+  }, [academyContentsAll]);
+
+  // Handle next content navigation
+  const handleNext = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    if (currentSubContentIndex === -1) {
+      if (subContents.length > 0) {
+        setCurrentSubContentIndex(0);
+        setContentId(subContents[0]._id);
+      } else if (currentContentIndex < sortedContents.length - 1) {
+        const nextContent = sortedContents[currentContentIndex + 1];
+        setContentId(nextContent.mainContent._id);
+        setCurrentContentIndex((prev) => prev + 1);
+      }
+    } else if (currentSubContentIndex < subContents.length - 1) {
+      const nextSubIndex = currentSubContentIndex + 1;
+      setCurrentSubContentIndex(nextSubIndex);
+      setContentId(subContents[nextSubIndex]._id);
+    } else if (currentContentIndex < sortedContents.length - 1) {
+      const nextContent = sortedContents[currentContentIndex + 1];
+      setContentId(nextContent.mainContent._id);
+      setCurrentContentIndex((prev) => prev + 1);
+      setCurrentSubContentIndex(-1);
+    }
+  };
+
+  // Handle previous content navigation
+  const handlePrevious = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    if (currentSubContentIndex > 0) {
+      const prevSubIndex = currentSubContentIndex - 1;
+      setCurrentSubContentIndex(prevSubIndex);
+      setContentId(subContents[prevSubIndex]._id);
+    } else if (currentSubContentIndex === 0) {
+      setCurrentSubContentIndex(-1);
+      setContentId(currentContent.mainContent._id);
+    } else if (currentContentIndex > 0) {
+      const prevContent = sortedContents[currentContentIndex - 1];
+      const prevSubs = prevContent.subContents || [];
+      if (prevSubs.length > 0) {
+        setCurrentContentIndex((prev) => prev - 1);
+        setCurrentSubContentIndex(prevSubs.length - 1);
+        setContentId(prevSubs[prevSubs.length - 1]._id);
+      } else {
+        setContentId(prevContent.mainContent._id);
+        setCurrentContentIndex((prev) => prev - 1);
+      }
+    }
+  };
+
+  // Get title for next content
+  const getNextContentTitle = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    if (currentSubContentIndex === -1) {
+      return subContents[0]?.title || sortedContents[currentContentIndex + 1]?.mainContent?.title;
+    }
+    if (currentSubContentIndex < subContents.length - 1) {
+      return subContents[currentSubContentIndex + 1]?.title;
+    }
+    return sortedContents[currentContentIndex + 1]?.mainContent?.title;
+  };
+
+  // Get title for previous content
+  const getPreviousContentTitle = () => {
+    const currentContent = sortedContents[currentContentIndex];
+    const subContents = currentContent?.subContents || [];
+
+    if (currentSubContentIndex > 0) {
+      return subContents[currentSubContentIndex - 1]?.title;
+    }
+    if (currentSubContentIndex === 0) {
+      return currentContent.mainContent.title;
+    }
+    const prevContent = sortedContents[currentContentIndex - 1];
+    const prevSubs = prevContent?.subContents || [];
+    return prevSubs[prevSubs.length - 1]?.title || prevContent?.mainContent?.title;
+  };
+
+  // Handle content card click
+  const handleContentClick = (Id) => {
+    setContentId(Id);
+  };
 
   const TABS = [];
-
-  if (contentDetails?.video_url) {
-    TABS.push({ value: 'video', label: 'Video' });
+  if (academycontentDetails?.content?.video_url && !hasSubContents) {
+    TABS.push({
+      value: 'video',
+      label: 'Video',
+      icon: <PlayCircleIcon fontSize="small" />,
+    });
   }
-  if (contentDetails?.pdf_url && contentDetails?.pdf_url?.length > 0) {
-    TABS.push({ value: 'document', label: 'Document' });
+  if (academycontentDetails?.content?.pdf_url) {
+    TABS.push({
+      value: 'document',
+      label: 'Materials',
+      icon: <DescriptionIcon fontSize="small" />,
+    });
   }
-  if (contentDetails?.training_pdf_url && contentDetails?.training_pdf_url?.length > 0) {
-    TABS.push({ value: 'training', label: 'Training Material' });
-  }
-
-  // const handleCompletedContent = () => {
-  //   const credentials = {
-  //     schoolCourseId: courseDetails?._id,
-  //     state: {
-  //       content: contentDetails?._id,
-  //     },
-  //     dispatch,
-  //   };
-  //   dispatch(createCompletedContent(credentials));
-  // };
-
-  // const handleCompletedStatus = () => {
-  //   const isCompleted = courseDetails?.completed_contents?.some(
-  //     (item) => item?.content === contentDetails?._id
-  //   );
-  //   return isCompleted;
-  // };
-
+  TABS.push({
+    value: 'activity_sheet',
+    label: 'Activity Sheet',
+    icon: <AssignmentIcon fontSize="small" />,
+  });
   return (
-    <>
-      {loading ? (
-        <DashboardLoading />
-      ) : (
-        <Container maxWidth="xl" sx={{ mt: 4, mb: 10 }}>
-          <MetaHelmet title="Content" />
-          {/* {!minimal && (
-          <CustomBreadcrumbs
-            heading="Course Details"
-            links={[
-              {
-                name: 'Dashboard',
-                href: paths.dashboard.root,
-              },
+    <Box sx={{ borderTop: '1px solid #E9ECEE' }}>
+      <MetaHelmet title="Content" />
 
-              {
-                name: 'Courses',
-                href: paths.dashboard.course,
-              },
-              {
-                name: 'Course View',
-                href: paths.dashboard.course_view(1),
-              },
-              {
-                name: 'Session View',
-              },
-            ]}
-            action=""
-            sx={{
-              mb: { xs: 3, md: 5 },
-            }}
+      {(loading || studentLoading) && <LinearProgress color="warning" />}
+      <Grid container spacing={3} pt={3}>
+        <Grid
+          item
+          xs={12}
+          md={3}
+          sx={{
+            borderRight: {
+              md: '1px solid #E9ECEE', // Border only on desktop
+            },
+          }}
+        >
+          <CourseContentsCard
+            studentCourses={studentCourses}
+            courseDetails={courseDetails}
+            academyContents={academyContentsAll}
+            onContentClick={handleContentClick}
+            Id={contentId}
           />
-        )} */}
-          <Grid container>
-            <Grid md="9">
-              <Box display="flex" justifyContent="space-between" alignItems="center">
-                <Typography fontSize={24} fontWeight={700}>
-                  {contentDetails?.title}
-                </Typography>
-                {/* {handleCompletedStatus() ? (
-                  <Typography
-                    fontWeight={700}
-                    fontSize={15}
-                    color="#22C55E"
+        </Grid>
+
+        <Grid item xs={12} md={9} sx={{ px: 2 }}>
+          <>
+            {/* Breadcrumb and Navigation Buttons */}
+            <Stack direction="row" alignItems="center" spacing={0} mx={2} mb={2} color="GrayText">
+              <IconButton onClick={() => navigate(paths.public.academy_landing)}>
+                <HomeIcon fontSize="small" />
+              </IconButton>
+              {/* Breadcrumb links */}
+              <Link
+                to={paths.public.student_courses}
+                style={{ textDecoration: 'none', color: 'GrayText' }}
+              >
+                <Typography variant="subtitle2">/&nbsp; My Learning</Typography>
+              </Link>
+              <Link
+                to={paths.public.course_view(courseTitle)}
+                style={{ textDecoration: 'none', color: 'GrayText' }}
+              >
+                <Typography variant="subtitle2">&nbsp; /&nbsp; Course Details</Typography>
+              </Link>
+            </Stack>
+
+            <Box mb={2} mx={2}>
+              <Typography fontSize={24} fontWeight={700}>
+                {academycontentDetails?.content?.main_content?.title ||
+                  academycontentDetails?.content?.title}
+              </Typography>
+            </Box>
+
+            <Stack mt={2} mx={2}>
+              <Stack alignItems="center" flexDirection="column" justifyContent="space-between">
+                <Stack
+                  flexDirection={{ xs: 'column', sm: 'row' }} // column on mobile, row on larger screens
+                  alignItems="center"
+                  justifyContent="space-between"
+                  gap={2}
+                  width="100%"
+                >
+                  <Tabs
+                    value={activeTab}
+                    onChange={(e, newValue) => setActiveTab(newValue)}
+                    sx={{
+                      '& .MuiTabs-indicator': { backgroundColor: '#1A447B' },
+                      width: '100%',
+                      borderBottom: '1px solid #E9ECEE',
+                    }}
+                  >
+                    {TABS.map((tab) => (
+                      <Tab
+                        key={tab.value}
+                        value={tab.value}
+                        label={
+                          <Stack direction="row" alignItems="center" gap={1}>
+                            {tab.icon}
+                            {tab.label}
+                          </Stack>
+                        }
+                        sx={{
+                          '&.Mui-selected': {
+                            color: '#1A447B',
+                            '& svg': { color: '#1A447B' },
+                          },
+                          textTransform: 'none',
+                          color: 'text.secondary',
+                          '& svg': {
+                            color: 'text.secondary',
+                            fontSize: '1.2rem',
+                          },
+                        }}
+                      />
+                    ))}
+                  </Tabs>
+                  {/* {activeTab === 'video' && ( */}
+                  <Box
                     display="flex"
                     alignItems="center"
-<<<<<<< Updated upstream
-=======
                     gap={{ xs: 2, sm: 1 }}
                     width={{ xs: '100%', sm: 'auto' }}
                     mt={{ xs: 2, sm: 0 }}
-                      
->>>>>>> Stashed changes
                   >
-                    <Check sx={{ color: '#22C55E', mr: '8px', width: '20px', height: '20px' }} />
-                    Completed
-                  </Typography>
-                ) : (
-                  <Button
-                    size="small"
-                    onClick={() => handleCompletedContent()}
-                    sx={{
-                      border: '1px solid #919EAB52',
-                      p: '8px',
-                      fontWeight: 500,
-                      fontSize: '13px',
-                      mr: 4,
-                      '&:hover': {
-                        backgroundColor: '#00A76F29',
-                        color: '#00A76F',
-                        border: 'none',
-                      },
-                    }}
-                  >
-                    Mark as completed
-                  </Button>
-                )} */}
-              </Box>
-              <Typography fontSize={15} fontWeight={400} color="#637381" pt="8px" width="90%">
-                {parse(contentDetails?.description)}
-              </Typography>
-              <Stack mt="20px" mr={2}>
-                <Tabs
-                  value={activeTab}
-                  onChange={(e, newValue) => setActiveTab(newValue)}
-                  sx={{
-                    boxShadow: `inset 0 -2px 0 0 ${alpha(theme.palette.grey[500], 0.08)}`,
-                  }}
-                >
-                  {TABS?.map((tab) => (
-                    <Tab key={tab.value} value={tab.value} label={tab.label} />
-                  ))}
-                </Tabs>
-                <TabContent activeTab={activeTab} />
-              </Stack>
-            </Grid>
+                    {/* Previous Button */}
+                    <NavigationButton
+                      label="Previous"
+                      isMobile={isMobile}
+                      onClick={handlePrevious}
+                      disabled={currentContentIndex <= 0 && currentSubContentIndex <= 0}
+                      getTitle={getPreviousContentTitle}
+                      icon={
+                        <SkipPreviousIcon
+                          fontSize="small"
+                          sx={{
+                            color:
+                              currentContentIndex <= 0 && currentSubContentIndex <= 0
+                                ? '#ACACAC'
+                                : '#121212',
+                          }}
+                        />
+                      }
+                    />
 
-            <Grid md="3">
-              {/* <Card sx={{ mr: '24px', mb: '24px', minHeight: '92px' }}> */}
-              <Scrollbar sx={{ maxHeight: '700px' }}>
-                {contents?.contents?.map((item, key) => (
-                  <Link
-                    key={key}
-                    // to={item?.is_locked ? '#' : paths.auth.course_content_view(item?._id)}
-                    to={paths.auth.course_content_view(item?._id)}
-                    style={{ textDecoration: 'none' }}
-                  >
-                    <Card
-                      sx={{
-                        mb: 2,
-                        backgroundColor: item?._id === contentDetails?._id && '#fff4dd',
-                        color:
-                          item?._id === contentDetails?._id &&
-                          settings?.themeMode === 'dark' &&
-                          'black',
-                      }}
-                    >
-                      <Box display="flex" justifyContent="space-between" mx="24px" mt="24px">
-                        <Typography
-                          fontWeight={600}
-                          fontSize={14}
-                          display="flex"
-                          flexDirection="column"
-                        >
-                          {item?.title}
-                          {`${(pageContent - 1) * 10 + key + 1}. ${item?.title}`}
-                          <Stack direction="row" spacing={0} my="12px">
-                            {item?.pdf_url && item?.pdf_url?.length > 0 && (
-                              <TextSnippetIcon sx={{ color: '#795192' }} />
-                            )}
-                            {(item?.video_url || item?.video_url?.length > 0) && (
-                              <PlayCircleIcon sx={{ color: '#795192' }} />
-                            )}
-                          </Stack>
-                        </Typography>
-                        {/* {item?.is_locked && (
-                          <LockIcon
-                            sx={{ mr: '8px', width: '18px', height: '18px', color: '#959595' }}
-                          />
-                        )} */}
-                      </Box>
-                    </Card>
-                  </Link>
-                ))}
-              </Scrollbar>
-              {contents?.total > 10 && (
-                <Stack>
-                  <Pagination
-                    onChange={(e, value) => setPageContent(value)}
-                    count={totalClassCount}
-                    defaultValue={pageContent}
-                    sx={{
-                      mt: 2,
-                      [`& .${paginationClasses.ul}`]: {
-                        justifyContent: 'center',
-                      },
-                    }}
-                  />
+                    {/* Next Button */}
+                    <NavigationButton
+                      label="Next"
+                      isMobile={isMobile}
+                      onClick={handleNext}
+                      disabled={
+                        currentContentIndex === sortedContents.length - 1 &&
+                        currentSubContentIndex ===
+                          (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                      }
+                      getTitle={getNextContentTitle}
+                      icon={
+                        <SkipNextIcon
+                          fontSize="small"
+                          sx={{
+                            color:
+                              currentContentIndex === sortedContents.length - 1 &&
+                              currentSubContentIndex ===
+                                (sortedContents[currentContentIndex]?.subContents?.length - 1 || -1)
+                                ? '#ACACAC'
+                                : '#121212',
+                          }}
+                        />
+                      }
+                    />
+                  </Box>
+                  {/* )} */}
                 </Stack>
-              )}
-            </Grid>
-          </Grid>
-        </Container>
-      )}
-    </>
+
+                {academycontentDetails?.content?.is_sub_content && (
+                  <Stack direction="row" alignItems="start" px={2} my={2} gap={1} width="100%">
+                    <CardMedia component="img" image={BookImage} sx={{ width: 20, height: 20 }} />
+                    <Typography fontWeight="bold">
+                      {academycontentDetails?.content?.title}
+                    </Typography>
+                  </Stack>
+                )}
+
+                {loading ? (
+                  <Stack sx={{ mt: 2, minHeight: '100vh' }}>
+                    <DashboardLoading />
+                  </Stack>
+                ) : (
+                  <TabContent
+                    activeTab={activeTab}
+                    isMaincontentVideo={checkIfMaincontentVideo}
+                    studentCourses={studentCourses}
+                    academyContentsAll={academyContentsAll}
+                    handleNext={handleNext}
+                    getTitle={getNextContentTitle}
+                  />
+                )}
+              </Stack>
+            </Stack>
+          </>
+        </Grid>
+      </Grid>
+    </Box>
   );
 }
+const NavigationButton = ({ label, onClick, disabled, getTitle, icon, isMobile }) => (
+  <Button
+    variant="outlined"
+    onClick={onClick}
+    disabled={disabled}
+    sx={{
+      color: disabled ? '#ACACAC' : '#121212',
+      borderColor: '#ACACAC',
+      textTransform: 'none',
+      borderRadius: { xs: '5px', sm: '24px' },
+      padding: '3px 10px',
+      display: 'flex',
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+      width: { xs: '100%', sm: '129px' },
+      height: '48px',
+      overflow: 'hidden',
+      position: 'relative',
+      '&.Mui-disabled': {
+        color: '#ACACAC',
+        borderColor: '#ACACAC',
+      },
+    }}
+  >
+    <Stack alignItems="center" display="flex" flexDirection="row" spacing={1}>
+      {icon}
+      <Typography
+        variant="body2"
+        sx={{
+          fontWeight: 400,
+          fontSize: '12px',
+          color: disabled ? '#ACACAC' : '#121212',
+        }}
+      >
+        {label}
+      </Typography>
+    </Stack>
+    <Box
+      sx={{
+        width: '120%',
+        overflow: 'hidden',
+        whiteSpace: 'nowrap',
+        position: 'relative',
+        mb: -0.5,
+        px: 2,
+      }}
+    >
+      {isMobile ? (
+        // Mobile: always auto-scroll
+        <m.div
+          style={{ display: 'inline-block' }}
+          initial={{ x: 0 }}
+          animate={{ x: '-100%' }}
+          transition={{ duration: 4, ease: 'linear', repeat: Infinity }}
+        >
+          <Typography sx={{ color: '#121212', fontWeight: 500, fontSize: '14px' }}>
+            {getTitle()}
+          </Typography>
+        </m.div>
+      ) : (
+        // Desktop: scroll on hover
+        <m.div
+          style={{ display: 'inline-block' }}
+          initial={{ x: 0 }}
+          whileHover={{ x: '-100%' }}
+          transition={{ duration: 4, ease: 'linear' }}
+        >
+          <Typography sx={{ color: '#121212', fontWeight: 500, fontSize: '14px' }}>
+            {getTitle()}
+          </Typography>
+        </m.div>
+      )}
+    </Box>
+  </Button>
+);
 
+NavigationButton.propTypes = {
+  label: PropType.any,
+  onClick: PropType.any,
+  disabled: PropType.any,
+  getTitle: PropType.any,
+  icon: PropType.any,
+  isMobile: PropType.any,
+};
 AcademyContentView.propTypes = {
   minimal: PropType.bool,
 };

@@ -81,21 +81,22 @@ export default function SubPartnerSaleListView({ minimal, filterData }) {
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
     { id: 'sale_item', label: 'Sale Item' },
-    { id: 'saleType', label: 'Sale Type' },
+    { id: 'amount', label: 'Amount(Excl.Tax) ' },
+    { id: 'tax', label: 'Tax ' },
     { id: 'total_price', label: 'Total Price ' },
-    { id: 'status', label: 'Status' },
-    { id: '' },
+    // { id: 'status', label: 'Status' },
   ];
 
   const TABLE_HEAD_COUNTRY = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
     { id: 'partner', label: 'Partner' },
-    { id: 'partner_type', label: 'Partner Type' },
+    // { id: 'partner_type', label: 'Partner Type' },
     { id: 'sale_item', label: 'Sale Item' },
-    { id: 'saleType', label: 'Sale Type' },
+    { id: 'amount', label: 'Amount(Excl.Tax) ' },
+    { id: 'tax', label: 'Tax' },
     { id: 'total_price', label: 'Total Price ' },
-    { id: 'status', label: 'Status' },
+    // { id: 'status', label: 'Status' },
     { id: '' },
   ];
 

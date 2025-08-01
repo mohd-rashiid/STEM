@@ -5,6 +5,7 @@ import {
   createPartner,
   getAllPartner,
   deletePartner,
+  getAllPartnerV2,
   getPartnerDetails,
   getPartnerProfile,
   registerPartnerV2,
@@ -15,6 +16,7 @@ import {
   updatePartnerProfile,
   getAllSubPartnerSchool,
   getPartnerSchoolDetails,
+  getAllPartnerCommisionV5,
 } from '../api/partner';
 
 export const partnerSlice = createSlice({
@@ -24,6 +26,7 @@ export const partnerSlice = createSlice({
     error: {},
     // partner
     partner: {},
+    partnerList: {},
     directPartner: {},
     staffDropList: [],
     partnerDetails: {},
@@ -32,6 +35,7 @@ export const partnerSlice = createSlice({
     subPartnerSchool: {},
     partnerSchoolDetails: {},
     userData: {},
+    partnerCommissions: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -49,6 +53,20 @@ export const partnerSlice = createSlice({
       state.error = {};
     },
     [getPartnerProfile.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all partner commissions
+    [getAllPartnerCommisionV5.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPartnerCommisionV5.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerCommissions = action.payload;
+      state.error = {};
+    },
+    [getAllPartnerCommisionV5.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -122,10 +140,25 @@ export const partnerSlice = createSlice({
     },
     [getAllPartner.fulfilled]: (state, action) => {
       state.loading = false;
+
       state.partner = action.payload;
       state.error = {};
     },
     [getAllPartner.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all partner v2
+    [getAllPartnerV2.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllPartnerV2.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.partnerList = action.payload;
+      state.error = {};
+    },
+    [getAllPartnerV2.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

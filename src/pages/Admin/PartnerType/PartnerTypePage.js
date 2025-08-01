@@ -32,7 +32,7 @@ import { deletePartnerType, getAllPartnerType } from 'src/server/api/partnerType
 
 // components
 import Iconify from 'src/components/iconify';
-import { TablePaginationCustom } from 'src/components/table';
+import { useTable, TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -58,6 +58,7 @@ const TABLE_HEAD = [
 
 export default function PartnerType() {
   const dispatch = useDispatch();
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
 
   const { loading, partnerTypesList, ExcelData, countryList } = useSelector((state) => ({
     loading: state.partnerType.loading,
@@ -88,13 +89,22 @@ export default function PartnerType() {
   useEffect(() => {
     const credentials = {
       page: page + 1,
-      limit: storedRowsPerPage || limit,
+      limit: storedRowsPerPage || table.rowsPerPage,
       search: searchText,
       country: selectedCountry?.value,
       dispatch,
     };
     dispatch(getAllPartnerType(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage, selectedCountry?.value]);
+  }, [
+    dispatch,
+    page,
+    limit,
+    searchText,
+    storedRowsPerPage,
+    selectedCountry?.value,
+    table.rowsPerPaget,
+    table.rowsPerPage,
+  ]);
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);

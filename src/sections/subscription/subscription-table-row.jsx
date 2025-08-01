@@ -1,16 +1,16 @@
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 
-import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
+// import Button from '@mui/material/Button';
+// import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
-import MenuItem from '@mui/material/MenuItem';
+// import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import IconButton from '@mui/material/IconButton';
-import { Switch, Typography } from '@mui/material';
 import ListItemText from '@mui/material/ListItemText';
+// import IconButton from '@mui/material/IconButton';
+import { Switch, Tooltip, Typography } from '@mui/material';
 
-import { useBoolean } from 'src/hooks/use-boolean';
+// import { useBoolean } from 'src/hooks/use-boolean';
 
 import { fDate, fTime } from 'src/utils/format-time';
 
@@ -18,9 +18,9 @@ import { updateSubscriptionPaymentStatus } from 'src/server/api/subscription';
 
 import Label from 'src/components/label';
 // import Label from 'src/components/label';
-import Iconify from 'src/components/iconify';
-import { ConfirmDialog } from 'src/components/custom-dialog';
-import CustomPopover, { usePopover } from 'src/components/custom-popover';
+// import Iconify from 'src/components/iconify';
+// import { ConfirmDialog } from 'src/components/custom-dialog';
+// import CustomPopover, { usePopover } from 'src/components/custom-popover';
 
 // ----------------------------------------------------------------------
 
@@ -44,14 +44,14 @@ export default function SubscriptionTableRow({
     lab_model,
     start_date,
     end_date,
-    lab_amount,
-    course_amount,
-    discount,
+    // lab_amount,
+    // course_amount,
+    // discount,
     total_amount,
     payment_status,
   } = row;
-  const confirm = useBoolean();
-  const popover = usePopover();
+  // const confirm = useBoolean();
+  // const popover = usePopover();
   const dispatch = useDispatch();
 
   const handlePaymentStatus = (e, value) => {
@@ -90,9 +90,9 @@ export default function SubscriptionTableRow({
         <TableCell align="start">{lab_model?.title}</TableCell>
         <TableCell align="start">{fDate(start_date)}</TableCell>
         <TableCell align="start">{fDate(end_date)}</TableCell>
-        <TableCell align="center">{lab_amount}</TableCell>
+        {/* <TableCell align="center">{lab_amount}</TableCell>
         <TableCell align="center">{course_amount}</TableCell>
-        <TableCell align="center">{discount}</TableCell>
+        <TableCell align="center">{discount}</TableCell> */}
         <TableCell align="center">{total_amount}</TableCell>
         <TableCell align="start">
           {payment_status === 'paid' ? (
@@ -100,28 +100,30 @@ export default function SubscriptionTableRow({
               {payment_status}
             </Label>
           ) : (
-            <Switch
-              color="success"
-              checked={payment_status === 'paid'}
-              onChange={handlePaymentStatus}
-            />
+            <Tooltip title="Change Payment Status" arrow>
+              <Switch
+                color="success"
+                checked={payment_status === 'paid'}
+                onChange={handlePaymentStatus}
+              />
+            </Tooltip>
           )}
         </TableCell>
 
-        <TableCell align="right" sx={{ px: 1 }}>
+        {/* <TableCell align="right" sx={{ px: 1 }}>
           <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
             <Iconify icon="eva:more-vertical-fill" />
           </IconButton>
-        </TableCell>
+        </TableCell> */}
       </TableRow>
 
-      <CustomPopover
+      {/* <CustomPopover
         open={popover.open}
         onClose={popover.onClose}
         arrow="right-top"
         sx={{ width: 160 }}
-      >
-        {/* <MenuItem
+      > */}
+      {/* <MenuItem
           onClick={() => {
             onViewRow();
             popover.onClose();
@@ -131,7 +133,7 @@ export default function SubscriptionTableRow({
           View
         </MenuItem> */}
 
-        <MenuItem
+      {/* <MenuItem
           onClick={() => {
             onEditRow();
             popover.onClose();
@@ -153,10 +155,10 @@ export default function SubscriptionTableRow({
         >
           <Iconify icon="solar:trash-bin-trash-bold" />
           Delete
-        </MenuItem>
-      </CustomPopover>
+        </MenuItem> */}
+      {/* </CustomPopover> */}
 
-      <ConfirmDialog
+      {/* <ConfirmDialog
         open={confirm.value}
         onClose={confirm.onFalse}
         title="Delete"
@@ -166,7 +168,7 @@ export default function SubscriptionTableRow({
             Delete
           </Button>
         }
-      />
+      /> */}
     </>
   );
 }

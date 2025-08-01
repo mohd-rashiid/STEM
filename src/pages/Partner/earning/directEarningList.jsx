@@ -62,12 +62,14 @@ export default function DirectEarningList({ filterData }) {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
-    { id: 'sale_type', label: 'Sale Value' },
+    { id: 'sale_type', label: 'Sale Item' },
+    { id: 'sale_value', label: 'Sale Value (Excl.Tax)' },
+
     { id: 'commission', label: 'Commission' },
     { id: 'status', label: 'Status' },
   ];
 
-  if (partnerType === 'country_head' || role === 'super_admin') {
+  if (role === 'super_admin') {
     TABLE_HEAD.splice(
       4,
       0,
@@ -208,7 +210,7 @@ export default function DirectEarningList({ filterData }) {
             variant="filled"
             size="small"
             sx={{ mr: 2, textTransform: 'capitalize', backgroundColor: '#00A76F' }}
-            label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount || 0} `}
+            label={`Total Amount of ${sort} earnings : ₹ ${earningList?.totalEarningsAmount?.toFixed(2) || 0} `}
           />
         </Stack>
 
@@ -316,6 +318,7 @@ export default function DirectEarningList({ filterData }) {
                     onDeleteRow={() => handleDeleteRow(row.id)}
                     loading={loading}
                     colSpan={TABLE_HEAD?.length}
+                    filterData={filterData}
                   />
                 ))}
               </TableBody>

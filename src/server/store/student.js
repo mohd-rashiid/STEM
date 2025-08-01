@@ -3,10 +3,21 @@ import { createSlice } from '@reduxjs/toolkit';
 import { covertToJSON } from '../../utils/stateToJson';
 import {
   createStudent,
+  createCompletedStudentCourseContent,
+  createStudentCourse,
   deleteStudent,
   getAllStudents,
+  getOrderDetails,
   getStudentDetails,
+  getStudentCourses,
+  getAllGradesPublic,
+  getSchoolStudentCourses,
+  getCheckIscompleted,
   updateStudentDetails,
+  getAllStudentResourses,
+  getAllStudentCertificate,
+  getStudentCoursesForAdmin,
+  getAllStudentCourseOrders,
 } from '../api/student';
 
 export const studentSlice = createSlice({
@@ -15,8 +26,18 @@ export const studentSlice = createSlice({
     loading: false,
     error: {},
     // students
+    studentResources: {},
+    studentCertificates: {},
+    studentCourseOrders: {},
     students: {},
+    grades: {},
+    checkIscompleted: {},
     studentDetails: {},
+    studentCourses: {},
+    schoolCourses: {},
+    orderDitails: {},
+    studentCoursesDetails: {},
+    adminStudentCourse: {},
   },
   reducers: {
     clearStaffError: (state) => {
@@ -59,6 +80,35 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+    // create student course
+
+    [createStudentCourse.pending]: (state) => {
+      state.loading = true;
+    },
+    [createStudentCourse.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.studentCoursesDetails = action.payload;
+    },
+    [createStudentCourse.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // create completed content
+    [createCompletedStudentCourseContent.pending]: (state) => {
+      state.loading = true;
+    },
+    [createCompletedStudentCourseContent.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.error = {};
+      state.studentCoursesDetails = action.payload;
+    },
+    [createCompletedStudentCourseContent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     // get all students
     [getAllStudents.pending]: (state) => {
       state.loading = true;
@@ -69,6 +119,47 @@ export const studentSlice = createSlice({
       state.error = {};
     },
     [getAllStudents.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // get all grades
+    [getAllGradesPublic.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllGradesPublic.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.grades = action.payload;
+      state.error = {};
+    },
+    [getAllGradesPublic.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all student courses
+    [getStudentCourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getStudentCourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentCourses = action.payload;
+      state.error = {};
+    },
+    [getStudentCourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all  school student courses
+    [getSchoolStudentCourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getSchoolStudentCourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.schoolCourses = action.payload;
+      state.error = {};
+    },
+    [getSchoolStudentCourses.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -86,6 +177,61 @@ export const studentSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
+    // content Is completed check
+    [getCheckIscompleted.pending]: (state) => {
+      state.loading = true;
+    },
+    [getCheckIscompleted.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.checkIscompleted = action.payload;
+      state.error = {};
+    },
+    [getCheckIscompleted.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all student resources
+    [getAllStudentResourses.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudentResourses.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentResources = action.payload;
+      state.error = {};
+    },
+    [getAllStudentResourses.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all student certificates
+    [getAllStudentCertificate.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudentCertificate.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentCertificates = action.payload;
+      state.error = {};
+    },
+    [getAllStudentCertificate.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    // get all student courseOrders
+    [getAllStudentCourseOrders.pending]: (state) => {
+      state.loading = true;
+    },
+    [getAllStudentCourseOrders.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.studentCourseOrders = action.payload;
+      state.error = {};
+    },
+    [getAllStudentCourseOrders.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     // update students details
     [updateStudentDetails.pending]: (state) => {
       state.loading = true;
@@ -96,6 +242,19 @@ export const studentSlice = createSlice({
       state.error = {};
     },
     [updateStudentDetails.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+    // student order details
+    [getOrderDetails.pending]: (state) => {
+      state.loading = true;
+    },
+    [getOrderDetails.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.orderDitails = action.payload;
+      state.error = {};
+    },
+    [getOrderDetails.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
@@ -116,6 +275,19 @@ export const studentSlice = createSlice({
       state.error = {};
     },
     [deleteStudent.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
+    [getStudentCoursesForAdmin.pending]: (state) => {
+      state.loading = true;
+    },
+    [getStudentCoursesForAdmin.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.adminStudentCourse = action.payload;
+      state.error = {};
+    },
+    [getStudentCoursesForAdmin.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },

@@ -49,7 +49,7 @@ import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolb
 export default function SaleListView() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
@@ -79,18 +79,27 @@ export default function SaleListView() {
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
   const totalPage = saleList?.total;
 
+  console.log('storedRowsPerPage sales>>>', storedRowsPerPage);
+  console.log('table.rowsPerPage sales>>>', table.rowsPerPage);
+
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
-    { id: 'sale_item', label: 'Sale Item ' },
-    { id: 'saleType', label: 'Sale Type', align: 'center' },
-    { id: 'total_price', label: 'Amount' },
-    { id: 'sale_status', label: 'Status' },
+    { id: 'sale_item', label: 'Sale Item' },
   ];
+
   if (role === 'super_admin') {
-    TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
+    TABLE_HEAD.push({ id: 'partner', label: 'Partner' });
   }
 
+  TABLE_HEAD.push(
+    { id: 'amount', label: 'Amount (Excl.Tax)' },
+    { id: 'tax', label: 'Tax' },
+    { id: 'total_price', label: 'Total' },
+    { id: 'commission', label: 'Commission' },
+    // { id: 'sale_status', label: 'Status' },
+    { id: '', label: '' }
+  );
   useEffect(() => {
     const partnerFilterValue = {
       partnerFilterValue: {

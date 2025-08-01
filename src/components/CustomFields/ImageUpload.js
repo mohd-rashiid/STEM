@@ -8,6 +8,7 @@ import { HTML5Backend } from 'react-dnd-html5-backend';
 import { useDrag, useDrop, DndProvider } from 'react-dnd';
 
 import DeleteIcon from '@mui/icons-material/Delete';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import {
   Box,
   Chip,
@@ -46,8 +47,10 @@ export const FileUploadCustom = ({
   isResource,
 }) => {
   const dispatch = useDispatch();
-  const uploadBaseUrl = `/file/admin/upload`;
-  const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
+  // const uploadBaseUrl = `/file/admin/upload`;
+  // const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
+  const uploadBaseUrl = `/file/v5/admin/upload/folder`;
+  const deleteDefaultUrl = deleteUrl || '/file/v5/admin/delete';
   const imageSize = isResource ? 500 : 2;
 
   const [fileSizeIssue, setFileSizeIssue] = useState('');
@@ -194,6 +197,8 @@ export const FileUploadCustom = ({
     setImagesPreview(updatedImages);
   };
 
+  console.log(imagesPreview);
+
   return (
     <div>
       {deleteErrorPopup?.status && (
@@ -246,7 +251,75 @@ export const FileUploadCustom = ({
               </Stack>
             </div>
           )}
+
+          {type === 'course' || theme.type === 'course' ? (
+            <div {...getRootProps()}>
+              <Button
+                variant="contained"
+                component="label"
+                startIcon={<CloudUploadIcon />}
+                sx={{
+                  backgroundColor: '#E3E6E8',
+                  color: 'black',
+                  borderRadius: 2,
+                  padding: '10px 20px',
+                }}
+              >
+                Upload Image
+                <input {...getInputProps()} />
+              </Button>
+            </div>
+          ) : (
+            ''
+          )}
         </>
+      )}
+
+      {type === 'course' || theme.type === 'course' ? (
+        <Stack flexDirection="row">
+          {
+            imagesPreview.length > 0 && (
+              <Stack flexDirection="row" flexWrap="wrap" gap={2} mt={2}>
+                {imagesPreview?.map((img) => (
+                  <Stack
+                    key={img.id}
+                    sx={{
+                      width: '100px',
+                      backgroundColor: '#E3E6E8',
+                      borderRadius: 1,
+                      p: 1,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      flexDirection: 'row',
+                    }}
+                  >
+                    <img
+                      alt={img.id}
+                      src={img.url}
+                      style={{ width: '80px', height: '60px', objectFit: 'contain' }}
+                    />
+                    {uploadLoad === img.id ? (
+                      <CircularProgress size={14} sx={{ mx: 1 }} />
+                    ) : (
+                      <IconButton
+                        onClick={() => handleRemove(img.public_id)}
+                        color="error"
+                        size="small"
+                        type="button"
+                      >
+                        <DeleteIcon fontSize="small" />
+                      </IconButton>
+                    )}
+                  </Stack>
+                ))}
+              </Stack>
+            )
+            // 'helloo'
+          }
+        </Stack>
+      ) : (
+        ''
       )}
 
       {theme?.type === 'basic' && imagesPreview?.length >= 1 && !isNoPreview && (

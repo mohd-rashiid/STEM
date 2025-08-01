@@ -1,6 +1,6 @@
 import moment from 'moment';
 // eslint-disable-next-line import/no-extraneous-dependencies
-import parse from 'html-react-parser';
+// import parse from 'html-react-parser';
 import { useState, Fragment, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -8,7 +8,7 @@ import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 // @mui
 import {
   Card,
-  Chip,
+  // Chip,
   Table,
   Stack,
   Paper,
@@ -19,7 +19,6 @@ import {
   Typography,
   IconButton,
   TableContainer,
-  // TablePagination,
   CircularProgress,
 } from '@mui/material';
 
@@ -35,8 +34,8 @@ import { CSVLink } from 'react-csv';
 
 import { getExcelDetails } from 'src/server/api/excelDownload';
 
-import TextMaxLine from 'src/components/text-max-line';
-import { TablePaginationCustom } from 'src/components/table';
+// import TextMaxLine from 'src/components/text-max-line';
+import { useTable, TablePaginationCustom } from 'src/components/table';
 
 import ListHead from 'src/sections/common/ListHead';
 // sections
@@ -48,13 +47,18 @@ import CreateLabModelDialog from 'src/sections/labModel/LabModelCreate';
 
 const TABLE_HEAD = [
   // { id: '_id', label: 'Sl no', alignRight: false },
-  { _id: 'created_on', label: 'Date', alignRight: false },
+  { _id: 'no', label: 'No', alignRight: false },
   // { _id: 'flag_image', label: 'Flag image', alignRight: false },
   { _id: 'title', label: 'Title', alignRight: false },
-  { _id: 'priority', label: 'Priority', alignRight: false },
-  { _id: 'description', label: 'Description ', alignRight: false },
+  // { _id: 'priority', label: 'Priority', alignRight: false },
+  // { _id: 'description', label: 'Description ', alignRight: false },
   { _id: 'lab_cost', label: 'Cost', alignRight: false },
-  { _id: 'equipment_list', label: 'Equipment', alignRight: false },
+  { _id: 'base_price', label: 'Base Price', alignRight: false },
+
+  { _id: 'price', label: 'Price', alignRight: false },
+  { _id: 'added_on', label: 'Added On', alignRight: false },
+
+  // { _id: 'equipment_list', label: 'Equipment', alignRight: false },
   // { _id: 'currency_symbol', label: 'Currency symbol', alignRight: false },
   { _id: '', label: 'Action', alignRight: true },
 ];
@@ -63,6 +67,7 @@ const TABLE_HEAD = [
 
 export default function LabModel() {
   const dispatch = useDispatch();
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
 
   const { loading, labModelList, ExcelData } = useSelector((state) => ({
     loading: state.labModel.loading,
@@ -70,8 +75,6 @@ export default function LabModel() {
     schoolList: state.school.school,
     ExcelData: state.excel.ExcelData,
   }));
-
-  console.log(ExcelData);
 
   const [labModelType, setLabModelType] = useState({
     tab: 0,
@@ -103,11 +106,11 @@ export default function LabModel() {
       page: page + 1,
       search: searchText || '',
       dispatch,
-      limit: storedRowsPerPage || limit,
+      limit: storedRowsPerPage || table.rowsPerPage,
       // school: selectedSchool?.value,
     };
     dispatch(getAllLabModel(credentials));
-  }, [dispatch, page, limit, searchText, storedRowsPerPage]);
+  }, [dispatch, page, limit, searchText, storedRowsPerPage, table.rowsPerPage]);
 
   const handleCloseDeleteDialog = () => {
     setOpenDeleteConfirmDialog(false);
@@ -145,10 +148,10 @@ export default function LabModel() {
 
   const emptyRows = page > 0 ? Math.max(0, (1 + page) * limit - total) : 0;
 
-  const handleDeleteClick = (item) => {
-    setOpenLabModelId(item);
-    setOpenDeleteConfirmDialog(true);
-  };
+  // const handleDeleteClick = (item) => {
+  //   setOpenLabModelId(item);
+  //   setOpenDeleteConfirmDialog(true);
+  // };
 
   const handleDeleteConfirmClick = () => {
     const credentials = {
@@ -393,7 +396,17 @@ export default function LabModel() {
                 />
                 <TableBody>
                   {labModelList?.labModels?.map((item, key) => {
-                    const { _id, lab_cost, description, title, createdAt, priority } = item;
+                    const {
+                      _id,
+                      lab_cost,
+                      // description,
+                      title,
+                      createdAt,
+                      // priority,
+                      offer_price,
+                      price,
+                      base_price,
+                    } = item;
                     const selectedCountry = selectedCountryIds.indexOf(_id) !== -1;
                     return (
                       <TableRow
@@ -403,7 +416,10 @@ export default function LabModel() {
                         role="checkbox"
                         selected={selectedCountry}
                       >
-                        <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
+                        <TableCell variant="caption" align="left">
+                          {key + 1}
+                        </TableCell>
+
                         {/* <TableCell align="left">
                             {flag_image && flag_image.url && (
                               <img
@@ -414,23 +430,29 @@ export default function LabModel() {
                             )}
                           </TableCell> */}
                         <TableCell align="left">{title}</TableCell>
-                        <TableCell align="left">{priority || '-----'}</TableCell>
+                        {/* <TableCell align="left">{priority || '-----'}</TableCell>
                         <TableCell
                           align="left"
                           style={{
                             maxWidth: '300px',
-                            // whiteSpace: 'normal',
-                            // wordWrap: 'break-word',
+                            
                           }}
                         >
                           <TextMaxLine variant="caption" line={3}>
-                            {/* {description} */}
                             {parse(description)}
                           </TextMaxLine>
+                        </TableCell> */}
+
+                        <TableCell variant="caption" align="left">
+                          {lab_cost ? `₹${lab_cost}` : '₹0'}
+                        </TableCell>
+
+                        <TableCell variant="caption" align="left">
+                          ₹{base_price}
                         </TableCell>
 
                         <TableCell align="left">
-                          <Stack
+                          {/* <Stack
                             direction="row"
                             alignItems="center"
                             spacing={2}
@@ -438,10 +460,26 @@ export default function LabModel() {
                             // onClick={() => handleEditClick(_id)}
                           >
                             ₹ {lab_cost}
+                          </Stack> */}
+                          <Stack direction="row" alignItems="center" spacing={1}>
+                            {offer_price > 0 && (
+                              <Typography
+                                variant="caption"
+                                sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+                              >
+                                ₹{price}
+                              </Typography>
+                            )}
+                            <Typography
+                              variant="caption"
+                              sx={{ color: 'text.primary', fontWeight: 'bold' }}
+                            >
+                              ₹{offer_price > 0 ? offer_price : price}
+                            </Typography>
                           </Stack>
                         </TableCell>
 
-                        <TableCell align="left">
+                        {/* <TableCell align="left">
                           {item?.equipment_list?.map((eq, index) => (
                             <Fragment key={index}>
                               <Chip
@@ -454,8 +492,9 @@ export default function LabModel() {
                               &nbsp;&nbsp;
                             </Fragment>
                           ))}
-                        </TableCell>
+                        </TableCell> */}
 
+                        <TableCell align="left">{moment(createdAt).format('ll')}</TableCell>
                         <TableCell align="right">
                           <Stack direction="row" alignItems="center" justifyContent="end">
                             <IconButton
@@ -465,13 +504,13 @@ export default function LabModel() {
                             >
                               <Iconify icon="eva:edit-fill" />
                             </IconButton>
-                            <IconButton
+                            {/* <IconButton
                               size="large"
                               color="error"
                               onClick={() => handleDeleteClick(item)}
                             >
                               <Iconify icon="eva:trash-2-outline" />
-                            </IconButton>
+                            </IconButton> */}
                           </Stack>
                         </TableCell>
                       </TableRow>

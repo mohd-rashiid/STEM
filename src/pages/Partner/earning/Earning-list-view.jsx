@@ -31,7 +31,7 @@ import { useGetRoles, useGetEncryptLocalData } from 'src/hooks/useHandleSessions
 import { isAfter } from 'src/utils/format-time';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getExcelDetailsV2 } from 'src/server/api/excelDownload';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 import { getAllEarning, getSinglePartnerEarning } from 'src/server/api/earning';
 
 import Label from 'src/components/label';
@@ -76,7 +76,7 @@ export default function EarningListView({ minimal, partnerId }) {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Date' },
-    { id: 'sale_type', label: 'Sale Value' },
+    { id: 'sale_type', label: 'Sale Value ' },
     { id: 'commission', label: 'Commission' },
     { id: 'status', label: 'Status' },
   ];
@@ -241,7 +241,7 @@ export default function EarningListView({ minimal, partnerId }) {
         type: '',
         dispatch,
       };
-      dispatch(getExcelDetailsV2(credentials));
+      dispatch(getExcelDetailsV3(credentials));
     }
   }, [
     dispatch,
@@ -275,7 +275,7 @@ export default function EarningListView({ minimal, partnerId }) {
 
   return (
     <>
-      <MetaHelmet title="Earning" />
+      <MetaHelmet title="Earnings" />
 
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         {!minimal && (

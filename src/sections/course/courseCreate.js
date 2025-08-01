@@ -80,9 +80,45 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
     stateList: state.address.state,
   }));
 
+  const validateBasePrice = (value, context) => {
+    const { price } = context.parent;
+    return value <= price;
+  };
+
+  const validatePrice = (value, context) => {
+    const { base_price } = context.parent;
+    return value >= base_price;
+  };
+
+  const validateOfferPrice = (value, context) => {
+    const { base_price, price } = context.parent;
+    return value >= base_price && value <= price;
+  };
+
   const RegisterSchoolSchema = Yup.object().shape({
     title: Yup.string(),
     description: Yup.string(),
+    base_price: Yup.number()
+      .required('Base Price is required')
+      .test(
+        'is-less-than-or-equal-to-price',
+        'Base Price must be less than or equal to Price',
+        validateBasePrice
+      ),
+    price: Yup.number()
+      .required('Price is required')
+      .test(
+        'is-greater-than-or-equal-to-base-price',
+        'Price must be greater than or equal to Base Price',
+        validatePrice
+      ),
+    offer_price: Yup.number()
+      .required('Offer Price is required')
+      .test(
+        'is-between-base-price-and-price',
+        'Offer Price must be between Base Price and Price',
+        validateOfferPrice
+      ),
   });
 
   const defaultValues = useMemo(() => {
@@ -91,6 +127,9 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
         title: isUpdate?.title || '',
         description: isUpdate?.description || '',
         class: isUpdate?.class?._id,
+        base_price: isUpdate?.base_price,
+        price: isUpdate?.price,
+        offer_price: isUpdate?.offer_price,
         //  {
         //   value: isUpdate?.class?._id,
         //   title: isUpdate?.class?.title,
@@ -328,6 +367,33 @@ export default function CreateCourseDialog({ open, setOpen, isUpdate, setOpenSch
               }}
             />
           )}
+        />
+      </Stack>
+      <Stack direction={{ xs: 'row' }} spacing={2} sx={{ width: 1, mt: 2, mb: 2 }}>
+        <RHFTextField
+          size="small"
+          name="base_price"
+          type="Number"
+          label="Country Partner Base Price"
+          InputLabelProps={{ shrink: true }}
+          sx={{ width: '33%' }}
+        />
+
+        <RHFTextField
+          size="small"
+          name="price"
+          label="MRP for User"
+          type="Number"
+          InputLabelProps={{ shrink: true }}
+          sx={{ width: '33%' }}
+        />
+        <RHFTextField
+          size="small"
+          name="offer_price"
+          label="Offer Price for User"
+          type="Number"
+          InputLabelProps={{ shrink: true }}
+          sx={{ width: '33%' }}
         />
       </Stack>
       <Stack spacing={1.5}>

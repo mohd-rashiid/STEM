@@ -18,6 +18,7 @@ export default function MainLayout({ children }) {
     <Box sx={{ display: 'flex', flexDirection: 'column', height: 1 }}>
       <MainHeader />
 
+      {/* <div style={{ minHeight: '100vh' }}> */}
       <Box
         component="main"
         sx={{
@@ -29,6 +30,7 @@ export default function MainLayout({ children }) {
       >
         {children}
       </Box>
+      {/* </div> */}
 
       <MainFooter />
     </Box>
