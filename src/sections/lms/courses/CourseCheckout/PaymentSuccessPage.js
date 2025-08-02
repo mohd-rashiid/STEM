@@ -8,28 +8,33 @@ import { Stack, Button, Divider, Typography } from '@mui/material';
 import { useParams } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
-import { getOrderDetails } from 'src/server/api/student';
+import { getAllStudentCourseOrders, getOrderDetails } from 'src/server/api/student';
 
 import Image from 'src/components/image';
 
 export default function PaymentSuccessPage() {
-  const { orderDitails } = useSelector((state) => ({
-    // studentCourseOrders: state.student.studentCourseOrders,
+  const { orderDitails, studentCourseOrders } = useSelector((state) => ({
+    studentCourseOrders: state.student.studentCourseOrders,
     orderDitails: state.student.orderDitails,
   }));
 
   // const courseOrder = studentCourseOrders?.courseorders?.[0];
 
+  const orderId = studentCourseOrders?.courseorders?.[0]?._id;
+
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const param = useParams();
 
+  console.log(studentCourseOrders, studentCourseOrders);
+
   useEffect(() => {
-    if (param?.id) {
-      dispatch(getOrderDetails({ search: '', page: '', limit: '', orderId: param?.id }));
-      // dispatch(getAllStudentCourseOrders({ search: '', page: '', limit: '', courseId: param?.id }));
+    dispatch(getAllStudentCourseOrders({ search: '', page: '', limit: '' }));
+    if (orderId) {
+      dispatch(getOrderDetails({ search: '', page: '', limit: '', orderId }));
     }
-  }, [dispatch, param._id, param?.id]);
+  }, [dispatch, orderId]);
 
   return (
     <Stack

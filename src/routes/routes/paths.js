@@ -34,7 +34,9 @@ export const paths = {
     quick_register: (id) => `/academy-quick-register/${id}`,
     course_checkout: (title) => `${ROOTS.LMS}/course/checkout/${title}`,
     student_courses: `${ROOTS.LMS}/courses`,
-    payment_successpage: (id) => `${ROOTS.LMS}/payment-success/${id}`,
+    payment_successpage: `${ROOTS.LMS}/payment-success`,
+    
+    // (id) => `${ROOTS.LMS}/payment-success/${id}`,
     payment_failurepage: (id) => `${ROOTS.LMS}/payment-failure/${id}`,
   },
 

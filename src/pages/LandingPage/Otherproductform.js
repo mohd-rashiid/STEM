@@ -22,6 +22,7 @@ import {
 
 import FormProvider, { RHFTextField } from 'src/components/hook-form';
 import { RHFPhoneInput } from 'src/components/hook-form/rhf-phone-input';
+import { createRazorpayOrder } from 'src/server/api/courses';
 
 import OtherProductModal from './OtherproductModal';
 
@@ -247,10 +248,11 @@ export default function OtherProductForm({
     setCustomLoader(true);
     try {
       const credentials = {
-        registerId: otherProductRegister?._id,
+        type: 'REGISTRATION',
+        typeId: otherProductRegister?._id,
       };
 
-      dispatch(createOtherProductPayment(credentials));
+      dispatch(createRazorpayOrder(credentials));
     } catch (error) {
       enqueueSnackbar({
         message: 'payment verification failed, try again',
