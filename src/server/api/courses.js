@@ -509,16 +509,14 @@ export const createCourseGrade = createAsyncThunk(
 
 export const createRazorpayOrder = createAsyncThunk(
   'course-purchase/razorpay-order',
-  async ({ dispatch, type, typeId }) => {
+  async ({ dispatch, type,  }) => {
     try {
       const URL = `/payment/v2/razorpay`;
-      let response;
+      // let response;
 
-      if (type === 'REGISTRATION') {
-        response = await post(URL, { type, typeId });
-      } else {
-        response = await post(URL, { type });
-      }
+   
+       const response = await post(URL, { type });
+      // }
 
       if (response) {
         dispatch(activeSnack({ type: 'success', message: 'Purchase course initiated' }));
