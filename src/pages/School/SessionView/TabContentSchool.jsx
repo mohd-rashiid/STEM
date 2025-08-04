@@ -307,7 +307,7 @@ export default function TabContent({
 
   return (
     <Container maxWidth="xl" disableGutters>
-      <Stack sx={{ pt: '30px', width: '100%' }}>{renderContent()}</Stack>
+      <Stack sx={{ pt: '30px', width: '95%' }}>{renderContent()}</Stack>
     </Container>
   );
 }
