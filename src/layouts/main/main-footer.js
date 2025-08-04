@@ -2,10 +2,10 @@ import React, { useEffect } from 'react';
 // import { Link } from 'react-router-dom';
 
 import Container from '@mui/material/Container';
-import TwitterIcon from '@mui/icons-material/Twitter';
-import FacebookIcon from '@mui/icons-material/Facebook';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
-import WhatsAppIcon from '@mui/icons-material/WhatsApp';
+// import TwitterIcon from '@mui/icons-material/Twitter';
+// import FacebookIcon from '@mui/icons-material/Facebook';
+// import LinkedInIcon from '@mui/icons-material/LinkedIn';
+// import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import youtube from 'src/assets/icons/socialIcons/youtube.png';
 import twitter from 'src/assets/icons/socialIcons/twitter.png';
 import whatsapp from 'src/assets/icons/socialIcons/whatsapp.png';

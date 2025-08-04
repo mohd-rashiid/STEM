@@ -5,7 +5,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { Stack, Button, Divider, Typography } from '@mui/material';
 
-import { useParams } from 'src/routes/hooks';
+// import { useParams } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { getAllStudentCourseOrders, getOrderDetails } from 'src/server/api/student';
@@ -25,7 +25,7 @@ export default function PaymentSuccessPage() {
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const param = useParams();
+  // const param = useParams();
 
   console.log(studentCourseOrders, studentCourseOrders);
 
