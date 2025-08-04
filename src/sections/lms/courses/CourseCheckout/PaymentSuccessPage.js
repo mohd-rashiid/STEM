@@ -22,7 +22,6 @@ export default function PaymentSuccessPage() {
 
   const orderId = studentCourseOrders?.courseorders?.[0]?._id;
 
-
   const dispatch = useDispatch();
   const navigate = useNavigate();
   // const param = useParams();
@@ -81,7 +80,7 @@ export default function PaymentSuccessPage() {
         </Stack>
         <Stack direction="row" px={3} spacing={2} alignItems="center">
           <Image
-            src={orderDitails?.course?.images?.[0]?.url}
+            src={orderDitails?.course?.images?.[0]?.url || '/assets/images/lms/academy_bg.png'}
             alt="Course"
             width={80}
             height={60}
