@@ -310,13 +310,14 @@ const CheckoutPage = () => {
 
   /// ///////// RAZORPAY START ////////////////////
 
+  
   // step 2 (call razorpay order after valid address )
   const handleCreateRazorpayOrder = (billing_address) => {
     if (!selectedAddress?._id) {
       setSelectedAddress(billing_address);
     }
 
-    dispatch(createRazorpayOrder({ dispatch }));
+    dispatch(createRazorpayOrder({ dispatch,type: 'COURSE' }));
   };
 
   // // step 3 (front end razorpay initiate)
@@ -348,7 +349,7 @@ const CheckoutPage = () => {
         try {
           // dispatch(verifyRazorpayOrder(res));
           if (res.razorpay_payment_id) {
-            router.push(paths.public.payment_successpage(purchase?._id));
+            router.push(paths.public.payment_successpage);
           } else {
             router.push(paths.public.payment_failurepage(purchase?._id));
           }

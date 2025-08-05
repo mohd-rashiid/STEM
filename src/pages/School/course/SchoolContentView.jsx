@@ -41,6 +41,7 @@ import {
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
 import { getSchoolCourseDetails } from 'src/server/api/schoolCourse';
+import { clearSchoolContents } from 'src/server/store/content';
 
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
 import TabContent from '../SessionView/TabContentSchool';
@@ -215,6 +216,8 @@ export default function SchoolContentView({ minimal }) {
   //   }
   // }, [dispatch, params?.id, pageContent]);
 
+   useEffect(() => () => dispatch(clearSchoolContents()), [dispatch]);
+  
   useEffect(() => {
     if (contentId) {
       dispatch(getSchoolCourseContentDetails({ contentId, dispatch }));
@@ -230,6 +233,8 @@ export default function SchoolContentView({ minimal }) {
   useEffect(() => {
     setSortedContents(schoolContentsAll?.contents || []);
   }, [schoolContentsAll]);
+
+  // console.log('isSubscribed', isSubscribed);
 
   // Handle next content navigation
   const handleNext = () => {

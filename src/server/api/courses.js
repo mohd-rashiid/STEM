@@ -509,22 +509,30 @@ export const createCourseGrade = createAsyncThunk(
 
 export const createRazorpayOrder = createAsyncThunk(
   'course-purchase/razorpay-order',
-  async ({ dispatch }) => {
+  async ({ dispatch, type,  }) => {
     try {
       const URL = `/payment/v2/razorpay`;
-      const response = await post(URL, { type: 'COURSE' });
+      // let response;
+
+   
+       const response = await post(URL, { type });
+      // }
 
       if (response) {
-        dispatch(activeSnack({ type: 'success', message: 'purchase course initiated' }));
+        dispatch(activeSnack({ type: 'success', message: 'Purchase course initiated' }));
         return response;
       }
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+
+      dispatch(activeSnack({ type: 'error', message: 'Something went wrong' }));
+      throw new Error('Something went wrong');
     } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
+      const errorMessage = error?.response?.data?.message || 'Unknown error';
+      dispatch(activeSnack({ type: 'error', message: errorMessage }));
+      throw errorMessage;
     }
   }
 );
+
 
 export const updateCourseGrade = createAsyncThunk(
   'course-grade/update',

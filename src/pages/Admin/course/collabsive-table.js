@@ -84,7 +84,7 @@ export function CollapsibleTable({ CourseDetails }) {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'title', label: 'Title' },
-    { id: 'subcontent', label: 'Sub Contention' },
+    { id: 'subcontent', label: 'Sub Contents' },
 
     { id: 'materials', label: 'Materials' },
     { id: 'is_free', label: 'Status' },

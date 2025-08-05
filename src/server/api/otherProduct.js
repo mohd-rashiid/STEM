@@ -18,11 +18,13 @@ export const getPaymentKey = createAsyncThunk('key/payment', async ({ dispatch }
     throw error?.response?.data?.message;
   }
 });
+
+
 export const createOtherProductPayment = createAsyncThunk(
   'createOtherProduct/payment',
-  async ({ registerId, dispatch }) => {
+  async ({ registration, dispatch }) => {
     try {
-      const response = await get(`/payment/razorpay/order/${registerId}`);
+      const response = await post(`/payment/v2/registration/razorpay`,{registration});
 
       if (response) {
         return response;

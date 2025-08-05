@@ -271,7 +271,7 @@ const lmsRoutes = [
       },
 
       {
-        path: 'payment-success/:id',
+        path: 'payment-success',
         element: (
           <PublicGuard isProtected>
             <PaymentSuccessPage />

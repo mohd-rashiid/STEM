@@ -50,6 +50,11 @@ export default function StudentCourseOrders() {
     dispatch(getAllStudentCourseOrders({ search: '', page, limit: ITEMS_PER_PAGE }));
   }, [dispatch, page]);
 
+  const getDiscountedPrice = (originalPrice, discountedPrice) => {
+    if (!originalPrice || !discountedPrice || originalPrice <= discountedPrice) return 0;
+    return (originalPrice - discountedPrice).toFixed(2);
+  };
+
   return (
     <Stack spacing={2}>
       <Card
@@ -174,7 +179,7 @@ export default function StudentCourseOrders() {
                       Discount
                     </Typography>
                     <Typography variant="body2" sx={{ color: '#212B36' }}>
-                      {order?.discount > 0 ? `₹${order.discount.toFixed(2)}` : '-'}
+                      ₹{getDiscountedPrice(order?.course?.price, order?.total_price|| '--')}
                     </Typography>
                   </Grid>
                   <Grid item xs={4}>

@@ -98,7 +98,10 @@ export default function StudentCourses() {
       navigate(paths.public.course_view(formattedTitle));
       return;
     }
-    if (item?.school?.current_subscription &&item?.school?.current_subscription?.payment_status === 'paid') {
+    if (
+      item?.school?.current_subscription &&
+      item?.school?.current_subscription?.payment_status === 'paid'
+    ) {
       navigate(paths.public.course_view(formattedTitle));
       return;
     }
@@ -208,7 +211,7 @@ export default function StudentCourses() {
                     <CardMedia
                       component="img"
                       height="180"
-                      image={course?.images?.[0]?.url}
+                      image={course?.images?.[0]?.url || '/assets/images/lms/academy_bg.png'}
                       alt={course.title}
                     />
                     {course?.is_exclusive && (

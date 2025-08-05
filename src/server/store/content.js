@@ -46,6 +46,9 @@ export const contentSlice = createSlice({
       clearAcademyContents: (state) => {
       state.academyContentsAll = {};
     },
+       clearSchoolContents: (state) => {
+      state.schoolContentsAll = {};
+    },
   },
   extraReducers: {
     // create content
@@ -295,6 +298,6 @@ export const contentSlice = createSlice({
     },
   },
 });
-export const { clearStaffError, clearContentState,clearAcademyContents } = contentSlice.actions;
+export const { clearStaffError, clearContentState,clearAcademyContents,clearSchoolContents } = contentSlice.actions;
 
 export default contentSlice.reducer;

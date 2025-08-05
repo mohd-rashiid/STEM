@@ -265,8 +265,8 @@ export const studentLoginApi = createAsyncThunk(
             const limit = '';
 
             const courseResponse = await post(
-              `/student-course/student/all/?page=${page}&search=${search}&limit=${limit}`,
-              state
+              `/student-course/student/all/?page=${page}&search=${search}&limit=${limit}`
+             
             );
             // If something in response is missing, call again
             if (courseResponse?.studentCourses.length === 0) {

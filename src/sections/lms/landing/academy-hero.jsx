@@ -1,7 +1,7 @@
 import { m } from 'framer-motion';
 import PropTypes from 'prop-types';
 
-import { Box, Stack, Typography, CardContent } from '@mui/material';
+import { Box, Stack, Typography, CardContent, useMediaQuery } from '@mui/material';
 
 import { useResponsive } from 'src/hooks/use-responsive';
 
@@ -14,7 +14,7 @@ import { varFade, MotionContainer } from 'src/components/animate';
 
 export default function AcademyHero() {
   const mobile = useResponsive('down', 'md');
-  // const isBelow425 = useMediaQuery('(max-width:370px)');
+  const isBelow425 = useMediaQuery('(max-width:370px)');
 
   return (
     <Box
@@ -87,8 +87,58 @@ export default function AcademyHero() {
                 <TextAnimate typography="h3" text="The" />
                 <TextAnimate typography="h3" text="Ultimate" />
                 <TextAnimate typography="h3" text="STEM" />
-                <TextAnimate typography="h3" text="Learning" />
-                <TextAnimate typography="h3" text="Hub" />
+                <TextAnimate typography="h3" text=" Learning Hub" />
+              </Stack>
+              {/* <Stack
+                spacing={1.5}
+                display="inline-flex"
+                direction="row"
+                sx={{ color: colors.stem_blue }}
+                justifyContent={mobile ? 'center' : 'flex-start'}
+              >
+                
+              </Stack> */}
+              <Stack
+                spacing={1.5}
+                display="inline-flex"
+                direction="row"
+                flexWrap="wrap"
+                justifyContent={mobile ? 'center' : 'flex-start'}
+              >
+                <m.div variants={varFade().inRight}>
+                  <Typography
+                    variant={mobile ? 'h4' : 'h3'}
+                    sx={{
+                      color: colors.stem_orange,
+                      fontWeight: 'fontWeightSemiBold',
+                    }}
+                  >
+                    Coding,
+                  </Typography>
+                </m.div>
+                <m.div variants={varFade().inRight}>
+                  <Typography
+                    variant={mobile ? 'h4' : 'h3'}
+                    sx={{
+                      color: colors.stem_orange,
+                      fontWeight: 'fontWeightSemiBold',
+                    }}
+                  >
+                    Robotics,
+                  </Typography>
+                </m.div>
+                <m.div variants={varFade().inRight}>
+                  <Typography
+                    lineHeight={isBelow425 && '10px'} // Set consistent line height
+                    variant={mobile ? 'h4' : 'h3'}
+                    sx={{
+                      color: colors.stem_orange,
+                      fontWeight: 'fontWeightSemiBold',
+                    }}
+                  >
+                    AI, IoT & more
+                  </Typography>
+                </m.div>
               </Stack>
 
               {/* Updated Paragraph */}

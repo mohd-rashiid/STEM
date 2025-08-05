@@ -137,8 +137,13 @@ export default function CourseListView({ minimal, partnerId }) {
     dispatch(getAllSchoolDivision(credentials));
   }, [dispatch, selectedClass]);
 
+  const filterActiveCourses = (courses) =>
+    (courses || []).filter((course) => course?.school_class?.class?.course?.is_active !== false);
+
+  // Then modify your useEffect that sets tableData to use this filter:
   useEffect(() => {
-    setTableData(schoolCourse?.schoolCourses);
+    const activeCourses = filterActiveCourses(schoolCourse?.schoolCourses);
+    setTableData(activeCourses);
   }, [schoolCourse]);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
@@ -183,6 +188,8 @@ export default function CourseListView({ minimal, partnerId }) {
     //   count: 0,
     // },
   ];
+
+
 
   const handleDeleteRow = useCallback(
     (id) => {

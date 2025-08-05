@@ -242,12 +242,14 @@ export default function OtherProductForm({
   //   }
   // };
 
+  
   // Step two := handle Razor pay payment
   const handleRazorPayPayment = useCallback(async () => {
     setCustomLoader(true);
     try {
       const credentials = {
-        registerId: otherProductRegister?._id,
+        // type: 'REGISTRATION',
+        registration: otherProductRegister?._id,
       };
 
       dispatch(createOtherProductPayment(credentials));

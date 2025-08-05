@@ -390,7 +390,7 @@ export default function RightCard({
                         sx={{ mt: 2, fontWeight: 400, color: '#157A3A' }}
                         fontWeight={500}
                       >
-                        -{discountPrice.toFixed(2)}
+                        - {discountPrice.toFixed(2)}
                       </Typography>
                     )}
                   </Stack>

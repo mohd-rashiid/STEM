@@ -29,17 +29,17 @@ const TABS = [
   {
     value: 'my-orders',
     label: 'My Orders',
-    icon: <Iconify icon="solar:user-id-bold" width={24} />,
+    icon: <Iconify icon="solar:document-text-bold" width={22} />,
   },
   {
     value: 'certificates',
     label: 'Certificates',
-    icon: <Iconify icon="solar:user-id-bold" width={24} />,
+    icon: <Iconify icon="mdi:certificate" width={24} />,
   },
   {
     value: 'resources',
     label: 'Resources',
-    icon: <Iconify icon="solar:user-id-bold" width={24} />,
+    icon: <Iconify icon="solar:folder-with-files-bold" width={22} />,
   },
 ];
 

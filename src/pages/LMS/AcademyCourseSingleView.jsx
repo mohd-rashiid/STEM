@@ -33,7 +33,9 @@ import { getAllPreviewContents, getPublicCourseDetailsTitle } from 'src/server/a
 import Label from 'src/components/label';
 import DashboardLoading from 'src/components/loading/DashboardLoading';
 
+import { useSettingsContext } from 'src/components/settings';
 import RightCard from 'src/sections/lms/courses/rightCard';
+
 // import ContentList from 'src/sections/lms/courses/contentList';
 import MainSection from 'src/sections/lms/courses/MainSection';
 import ContentList from 'src/sections/lms/courses/contentList';
@@ -51,6 +53,8 @@ export default function AcademyCourseSingleView({ minimal }) {
   const path = useLocation();
   const query = path.search;
   const router = useRouter();
+  const settings = useSettingsContext();
+
   const refId = query.split('?ref_id=')[1]?.split('&')[0];
 
   useEffect(() => {
@@ -195,6 +199,11 @@ export default function AcademyCourseSingleView({ minimal }) {
     dispatch(getCheckCourseEnroll(credentials));
     // }
   };
+
+  useEffect(() => {
+    settings.onUpdate('themeLayout', settings.themeLayout === 'vertical');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // eslint-disable-next-line no-unsafe-optional-chaining
   // const lastElement = courseDetails?.topics_covered?.length - 1;

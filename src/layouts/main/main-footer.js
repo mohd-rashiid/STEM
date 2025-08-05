@@ -332,9 +332,9 @@ const MainFooter = () => {
                     >
                       <CardMedia
                         component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
                         src={instagram}
                         alt="instagram"
+                        sx={{ width: 22, height: 22, mb: 1 }}
                       />
                     </a>
                   )}
@@ -347,9 +347,9 @@ const MainFooter = () => {
                     >
                       <CardMedia
                         component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
                         src={faceBook}
                         alt="facebook"
+                        sx={{ width: 22, height: 22, mb: 1 }}
                       />
                     </a>
                   )}
@@ -362,9 +362,9 @@ const MainFooter = () => {
                     >
                       <CardMedia
                         component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
                         src={youtube}
                         alt="youtube"
+                        sx={{ width: 22, height: 22, mb: 1 }}
                       />
                     </a>
                   )}
@@ -377,9 +377,9 @@ const MainFooter = () => {
                     >
                       <CardMedia
                         component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
                         src={telegram}
                         alt="telegram"
+                        sx={{ width: 22, height: 22, mb: 1 }}
                       />
                     </a>
                   )}
@@ -392,9 +392,9 @@ const MainFooter = () => {
                     >
                       <CardMedia
                         component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
                         src={twitter}
                         alt="x"
+                        sx={{ width: 22, height: 22, mb: 1 }}
                       />
                     </a>
                   )}
@@ -407,9 +407,9 @@ const MainFooter = () => {
                     >
                       <CardMedia
                         component="img"
-                        sx={{ width: 22, height: 22, mb: 1 }}
                         src={linkedin}
                         alt="linkedin"
+                        sx={{ width: 22, height: 22, mb: 1 }}
                       />
                     </a>
                   )}
