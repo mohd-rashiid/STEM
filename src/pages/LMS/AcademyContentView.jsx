@@ -147,14 +147,14 @@ export default function AcademyContentView({ minimal }) {
 
   useEffect(() => {
     if (params?.id) {
-      dispatch(getallContentsWithsubcontents({ courseId: params?.id, page, limit: 5, dispatch }));
+      dispatch(getallContentsWithsubcontents({ courseId: params?.id, page, limit: 30, dispatch }));
     }
   }, [params?.id, page, dispatch]);
 
   
   useEffect(() => {
     setSortedContents(academyContentsAll?.contents || []);
-    setTotalPages(Math.ceil(academyContentsAll?.total / 5));
+    setTotalPages(Math.ceil(academyContentsAll?.total / 30));
   }, [academyContentsAll]);
 
   // Handle next content navigation
