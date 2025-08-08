@@ -42,9 +42,8 @@ export default function CourseList({
         }}
       >
         {course?.map((item) =>
-          item.is_active ? (
             <CourseItem key={item._id} settingsDetails={settingsDetails} course={item} />
-          ) : null
+      
         )}
       </Box>
     </>

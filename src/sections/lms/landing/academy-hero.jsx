@@ -58,19 +58,19 @@ export default function AcademyHero() {
               }}
             >
               {/* Tagline */}
-                <m.div variants={varFade().inRight}>
-                  <Typography
-                    variant="h3"
-                    sx={{
-                      color: '#FF5A3C', // Reddish-orange from logo
-                      fontWeight: 'bold',
-                      mb: 1,
-                      ml: mobile ? 0 : 7.5
-                    }}
-                  >
-                    TINKER. CODER. MAKER.
-                  </Typography>
-                </m.div>
+              <m.div variants={varFade().inRight}>
+                <Typography
+                  variant="h3"
+                  sx={{
+                    color: '#FF5A3C', // Reddish-orange from logo
+                    fontWeight: 'bold',
+                    mb: 1,
+                    ml: mobile ? 0 : 7.5,
+                  }}
+                >
+                  TINKER. CODER. MAKER.
+                </Typography>
+              </m.div>
 
               {/* Main Heading */}
               <Stack
@@ -87,7 +87,8 @@ export default function AcademyHero() {
                 <TextAnimate typography="h3" text="The" />
                 <TextAnimate typography="h3" text="Ultimate" />
                 <TextAnimate typography="h3" text="STEM" />
-                <TextAnimate typography="h3" text=" Learning Hub" />
+                <TextAnimate typography="h3" text="Learning " />
+                <TextAnimate typography="h3" text="Hub" />
               </Stack>
               {/* <Stack
                 spacing={1.5}
@@ -98,7 +99,7 @@ export default function AcademyHero() {
               >
                 
               </Stack> */}
-              <Stack
+              {/* <Stack
                 spacing={1.5}
                 display="inline-flex"
                 direction="row"
@@ -139,7 +140,7 @@ export default function AcademyHero() {
                     AI, IoT & more
                   </Typography>
                 </m.div>
-              </Stack>
+              </Stack> */}
 
               {/* Updated Paragraph */}
               <m.div variants={varFade().inRight}>

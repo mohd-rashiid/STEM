@@ -93,7 +93,7 @@ const CourseContentsCard = ({
         </Typography>
       </Box>
 
-      <Box sx={{ maxHeight: '700px', overflowY: 'auto' }} className="custom-scrollbar">
+      <Box sx={{ maxHeight: '650px', overflowY: 'auto' }} className="custom-scrollbar">
         {schoolContents?.contents?.map((item, key) => {
           // Main content lock logic
           const isMainFree = item?.mainContent?.is_free;

@@ -12,6 +12,8 @@ import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import DescriptionIcon from '@mui/icons-material/Description';
 import SkipPreviousIcon from '@mui/icons-material/SkipPrevious';
+import Pagination from '@mui/material/Pagination';
+
 import {
   Box,
   Tab,
@@ -31,7 +33,6 @@ import BookImage from 'src/assets/other/book_open.png';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getStudentCourses } from 'src/server/api/student';
 import {
-  // getAcademyCourseContents,
   getallContentsWithsubcontents,
   getAcademyCourseContentDetails,
 } from 'src/server/api/content';
@@ -53,45 +54,45 @@ export default function AcademyContentView({ minimal }) {
   const {
     academycontentDetails,
     loading,
-    // academyContents,
     academyContentsAll,
     studentCourses,
     studentLoading,
   } = useSelector((state) => ({
     academycontentDetails: state.content.academycontentDetails,
-    academyContents: state.content.academyContents,
     academyContentsAll: state.content.academyContentsAll,
     loading: state.content.loading,
     studentCourses: state.student.studentCourses,
     studentLoading: state.student.loading,
   }));
 
-  // console.log('academyContents', academyContents);
-
   const courseDetails = academycontentDetails?.content?.course;
   const courseTitle = academycontentDetails?.content?.course?.title?.replace(/\s+/g, '-');
-  // const [pageContent, setPageContent] = useState(1);
-  // const totalContent = academyContentsAll?.total;
-  // const totalClassCount = Math.ceil(totalContent / 10);
   const [activeTab, setActiveTab] = useState('video');
   const [sortedContents, setSortedContents] = useState([]);
   const [currentContentIndex, setCurrentContentIndex] = useState(-1);
   const [contentId, setContentId] = useState(null);
   const [currentSubContentIndex, setCurrentSubContentIndex] = useState(-1);
+  const [totalPages, setTotalPages] = useState(0);
+  const [page, setPage] = useState(1);
 
   // Set initial contentId to the first content's ID
+
+    useEffect(() => () => dispatch(clearAcademyContents()), [dispatch]);
+  
   useEffect(() => {
     if (academyContentsAll?.contents?.length > 0 && !contentId) {
       setContentId(academyContentsAll.contents[0]?.mainContent?._id);
     }
   }, [academyContentsAll, contentId]);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const checkIfMaincontentVideo = useCallback(() =>
-    academyContentsAll?.contents?.some(
-      (content) => content.mainContent?._id === contentId && content.subContents.length > 0
-    )
+  const checkIfMaincontentVideo = useCallback(
+    () =>
+      academyContentsAll?.contents?.some(
+        (content) => content.mainContent?._id === contentId && content.subContents.length > 0
+      ),
+    [academyContentsAll, contentId]
   );
+  
   const hasSubContents = checkIfMaincontentVideo();
 
   useEffect(() => {
@@ -103,6 +104,7 @@ export default function AcademyContentView({ minimal }) {
       setActiveTab('document');
     }
   }, [contentId, hasSubContents, academycontentDetails?.content?.video_url]);
+
   // Update currentContentIndex and currentSubContentIndex when contentId changes
   useEffect(() => {
     if (contentId && sortedContents.length > 0) {
@@ -137,22 +139,6 @@ export default function AcademyContentView({ minimal }) {
     dispatch(getStudentCourses(credentials));
   }, [dispatch, params?.id]);
 
-  // useEffect(() => {
-  //   if (params?.id) {
-  //     dispatch(
-  //       getAcademyCourseContents({
-  //         page: pageContent,
-  //         search: '',
-  //         limit: 10,
-  //         courseId: params?.id,
-  //         dispatch,
-  //       })
-  //     );
-  //   }
-  // }, [dispatch, params?.id, pageContent]);
-
- useEffect(() => () => dispatch(clearAcademyContents()), [dispatch]);
-
   useEffect(() => {
     if (contentId) {
       dispatch(getAcademyCourseContentDetails({ contentId, dispatch }));
@@ -161,12 +147,14 @@ export default function AcademyContentView({ minimal }) {
 
   useEffect(() => {
     if (params?.id) {
-      dispatch(getallContentsWithsubcontents({ courseId: params?.id, dispatch }));
+      dispatch(getallContentsWithsubcontents({ courseId: params?.id, page, limit: 5, dispatch }));
     }
-  }, [params?.id, dispatch]);
+  }, [params?.id, page, dispatch]);
 
+  
   useEffect(() => {
     setSortedContents(academyContentsAll?.contents || []);
+    setTotalPages(Math.ceil(academyContentsAll?.total / 5));
   }, [academyContentsAll]);
 
   // Handle next content navigation
@@ -256,6 +244,14 @@ export default function AcademyContentView({ minimal }) {
     setContentId(Id);
   };
 
+  const handleSetPage = (event, newPage) => {
+    setPage(newPage);
+    // Reset content selection when page changes
+    setContentId(null);
+    setCurrentContentIndex(-1);
+    setCurrentSubContentIndex(-1);
+  };
+
   const TABS = [];
   if (academycontentDetails?.content?.video_url && !hasSubContents) {
     TABS.push({
@@ -276,6 +272,8 @@ export default function AcademyContentView({ minimal }) {
     label: 'Activity Sheet',
     icon: <AssignmentIcon fontSize="small" />,
   });
+
+  
   return (
     <Box sx={{ borderTop: '1px solid #E9ECEE' }}>
       <MetaHelmet title="Content" />
@@ -290,6 +288,7 @@ export default function AcademyContentView({ minimal }) {
             borderRight: {
               md: '1px solid #E9ECEE', // Border only on desktop
             },
+          
           }}
         >
           <CourseContentsCard
@@ -299,6 +298,27 @@ export default function AcademyContentView({ minimal }) {
             onContentClick={handleContentClick}
             Id={contentId}
           />
+          
+          {/* Moved pagination inside the left column */}
+          {totalPages > 1 && (
+            <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
+              <Pagination
+                count={totalPages}
+                page={page}
+                onChange={handleSetPage}
+                className="custom-pagination"
+                sx={{
+                  '& .MuiPaginationItem-root': {
+                    color: 'text.primary',
+                  },
+                  '& .Mui-selected': {
+                    backgroundColor: 'primary.main',
+                    color: 'primary.contrastText',
+                  },
+                }}
+              />
+            </Box>
+          )}
         </Grid>
 
         <Grid item xs={12} md={9} sx={{ px: 2 }}>
@@ -373,7 +393,6 @@ export default function AcademyContentView({ minimal }) {
                       />
                     ))}
                   </Tabs>
-                  {/* {activeTab === 'video' && ( */}
                   <Box
                     display="flex"
                     alignItems="center"
@@ -427,7 +446,6 @@ export default function AcademyContentView({ minimal }) {
                       }
                     />
                   </Box>
-                  {/* )} */}
                 </Stack>
 
                 {academycontentDetails?.content?.is_sub_content && (
@@ -461,6 +479,7 @@ export default function AcademyContentView({ minimal }) {
     </Box>
   );
 }
+
 const NavigationButton = ({ label, onClick, disabled, getTitle, icon, isMobile }) => (
   <Button
     variant="outlined"

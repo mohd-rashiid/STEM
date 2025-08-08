@@ -275,9 +275,11 @@ export const getAcademyCourseContents = createAsyncThunk(
 
 export const getallContentsWithsubcontents = createAsyncThunk(
   'academy/contents/course',
-  async ({ dispatch, courseId }) => {
+  async ({ page, limit, dispatch, courseId }) => {
     try {
-      const response = await get(`/content/student/sub-content/all?course=${courseId}`);
+      const response = await get(
+        `/content/student/sub-content/all?page=${page}&limit=${limit}&course=${courseId}`
+      );
       if (response) {
         return response;
       }
@@ -291,16 +293,15 @@ export const getallContentsWithsubcontents = createAsyncThunk(
 
 export const getallContentsWithsubcontentsSchool = createAsyncThunk(
   'school/contents/course',
-  async ({ dispatch, courseId }) => {
+  async ({ page, limit, courseId, dispatch }) => {
     try {
-      const response = await get(`/content/school-user/sub-content/all?course=${courseId}`);
-      if (response) {
-        return response;
-      }
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+      const response = await get(
+        `/content/school-user/sub-content/all?page=${page}&limit=${limit}&course=${courseId}`
+      );
+      return response; // Return the actual data
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
+      throw error;
     }
   }
 );

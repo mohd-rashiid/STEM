@@ -43,10 +43,10 @@ export const contentSlice = createSlice({
     clearContentState: (state) => {
       state.createdContent = {};
     },
-      clearAcademyContents: (state) => {
+    clearAcademyContents: (state) => {
       state.academyContentsAll = {};
     },
-       clearSchoolContents: (state) => {
+    clearSchoolContents: (state) => {
       state.schoolContentsAll = {};
     },
   },
@@ -107,14 +107,17 @@ export const contentSlice = createSlice({
 
     // get all contents with sub contetns school
     [getallContentsWithsubcontentsSchool.pending]: (state) => {
+      console.log('pending');
       state.loading = true;
     },
     [getallContentsWithsubcontentsSchool.fulfilled]: (state, action) => {
+      console.log('getallContentsWithsubcontentsSchool', action.payload);
       state.loading = false;
       state.schoolContentsAll = action.payload;
       state.error = {};
     },
     [getallContentsWithsubcontentsSchool.rejected]: (state, action) => {
+      console.log('rejected');
       state.loading = false;
       state.error = action.error;
     },
@@ -298,6 +301,7 @@ export const contentSlice = createSlice({
     },
   },
 });
-export const { clearStaffError, clearContentState,clearAcademyContents,clearSchoolContents } = contentSlice.actions;
+export const { clearStaffError, clearContentState, clearAcademyContents, clearSchoolContents } =
+  contentSlice.actions;
 
 export default contentSlice.reducer;

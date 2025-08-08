@@ -13,6 +13,7 @@ import PlayCircleIcon from '@mui/icons-material/PlayCircle';
 import AssignmentIcon from '@mui/icons-material/Assignment';
 import DescriptionIcon from '@mui/icons-material/Description';
 import SkipPreviousIcon from '@mui/icons-material/SkipPrevious';
+import Pagination from '@mui/material/Pagination';
 import {
   Box,
   Tab,
@@ -88,6 +89,9 @@ export default function SchoolContentView({ minimal }) {
   const [contentId, setContentId] = useState(null);
   const [currentSubContentIndex, setCurrentSubContentIndex] = useState(-1);
 
+  const [page, setPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(0);
+
   // Remove the separate useEffect for localStorage and combine it
   useEffect(() => {
     settings.onUpdate('themeLayout', 'mini');
@@ -112,8 +116,6 @@ export default function SchoolContentView({ minimal }) {
     moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
 
 
-    console.log('isSubscribed',isSubscribed);
-    
   const findFirstAccessibleContent = useCallback(() => {
     if (!schoolContentsAll?.contents) return null;
 
@@ -168,33 +170,38 @@ export default function SchoolContentView({ minimal }) {
       setActiveTab('document');
     }
   }, [contentId, hasSubContents, schoolcontentDetails?.content?.video_url]);
-  // Update currentContentIndex and currentSubContentIndex when contentId changes
+
   useEffect(() => {
-    if (contentId && sortedContents.length > 0) {
-      let foundContentIndex = -1;
-      let foundSubIndex = -1;
+    if (schoolContentsAll?.contents?.length > 0 && !contentId) {
+      const accessibleContentId = findFirstAccessibleContent();
+      if (accessibleContentId) {
+        setContentId(accessibleContentId);
 
-      sortedContents.forEach((content, index) => {
-        if (content.mainContent._id === contentId) {
-          foundContentIndex = index;
-          foundSubIndex = -1;
-        } else {
-          content.subContents.forEach((sub, subIndex) => {
-            if (sub._id === contentId) {
-              foundContentIndex = index;
-              foundSubIndex = subIndex;
-            }
-          });
+        // Find and set the indexes for the new content
+        let foundContentIndex = -1;
+        let foundSubIndex = -1;
+
+        schoolContentsAll.contents.forEach((content, index) => {
+          if (content.mainContent._id === accessibleContentId) {
+            foundContentIndex = index;
+            foundSubIndex = -1;
+          } else {
+            content.subContents.forEach((sub, subIndex) => {
+              if (sub._id === accessibleContentId) {
+                foundContentIndex = index;
+                foundSubIndex = subIndex;
+              }
+            });
+          }
+        });
+
+        if (foundContentIndex !== -1) {
+          setCurrentContentIndex(foundContentIndex);
+          setCurrentSubContentIndex(foundSubIndex);
         }
-      });
-
-      if (foundContentIndex !== -1) {
-        setCurrentContentIndex(foundContentIndex);
-        setCurrentSubContentIndex(foundSubIndex);
       }
     }
-  }, [contentId, sortedContents]);
-
+  }, [schoolContentsAll, contentId, findFirstAccessibleContent, page]);
   // Fetch student courses and content data
   // useEffect(() => {
   //   const filterData = { course: params?.id };
@@ -216,8 +223,8 @@ export default function SchoolContentView({ minimal }) {
   //   }
   // }, [dispatch, params?.id, pageContent]);
 
-   useEffect(() => () => dispatch(clearSchoolContents()), [dispatch]);
-  
+  useEffect(() => () => dispatch(clearSchoolContents()), [dispatch]);
+
   useEffect(() => {
     if (contentId) {
       dispatch(getSchoolCourseContentDetails({ contentId, dispatch }));
@@ -226,14 +233,31 @@ export default function SchoolContentView({ minimal }) {
 
   useEffect(() => {
     if (params?.id) {
-      dispatch(getallContentsWithsubcontentsSchool({ courseId: params?.id, dispatch }));
+      dispatch(
+        getallContentsWithsubcontentsSchool({
+          courseId: params?.id,
+          dispatch,
+          page,
+          limit:30,
+        })
+      );
     }
-  }, [params?.id, dispatch]);
+  }, [params?.id, dispatch, page]);
 
   useEffect(() => {
-    setSortedContents(schoolContentsAll?.contents || []);
-  }, [schoolContentsAll]);
+    if (schoolContentsAll?.contents) {
+      setSortedContents(schoolContentsAll?.contents || []);
+      setTotalPages(Math.ceil(schoolContentsAll?.total / 30));
+    }
+  }, [schoolContentsAll]); 
 
+const handleSetPage = (event, newPage) => {
+  setPage(newPage);
+  // Reset content selection when page changes
+  setContentId(null);
+  setCurrentContentIndex(-1);
+  setCurrentSubContentIndex(-1);
+};
   // console.log('isSubscribed', isSubscribed);
 
   // Handle next content navigation
@@ -632,16 +656,7 @@ export default function SchoolContentView({ minimal }) {
 
       {(loading || studentLoading) && <LinearProgress color="warning" />}
       <Grid container spacing={3} pt={3}>
-        <Grid
-          item
-          xs={12}
-          md={3}
-          // sx={{
-          //   borderRight: {
-          //     md: '1px solid #E9ECEE', // Border only on desktop
-          //   },
-          // }}
-        >
+        <Grid item xs={12} md={3}>
           <Box sx={{ border: '1px solid #E9ECEE', borderRadius: 2, minHeight: '500px' }}>
             <CourseContentsCard
               schoolCourses={courseData}
@@ -653,6 +668,25 @@ export default function SchoolContentView({ minimal }) {
               isSubscribed={isSubscribed}
             />
           </Box>
+          {totalPages > 1 && (
+            <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>
+              <Pagination
+                count={totalPages}
+                page={page}
+                onChange={handleSetPage}
+                className="custom-pagination"
+                sx={{
+                  '& .MuiPaginationItem-root': {
+                    color: 'text.primary',
+                  },
+                  '& .Mui-selected': {
+                    backgroundColor: 'primary.main',
+                    color: 'primary.contrastText',
+                  },
+                }}
+              />
+            </Box>
+          )}
         </Grid>
 
         <Grid item xs={12} md={9} sx={{ px: 2 }}>
