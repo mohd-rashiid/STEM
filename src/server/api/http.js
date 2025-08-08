@@ -6,7 +6,7 @@ import { useGetRoles, useGetToken, useGetOtpToken } from 'src/hooks/useHandleSes
 export const TOKEN_PREFIX = 'token';
 export const OTPTOKEN_PREFIX = 'otpToken';
 
-const env = 'dev'; // dev prod
+const env = 'prod'; // dev prod
 
 export const frontEndUrlProd = 'https://stem-xpert.com';
 export const frontEndUrlDev = 'https://test.stem-xpert.com';
