@@ -115,7 +115,6 @@ export default function SchoolContentView({ minimal }) {
     schoolUserProfile?.current_subscription?.payment_status === 'paid' &&
     moment().isBefore(moment(schoolUserProfile?.current_subscription?.end_date));
 
-
   const findFirstAccessibleContent = useCallback(() => {
     if (!schoolContentsAll?.contents) return null;
 
@@ -238,7 +237,7 @@ export default function SchoolContentView({ minimal }) {
           courseId: params?.id,
           dispatch,
           page,
-          limit:30,
+          limit: 30,
         })
       );
     }
@@ -249,15 +248,15 @@ export default function SchoolContentView({ minimal }) {
       setSortedContents(schoolContentsAll?.contents || []);
       setTotalPages(Math.ceil(schoolContentsAll?.total / 30));
     }
-  }, [schoolContentsAll]); 
+  }, [schoolContentsAll]);
 
-const handleSetPage = (event, newPage) => {
-  setPage(newPage);
-  // Reset content selection when page changes
-  setContentId(null);
-  setCurrentContentIndex(-1);
-  setCurrentSubContentIndex(-1);
-};
+  const handleSetPage = (event, newPage) => {
+    setPage(newPage);
+    // Reset content selection when page changes
+    setContentId(null);
+    setCurrentContentIndex(-1);
+    setCurrentSubContentIndex(-1);
+  };
   // console.log('isSubscribed', isSubscribed);
 
   // Handle next content navigation

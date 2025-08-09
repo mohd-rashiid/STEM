@@ -112,12 +112,10 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     equipment_list: Yup.array()
       .of(
         Yup.object({
-          name: Yup.string().required('Equipment Name is required'),
+          name: Yup.string(),
           description: Yup.string(),
         })
       )
-      .min(1, 'At least one equipment is required')
-      .required('Equipment list is required'),
   });
 
   const handleClose = () => {
