@@ -6,6 +6,7 @@ import { useSetToken } from 'src/hooks/useHandleSessions';
 
 import { del, get, put, post } from './http';
 import { activeSnack } from '../store/common';
+import { getSchoolCourseDetails } from './schoolCourse';
 
 export const registerSchool = createAsyncThunk(
   'school/register',
@@ -266,6 +267,12 @@ export const createCompletedSchoolCourseContent = createAsyncThunk(
 
         // Dispatch API call to get updated student courses
         dispatch(getSchoolCourses(credentials));
+
+         const credentialsDeatails = {
+              schoolCourseId, // Use the ID we just got
+              dispatch,
+            };
+            dispatch(getSchoolCourseDetails(credentialsDeatails));
 
         return response;
         // api

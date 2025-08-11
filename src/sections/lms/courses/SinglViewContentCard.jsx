@@ -20,6 +20,8 @@ const CourseContentsCard = ({
   const toggleDescription = (key) => {
     setExpanded((prev) => ({ ...prev, [key]: !prev[key] }));
   };
+  
+    console.log('studentCourse',studentCourses);
 
   const isContentCompleted = (contentItem) => {
     const studentCourse = studentCourses?.studentCourses?.[0];
