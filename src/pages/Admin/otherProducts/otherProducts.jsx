@@ -58,6 +58,7 @@ export default function OtherProducts() {
   }));
 
   const allcounts = allCounts.counts;
+  
 
   const identifier = 'admin-otherproducts';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
