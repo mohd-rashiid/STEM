@@ -155,6 +155,7 @@ export default function PartnerTableToolbar({
     dispatch(getAllTaluk(credentials));
   }, [dispatch, selectedState.value, districtSearchText, talukSearchText, selectedDistrict?.value]);
 
+  
   const optionTaluk = [
     { label: 'All', value: '' },
     ...(talukList.taluks || []).map((results) => ({
