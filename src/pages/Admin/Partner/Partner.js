@@ -16,6 +16,7 @@ import {
   alpha,
   Button,
   Popover,
+  Tooltip,
   TableRow,
   MenuItem,
   useTheme,
@@ -47,6 +48,8 @@ import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { deletePartner, getAllPartner } from 'src/server/api/partner';
 
@@ -62,6 +65,7 @@ export default function PartnerPage() {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
+  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed } = usePermission('PARTNER');
 
   const theme = useTheme();
 
@@ -384,13 +388,15 @@ export default function PartnerPage() {
               </Button>
             )}
           </Stack>
-          <Button
-            onClick={() => setOpenCreatePartnerDialog(true)}
-            variant="contained"
-            startIcon={<Iconify icon="eva:plus-fill" />}
-          >
-            New Partner
-          </Button>
+          {isCreateAllowed && (
+            <Button
+              onClick={() => setOpenCreatePartnerDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="eva:plus-fill" />}
+            >
+              New Partner
+            </Button>
+          )}
         </Stack>
       </Stack>
 
@@ -625,20 +631,37 @@ export default function PartnerPage() {
                               <MoreVertIcon />
                             </IconButton> */}
                           <Stack direction="row">
-                            <IconButton
-                              size="large"
-                              color="inherit"
-                              onClick={() => handleEditClick(_id)}
+                            <Tooltip
+                              title={
+                                isDetailsReadAllowed ? 'View Details' : "You don't have permission"
+                              }
                             >
-                              <VisibilityIcon titleAccess="View Deatils" />
-                            </IconButton>
-                            <IconButton
-                              size="large"
-                              color="error"
-                              onClick={() => handleDeleteClick(item?._id, item?.name)}
+                              <span>
+                                <IconButton
+                                  disabled={!isDetailsReadAllowed}
+                                  size="large"
+                                  color="inherit"
+                                  onClick={() => handleEditClick(_id)}
+                                >
+                                  <VisibilityIcon titleAccess="View Details" />
+                                </IconButton>
+                              </span>
+                            </Tooltip>
+
+                            <Tooltip
+                              title={isDeleteAllowed ? 'Delete' : "You don't have permission"}
                             >
-                              <Iconify icon="eva:trash-2-outline" />
-                            </IconButton>
+                              <span>
+                                <IconButton
+                                  disabled={!isDeleteAllowed}
+                                  size="large"
+                                  color="error"
+                                  onClick={() => handleDeleteClick(item?._id, item?.name)}
+                                >
+                                  <Iconify icon="eva:trash-2-outline" />
+                                </IconButton>
+                              </span>
+                            </Tooltip>
                           </Stack>
                         </TableCell>
                       </TableRow>

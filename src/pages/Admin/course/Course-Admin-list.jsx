@@ -29,6 +29,8 @@ import { useNavigate } from 'react-router';
 
 import { Tab, Tabs, Link, Paper, TableRow, TableCell, CircularProgress } from '@mui/material';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCoursesList } from 'src/server/api/courses';
 import { getExcelDetails } from 'src/server/api/excelDownload';
@@ -67,6 +69,8 @@ export default function Course() {
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const navigate = useNavigate();
+  const { isDetailsReadAllowed, isCreateAllowed, isDeleteAllowed, isUpdateAllowed } =
+    usePermission('COURSE');
 
   const [selectedClass, setSelectedClass] = useState('');
   const [selectedLabModel, setSelectedLabModel] = useState('');
@@ -365,13 +369,15 @@ export default function Course() {
                 )}
               </Stack>
               <Link href={paths?.dashboard?.course_create}>
-                <Button
-                  // onClick={() => setOpenCreateSchoolDialog(true)}
-                  variant="contained"
-                  startIcon={<Iconify icon="mingcute:add-line" />}
-                >
-                  New Course
-                </Button>
+                {isCreateAllowed && (
+                  <Button
+                    // onClick={() => setOpenCreateSchoolDialog(true)}
+                    variant="contained"
+                    startIcon={<Iconify icon="mingcute:add-line" />}
+                  >
+                    New Course
+                  </Button>
+                )}
               </Link>
             </Stack>
           }
@@ -527,6 +533,9 @@ export default function Course() {
                     <CourseTableRow
                       // setOpenCreateSchoolDialog={setOpenCreateSchoolDialog}
                       // setOpenSchoolId={setOpenSchoolId}
+                      isDetailsReadAllowed={isDetailsReadAllowed}
+                      isDeleteAllowed={isDeleteAllowed}
+                      isUpdateAllowed={isUpdateAllowed}
                       index={index}
                       page={table.page + 1}
                       rowsPerPage={storedRowsPerPage || table.rowsPerPage || 10}

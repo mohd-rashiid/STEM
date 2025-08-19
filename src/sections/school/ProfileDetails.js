@@ -243,7 +243,6 @@ export default function ProfileDetails({ formData }) {
     const filteredDivisions = schoolDivision?.schoolDivisions?.filter(
       (item) => item?.school_class?._id === classId
     );
-    console.log('filteredDivisions', filteredDivisions);
     return filteredDivisions;
   };
 

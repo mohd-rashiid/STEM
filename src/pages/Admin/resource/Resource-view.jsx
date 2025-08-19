@@ -18,6 +18,8 @@ import { deleteResource, getAllResources } from 'src/server/api/resource';
 
 import { Box, Pagination, CircularProgress, paginationClasses } from '@mui/material';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import Iconify from 'src/components/iconify';
 import { useTable } from 'src/components/table';
 import { ConfirmDialog } from 'src/components/custom-dialog';
@@ -37,6 +39,8 @@ export default function ResourceView() {
   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt' });
   const confirm = useBoolean();
+  const { isCreateAllowed, isDeleteAllowed, isUpdateAllowed } = usePermission('RESOURCES');
+
   const [selectedCourse, setSelectedCourse] = useState('');
 
   const { loading, resources } = useSelector((state) => ({
@@ -184,13 +188,15 @@ export default function ResourceView() {
           ]}
           action={
             <Stack flexDirection="row" spacing={2} alignItems="center">
-              <Button
-                onClick={() => setOpenResourceDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                Add Resource
-              </Button>
+              {isCreateAllowed && (
+                <Button
+                  onClick={() => setOpenResourceDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  Add Resource
+                </Button>
+              )}
             </Stack>
           }
           sx={{
@@ -234,6 +240,8 @@ export default function ResourceView() {
           >
             {(tableData || []).map((row, index) => (
               <ResourceItem
+                isDeleteAllowed={isDeleteAllowed}
+                isUpdateAllowed={isUpdateAllowed}
                 folder={row}
                 index={index}
                 onEditRow={() => handleEditRow(row)}

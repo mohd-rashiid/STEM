@@ -20,6 +20,7 @@ import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
@@ -60,6 +61,7 @@ export default function Student() {
   const router = useRouter();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+  const { isDetailsReadAllowed, isDeleteAllowed } = usePermission('STUDENT');
 
   const [type, setType] = useState('all');
 
@@ -513,6 +515,8 @@ export default function Student() {
                   <TableBody>
                     {(tableData || []).map((row, index) => (
                       <StudentTableRow
+                        isDetailsReadAllowed={isDetailsReadAllowed}
+                        isDeleteAllowed={isDeleteAllowed}
                         index={index}
                         page={table.page + 1}
                         rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
