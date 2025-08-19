@@ -104,7 +104,7 @@ export default function TransactionTableRow({
         </TableCell>
         <TableCell>
           <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="body2">
-            {user.name || '---'}
+            {user?.name || '---'}
           </Typography>
         </TableCell>
         <TableCell>
