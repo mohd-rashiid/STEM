@@ -171,6 +171,7 @@ export default function PartnerTableToolbar({
     setTalukSearchText(event.target.value);
   };
 
+  
   useEffect(() => {
     const credentials = {
       page: '',
