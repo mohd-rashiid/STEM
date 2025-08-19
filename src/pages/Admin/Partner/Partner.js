@@ -349,6 +349,7 @@ export default function PartnerPage() {
       <DeleteConfirmDialog
         onConfirmClick={handleDeleteConfirmClick}
         setOpen={setOpenDeleteConfirmDialog}
+        onClose={handleCloseDeleteDialog}
         open={openDeleteConfirmDialog}
         item={[openStaffId.name]}
         title="Partner"
