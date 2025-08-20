@@ -46,7 +46,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     loading: state?.memberRole?.loading,
     memberRoleDetails: state?.memberRole?.memberRoleDetails,
   }));
-  
+
   const params = useParams();
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -109,13 +109,13 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     control,
     formState: { isSubmitting },
   } = methods;
-  
+
   const {
     fields: fieldsCredentials,
     append: appendCredentials,
     remove: removeCredentials,
   } = useFieldArray({ control, name: 'options' });
-  
+
   useEffect(() => {
     reset(defaultValues);
   }, [defaultValues, reset]);
@@ -184,7 +184,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
   ];
 
   const options = watch('options');
-  
+
   return (
     <Box>
       <MetaHelmet title="Member Role CRUD" />
@@ -228,7 +228,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                 Permissions
                 <Divider sx={{ mt: 1 }} />
               </Typography>
-              
+
               <Grid container spacing={2}>
                 {fieldsCredentials?.map((item, index) => {
                   const selectedModules = options
@@ -247,6 +247,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                           position: 'relative',
                           backgroundColor: 'rgb(245, 245, 245)',
                           height: '100%',
+                          minHeight: '175px',
                         }}
                       >
                         <Stack>
@@ -263,22 +264,24 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                             ))}
                           </RHFSelect>
                           <Stack direction="row" gap={8} mt={1}>
-                            <Stack>
+                            <Stack
+                              flexDirection="row"
+                              flexWrap="wrap"
+                              alignItems="center"
+                              justifyContent="space-between"
+                              spacing={0.5}
+                            >
                               <RHFCheckbox
                                 label="View all list"
                                 disabled
                                 name={`options[${index}].is_list_read_option_allowed`}
                               />
-                              <RHFCheckbox
-                                label="View single"
-                                name={`options[${index}].is_details_read_option_allowed`}
-                              />
+
                               <RHFCheckbox
                                 label="Create"
                                 name={`options[${index}].is_create_option_allowed`}
                               />
-                            </Stack>
-                            <Stack>
+
                               <RHFCheckbox
                                 label="Update"
                                 name={`options[${index}].is_update_option_allowed`}
@@ -286,6 +289,11 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                               <RHFCheckbox
                                 label="Delete"
                                 name={`options[${index}].is_delete_option_allowed`}
+                              />
+
+                              <RHFCheckbox
+                                label="View single"
+                                name={`options[${index}].is_details_read_option_allowed`}
                               />
                             </Stack>
                           </Stack>
@@ -309,7 +317,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                     </Grid>
                   );
                 })}
-                
+
                 {options.length < moduleOption.length && (
                   <Grid item xs={12} sm={6} md={4} lg={3}>
                     <Box
@@ -340,7 +348,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
                   </Grid>
                 )}
               </Grid>
-              
+
               <Divider />
               <Stack direction="row" justifyContent="end" mx={2} my={2}>
                 <LoadingButton

@@ -11,7 +11,7 @@ export const getAllMemberList = createAsyncThunk(
     try {
       const response = await get(
         `/member/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit || 5
+          limit || 10
         }&dateFrom=${date?.from || ''}&dateTo=${date?.to || ''}&sort=${sort || ''}`
       );
       return response;
