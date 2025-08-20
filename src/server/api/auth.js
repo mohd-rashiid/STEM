@@ -181,8 +181,7 @@ export const memberLoginApi = createAsyncThunk(
     try {
       const response = await post('member/login', state);
 
-      console.log('response',response);
-      
+      console.log('response', response);
 
       dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
       if (response) {
@@ -292,7 +291,6 @@ export const studentLoginApi = createAsyncThunk(
 
             const courseResponse = await post(
               `/student-course/student/all/?page=${page}&search=${search}&limit=${limit}`
-             
             );
             // If something in response is missing, call again
             if (courseResponse?.studentCourses.length === 0) {

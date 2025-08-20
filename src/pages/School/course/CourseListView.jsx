@@ -189,8 +189,6 @@ export default function CourseListView({ minimal, partnerId }) {
     // },
   ];
 
-
-
   const handleDeleteRow = useCallback(
     (id) => {
       const deleteRow = tableData?.filter((row) => row.id !== id);

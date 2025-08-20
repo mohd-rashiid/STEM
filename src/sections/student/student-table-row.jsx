@@ -161,7 +161,10 @@ export default function StudentTableRow({
 
         <Tooltip title={isDetailsReadAllowed ? 'View Details' : "You don't have permission"}>
           <span>
-            <MenuItem disabled={!isDetailsReadAllowed} onClick={() => handleViewClick(getStudentId())}>
+            <MenuItem
+              disabled={!isDetailsReadAllowed}
+              onClick={() => handleViewClick(getStudentId())}
+            >
               <Iconify icon="solar:eye-bold" />
               View
             </MenuItem>

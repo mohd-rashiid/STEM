@@ -109,13 +109,12 @@ export default function CreateLabModelDialog({ open, setOpen, isUpdate, setOpenL
     curriculum_data: Yup.string(),
     title: Yup.string().nullable().required('Title is required'),
     lab_cost: Yup.string().nullable().required('Lab Cost is required'),
-    equipment_list: Yup.array()
-      .of(
-        Yup.object({
-          name: Yup.string(),
-          description: Yup.string(),
-        })
-      )
+    equipment_list: Yup.array().of(
+      Yup.object({
+        name: Yup.string(),
+        description: Yup.string(),
+      })
+    ),
   });
 
   const handleClose = () => {

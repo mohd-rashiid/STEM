@@ -268,11 +268,11 @@ export const createCompletedSchoolCourseContent = createAsyncThunk(
         // Dispatch API call to get updated student courses
         dispatch(getSchoolCourses(credentials));
 
-         const credentialsDeatails = {
-              schoolCourseId, // Use the ID we just got
-              dispatch,
-            };
-            dispatch(getSchoolCourseDetails(credentialsDeatails));
+        const credentialsDeatails = {
+          schoolCourseId, // Use the ID we just got
+          dispatch,
+        };
+        dispatch(getSchoolCourseDetails(credentialsDeatails));
 
         return response;
         // api

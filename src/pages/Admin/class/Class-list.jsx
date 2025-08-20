@@ -32,7 +32,7 @@ export default function ClassList() {
   const [classData, setClassData] = useState({});
   const [openCreateSessionDialog, setOpenCreateSessionDialog] = useState(false);
   const [sessionData, setSessionData] = useState({});
-  const { isCreateAllowed,isUpdateAllowed, isDeleteAllowed } = usePermission('CLASS');
+  const { isCreateAllowed, isUpdateAllowed, isDeleteAllowed } = usePermission('CLASS');
 
   const { classes, labModel, sessionList } = useSelector((state) => ({
     loading: state.certificateTemplate.loading,

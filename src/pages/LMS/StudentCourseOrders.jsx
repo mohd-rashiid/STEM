@@ -179,7 +179,7 @@ export default function StudentCourseOrders() {
                       Discount
                     </Typography>
                     <Typography variant="body2" sx={{ color: '#212B36' }}>
-                      ₹{getDiscountedPrice(order?.course?.price, order?.total_price|| '--')}
+                      ₹{getDiscountedPrice(order?.course?.price, order?.total_price || '--')}
                     </Typography>
                   </Grid>
                   <Grid item xs={4}>

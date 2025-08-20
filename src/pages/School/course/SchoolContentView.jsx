@@ -139,19 +139,17 @@ export default function SchoolContentView({ minimal }) {
     return null; // No accessible content found
   }, [schoolContentsAll, isSubscribed]);
 
-
-  
   // Set initial contentId to the first content's ID
   useEffect(() => {
-  if (schoolContentsAll?.contents?.length > 0 && !contentId) {
-    const accessibleContent = findFirstAccessibleContent();
-    if (accessibleContent) {
-      setContentId(accessibleContent.id);
-      setCurrentContentIndex(accessibleContent.contentIndex);
-      setCurrentSubContentIndex(accessibleContent.subIndex);
+    if (schoolContentsAll?.contents?.length > 0 && !contentId) {
+      const accessibleContent = findFirstAccessibleContent();
+      if (accessibleContent) {
+        setContentId(accessibleContent.id);
+        setCurrentContentIndex(accessibleContent.contentIndex);
+        setCurrentSubContentIndex(accessibleContent.subIndex);
+      }
     }
-  }
-}, [schoolContentsAll, contentId, findFirstAccessibleContent, page]);
+  }, [schoolContentsAll, contentId, findFirstAccessibleContent, page]);
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const checkIfMaincontentVideo = useCallback(() => {
@@ -632,32 +630,32 @@ export default function SchoolContentView({ minimal }) {
     return !found;
   };
   // Handle content card click
-const handleContentClick = (Id) => {
-  setContentId(Id);
-  
-  // Find and set the indexes for the clicked content
-  let foundContentIndex = -1;
-  let foundSubIndex = -1;
+  const handleContentClick = (Id) => {
+    setContentId(Id);
 
-  sortedContents.forEach((content, index) => {
-    if (content.mainContent._id === Id) {
-      foundContentIndex = index;
-      foundSubIndex = -1;
-    } else {
-      content.subContents.forEach((sub, subIndex) => {
-        if (sub._id === Id) {
-          foundContentIndex = index;
-          foundSubIndex = subIndex;
-        }
-      });
+    // Find and set the indexes for the clicked content
+    let foundContentIndex = -1;
+    let foundSubIndex = -1;
+
+    sortedContents.forEach((content, index) => {
+      if (content.mainContent._id === Id) {
+        foundContentIndex = index;
+        foundSubIndex = -1;
+      } else {
+        content.subContents.forEach((sub, subIndex) => {
+          if (sub._id === Id) {
+            foundContentIndex = index;
+            foundSubIndex = subIndex;
+          }
+        });
+      }
+    });
+
+    if (foundContentIndex !== -1) {
+      setCurrentContentIndex(foundContentIndex);
+      setCurrentSubContentIndex(foundSubIndex);
     }
-  });
-
-  if (foundContentIndex !== -1) {
-    setCurrentContentIndex(foundContentIndex);
-    setCurrentSubContentIndex(foundSubIndex);
-  }
-};
+  };
 
   const TABS = [];
   if (schoolcontentDetails?.content?.video_url && !hasSubContents) {
@@ -859,7 +857,6 @@ const handleContentClick = (Id) => {
                     schoolContentsAll={schoolContentsAll}
                     handleNext={handleNext}
                     getTitle={getNextContentTitle}
-                    
                   />
                 )}
 

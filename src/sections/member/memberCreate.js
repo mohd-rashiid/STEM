@@ -163,7 +163,7 @@ export default function MemberDialog({ open, setOpen, sort, isUpdate, setOpenMem
         search: memberRoleSearchText,
         dispatch,
         limit: 10,
-        sort:'active',
+        sort: 'active',
       };
       dispatch(getAllMemberRoleList(credentials));
     }, 300);

@@ -157,7 +157,6 @@ export default function LoginView({ role }) {
     return registrationPath;
   };
 
-  
   const renderHead = (
     <Stack spacing={0.5} sx={{ mb: 2 }}>
       <Typography variant="h4">{role} Login</Typography>
@@ -165,7 +164,7 @@ export default function LoginView({ role }) {
       <Typography sx={{ fontSize: '.7rem', color: '#9EA0A3' }}>
         Please provide your credentials
       </Typography>
-      {role !== 'Admin' && role !== 'Member'&& (
+      {role !== 'Admin' && role !== 'Member' && (
         <Stack direction="row" spacing={0.5} my={1}>
           <Typography variant="body2">New user?</Typography>
 

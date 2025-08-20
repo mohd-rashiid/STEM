@@ -169,14 +169,14 @@ function CourseCategories({
       </Box> */}
       <Box
         sx={{
-          width:  '100%',
+          width: '100%',
           mb: 2,
           overflow: 'hidden',
           display: 'flex',
           justifyContent: 'center',
         }}
       >
-        <Box sx={{ maxWidth: 1000, width:  '100%' }}>
+        <Box sx={{ maxWidth: 1000, width: '100%' }}>
           <Carousel
             ref={carouselRef1}
             {...carouselSettings}
@@ -212,14 +212,14 @@ function CourseCategories({
       {/* Second Row - Always rendered to maintain layout */}
       <Box
         sx={{
-          width:  '100%',
+          width: '100%',
           mb: 2,
           overflow: 'hidden',
           display: 'flex',
           justifyContent: 'center',
         }}
       >
-        <Box sx={{ maxWidth: 1000, width:  '100%' }}>
+        <Box sx={{ maxWidth: 1000, width: '100%' }}>
           {' '}
           <Carousel
             ref={carouselRef2}

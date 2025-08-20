@@ -288,7 +288,7 @@ export default function TabContent({
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
-          <Scrollbar sx={{ maxHeight: 600, }}>
+          <Scrollbar sx={{ maxHeight: 600 }}>
             <Worker
               workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`}
             >
@@ -308,7 +308,7 @@ export default function TabContent({
 
   return (
     <Container maxWidth="xl" disableGutters>
-      <Stack sx={{ pt: '30px', width: '95%', }}>{renderContent()}</Stack>
+      <Stack sx={{ pt: '30px', width: '95%' }}>{renderContent()}</Stack>
     </Container>
   );
 }

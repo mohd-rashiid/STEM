@@ -509,13 +509,12 @@ export const createCourseGrade = createAsyncThunk(
 
 export const createRazorpayOrder = createAsyncThunk(
   'course-purchase/razorpay-order',
-  async ({ dispatch, type,  }) => {
+  async ({ dispatch, type }) => {
     try {
       const URL = `/payment/v2/razorpay`;
       // let response;
 
-   
-       const response = await post(URL, { type });
+      const response = await post(URL, { type });
       // }
 
       if (response) {
@@ -532,7 +531,6 @@ export const createRazorpayOrder = createAsyncThunk(
     }
   }
 );
-
 
 export const updateCourseGrade = createAsyncThunk(
   'course-grade/update',

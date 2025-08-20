@@ -51,19 +51,14 @@ export default function AcademyContentView({ minimal }) {
   const navigate = useNavigate();
   const { isMobile } = useDevice();
 
-  const {
-    academycontentDetails,
-    loading,
-    academyContentsAll,
-    studentCourses,
-    studentLoading,
-  } = useSelector((state) => ({
-    academycontentDetails: state.content.academycontentDetails,
-    academyContentsAll: state.content.academyContentsAll,
-    loading: state.content.loading,
-    studentCourses: state.student.studentCourses,
-    studentLoading: state.student.loading,
-  }));
+  const { academycontentDetails, loading, academyContentsAll, studentCourses, studentLoading } =
+    useSelector((state) => ({
+      academycontentDetails: state.content.academycontentDetails,
+      academyContentsAll: state.content.academyContentsAll,
+      loading: state.content.loading,
+      studentCourses: state.student.studentCourses,
+      studentLoading: state.student.loading,
+    }));
 
   const courseDetails = academycontentDetails?.content?.course;
   const courseTitle = academycontentDetails?.content?.course?.title?.replace(/\s+/g, '-');
@@ -77,8 +72,8 @@ export default function AcademyContentView({ minimal }) {
 
   // Set initial contentId to the first content's ID
 
-    useEffect(() => () => dispatch(clearAcademyContents()), [dispatch]);
-  
+  useEffect(() => () => dispatch(clearAcademyContents()), [dispatch]);
+
   useEffect(() => {
     if (academyContentsAll?.contents?.length > 0 && !contentId) {
       setContentId(academyContentsAll.contents[0]?.mainContent?._id);
@@ -92,7 +87,7 @@ export default function AcademyContentView({ minimal }) {
       ),
     [academyContentsAll, contentId]
   );
-  
+
   const hasSubContents = checkIfMaincontentVideo();
 
   useEffect(() => {
@@ -151,7 +146,6 @@ export default function AcademyContentView({ minimal }) {
     }
   }, [params?.id, page, dispatch]);
 
-  
   useEffect(() => {
     setSortedContents(academyContentsAll?.contents || []);
     setTotalPages(Math.ceil(academyContentsAll?.total / 30));
@@ -273,7 +267,6 @@ export default function AcademyContentView({ minimal }) {
     icon: <AssignmentIcon fontSize="small" />,
   });
 
-  
   return (
     <Box sx={{ borderTop: '1px solid #E9ECEE' }}>
       <MetaHelmet title="Content" />
@@ -288,7 +281,6 @@ export default function AcademyContentView({ minimal }) {
             borderRight: {
               md: '1px solid #E9ECEE', // Border only on desktop
             },
-          
           }}
         >
           <CourseContentsCard
@@ -298,7 +290,7 @@ export default function AcademyContentView({ minimal }) {
             onContentClick={handleContentClick}
             Id={contentId}
           />
-          
+
           {/* Moved pagination inside the left column */}
           {totalPages > 1 && (
             <Box sx={{ display: 'flex', justifyContent: 'center', p: 2 }}>

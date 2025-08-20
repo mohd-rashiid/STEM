@@ -116,7 +116,6 @@ export const ResourceFileUpload = ({
       setImageUploading({ ...imageUploading, num: 0 });
       return;
     }
-    
 
     const { size, sizeInKb } = bytesToSize(files[0]?.size);
 
