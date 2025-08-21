@@ -17,7 +17,7 @@ import Typography from '@mui/material/Typography';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import ExpandLessIcon from '@mui/icons-material/ExpandLess';
 import PlayCircleIcon from '@mui/icons-material/PlayCircle';
-import { Box, Stack, Button, Switch, Divider, MenuItem } from '@mui/material';
+import { Box, Stack, Button, Switch, Divider, MenuItem, Tooltip } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
@@ -33,6 +33,7 @@ import CustomPopover, { usePopover } from 'src/components/custom-popover';
 import ConfirmDialog from 'src/sections/common/DeleteConfirm';
 // import CreateContentDialog from 'src/sections/content/contentCreate';
 import CreateSubContentDialog from 'src/sections/content/sub-contentCreate';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 export default function CollapsibleTableRow({
   row,
@@ -124,6 +125,8 @@ export default function CollapsibleTableRow({
       handleClosePopover();
     }
   }, [createdContent, openCreateSubContentDialog, subContents]);
+
+  const { isUpdateAllowed, isDeleteAllowed } = usePermission('CONTENT');
 
   return (
     <>
@@ -224,17 +227,30 @@ export default function CollapsibleTableRow({
           align="left"
           sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
         >
-          <IconButton onClick={() => handleEditClick(row)}>
-            <Iconify icon="solar:pen-bold" />
-          </IconButton>
-          <IconButton
-            onClick={() => {
-              setSelectedRow(row);
-              confirm.onTrue();
-            }}
-          >
-            <Iconify icon="mdi:delete" color="gray" fontSize={20} />
-          </IconButton>
+          <Tooltip title={isUpdateAllowed ? 'Edit' : 'You do not have permission'}>
+            <IconButton
+              onClick={() => handleEditClick(row)}
+              sx={{
+                pointerEvents: isUpdateAllowed ? 'auto' : 'none',
+              }}
+            >
+              <Iconify icon="solar:pen-bold" />
+            </IconButton>
+          </Tooltip>
+
+          <Tooltip title={isDeleteAllowed ? 'Delete' : 'You do not have permission'}>
+            <IconButton
+              onClick={() => {
+                setSelectedRow(row);
+                confirm.onTrue();
+              }}
+              sx={{
+                pointerEvents: isDeleteAllowed ? 'auto' : 'none',
+              }}
+            >
+              <Iconify icon="mdi:delete" color="gray" fontSize={20} />
+            </IconButton>
+          </Tooltip>
         </TableCell>
       </TableRow>
 
@@ -317,6 +333,7 @@ export default function CollapsibleTableRow({
                           >
                             <Iconify icon="eva:more-vertical-fill" />
                           </IconButton>
+
                           <CustomPopover
                             open={Boolean(anchorEl)}
                             anchorEl={anchorEl}
@@ -324,24 +341,39 @@ export default function CollapsibleTableRow({
                             arrow="right-top"
                             sx={{ width: 160 }}
                           >
-                            <MenuItem
-                              // onClick={() => handleEditSubcontentClick(subItem)}
-                              onClick={() => handleEditSubcontentClick(selectedSubItem)}
-                              sx={{ color: 'text.primary' }}
+                            <Tooltip
+                              title={isUpdateAllowed ? 'Edit' : 'You do not have permission'}
                             >
-                              <Iconify icon="solar:pen-bold" />
-                              Edit
-                            </MenuItem>
+                              <MenuItem
+                                onClick={() =>
+                                  isUpdateAllowed && handleEditSubcontentClick(selectedSubItem)
+                                }
+                                sx={{
+                                  color: 'text.primary',
+                                  pointerEvents: isUpdateAllowed ? 'auto' : 'none',
+                                }}
+                              >
+                                <Iconify icon="solar:pen-bold" />
+                                Edit
+                              </MenuItem>
+                            </Tooltip>
 
                             <Divider sx={{ borderStyle: 'dashed' }} />
 
-                            <MenuItem
-                              onClick={() => handleDelete(selectedSubItem)}
-                              sx={{ color: 'error.main' }}
+                            <Tooltip
+                              title={isDeleteAllowed ? 'Delete' : 'You do not have permission'}
                             >
-                              <Iconify icon="solar:trash-bin-trash-bold" />
-                              Delete
-                            </MenuItem>
+                              <MenuItem
+                                onClick={() => isDeleteAllowed && handleDelete(selectedSubItem)}
+                                sx={{
+                                  color: 'error.main',
+                                  pointerEvents: isDeleteAllowed ? 'auto' : 'none',
+                                }}
+                              >
+                                <Iconify icon="solar:trash-bin-trash-bold" />
+                                Delete
+                              </MenuItem>
+                            </Tooltip>
                           </CustomPopover>
                         </TableCell>
                       </TableRow>

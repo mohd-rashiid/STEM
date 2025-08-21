@@ -15,15 +15,23 @@ export const frontEndUrl = env === 'prod' ? frontEndUrlProd : frontEndUrlDev;
 
 export const DEV_BASE_URL = 'https://test.api.stem-xpert.com/';
 export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
-export const LOC_BASE_URL = 'http://192.168.1.37:8080/';
+export const LOC_BASE_URL = 'http://192.168.1.37:8000/';
 
 export const RESOURCE_BASE_URL = '/file/v5/admin/upload/folder';
 export const RESOURCE_DELETE_URL = '/file/v5/admin/delete';
 
-export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL;
+export const backendEndUrl = () => {
+  if (env === 'prod') {
+    return PRO_BASE_URL;
+  }
+  if (env === 'dev') {
+    return DEV_BASE_URL;
+  }
+  return LOC_BASE_URL;
+};
 
 const axios = axiosApi.create({
-  baseURL: env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL,
+  baseURL: backendEndUrl(),
 });
 
 axios.interceptors.request.use(

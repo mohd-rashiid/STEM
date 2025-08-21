@@ -49,7 +49,7 @@ export const ResourceFileUpload = ({
   isResource,
 }) => {
   const dispatch = useDispatch();
-  const uploadBaseUrl = `${backendEndUrl}resources/v2/admin/upload`;
+  const uploadBaseUrl = `${backendEndUrl()}resources/v2/admin/upload`;
   const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
   const imageSize = isResource ? 500 : 2;
   const { token } = useGetToken(TOKEN_PREFIX);
