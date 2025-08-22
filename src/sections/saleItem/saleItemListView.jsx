@@ -146,7 +146,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
       limit: storedRowsPerPage || table.rowsPerPage,
       search: searchText || '',
       school: selectedSchool,
-      sort: '',
+      sort: 'academy_course',
       dispatch,
     };
     dispatch(getAllCourses(courseCredentials));
