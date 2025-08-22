@@ -174,7 +174,7 @@ export default function MemberRole() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => { };
+  const handleDeleteRows = () => {};
 
   const handleEditRow = useCallback(
     (id) => {
@@ -372,7 +372,6 @@ export default function MemberRole() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-
                 />
 
                 {loading && (
