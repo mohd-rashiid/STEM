@@ -174,7 +174,7 @@ export default function MemberRole() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -363,11 +363,6 @@ export default function MemberRole() {
               }
             />
 
-            {/* {loading && (
-              <Stack sx={{ alignItems: "center", justifyContent: "center", width: "100%", my: 3 }} >
-                <CircularProgress size="20px" />
-              </Stack>
-            )} */}
             <Scrollbar>
               <Table size={table.dense ? 'small' : 'medium'} sx={{ minWidth: 800 }}>
                 <TableHeadCustom
@@ -377,12 +372,7 @@ export default function MemberRole() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+
                 />
 
                 {loading && (

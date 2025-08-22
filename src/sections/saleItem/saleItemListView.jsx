@@ -146,7 +146,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
       limit: storedRowsPerPage || table.rowsPerPage,
       search: searchText || '',
       school: selectedSchool,
-      sort: '',
+      sort: 'academy_course',
       dispatch,
     };
     dispatch(getAllCourses(courseCredentials));
@@ -255,7 +255,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   //   [dataInPage?.length, enqueueSnackbar, table, tableData]
   // );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   // const handleEditRow = useCallback(
   //   (id) => {
@@ -533,8 +533,8 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
           <LabmodelTableToolbar
             searchValue={labModelsearchText}
             onSearch={setLbModelSearchText}
-            // filters={otherProductsCategory}
-            // onCategory={setOtherProductsCategory}
+          // filters={otherProductsCategory}
+          // onCategory={setOtherProductsCategory}
           />
 
           <TableContainer sx={{ position: 'relative', overflow: 'unset' }}>
