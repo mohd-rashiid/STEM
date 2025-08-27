@@ -544,6 +544,7 @@ export function useNavData() {
             },
             {
               title: 'Certificate Templates',
+              name: 'CERTIFICATE_TEMPLATE',
               path: paths.dashboard.certificate_template,
               icon: <RedeemIcon />,
               info: <Label color="warning">{counts?.totalCertificateTemplateCount ?? 0}</Label>,
