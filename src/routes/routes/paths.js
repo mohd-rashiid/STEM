@@ -111,7 +111,7 @@ export const paths = {
     memberRole_view: (id) => `${ROOTS.DASHBOARD}/member-role/${id}`,
 
     members: `${ROOTS.DASHBOARD}/member`,
-
+    learing_center: `${ROOTS.DASHBOARD}/learing-center`,
     sale_items: `${ROOTS.DASHBOARD}/sale-items`,
     partnership_schools: `${ROOTS.DASHBOARD}/partnership-schools`,
     partnership_schools_view: (id) => `${ROOTS.DASHBOARD}/partnership-schools/${id}`,

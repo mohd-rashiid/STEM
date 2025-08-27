@@ -147,6 +147,9 @@ const CourseListPage = lazy(() => import('src/pages/Admin/course/Course-Admin-li
 const CourseSingleViewPage = lazy(() => import('src/pages/Admin/course/SingleViewIndex'));
 const MemberRoleList = lazy(() => import('src/pages/Admin/memberRole/MemberRoleAdmin-list'));
 const MemberList = lazy(() => import('src/pages/Admin/member/Member-Admin-list'));
+const LearningCenterList = lazy(
+  () => import('src/pages/Admin/learningCenter/Learing-Center-Admin-list')
+);
 
 const MemberRoleView = lazy(() => import('src/sections/memberRole/memberRoleCreatePage'));
 
@@ -679,6 +682,7 @@ const adminRoutes = [
   { path: 'member-role/:id', element: <MemberRoleView /> },
   { path: 'member-role/create', element: <MemberRoleView /> },
   { path: 'member', element: <MemberList /> },
+  { path: 'learing-center', element: <LearningCenterList /> },
 ];
 const memberRoutes = [
   // common

@@ -19,6 +19,7 @@ import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 import GroupAddRoundedIcon from '@mui/icons-material/GroupAddRounded';
 import AssignmentIndRoundedIcon from '@mui/icons-material/AssignmentIndRounded';
+import SchoolRoundedIcon from '@mui/icons-material/SchoolRounded';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -52,6 +53,8 @@ export function useNavData() {
   }));
 
   const counts = sidebarCounts?.dashboardCounts;
+
+  // console.log('counts>>>>>>>>>>',counts)
 
   useEffect(() => {
     const credentials = { userType: role, enqueueSnackbar };
@@ -263,6 +266,18 @@ export function useNavData() {
           },
         ],
       },
+      {
+        subheader: 'Learning Center',
+        items: [
+          {
+            title: 'Learning Center',
+            path: paths.dashboard.learing_center,
+            icon: <SchoolRoundedIcon fontSize="small" />,
+            info: <Label color="warning">{counts?.totalLearningCenterCount ?? 0}</Label>,
+          },
+        ],
+      },
+
       {
         subheader: 'SETTINGS',
         items: [
