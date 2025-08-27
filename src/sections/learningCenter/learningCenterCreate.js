@@ -352,7 +352,6 @@ export default function LearningCenterDialog({
     })),
   ];
 
-
   const handleAutocompleteChangeDistrict = (_, newValue) => {
     setSelectedDistrictId({
       value: newValue?.value || '',

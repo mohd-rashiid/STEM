@@ -87,7 +87,9 @@ export const learningCenterSlice = createSlice({
       const jsonState = covertToJSON(state)?.learningCenters;
       const modifiedLearningCenterList = {
         ...jsonState,
-        learningCenters: jsonState.learningCenters?.filter((learningCenters) => learningCenters._id !== action.payload),
+        learningCenters: jsonState.learningCenters?.filter(
+          (learningCenters) => learningCenters._id !== action.payload
+        ),
       };
       state.loading = false;
       state.learningCenters = modifiedLearningCenterList;
