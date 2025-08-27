@@ -23,16 +23,21 @@ import {
   DialogTitle,
   Autocomplete,
   DialogContent,
+  MenuItem,
 } from '@mui/material';
 
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 
-import { getAllMemberRoleList } from 'src/server/api/memberRole';
-import { createMember, updateMemberDetails, checkMemberEmailValid } from 'src/server/api/member';
+import { checkMemberEmailValid } from 'src/server/api/member';
 
-import FormProvider, { RHFTextField } from 'src/components/hook-form';
+import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 import RHFPhoneField from 'src/components/hook-form/phone-input-custom-new';
 
+import { getAllCountries } from 'src/server/api/country';
+import { getAllTaluk } from 'src/server/api/taluk';
+import { getAllState } from 'src/server/api/state';
+import { getAllDistrict } from 'src/server/api/address';
+import { createLerningCenter, updateLearningCenterDetails } from 'src/server/api/learningCenter';
 import { useDevice } from '../landingPage/hooks/useResponsive';
 
 LearningCenterDialog.propTypes = {
@@ -52,8 +57,6 @@ export default function LearningCenterDialog({
 }) {
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const [selectedMemberRole, setSelectedMemberRole] = useState(null);
-  const [memberRoleSearchText, setMemberRoleSearchText] = useState('');
   const [countryCode, setCountryCode] = useState('91');
   const { isMobile } = useDevice();
 
@@ -63,18 +66,24 @@ export default function LearningCenterDialog({
   };
   const dispatch = useDispatch();
 
-  const { loading, memberRoles, isEmailValid } = useSelector((state) => ({
-    loading: state.member.loading,
-    error: state.member.error,
-    memberRoles: state.memberRole.memberRoles,
-    isEmailValid: state.member.isEmailValid,
-  }));
+  const { loading, isEmailValid, stateList, countryList, talukList, districtList } = useSelector(
+    (state) => ({
+      loading: state.member.loading,
+      error: state.member.error,
+      memberRoles: state.memberRole.memberRoles,
+      isEmailValid: state.member.isEmailValid,
+      countryList: state.country.country,
+      stateList: state.address.state,
+      districtList: state.address.district,
+      talukList: state.taluk.taluk,
+    })
+  );
   const [searchValueCountry, setSearchValueCountry] = useState('');
   const [selectedCountryId, setSelectedCountryId] = useState({
     label: '',
     value: '',
   });
-const [searchValueState, setSearchValueSate] = useState('');
+  const [searchValueState, setSearchValueSate] = useState('');
   const [selectedStateId, setSelectedStateId] = useState({
     label: '',
     value: '',
@@ -91,44 +100,42 @@ const [searchValueState, setSearchValueSate] = useState('');
   });
   const [searchTextTaluk, setSearchvalueTaluk] = useState('');
 
-
   const defaultCountry = useMemo(
-      () => ({
-        label: isUpdate?.address?.country?.name || '',
-        value: isUpdate?.address?.country?._id || '',
-      }),
-      [isUpdate]
-    );
+    () => ({
+      label: isUpdate?.address?.country?.name || '',
+      value: isUpdate?.address?.country?._id || '',
+    }),
+    [isUpdate]
+  );
 
-    const defaultState = useMemo(
-      () => ({
-        label: isUpdate?.address?.state?.name || '',
-        value: isUpdate?.address?.state?._id || '',
-      }),
-      [isUpdate]
-    );
-  
-    const defaultDistrict = useMemo(
-      () => ({
-        label: isUpdate?.address?.district?.name || '',
-        value: isUpdate?.address?.district?._id || '',
-      }),
-      [isUpdate]
-    );
-  
-    const defaultTaluk = useMemo(
-      () => ({
-        label: isUpdate?.address?.taluk?.name || '',
-        value: isUpdate?.address?.taluk?._id || '',
-      }),
-      [isUpdate]
-    );
+  const defaultState = useMemo(
+    () => ({
+      label: isUpdate?.address?.state?.name || '',
+      value: isUpdate?.address?.state?._id || '',
+    }),
+    [isUpdate]
+  );
+
+  const defaultDistrict = useMemo(
+    () => ({
+      label: isUpdate?.address?.district?.name || '',
+      value: isUpdate?.address?.district?._id || '',
+    }),
+    [isUpdate]
+  );
+
+  const defaultTaluk = useMemo(
+    () => ({
+      label: isUpdate?.address?.taluk?.name || '',
+      value: isUpdate?.address?.taluk?._id || '',
+    }),
+    [isUpdate]
+  );
   const FormSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
     phone: Yup.string(),
     country_code: Yup.string(),
     email: Yup.string(),
-    is_active: Yup.boolean(),
     available_space: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string().required('address is required'),
@@ -148,18 +155,18 @@ const [searchValueState, setSearchValueSate] = useState('');
         phone: isUpdate?.phone || '',
         country_code: isUpdate?.country_code || '',
         email: isUpdate?.email || '',
-        is_active: isUpdate?.is_active || false,
         available_space: isUpdate?.available_space || '',
-           address: {
-        address_line1: isUpdate?.address?.address_line1,
-        address_line2: isUpdate?.address?.address_line2,
-        pincode: isUpdate?.address?.pincode,
-                country: defaultCountry || null,
+        category: isUpdate?.category || 'BASIC',
+        address: {
+          address_line1: isUpdate?.address?.address_line1,
+          address_line2: isUpdate?.address?.address_line2,
+          pincode: isUpdate?.address?.pincode,
+          country: defaultCountry || null,
 
-        state: defaultState || null,
-        district: defaultDistrict || null,
-        taluk: defaultTaluk || null,
-      },
+          state: defaultState || null,
+          district: defaultDistrict || null,
+          taluk: defaultTaluk || null,
+        },
       };
     }
     return {
@@ -167,9 +174,25 @@ const [searchValueState, setSearchValueSate] = useState('');
       phone: '',
       country_code: '',
       email: '',
-      is_active: false,
+      category: 'BASIC',
+      // BASIC
     };
-  }, [isUpdate?._id, isUpdate?.name, isUpdate?.phone, isUpdate?.country_code, isUpdate?.email, isUpdate?.is_active, isUpdate?.available_space, isUpdate?.address?.address_line1, isUpdate?.address?.address_line2, isUpdate?.address?.pincode, defaultCountry, defaultState, defaultDistrict, defaultTaluk]);
+  }, [
+    isUpdate?._id,
+    isUpdate?.name,
+    isUpdate?.phone,
+    isUpdate?.country_code,
+    isUpdate?.email,
+    isUpdate?.available_space,
+    isUpdate?.category,
+    isUpdate?.address?.address_line1,
+    isUpdate?.address?.address_line2,
+    isUpdate?.address?.pincode,
+    defaultCountry,
+    defaultState,
+    defaultDistrict,
+    defaultTaluk,
+  ]);
 
   const methods = useForm({
     resolver: yupResolver(FormSchema),
@@ -207,21 +230,22 @@ const [searchValueState, setSearchValueSate] = useState('');
       label: isUpdate?.address?.taluk?.name || '',
       value: isUpdate?.address?.taluk?._id || '',
     });
-   
   }, [isUpdate]);
+
+  console.log('isUpdate>>>>>>>>>>', isUpdate);
+
   const onSubmit = handleSubmit(async (data) => {
     const createCredentials = {
       state: {
         ...data,
         country_code: countryCode,
-        member_role: selectedMemberRole?.value,
-           address: {
-        ...data.address,
-        country:selectedCountryId?.value||null,
-        state:  selectedStateId?.value || null,
-        district:  selectedDistrictId?.value || null,
-        taluk:  selectedTaluk?.value || null,
-      },
+        address: {
+          ...data.address,
+          country: selectedCountryId?.value || null,
+          state: selectedStateId?.value || null,
+          district: selectedDistrictId?.value || null,
+          taluk: selectedTaluk?.value || null,
+        },
       },
       dispatch,
       handleClose,
@@ -233,9 +257,15 @@ const [searchValueState, setSearchValueSate] = useState('');
       state: {
         ...data,
         country_code: countryCode,
-        member_role: selectedMemberRole?.value,
+        address: {
+          ...data.address,
+          country: selectedCountryId?.value || null,
+          state: selectedStateId?.value || null,
+          district: selectedDistrictId?.value || null,
+          taluk: selectedTaluk?.value || null,
+        },
       },
-      memberId: isUpdate?._id,
+      learningCenterId: isUpdate?._id,
       sort,
       dispatch,
       handleClose,
@@ -243,53 +273,23 @@ const [searchValueState, setSearchValueSate] = useState('');
     };
 
     if (isUpdate?._id) {
-      dispatch(updateMemberDetails(updateCredentials));
+      dispatch(updateLearningCenterDetails(updateCredentials));
     } else {
-      dispatch(createMember(createCredentials));
+      // console.log(createCredentials,'createCredentials>>>')
+      dispatch(createLerningCenter(createCredentials));
     }
   });
 
-  // Member role search with debounce
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const credentials = {
-        page: '',
-        search: memberRoleSearchText,
-        dispatch,
-        limit: 10,
-        sort: 'active',
-      };
-      dispatch(getAllMemberRoleList(credentials));
-    }, 300);
-
-    return () => clearTimeout(timer);
-  }, [dispatch, memberRoleSearchText]);
-
-  const handleMemberRoleInputChange = (event, value) => {
-    setMemberRoleSearchText(value);
-  };
-
-  const handleMemberRoleChange = (event, newValue) => {
-    setSelectedMemberRole(newValue);
-  };
-
-  const optionMemberRole = [
-    ...(memberRoles?.memberRoles || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
-
-  useEffect(() => {
-    if (isUpdate?._id && isUpdate.member_role) {
-      setSelectedMemberRole({
-        label: isUpdate.member_role.title,
-        value: isUpdate.member_role._id,
-      });
-    } else {
-      setSelectedMemberRole(null);
-    }
-  }, [isUpdate]);
+  // useEffect(() => {
+  //   if (isUpdate?._id && isUpdate.member_role) {
+  //     setSelectedMemberRole({
+  //       label: isUpdate.member_role.title,
+  //       value: isUpdate.member_role._id,
+  //     });
+  //   } else {
+  //     setSelectedMemberRole(null);
+  //   }
+  // }, [isUpdate]);
 
   const email = watch('email');
   useEffect(() => {
@@ -306,12 +306,12 @@ const [searchValueState, setSearchValueSate] = useState('');
   useEffect(() => {
     const credentials = {
       page: 1,
-      search: searchCountryText,
+      search: searchValueCountry,
       dispatch,
       limit: 10,
     };
     dispatch(getAllCountries(credentials));
-  }, [dispatch, searchCountryText]);
+  }, [dispatch, searchValueCountry]);
 
   useEffect(() => {
     const credentials = {
@@ -336,7 +336,7 @@ const [searchValueState, setSearchValueSate] = useState('');
     dispatch(getAllDistrict(credentials));
   }, [dispatch, searchValueDistrict, selectedStateId?.value]);
 
-    // sate
+  // sate
   const optionState = [
     ...(stateList?.states || []).map((results) => ({
       label: results?.name,
@@ -351,12 +351,7 @@ const [searchValueState, setSearchValueSate] = useState('');
       value: results?._id,
     })),
   ];
-  const handleAutocompleteChangeState = (_, newValue) => {
-    setSelectedStateId({
-      value: newValue?.value || '',
-      label: newValue?.label || '',
-    });
-  };
+
 
   const handleAutocompleteChangeDistrict = (_, newValue) => {
     setSelectedDistrictId({
@@ -364,8 +359,8 @@ const [searchValueState, setSearchValueSate] = useState('');
       label: newValue?.label || '',
     });
   };
-    const handleAutocompleteChangeState = (_, newValue) => {
-    setSelectedDistrictId({
+  const handleAutocompleteChangeState = (_, newValue) => {
+    setSelectedStateId({
       value: newValue?.value || '',
       label: newValue?.label || '',
     });
@@ -397,7 +392,18 @@ const [searchValueState, setSearchValueSate] = useState('');
       value: results?._id,
     })),
   ];
-
+  const optionCountry = [
+    { label: 'Other', value: '' },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+  const categoryOptions = [
+    { label: 'Basic', value: 'BASIC' },
+    { label: 'Advanced', value: 'ADVANCED' },
+    { label: 'Premium', value: 'PREMIUM' },
+  ];
   return (
     <div>
       <Dialog
@@ -467,7 +473,7 @@ const [searchValueState, setSearchValueSate] = useState('');
                           fontWeight={600}
                         >
                           <HighlightOffIcon sx={{ fontSize: 15 }} />
-                          Code is Invalid
+                          Email is Invalid
                         </Typography>
                       )}
                     </Stack>
@@ -475,38 +481,14 @@ const [searchValueState, setSearchValueSate] = useState('');
                 </Stack>
               </Grid>
               <Grid item xs={6} md={6}>
-                <Stack spacing={1.5} className="member">
-                  <Autocomplete
-                    id="memberRole-select-demo"
-                    options={optionMemberRole}
-                    autoHighlight
-                    size="small"
-                    required
-                    className="small-select"
-                    getOptionLabel={(option) => option.label || ''}
-                    value={selectedMemberRole}
-                    onChange={handleMemberRoleChange}
-                    onInputChange={handleMemberRoleInputChange}
-                    inputValue={memberRoleSearchText}
-                    renderOption={(props, option) => (
-                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-                        {option?.label}
-                      </Box>
-                    )}
-                    renderInput={(params) => (
-                      <TextField
-                        {...params}
-                        label="Member Role"
-                        inputProps={{
-                          ...params.inputProps,
-                          autoComplete: 'new-password',
-                        }}
-                      />
-                    )}
-                  />
-                </Stack>
+                <RHFSelect required name="category" size="small" placeholder="Select Category">
+                  {categoryOptions.map((option) => (
+                    <MenuItem key={option.value} value={option.value}>
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </RHFSelect>
               </Grid>
-
               <Grid xs={6} md={6} item>
                 <RHFTextField
                   name="available_space"
@@ -516,11 +498,6 @@ const [searchValueState, setSearchValueSate] = useState('');
                   size="small"
                 />
               </Grid>
-
-              <Grid xs={12} my={1} item>
-                <Divider />
-              </Grid>
-
               <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
                 <RHFPhoneField
                   name="phone"
@@ -531,20 +508,166 @@ const [searchValueState, setSearchValueSate] = useState('');
                   countryCode={countryCode}
                   setCountryCode={setCountryCode}
                 />
+              </Grid>{' '}
+              <Grid xs={12} my={1} item>
+                <Divider />
               </Grid>
-
-              <Grid item xs={12}>
-                <Stack>
-                  <RHFTextField
-                    name="address"
-                    label="Address"
-                    type="string"
-                    placeholder="Enter your address"
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                <Autocomplete
+                  id="partner-select-demo"
+                  sx={{ width: '100%' }}
+                  size="small"
+                  options={optionCountry}
+                  value={selectedCountryId}
+                  autoHighlight
+                  getOptionLabel={(option) => option.label}
+                  isOptionEqualToValue={(option, value) => option.value === value.value}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                      {option?.label}
+                    </Box>
+                  )}
+                  onChange={(e, values) => setSelectedCountryId(values)}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Country"
+                      // name="head_partner_type"
+                      required
+                      onChange={(e) => setSearchValueCountry(e.target.value)}
+                      inputProps={{ ...params.inputProps }}
+                    />
+                  )}
+                />
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                {selectedCountryId?.value && (
+                  <Autocomplete
+                    id="state-select-demo"
+                    options={optionState}
+                    sx={{ width: '100%' }}
                     size="small"
-                    rows={5}
-                    multiline
+                    autoHighlight
+                    onChange={handleAutocompleteChangeState}
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    value={selectedStateId}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="State/Emirates/Province"
+                        required={selectedCountryId?.value}
+                        name="state"
+                        onChange={(e) => setSearchValueSate(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                      />
+                    )}
                   />
-                </Stack>
+                )}
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                {selectedStateId?.value && (
+                  <Autocomplete
+                    id="district-select-demo"
+                    sx={{ width: '100%' }}
+                    size="small"
+                    options={optionDistrict}
+                    autoHighlight
+                    onChange={handleAutocompleteChangeDistrict}
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    value={selectedDistrictId}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="District"
+                        required={selectedCountryId?.value}
+                        name="district"
+                        onChange={(e) => setSearchValueDistrict(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                      />
+                    )}
+                  />
+                )}
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                {selectedDistrictId?.value && (
+                  <Autocomplete
+                    id="taluk-select-demo"
+                    sx={{ width: '100%' }}
+                    size="small"
+                    options={optionTaluk}
+                    autoHighlight
+                    onChange={handleAutocompleteChangeTaluk}
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    value={selectedTaluk}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Taluk"
+                        required={selectedCountryId?.value}
+                        name="taluk"
+                        onChange={(e) => handleTextFieldChangeTaluk(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                      />
+                    )}
+                  />
+                )}
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                <RHFTextField
+                  label="Address Line 1"
+                  required
+                  name="address.address_line1"
+                  type="text"
+                  placeholder="Address Line 1"
+                  multiline
+                  size="small"
+                  rows={1}
+                />
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                <RHFTextField
+                  label="Address Line 2"
+                  name="address.address_line2"
+                  type="text"
+                  placeholder="Address Line 2"
+                  multiline
+                  size="small"
+                  rows={1}
+                />
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                <RHFTextField
+                  label="Pincode"
+                  required
+                  size="small"
+                  name="address.pincode"
+                  type="text"
+                  placeholder="Pincode"
+                />
               </Grid>
             </Grid>
             <Stack sx={{}}>

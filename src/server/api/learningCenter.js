@@ -126,7 +126,7 @@ export const deleteLerningCenter = createAsyncThunk(
   'learning-center/delete',
   async ({ learningCenterId, dispatch, handleCloseDeleteDialog }) => {
     try {
-      const response = await del(`/learning-center/admin/delete/${learningCenterId}/`);
+      const response = await del(`/learning-center/admin/${learningCenterId}/`);
       if (response) {
         if (handleCloseDeleteDialog) {
           handleCloseDeleteDialog();

@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 
-import {  TableRow, TableCell, IconButton, Typography, Tooltip } from '@mui/material';
+import { TableRow, TableCell, IconButton, Typography, Tooltip } from '@mui/material';
 import Label from 'src/components/label/label';
 
 import Iconify from 'src/components/iconify';
@@ -9,6 +9,7 @@ import { useDispatch } from 'react-redux';
 // import { usePopover } from 'src/components/custom-popover';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import { useState } from 'react';
+import { deleteLerningCenter } from 'src/server/api/learningCenter';
 
 export default function LearingCenterTableRow({
   row,
@@ -42,13 +43,12 @@ export default function LearingCenterTableRow({
   const handleDeleteConfirmClick = () => {
     const credentials = {
       dispatch,
-      partnerId: _id,
+      learningCenterId: _id,
       handleCloseDeleteDialog,
     };
-    console.log(credentials)
-    // dispatch(deletePartner(credentials));
+    dispatch(deleteLerningCenter(credentials));
   };
-    const handleStatus = (value) => {
+  const handleStatus = (value) => {
     switch (value) {
       case 'BASIC':
         return 'success';
@@ -68,7 +68,7 @@ export default function LearingCenterTableRow({
         onClose={handleCloseDeleteDialog}
         open={openDeleteConfirmDialog}
         // item={[openStaffId.name]}
-        title="Partner"
+        title={`Delete ${name}`}
       />
       <TableRow hover selected={selected}>
         <TableCell>
@@ -115,15 +115,15 @@ export default function LearingCenterTableRow({
             <Typography variant="caption">{email || '--'}</Typography>
           </TextMaxLine>
         </TableCell>{' '}
-      <TableCell>
-             <Label
-               variant="soft"
-               color={handleStatus(category) || 'default'}
-               sx={{ borderRadius: '6px', px: 1 }}
-             >
-               {category?.toLowerCase()}
-             </Label>
-           </TableCell>
+        <TableCell>
+          <Label
+            variant="soft"
+            color={handleStatus(category) || 'default'}
+            sx={{ borderRadius: '6px', px: 1 }}
+          >
+            {category?.toLowerCase()}
+          </Label>
+        </TableCell>
         <TableCell align="left" sx={{ px: 1 }}>
           <Tooltip title="Edit">
             <IconButton onClick={() => handleEditClick(row)} sx={{ color: 'gray', ml: 1 }}>

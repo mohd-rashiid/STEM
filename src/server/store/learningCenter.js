@@ -26,7 +26,7 @@ export const learningCenterSlice = createSlice({
     },
   },
   extraReducers: {
-    // // get all 
+    // // get all
     [getAllLearningCenterList.pending]: (state) => {
       state.loading = true;
     },
@@ -78,19 +78,19 @@ export const learningCenterSlice = createSlice({
       state.error = action.error;
     },
 
-    // delete 
+    // delete
     [deleteLerningCenter.pending]: (state) => {
       state.loading = true;
     },
 
     [deleteLerningCenter.fulfilled]: (state, action) => {
-      const jsonState = covertToJSON(state)?.course;
-      const modifiedCourseList = {
+      const jsonState = covertToJSON(state)?.learningCenters;
+      const modifiedLearningCenterList = {
         ...jsonState,
-        courses: jsonState.courses?.filter((course) => course._id !== action.payload),
+        learningCenters: jsonState.learningCenters?.filter((learningCenters) => learningCenters._id !== action.payload),
       };
       state.loading = false;
-      state.course = modifiedCourseList;
+      state.learningCenters = modifiedLearningCenterList;
       state.error = {};
     },
     [deleteLerningCenter.rejected]: (state, action) => {
