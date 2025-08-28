@@ -6,7 +6,6 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
-import DoneIcon from '@mui/icons-material/Done';
 import { useTheme } from '@mui/material/styles';
 import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
@@ -19,16 +18,13 @@ import {
   Divider,
   TextField,
   IconButton,
-  Typography,
   DialogTitle,
   Autocomplete,
   DialogContent,
   MenuItem,
 } from '@mui/material';
 
-import HighlightOffIcon from '@mui/icons-material/HighlightOff';
 
-import { checkMemberEmailValid } from 'src/server/api/member';
 
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 import RHFPhoneField from 'src/components/hook-form/phone-input-custom-new';
@@ -66,12 +62,12 @@ export default function LearningCenterDialog({
   };
   const dispatch = useDispatch();
 
-  const { loading, isEmailValid, stateList, countryList, talukList, districtList } = useSelector(
+  const { loading, stateList, countryList, talukList, districtList } = useSelector(
     (state) => ({
-      loading: state.member.loading,
-      error: state.member.error,
-      memberRoles: state.memberRole.memberRoles,
-      isEmailValid: state.member.isEmailValid,
+      loading: state.learningCenter?.loading,
+      // error: state.member.error,
+      // memberRoles: state.memberRole.memberRoles,
+      // isEmailValid: state.member.isEmailValid,
       countryList: state.country.country,
       stateList: state.address.state,
       districtList: state.address.district,
@@ -202,7 +198,7 @@ export default function LearningCenterDialog({
   const {
     reset,
     handleSubmit,
-    watch,
+    // watch,
     formState: { isSubmitting },
   } = methods;
 
@@ -232,7 +228,7 @@ export default function LearningCenterDialog({
     });
   }, [isUpdate]);
 
-  console.log('isUpdate>>>>>>>>>>', isUpdate);
+  // console.log('isUpdate>>>>>>>>>>', isUpdate);
 
   const onSubmit = handleSubmit(async (data) => {
     const createCredentials = {
@@ -291,18 +287,18 @@ export default function LearningCenterDialog({
   //   }
   // }, [isUpdate]);
 
-  const email = watch('email');
-  useEffect(() => {
-    if (email && email !== isUpdate?.email) {
-      const createCredentials = {
-        state: {
-          email,
-        },
-        dispatch,
-      };
-      dispatch(checkMemberEmailValid(createCredentials));
-    }
-  }, [dispatch, email, isUpdate?.email]);
+  // const email = watch('email');
+  // useEffect(() => {
+  //   if (email && email !== isUpdate?.email) {
+  //     const createCredentials = {
+  //       state: {
+  //         email,
+  //       },
+  //       dispatch,
+  //     };
+  //     dispatch(checkMemberEmailValid(createCredentials));
+  //   }
+  // }, [dispatch, email, isUpdate?.email]);
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -444,7 +440,7 @@ export default function LearningCenterDialog({
                   placeholder="Email"
                   size="small"
                 />
-                <Stack sx={{}}>
+                {/* <Stack sx={{}}>
                   {email?.length >= 6 && !isUpdate?._id && (
                     <Stack sx={{ my: 0.2 }}>
                       {!isEmailValid?.exists ? (
@@ -477,7 +473,7 @@ export default function LearningCenterDialog({
                       )}
                     </Stack>
                   )}
-                </Stack>
+                </Stack> */}
               </Grid>
               <Grid item xs={6} md={6}>
                 <RHFSelect
