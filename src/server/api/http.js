@@ -23,7 +23,6 @@ export const RESOURCE_DELETE_URL = '/file/v5/admin/delete';
 export const DEV_LEARNING_CENTER = 'https://test-center.stem-xpert.com/';
 export const PROD_LEARNING_CENTER = 'https://center.stem-xpert.com/';
 
-
 export const LEARNING_CENTER_URL = env === 'prod' ? PROD_LEARNING_CENTER : DEV_LEARNING_CENTER;
 
 export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL;

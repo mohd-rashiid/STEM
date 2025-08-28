@@ -60,8 +60,8 @@ export default function NewPasswordView({ type }) {
         return 'student';
       case 'member':
         return 'member';
-       case 'learning_center':
-        return 'learning_center';  
+      case 'learning_center':
+        return 'learning_center';
       default:
         return '';
     }
