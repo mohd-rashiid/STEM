@@ -132,8 +132,7 @@ export default function LearingCenter() {
       value: 'BASIC',
       label: 'Basic',
       color: 'warning',
-      count: learningCenterList?.counts?.basicLearningCenterCount
- || 0,
+      count: learningCenterList?.counts?.basicLearningCenterCount || 0,
     },
 
     {
