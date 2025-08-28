@@ -480,7 +480,13 @@ export default function LearningCenterDialog({
                 </Stack>
               </Grid>
               <Grid item xs={6} md={6}>
-                <RHFSelect required name="category" size="small" placeholder="Select Category">
+                <RHFSelect
+                  required
+                  name="category"
+                  label="Category"
+                  size="small"
+                  placeholder="Select Category"
+                >
                   {categoryOptions.map((option) => (
                     <MenuItem key={option.value} value={option.value}>
                       {option.label}
@@ -644,7 +650,7 @@ export default function LearningCenterDialog({
                   placeholder="Address Line 1"
                   multiline
                   size="small"
-                  rows={1}
+                  rows={2}
                 />
               </Grid>
               <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
@@ -655,7 +661,7 @@ export default function LearningCenterDialog({
                   placeholder="Address Line 2"
                   multiline
                   size="small"
-                  rows={1}
+                  rows={2}
                 />
               </Grid>
               <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>

@@ -126,27 +126,28 @@ export default function LearingCenter() {
       value: 'all',
       label: 'All',
       color: 'default',
-      count: learningCenterList?.counts?.allCount || 0,
+      count: learningCenterList?.counts?.allLearningCenterCount || 0,
     },
     {
       value: 'BASIC',
       label: 'Basic',
       color: 'warning',
-      count: learningCenterList?.counts?.activeCount || 0,
+      count: learningCenterList?.counts?.basicLearningCenterCount
+ || 0,
     },
 
     {
       value: 'ADVANCED',
       label: 'Advanced',
       color: 'info',
-      count: learningCenterList?.counts?.inActiveCount || 0,
+      count: learningCenterList?.counts?.advancedLearningCenterCount || 0,
     },
 
     {
       value: 'PREMIUM',
       label: 'Premium',
       color: 'success',
-      count: learningCenterList?.counts?.inActiveCount || 0,
+      count: learningCenterList?.counts?.premiumLearningCenterCount || 0,
     },
   ];
   useEffect(() => {
