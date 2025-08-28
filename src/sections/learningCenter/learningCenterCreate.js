@@ -24,8 +24,6 @@ import {
   MenuItem,
 } from '@mui/material';
 
-
-
 import FormProvider, { RHFSelect, RHFTextField } from 'src/components/hook-form';
 import RHFPhoneField from 'src/components/hook-form/phone-input-custom-new';
 
@@ -62,18 +60,16 @@ export default function LearningCenterDialog({
   };
   const dispatch = useDispatch();
 
-  const { loading, stateList, countryList, talukList, districtList } = useSelector(
-    (state) => ({
-      loading: state.learningCenter?.loading,
-      // error: state.member.error,
-      // memberRoles: state.memberRole.memberRoles,
-      // isEmailValid: state.member.isEmailValid,
-      countryList: state.country.country,
-      stateList: state.address.state,
-      districtList: state.address.district,
-      talukList: state.taluk.taluk,
-    })
-  );
+  const { loading, stateList, countryList, talukList, districtList } = useSelector((state) => ({
+    loading: state.learningCenter?.loading,
+    // error: state.member.error,
+    // memberRoles: state.memberRole.memberRoles,
+    // isEmailValid: state.member.isEmailValid,
+    countryList: state.country.country,
+    stateList: state.address.state,
+    districtList: state.address.district,
+    talukList: state.taluk.taluk,
+  }));
   const [searchValueCountry, setSearchValueCountry] = useState('');
   const [selectedCountryId, setSelectedCountryId] = useState({
     label: '',
