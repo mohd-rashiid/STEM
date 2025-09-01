@@ -45,7 +45,7 @@ import RegistrationTableToolbar from 'src/sections/registrations/Registration-to
 export default function Registrations() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   // const router = useRouter();
   const confirm = useBoolean();
   const theme = useTheme();

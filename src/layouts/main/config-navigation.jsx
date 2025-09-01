@@ -18,12 +18,17 @@ export const navConfig = [
   {
     title: 'Sign up',
     icon: <Iconify icon="solar:atom-bold-duotone" />,
-    path: paths.auth.academy_registration,
+    path: paths.public.academy_regstration,
   },
+  // {
+  //   title: 'My Exams',
+  //   icon: <Iconify icon="solar:atom-bold-duotone" />,
+  //   path: paths.auth.academy_registration,
+  // },
   {
-    title: 'My Exams',
+    title: 'My Learning',
     icon: <Iconify icon="solar:atom-bold-duotone" />,
-    path: paths.auth.academy_registration,
+    path: paths.public.student_courses,
   },
   // {
   //   title: 'Pages',

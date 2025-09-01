@@ -8,7 +8,7 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import ListItemText from '@mui/material/ListItemText';
-import { Typography, CircularProgress } from '@mui/material';
+import { Stack, Typography, CircularProgress } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
@@ -42,7 +42,7 @@ export default function SaleTableRow({
   const {
     createdAt,
     total_price,
-    status,
+    // status,
     type,
     partner,
     partner_type,
@@ -52,6 +52,10 @@ export default function SaleTableRow({
     other_product,
     course,
     school,
+    total_price_without_tax,
+    total_tax_amount,
+    tax_percentage,
+    total_commission,
   } = row;
   // const navigate = useNavigate();
 
@@ -60,6 +64,9 @@ export default function SaleTableRow({
   const popover = usePopover();
   const { data: partnerType } = useGetEncryptLocalData('partnerType');
   const { role } = useGetRoles();
+
+  // const handleSaleItemName = () =>
+  //   other_product?.title || school?.lab_model?.title || course?.title || '---';
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -75,7 +82,7 @@ export default function SaleTableRow({
       case 'partnership':
         return {
           title: other_product?.title,
-          subtitle: 'Registration',
+          subtitle: '',
         };
 
       case 'course':
@@ -86,15 +93,18 @@ export default function SaleTableRow({
 
       case 'school':
         return {
-          title: school?.name,
-          subtitle: school?.email,
+          title: school?.lab_model?.title,
+          subtitle: '',
         };
 
       default:
         return '';
     }
   };
-
+  const formatText = (text) =>
+    text
+      .replace(/_/g, ' ') // Replace underscores with spaces
+      .replace(/\b\w/g, (char) => char.toUpperCase());
   return (
     <>
       {loading ? (
@@ -127,20 +137,19 @@ export default function SaleTableRow({
             />
           </TableCell>
           {partnerType === 'country_head' && (tab === 'subpartner' || !tab) && (
-            <>
-              <TableCell align="left">
-                <Link to={paths.dashboard.partner_view(partner?._id)}>
-                  <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                    {partner?.name}
-                  </Typography>
-                </Link>
-              </TableCell>
-              <TableCell align="left">
-                <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                  {partner_type?.title || '---'}
+            <TableCell align="left" sx={{ display: 'flex', flexDirection: 'column' }}>
+              <Link to={paths.dashboard.partner_view(partner?._id)}>
+                <Typography
+                  sx={{ textTransform: 'capitalize', fontWeight: 'bold', fontSize: '13px' }}
+                  variant="caption"
+                >
+                  {partner?.name || '---'}
                 </Typography>
-              </TableCell>
-            </>
+              </Link>
+              <Typography sx={{ textTransform: 'capitalize', mt: 0.5 }} variant="caption">
+                {partner_type?.title || partner?.type || '---'}
+              </Typography>
+            </TableCell>
           )}
 
           {sale_item?.course && (
@@ -181,8 +190,9 @@ export default function SaleTableRow({
               </Typography>
             </TableCell>
           )}
+
           {/* {other_product && ( */}
-          <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
+          {/* <TableCell align="start" sx={{ textTransform: 'capitalize' }}>
             <ListItemText
               primary={getSaleItemDetails()?.title || ''}
               secondary={getSaleItemDetails()?.subtitle ?? ''}
@@ -193,21 +203,83 @@ export default function SaleTableRow({
                 typography: 'caption',
               }}
             />
-          </TableCell>
+          </TableCell> */}
           {/* // )} */}
 
-          <TableCell align={minimal ? 'left' : 'center'} sx={{ textTransform: 'capitalize' }}>
-            {type === 'other' ? 'Other Product' : type}
+          <TableCell align="left" sx={{ textTransform: 'capitalize' }}>
+            <Typography variant="body2">
+              <ListItemText
+                primary={getSaleItemDetails()?.title || ''}
+                secondary={getSaleItemDetails()?.subtitle ?? ''}
+                primaryTypographyProps={{
+                  sx: {
+                    maxWidth: 200,
+                    wordBreak: 'break-word', // Ensure it wraps inside max-width
+                    whiteSpace: 'normal', // Allow wrapping
+                  },
+                  typography: 'body2',
+                }}
+                secondaryTypographyProps={{
+                  mt: 0.5,
+                  component: 'span',
+                  typography: 'caption',
+                }}
+              />
+              <Label color={type === 'school' ? 'success' : 'info'}>{type}</Label>
+            </Typography>
           </TableCell>
 
-          <TableCell>
+          {role === 'super_admin' && !minimal && (
+            <TableCell align="left">
+              <Stack spacing={0.5}>
+                {' '}
+                {/* Reduce spacing */}
+                <Typography
+                  sx={{
+                    textTransform: 'capitalize',
+                    fontWeight: 'bold',
+                    fontSize: '13px',
+                    marginBottom: 0,
+                  }}
+                  variant="caption"
+                >
+                  {partner?.name || '---'}
+                </Typography>
+                <Typography sx={{ textTransform: 'capitalize', marginBottom: 0 }} variant="caption">
+                  {partner?.type ? formatText(partner.type) : '---'}
+                </Typography>
+              </Stack>
+            </TableCell>
+          )}
+
+          <TableCell align="left">
             <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+              {total_price_without_tax ? `₹${total_price_without_tax?.toFixed(2)}` : '---'}
+            </Typography>
+          </TableCell>
+
+          <TableCell align="left">
+            <Stack direction="row" spacing={0.5}>
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                {total_tax_amount ? `₹${total_tax_amount?.toFixed(2)}` : '---'}
+              </Typography>
+              <Typography variant="caption">
+                {total_tax_amount && `(${tax_percentage}%)`}
+              </Typography>
+            </Stack>
+          </TableCell>
+          <TableCell>
+            <Typography sx={{ textTransform: 'capitalize', fontWeight: 'bold' }} variant="caption">
               ₹ {amount}
             </Typography>
           </TableCell>
 
-          <TableCell>
-            <Label
+          {role === 'super_admin' && (
+            <TableCell>
+              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
+                ₹ {total_commission?.toFixed(2)}
+              </Typography>
+              {/* <Label
               variant="soft"
               color={
                 (status === 'approved' && 'success') ||
@@ -217,17 +289,9 @@ export default function SaleTableRow({
               }
             >
               {status}
-            </Label>
-          </TableCell>
-
-          {role === 'super_admin' && !minimal && (
-            <TableCell align="left">
-              <Typography sx={{ textTransform: 'capitalize' }} variant="caption">
-                {partner?.name || '−−−'}
-              </Typography>
+            </Label> */}
             </TableCell>
           )}
-
           {partnerType === 'country_head' && (
             <TableCell>
               <Iconify

@@ -199,7 +199,7 @@ export default function PartnerFilterToolbar({ partnerFilters }) {
       value: '',
     },
     {
-      label: 'Affiliate',
+      label: 'Company Promoter',
       value: 'affiliate',
     },
     {

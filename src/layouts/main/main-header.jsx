@@ -1,5 +1,8 @@
-import { useSnackbar } from 'notistack';
+import moment from 'moment';
+import PropTypes from 'prop-types';
 import { useLocation } from 'react-router';
+import { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Stack from '@mui/material/Stack';
 import AppBar from '@mui/material/AppBar';
@@ -13,16 +16,18 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useOffSetTop } from 'src/hooks/use-off-set-top';
 import { useResponsive } from 'src/hooks/use-responsive';
-import { useGetRoles, useGetToken } from 'src/hooks/useHandleSessions';
+import { useGetToken } from 'src/hooks/useHandleSessions';
 
 import { bgBlur } from 'src/theme/css';
 import { colors } from 'src/theme/colors';
 import { TOKEN_PREFIX } from 'src/server/api/http';
+import { getSettingsDetails } from 'src/server/api/settings';
 
-// import Logo from 'src/components/logo';
 import LogoAcademy from 'src/components/logo/logoAcademy';
 
 import CourseSearchBar from 'src/sections/lms/searchbar';
+import CourseSearchDropdown from 'src/sections/lms/searchbar/CourseSearhDropdown';
+// import logoAcademy from 'src/assets/logo/Academy_logo.png'
 
 import NavMobile from './nav/mobile';
 import { HEADER } from '../config-layout';
@@ -33,69 +38,130 @@ import AccountPopover from '../common/account-popover';
 
 // ----------------------------------------------------------------------
 
-export default function MainHeader() {
+export default function MainHeader({ noBanner }) {
   const theme = useTheme();
   const location = useLocation();
   const router = useRouter();
+  const dispatch = useDispatch();
 
   const mdUp = useResponsive('up', 'md');
   const mobile = useResponsive('down', 'md');
   const offsetTop = useOffSetTop(HEADER.H_DESKTOP);
 
-  const { enqueueSnackbar } = useSnackbar();
-  const { role } = useGetRoles();
   const { token } = useGetToken(TOKEN_PREFIX);
+  const { settingsData } = useSelector((state) => ({
+    settingsData: state.settings.settingsDetails,
+  }));
 
-  const checkUserLogged = () => {
-    if (!token && role !== 'student') {
-      enqueueSnackbar('To access the exam material, kindly log in', {
-        variant: 'info',
-        autoHideDuration: 5000,
-      });
-      return false;
+  const [countdown, setCountdown] = useState('');
+
+  // Fetch banner settings
+  useEffect(() => {
+    const credentials = { dispatch };
+    dispatch(getSettingsDetails(credentials));
+  }, [dispatch]);
+
+  const bannerData = settingsData?.settings?.banner;
+
+  // Countdown timer logic
+  useEffect(() => {
+    if (bannerData?.show_banner && bannerData?.date) {
+      const targetDate = moment.utc(bannerData.date).valueOf();
+
+      if (!targetDate || Number.isNaN(targetDate)) {
+        return; // Return early if the date is invalid
+      }
+
+      // Countdown update function
+      const updateCountdown = () => {
+        const now = moment().valueOf(); // Current time in milliseconds
+        const distance = targetDate - now;
+
+        if (distance > 0) {
+          const duration = moment.duration(distance);
+          const hours = Math.floor(duration.asHours()); // Get total hours
+          const minutes = duration.minutes();
+          const seconds = duration.seconds();
+
+          setCountdown(`${hours}H:${minutes}M:${seconds}S`);
+        } else {
+          setCountdown('Event Started');
+        }
+      };
+
+      updateCountdown(); // Run immediately to avoid delay
+      const interval = setInterval(updateCountdown, 1000); // Update every second
+
+      // Cleanup interval on unmount
+      // eslint-disable-next-line consistent-return
+      return () => {
+        clearInterval(interval);
+      };
     }
-    return true;
+  }, [bannerData]);
+
+  // Handle button clicks
+  const handleCoursesViewClick = () => {
+    router.push(paths.public.student_courses);
   };
 
-  const handleExamViewClick = () => {
-    const logged = checkUserLogged();
-    if (logged) {
-      router.push(paths.auth.exams);
-    }
+  const handleProfileViewClick = () => {
+    router.push(paths.auth.student_profile);
   };
-
-  // const handleResourceViewClick = () => {
-  //   router.push(paths.public.resource)
-  // }
-
-  //   const handleNavigateBack = () => {
-  //   // Display a confirmation message when the user tries to navigate back
-  //   if (window.confirm('Are you sure you want to go back? Your unsaved changes may be lost.')) {
-  //     navigate(-1); // Navigate back
-  //   }
-  // };
 
   return (
-    <AppBar>
-      <Stack
-        display="flex"
-        alignItems="center"
-        justifyContent="center"
-        padding={1}
-        sx={{ backgroundColor: colors.stem_blue }}
-      >
-        <Typography
-          variant={mobile ? 'caption' : 'body2'}
-          textAlign="center"
-          className="footer-copyrights"
-          color={colors.white}
+    <AppBar sx={{ backgroundColor: '#fff' }}>
+      {/* Banner Section */}
+      {!noBanner && bannerData?.show_banner && (
+        <Stack
+          display="flex"
+          alignItems="center"
+          justifyContent="center"
+          padding={1}
+          direction="row"
+          sx={{ backgroundColor: '#B20000', textAlign: 'center' }}
         >
-          EVENT 1 STARTS IN <span style={{ color: colors.stem_orange }}>46H:35M:20S</span> or{' '}
-          <span style={{ color: colors.stem_orange }}> 12/12/2024</span> scrolling for two or more
-          events!
-        </Typography>
-      </Stack>
+          {countdown === 'Event Started' ? (
+            <Typography
+              variant={mobile ? 'caption' : 'body2'}
+              sx={{
+                color: colors.stem_orange,
+                fontStyle: 'italic',
+                fontWeight: 'bold',
+                marginRight: 1,
+              }}
+            >
+              Event Started on
+            </Typography>
+          ) : (
+            <Typography
+              variant={mobile ? 'caption' : 'body2'}
+              color={colors.white}
+              sx={{ fontWeight: 'bold' }}
+            >
+              {bannerData?.banner_text} STARTS IN{' '}
+              <Box component="span" sx={{ color: colors.stem_orange, fontStyle: 'italic' }}>
+                {countdown}
+              </Box>
+              <Box component="span" sx={{ mx: 0.5, color: colors.white }}>
+                or
+              </Box>
+            </Typography>
+          )}
+          <Typography
+            variant={mobile ? 'caption' : 'body2'}
+            sx={{
+              color: colors.stem_orange,
+              fontStyle: 'italic',
+              fontWeight: 'bold',
+            }}
+          >
+            {new Date(bannerData?.date).toLocaleDateString('en-GB')}
+          </Typography>
+        </Stack>
+      )}
 
+      {/* Main Toolbar */}
       <Toolbar
         disableGutters
         sx={{
@@ -108,9 +174,7 @@ export default function MainHeader() {
             duration: theme.transitions.duration.shorter,
           }),
           ...(offsetTop && {
-            ...bgBlur({
-              color: theme.palette.background.default,
-            }),
+            ...bgBlur({ color: theme.palette.background.default }),
             height: {
               md: HEADER.H_DESKTOP_OFFSET,
             },
@@ -119,67 +183,57 @@ export default function MainHeader() {
       >
         <Container
           maxWidth={location?.pathname === `${paths.public.academy_landing}/home` ? 'xl' : 'xl'}
-          sx={{ height: 1, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+          sx={{
+            height: 1,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+          }}
         >
           <LogoAcademy />
 
-          {/* <Stack
-            direction="row"
-            alignItems="center"
-            spacing={2}
-            flexGrow={1}
-          // sx={{ width: '50%' }}
-          // lg={3}
-          >
+          {/* <Box component="img" src={logoAcademy} alt="Academy Logo" sx={{ height: 190 }} /> */}
 
-            <TextField
-              sx={{ mx: 3, }}
-              className='main-head-search'
-              fullWidth
-              // value={}
-              // onChange={handleFilterName}
-              placeholder="Search a Course"
-              InputProps={{
-                startAdornment: (
-                  <InputAdornment position="start">
-                    <Iconify icon="eva:search-fill" sx={{ color: 'text.disabled' }} />
-                  </InputAdornment>
-                ),
-              }}
-            />
-          </Stack> */}
-          {mdUp && <CourseSearchBar />}
-          {/* <Box sx={{ flexGrow: 1 }} /> */}
+          {/* Desktop Search */}
+          {mdUp &&
+            (location.pathname === `${paths.public.academy_landing}/home` ? (
+              <CourseSearchBar />
+            ) : (
+              <CourseSearchDropdown />
+            ))}
 
+          {/* Buttons & Menu */}
           <Box sx={{ display: 'flex', alignItems: 'center' }}>
             <Stack alignItems="center" direction={{ xs: 'row', md: 'row-reverse' }}>
               {!token && mdUp && (
                 <LoginButton
                   variant="contained"
-                  sx={{ backgroundColor: colors.stem_blue, color: colors?.white }}
+                  sx={{ backgroundColor: colors.stem_blue, color: colors.white }}
                   title="Sign up"
                   path={paths.public.academy_regstration}
                 />
               )}
               {!token && mdUp && (
-                <LoginButton path={paths.public.academy_login} sx={{ color: colors?.stem_blue }} />
+                <LoginButton path={paths.public.academy_login} sx={{ color: colors.stem_blue }} />
               )}
-              {mdUp && (
+              {token && mdUp && (
                 <Button
-                  onClick={handleExamViewClick}
+                  onClick={handleProfileViewClick}
                   variant="outlined"
-                  sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}
+                  sx={{ mr: 1, color: colors.stem_blue, width: 'max-content' }}
                 >
-                  My Exams
+                  Account
                 </Button>
               )}
-              {/* {mdUp &&
+              {token && mdUp && (
                 <Button
-                  onClick={handleResourceViewClick}
-                  variant="outlined" sx={{ mr: 1, color: colors?.stem_blue, width: 'max-content' }}>
-                  Resources
-                </Button>} */}
-
+                  onClick={handleCoursesViewClick}
+                  variant="outlined"
+                  sx={{ mr: 1, color: colors.stem_blue, width: 'max-content' }}
+                >
+                  My Learning
+                </Button>
+              )}
               {!mdUp && <NavMobile data={navConfig} />}
             </Stack>
             {token && <AccountPopover />}
@@ -187,7 +241,23 @@ export default function MainHeader() {
         </Container>
       </Toolbar>
 
+      {/* Mobile Search - Under Toolbar */}
+      {!mdUp && (
+        <Box sx={{ px: 2, py: 1, backgroundColor: '#fff' }}>
+          {location.pathname === `${paths.public.academy_landing}/home` ? (
+            <CourseSearchBar />
+          ) : (
+            <CourseSearchDropdown />
+          )}
+        </Box>
+      )}
+
+      {/* Header Shadow */}
       {offsetTop && <HeaderShadow />}
     </AppBar>
   );
 }
+
+MainHeader.propTypes = {
+  noBanner: PropTypes.any,
+};

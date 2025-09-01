@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { forwardRef } from 'react';
-import { useLocation } from 'react-router';
+// import { useLocation } from 'react-router';
 
 import Box from '@mui/material/Box';
 import Link from '@mui/material/Link';
@@ -8,10 +8,12 @@ import Link from '@mui/material/Link';
 import { paths } from 'src/routes/routes/paths';
 import { RouterLink } from 'src/routes/components';
 
-import logoDarkPng from 'src/assets/logo/logo_dark.png';
+// import logoDarkPng from 'src/assets/logo/logo_dark.png';
 import logoWhitePng from 'src/assets/logo/logo_white.png';
 import logoSmDarkPng from 'src/assets/logo/logo_sm_dark.png';
 import logoSmWhitePng from 'src/assets/logo/logo_sm_white.png';
+import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
+import logoAcademy from 'src/assets/logo/Academy_logo.png';
 
 import Image from '../image';
 import { useSettingsContext } from '../settings';
@@ -20,9 +22,10 @@ import { useSettingsContext } from '../settings';
 
 const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...other }, ref) => {
   const settings = useSettingsContext();
-  const location = useLocation();
-  // const params = useParams();
-  const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
+  const { isMobile } = useDevice();
+
+  // const location = useLocation();
+  // const selectedLogo = color === 'light' ? logoWhitePng : logoDarkPng;
 
   const logoLight = (
     <>
@@ -44,17 +47,27 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
         </Box>
       ) : (
         <Box
-          ref={ref}
-          component="div"
           sx={{
-            width: 130,
-            height: 40,
-            display: 'inline-flex',
-            ...sx,
+            height:  isMobile ? 40 :80, // wrapper fixed height
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'flex-start',
           }}
-          {...other}
         >
-          <Image objectFit="contain" alt="logo" src={selectedLogo} />
+          <Box
+            ref={ref}
+            component="div"
+            sx={{
+              width: 220,
+              height: isMobile ? 40 : 80, // large logo height
+              display: 'inline-flex',
+              alignItems: 'center',
+              ...sx,
+            }}
+            {...other}
+          >
+            <Image objectFit="contain" alt="logo" src={logoAcademy} />
+          </Box>
         </Box>
       )}
     </>
@@ -80,17 +93,27 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
         </Box>
       ) : (
         <Box
-          ref={ref}
-          component="div"
           sx={{
-            width: 130,
-            height: 40,
-            display: 'inline-flex',
-            ...sx,
+            height: 80,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'flex-start',
           }}
-          {...other}
         >
-          <Image objectFit="contain" alt="logo" src={logoWhitePng} />
+          <Box
+            ref={ref}
+            component="div"
+            sx={{
+              width: 130,
+              height: 40,
+              display: 'inline-flex',
+              alignItems: 'center',
+              ...sx,
+            }}
+            {...other}
+          >
+            <Image objectFit="contain" alt="logo" src={logoWhitePng} />
+          </Box>
         </Box>
       )}
     </>
@@ -100,36 +123,12 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
     return logoLight;
   }
 
-  console.log(paths.auth.exams);
-
-  console.log(location.pathname);
-
-  // const handleLogoRoute = () => {
-  //   switch (location?.pathname) {
-  //     case `${paths.public.academy_landing}/home`:
-  //     case `${paths.public.course_view(params?.id)}`:
-  //       return paths.public.academy_landing;
-  //     case paths.auth.login_academy:
-  //       return paths.auth.login_academy;
-  //     case paths.auth.academy_registration:
-  //       return paths.auth.academy_registration;
-  //     default:
-  //       return paths.auth.exams;
-  //   }
-  // };
-
   return (
     <>
       {theme === 'dark' ? (
         <Link
           component={RouterLink}
           href={paths.public.academy_landing}
-          // href={
-          //   location?.pathname === `${paths.public.academy_landing}/home` ||
-          //   location?.pathname === paths.public.course_view(params?.id)
-          //     ? paths.public.academy_landing
-          //     : paths.auth.exams
-          // }
           sx={{ display: 'contents' }}
         >
           {logoDark}
@@ -138,12 +137,6 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
         <Link
           component={RouterLink}
           href={paths.public.academy_landing}
-          // href={
-          //   location?.pathname === `${paths.public.academy_landing}/home` ||
-          //   location?.pathname === paths.public.course_view(params?.id)
-          //     ? paths.public.academy_landing
-          //     : paths.auth.exams
-          // }
           sx={{ display: 'contents' }}
         >
           {settings.themeMode === 'light' ? logoLight : logoDark}

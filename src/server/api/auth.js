@@ -2,7 +2,12 @@ import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/routes/paths';
 
-import { useSetRole, useSetToken, useSetEncryptLocalData } from 'src/hooks/useHandleSessions';
+import {
+  useSetRole,
+  useSetToken,
+  useSetOtpToken,
+  useSetEncryptLocalData,
+} from 'src/hooks/useHandleSessions';
 
 import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
@@ -61,7 +66,7 @@ export const passwordReset = createAsyncThunk(
           case 'school':
             return router.push(paths.public.school_login);
           case 'student':
-            return router.push(`${paths.public.academy_login}?isExam`);
+            return router.push(`${paths.public.academy_login}`);
 
           default:
             router.push(paths.public.admin_login);
@@ -240,28 +245,83 @@ export const updateUserProfile = createAsyncThunk(
 );
 
 // student login
-
 export const studentLoginApi = createAsyncThunk(
   'auth/student/login',
   async ({ state, dispatch, navigate, isExam }) => {
     try {
       const response = await post('student/login', state);
-      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated' }));
+
       if (response) {
         useSetToken(response?.token);
         useSetRole(response?.role);
+
         if (isExam === 'isExam') {
           navigate(paths.auth.exams);
         } else {
-          navigate(paths.public.academy_landing, { replace: true });
+          try {
+            const page = 1;
+            const search = '';
+            const limit = '';
+
+            const courseResponse = await post(
+              `/student-course/student/all/?page=${page}&search=${search}&limit=${limit}`
+             
+            );
+            // If something in response is missing, call again
+            if (courseResponse?.studentCourses.length === 0) {
+              navigate(paths.public.academy_landing, { replace: true });
+            } else {
+              navigate(paths.public.student_courses, { replace: true });
+            }
+          } catch (courseError) {
+            dispatch(activeSnack({ type: 'error', message: 'Failed to load courses' }));
+          }
+        }
+
+        return response;
+      }
+
+      return dispatch(activeSnack({ type: 'error', message: 'Something went wrong' }));
+    } catch (error) {
+      dispatch(
+        activeSnack({ type: 'error', message: error?.response?.data?.message || 'Login failed' })
+      );
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const quickRegistration = createAsyncThunk(
+  'auth/quick-registration',
+  async ({ state, dispatch, navigate, courseId, title, courseType }) => {
+    try {
+      const response = await post('/student/login', state);
+      dispatch(activeSnack({ type: 'success', message: 'Successfully Authenticated ' }));
+
+      console.log(response);
+
+      if (response) {
+        useSetToken(response?.token);
+        useSetRole(response?.role);
+        console.log('response');
+        if (courseType === 'FREE') {
+          console.log('response1');
+
+          navigate(paths.public.course_view(title?.replace(/\s+/g, '-')), { replace: true });
+        } else {
+          console.log('response2');
+
+          navigate(paths.public.course_checkout(courseId), { replace: true });
         }
         return response;
       }
 
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+      dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+      return null;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
+      return error?.response?.data?.message;
     }
   }
 );
@@ -298,12 +358,20 @@ export const emailVerifyAcademy = createAsyncThunk(
   async ({ state, dispatch, handleOtpCode }) => {
     try {
       const URL = `/student/v2/register`;
+
       const response = await post(URL, state);
+      console.log('response=>', response);
+
       if (response?.user) {
         if (handleOtpCode) {
           handleOtpCode();
         }
+
         dispatch(activeSnack({ type: 'success', message: response?.message }));
+        return response;
+      }
+      if (response?.is_registered) {
+        dispatch(activeSnack({ type: 'error', message: 'Email already exist' }));
         return response;
       }
       return dispatch(activeSnack({ type: 'error', message: response?.message }));
@@ -324,6 +392,8 @@ export const registerAcademyV2 = createAsyncThunk(
         if (reset) {
           reset();
         }
+        useSetToken(response?.token);
+        useSetRole(response?.role);
         if (router) {
           router.push(paths.public.academy_login);
         }
@@ -334,6 +404,46 @@ export const registerAcademyV2 = createAsyncThunk(
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const quickRegisterAcademyV2 = createAsyncThunk(
+  'student/quick/register/v2',
+  async ({ state, reset, dispatch, title, router, courseId, courseType }) => {
+    try {
+      const URL = '/student/v2/profile/new';
+      const response = await post(URL, state);
+
+      if (response) {
+        if (reset) {
+          reset();
+        }
+
+        useSetToken(response?.token);
+        useSetRole(response?.role);
+
+        if (courseType === 'FREE') {
+          router.push(paths.public.course_view(title.replace(/\s+/g, '-')));
+        } else {
+          router.push(paths.public.course_checkout(courseId));
+        }
+
+        dispatch(activeSnack({ type: 'success', message: 'Student Registered Successfully' }));
+        return response;
+      }
+      dispatch(
+        activeSnack({ type: 'error', message: response?.message || 'No response received' })
+      );
+      return null;
+    } catch (error) {
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'An error occurred',
+        })
+      );
+      throw error?.response?.data?.message || error;
     }
   }
 );
@@ -371,12 +481,13 @@ export const getStudentProfile = createAsyncThunk('student/profile', async ({ di
 
 export const otpVerification = createAsyncThunk(
   'otp/verify',
-  async ({ state, dispatch, email }) => {
+  async ({ state, dispatch, email, is_quick_register }) => {
     try {
       const response = await post('/verify_otp', state);
       dispatch(activeSnack({ type: 'success', message: response?.message }));
       if (response) {
-        useSetToken(response?.token);
+        useSetOtpToken(response?.token);
+
         return {
           response,
           email,
@@ -384,6 +495,33 @@ export const otpVerification = createAsyncThunk(
       }
       return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
     } catch (error) {
+      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
+      throw error?.response?.data?.message;
+    }
+  }
+);
+
+export const quickRegisterApi = createAsyncThunk(
+  'auth/quick/register',
+  async ({ state, dispatch, handleChangeStep }) => {
+    try {
+      const response = await post('/student/v2/register', state);
+      console.log('fdfdfdfdfdfdf');
+
+      if (response) {
+        if (response?.is_registered) {
+          handleChangeStep('password');
+        }
+        if (response?.user) {
+          handleChangeStep('otp');
+        }
+
+        return response;
+      }
+      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+    } catch (error) {
+      console.log(error);
+
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
       throw error?.response?.data?.message;
     }

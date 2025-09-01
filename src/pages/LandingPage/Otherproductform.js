@@ -242,12 +242,14 @@ export default function OtherProductForm({
   //   }
   // };
 
+  
   // Step two := handle Razor pay payment
   const handleRazorPayPayment = useCallback(async () => {
     setCustomLoader(true);
     try {
       const credentials = {
-        registerId: otherProductRegister?._id,
+        // type: 'REGISTRATION',
+        registration: otherProductRegister?._id,
       };
 
       dispatch(createOtherProductPayment(credentials));
@@ -640,7 +642,7 @@ export default function OtherProductForm({
         }}
       >
         <Typography variant="subtitle1" fontSize={18} gutterBottom>
-          Enter your details to register
+          Enter your Details to Register
         </Typography>
 
         <FormProvider methods={methods} onSubmit={handleSubmit(onSubmit)}>
@@ -682,7 +684,7 @@ export default function OtherProductForm({
               }}
               fullWidth
             >
-              {offerAmount ? ` Pay (₹${offerAmount}) & Register ` : 'Register'}
+              {offerAmount ? ` Pay ₹${offerAmount} & Register ` : 'Register'}
             </LoadingButton>
           </Stack>
         </FormProvider>

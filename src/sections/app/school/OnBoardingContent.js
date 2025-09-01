@@ -264,6 +264,7 @@ export default function OnBoardingContent({ onBoardingData }) {
           <Typography fontSize={24} fontWeight={700}>
             Choose your lab model
           </Typography>
+
           {/* <Typography fontSize={14} fontWeight={400} color="gray" pt={2}>
             Test description test description hjghdrtsdesa gcfsser
           </Typography> */}

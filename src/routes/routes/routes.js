@@ -26,9 +26,11 @@ import SessionView from 'src/pages/School/SessionView/SessionView';
 import CourseListView from 'src/pages/School/course/CourseListView';
 import AcademyExamRegister from 'src/pages/LMS/AcademyExamRegister';
 import SaleItemsListViewForPartner from 'src/pages/Partner/saleItems';
-import CourseSingleView from 'src/pages/School/course/CourseSingleView';
+// import CourseSingleView from 'src/pages/School/course/CourseSingleView';
 import AcademyCourseSingleView from 'src/pages/LMS/AcademyCourseSingleView';
 import PasswordVerification from 'src/pages/Common/Auth/PasswordVerification';
+
+import CheckoutPage from 'src/sections/lms/courses/CourseCheckout/courseCheckout';
 // import StudentCertificate2 from 'src/pages/Common/Certificate/student-certificate-download2';
 
 import LabPage from 'src/pages/LandingPage/Lab';
@@ -40,24 +42,36 @@ import CoursePage from 'src/pages/LandingPage/Courses';
 import CollagePage from 'src/pages/LandingPage/Collage';
 import ContactUs from 'src/pages/LandingPage/ContactUs';
 import ClassList from 'src/pages/Admin/class/Class-list';
+import CourseOrders from 'src/pages/Admin/orders/Orders';
 import SimpleLayout from 'src/layouts/simple/SimpleLayout';
 import PartnerWithUs from 'src/pages/LandingPage/partnerWithUs';
+import SimpleHeaderLayout from 'src/layouts/auth/simple-header';
 // import AcademyRegisterPage from 'src/pages/LMS/AcademyRegister';
 import StudentExams from 'src/pages/Admin/StudentExam/exam-list';
 import { AptitudeTest } from 'src/pages/LandingPage/AptitudeTest';
+import Transactions from 'src/pages/Admin/Transactions/Transaction';
+import OrderSingleView from 'src/pages/Admin/orders/SingleViewIndex';
 // import SchoolRegistration from 'src/pages/School/SchoolRegistration';
 import FacilitatorPage from 'src/pages/LandingPage/CourseFaciliatator';
 import OtherProducts from 'src/pages/Admin/otherProducts/otherProducts';
 // import PartnerRegistration from 'src/pages/Admin/Partner/PartnerRegistration';
 import CreateOtherProduct from 'src/pages/Admin/otherProducts/createOtherProduct';
+import CourseGradeList from 'src/pages/Admin/course/Grade/Course-Admin-Grade-list';
 import CertificateVerificationPage from 'src/pages/LMS/CertificateVerificationPage';
 import CertificateTemplateList from 'src/pages/Admin/certificate/Certificate-Template-list';
+import CourseCategoryList from 'src/pages/Admin/course/Category/Course-Admin-Category-list';
 
 import { SplashScreen } from 'src/components/loading-screen';
 
+import NewCourseCRUDPage from 'src/sections/course/courseCreatePage';
+import PaymentSuccessPage from 'src/sections/lms/courses/CourseCheckout/PaymentSuccessPage';
+import PaymentFailurePage from 'src/sections/lms/courses/CourseCheckout/PaymentFailurePage';
 import AcademyRegistrationView from 'src/sections/auth/academyRegistration/academy-register-view';
 import SchoolRegistrationView from 'src/sections/auth/schoolRegistration/school-registration-view';
 import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partner-registration-view';
+import SchoolCourseSingleView from 'src/pages/School/course/SchoolCourseSingleView';
+import SchoolContentView from 'src/pages/School/course/SchoolContentView';
+import StudentSchoolView from 'src/pages/School/student/StudetnList-View';
 
 const PartnerCommissionAdmin = lazy(
   () => import('src/pages/Admin/partnerCommission/PartnerCommission-all-list')
@@ -97,6 +111,12 @@ const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'))
 //   () => import('src/sections/auth/academyRegistration/academy-register-view')
 // );
 
+const StudentCoursesPage = lazy(() => import('src/pages/LMS/StudentCourses'));
+
+const AcademyQuickRegister = lazy(
+  () => import('src/sections/lms/courses/quikRegister/academyQuickRegister')
+);
+
 // const SchoolRegistration = lazy(() => import('src/pages/School/SchoolRegistration'));
 const LandingPage = lazy(() => import('src/pages/Common/LandingWeb/LandingPage'));
 const SalePage = lazy(() => import('src/pages/Admin/Sale/SaleListView'));
@@ -131,6 +151,7 @@ const StudentSingleViewPage = lazy(() => import('src/pages/Admin/student/Student
 const StudentCertificatePage = lazy(
   () => import('src/pages/Admin/studentCertificate/Student-Certificate-list')
 );
+
 const OtherProductPage = lazy(() => import('src/pages/LandingPage/otherProductPage'));
 
 const Registrations = lazy(() => import('src/pages/Admin/registrations/Registrations'));
@@ -149,7 +170,9 @@ const lmsRoutes = [
     path: 'academy',
     element: (
       <MainLayout fallback={<SplashScreen />}>
-        <Outlet />
+        <div style={{ minHeight: '100vh' }}>
+          <Outlet />
+        </div>
       </MainLayout>
     ),
     children: [
@@ -179,13 +202,23 @@ const lmsRoutes = [
         ),
       },
       {
-        path: 'course/:id',
+        path: 'course/:title',
         element: (
           <PublicGuard>
             <AcademyCourseSingleView />
           </PublicGuard>
         ),
       },
+
+      {
+        path: 'courses',
+        element: (
+          <PublicGuard isProtected>
+            <StudentCoursesPage />
+          </PublicGuard>
+        ),
+      },
+
       {
         path: 'course/content/:id',
         element: (
@@ -224,6 +257,33 @@ const lmsRoutes = [
         element: (
           <PublicGuard isProtected>
             <AcademyExamsOver />
+          </PublicGuard>
+        ),
+      },
+      {
+        // remove incept option from this page
+        path: 'course/checkout/:id',
+        element: (
+          <PublicGuard isProtected>
+            <CheckoutPage />
+          </PublicGuard>
+        ),
+      },
+
+      {
+        path: 'payment-success',
+        element: (
+          <PublicGuard isProtected>
+            <PaymentSuccessPage />
+          </PublicGuard>
+        ),
+      },
+      {
+        // remove incept option from this page
+        path: 'payment-failure/:id',
+        element: (
+          <PublicGuard isProtected>
+            <PaymentFailurePage />
           </PublicGuard>
         ),
       },
@@ -348,6 +408,15 @@ const publicRoutes = [
     ),
   },
   {
+    path: 'academy-quick-register/:id',
+    element: (
+      <SimpleHeaderLayout fallback={<SplashScreen />}>
+        <AcademyQuickRegister />
+      </SimpleHeaderLayout>
+    ),
+  },
+
+  {
     path: 'partner/registration',
     element: (
       <RegisterLayout
@@ -384,10 +453,9 @@ const publicRoutes = [
       <RegisterLayout
         name="Academy"
         image={AcademyBg}
-        text="Get the Complete Solution for STEM Education, Coding, Robotics, AI, IoT,
-       and more. Our programs help students learn important
-       skills for the future, making technology easy
-        to understand and use."
+        text="Join the future of STEM learning — Coding, Robotics, AI, IoT, and more. Register now to gain
+              real-world tech skills with hands-on courses designed to make learning smart, simple, and
+              future-focused."
         route={paths.public.academy_login}
       >
         <AcademyRegistrationView />
@@ -625,6 +693,10 @@ const adminRoutes = [
     element: <EarningAdminPage />,
   },
   {
+    path: 'course/create',
+    element: <NewCourseCRUDPage />,
+  },
+  {
     path: 'sale',
     element: <SalePage />,
   },
@@ -664,6 +736,10 @@ const adminRoutes = [
     path: 'course',
     element: <CourseListPage />,
   },
+  {
+    path: 'course/update/:id',
+    element: <NewCourseCRUDPage />,
+  },
   { path: 'course/:id', element: <CourseSingleViewPage /> },
   {
     path: 'exam',
@@ -688,12 +764,35 @@ const adminRoutes = [
     element: <CertificateTemplateList />,
   },
   {
+    path: 'course/category',
+    element: <CourseCategoryList />,
+  },
+
+  {
+    path: 'transactions',
+    element: <Transactions />,
+  },
+  {
+    path: 'course/grade',
+    element: <CourseGradeList />,
+  },
+  {
     path: 'student-exams',
     element: <StudentExams />,
+  },
+
+  {
+    path: 'course-orders',
+    element: <CourseOrders />,
   },
   {
     path: 'resource',
     element: <ResourceView />,
+  },
+
+  {
+    path: 'course-order/:id',
+    element: <OrderSingleView />,
   },
   {
     path: 'subscription',
@@ -758,7 +857,11 @@ const schoolUserRoutes = [
   },
   {
     path: 'course/:id',
-    element: <CourseSingleView />,
+    element: <SchoolCourseSingleView />,
+  },
+  {
+    path: 'course/content/:id',
+    element: <SchoolContentView />,
   },
   {
     path: 'session/:id',
@@ -775,6 +878,10 @@ const schoolUserRoutes = [
   {
     path: 'resource',
     element: <ResourceSchoolView />,
+  },
+  {
+    path: 'student',
+    element: <StudentSchoolView />,
   },
 ];
 

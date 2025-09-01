@@ -189,11 +189,12 @@ export default function ClassDialog({
     const credentials = {
       page: 1,
       search: searchCourse,
+      labModel: selectedLabModel,
       limit: 10,
       dispatch,
     };
     dispatch(getAllCourses(credentials));
-  }, [dispatch, searchCourse]);
+  }, [dispatch, searchCourse, selectedLabModel]);
 
   const onSubmit = handleSubmit(async (data) => {
     const CreateCredentials = {

@@ -25,7 +25,7 @@ import { getAllExams } from 'src/server/api/exam';
 import { getAllCourses } from 'src/server/api/courses';
 import { getAllStudents } from 'src/server/api/student';
 import {
-  createCertificate,
+  createCertificateV5,
   updateLmsExamCertificateDetails,
 } from 'src/server/api/lmsExamCertificate';
 
@@ -236,7 +236,7 @@ export default function CertificateCrud({
     } else {
       // console.log('modifiedData', modifiedData);
 
-      dispatch(createCertificate(CreateCredentials));
+      dispatch(createCertificateV5(CreateCredentials));
     }
   });
 

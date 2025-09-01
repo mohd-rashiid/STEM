@@ -13,12 +13,15 @@ import {
   confirmPassword,
   loginPartnerApi,
   otpVerification,
+  quickRegisterApi,
   getStudentProfile,
   updateUserProfile,
   registerAcademyV2,
+  quickRegistration,
   emailVerifyAcademy,
   studentRegisterApi,
   updateStudentProfile,
+  quickRegisterAcademyV2,
 } from '../api/auth';
 
 export const authSlice = createSlice({
@@ -30,6 +33,7 @@ export const authSlice = createSlice({
     partner: {},
     loginLoading: false,
     otpLoading: false,
+    quickRegisterData: {},
     error: {},
     user: {
       email: '',
@@ -39,7 +43,12 @@ export const authSlice = createSlice({
     otpData: {},
     userData: {},
   },
-  reducers: {},
+  reducers: {
+    clearAuthDatas: (state) => {
+      state.quickRegisterData = {};
+      state.otpData = {};
+    },
+  },
   extraReducers: {
     // get single student profile
     [getStudentProfile.pending]: (state) => {
@@ -70,6 +79,20 @@ export const authSlice = createSlice({
       state.error = action.error;
     },
 
+    // quick login
+    [quickRegistration.pending]: (state) => {
+      state.loginLoading = true;
+    },
+    [quickRegistration.fulfilled]: (state, action) => {
+      state.loginLoading = false;
+      state.user = action.payload;
+      state.error = {};
+    },
+    [quickRegistration.rejected]: (state, action) => {
+      state.loginLoading = false;
+      state.error = action.error;
+    },
+
     // login
     [studentLoginApi.pending]: (state) => {
       state.loginLoading = true;
@@ -96,6 +119,22 @@ export const authSlice = createSlice({
       state.loginLoading = false;
       state.error = action.error;
     },
+
+    // quick register email api
+
+    [quickRegisterApi.pending]: (state) => {
+      state.loading = true;
+    },
+    [quickRegisterApi.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.quickRegisterData = action.payload;
+      state.error = {};
+    },
+    [quickRegisterApi.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
+
     [loginSchoolApi.pending]: (state) => {
       state.loginLoading = true;
     },
@@ -135,7 +174,19 @@ export const authSlice = createSlice({
       state.loading = false;
       state.error = action.error;
     },
-
+    // quick register school details
+    [quickRegisterAcademyV2.pending]: (state) => {
+      state.loading = true;
+    },
+    [quickRegisterAcademyV2.fulfilled]: (state, action) => {
+      state.loading = false;
+      state.userData = action.payload;
+      state.error = {};
+    },
+    [quickRegisterAcademyV2.rejected]: (state, action) => {
+      state.loading = false;
+      state.error = action.error;
+    },
     /// admin login
     [adminLoginApi.pending]: (state) => {
       state.loginLoading = true;
@@ -278,4 +329,5 @@ export const authSlice = createSlice({
 });
 // export const {} = authSlice.actions;
 
+export const { clearAuthDatas } = authSlice.actions;
 export default authSlice.reducer;

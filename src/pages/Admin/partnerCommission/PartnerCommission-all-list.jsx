@@ -26,6 +26,7 @@ import { CSVLink } from 'react-csv';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetails } from 'src/server/api/excelDownload';
 import { getAllPartnerCommission } from 'src/server/api/partnerCommission';
+import { clearPartnerCommissionByPartnerType } from 'src/server/store/partnerCommission';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
@@ -57,7 +58,7 @@ export default function PartneredCommission() {
   const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const [selectedPartnerType, setSelectedPartnerType] = useState('');
   const [selectedCountry, setSelectedCountry] = useState('');
@@ -87,6 +88,7 @@ export default function PartneredCommission() {
   const [openCreatePartnerCommissionDialog, setOpenCreatePartnerCommissionDialog] = useState(false);
   const [openCountryId, setOpenCountryId] = useState({});
   const [searchText, setSearchText] = useState();
+  const [type, setType] = useState('');
   // const [sortDate, setSortDate] = useState({
   //   from: '',
   //   to: '',
@@ -99,10 +101,11 @@ export default function PartneredCommission() {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'country', label: 'Country ' },
+    { id: 'type', label: 'Type ' },
     { id: 'partner_type', label: 'Partner Type ' },
     { id: 'direct_commission', label: 'Direct Income' },
     { id: 'hierarchy_commission', label: 'Hierarchy Income' },
-    { id: 'type', label: 'Type ' },
+    // { label: 'Sale Item Type', key: 'sale_item_type' },
     { id: 'priority', label: 'Priority ' },
     { id: '', label: '' },
   ];
@@ -115,6 +118,7 @@ export default function PartneredCommission() {
       page: table.page + 1,
       search: searchText || '',
       type: sort,
+      typeValue: type,
       limit: storedRowsPerPage || table.rowsPerPage,
       partnerType: selectedPartnerType?.value,
       country: selectedCountry?.value,
@@ -130,6 +134,7 @@ export default function PartneredCommission() {
     selectedCountry?.value,
     sort,
     storedRowsPerPage,
+    type,
   ]);
 
   useEffect(() => {
@@ -151,7 +156,7 @@ export default function PartneredCommission() {
     // },
     {
       value: 'school',
-      label: 'School',
+      label: 'School lab',
       color: 'info',
       count: partnerCommissionList?.count?.totalSchoolCount,
     },
@@ -161,18 +166,23 @@ export default function PartneredCommission() {
       color: 'success',
       count: partnerCommissionList?.count?.totalCourseCount,
     },
-    // {
-    //   value: 'product',
-    //   label: 'Product',
-    //   color: 'info',
-    //   count: partnerCommissionList?.response?.count?.totalProductCount,
-    // },
-
     {
       value: 'product',
-      label: 'Product',
+      label: 'Kit',
       color: 'error',
       count: partnerCommissionList?.count?.totalProductCount,
+    },
+    {
+      value: 'partnership',
+      label: 'Partnership',
+      color: 'secondary',
+      count: partnerCommissionList?.count?.partnershipCount,
+    },
+    {
+      value: 'other',
+      label: 'Other Product',
+      color: 'warning',
+      count: partnerCommissionList?.count?.otherProductCount,
     },
   ];
 
@@ -234,15 +244,15 @@ export default function PartneredCommission() {
       module_type: 'partner_commission',
       search: searchText,
       partner_type: selectedPartnerType?.value,
-      type: sort,
+      saleItemType: sort,
+      type,
       country: selectedCountry?.value,
       dispatch,
     };
     dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedCountry?.value, selectedPartnerType?.value, sort]);
+  }, [dispatch, searchText, selectedCountry?.value, selectedPartnerType?.value, sort, type]);
   const headers = [
     { label: 'sl', key: 'sl' },
-
     { label: 'Direct Income', key: 'direct_commission' },
     { label: 'Hierarchy Income', key: 'hierarchy_commission' },
     { label: 'Priority', key: 'priority' },
@@ -262,6 +272,7 @@ export default function PartneredCommission() {
 
   const handleClose = () => {
     setOpenCreatePartnerCommissionDialog(false);
+    dispatch(clearPartnerCommissionByPartnerType());
     setOpenCountryId({});
     const credentials = {
       page: table.page + 1,
@@ -277,11 +288,15 @@ export default function PartneredCommission() {
       module_type: 'partner_commission',
       search: searchText,
       partner_type: selectedPartnerType?.value,
-      type: sort,
+      saleItemType: sort,
       country: selectedCountry?.value,
       dispatch,
     };
     dispatch(getExcelDetails(downloadCredentials));
+  };
+
+  const handleTypeChange = (value) => {
+    setType(value);
   };
 
   return (
@@ -403,6 +418,8 @@ export default function PartneredCommission() {
               onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
               setSelectedPartnerType={setSelectedPartnerType}
               setSelectedCountry={setSelectedCountry}
+              type={type}
+              handleChange={handleTypeChange}
             />
           </Stack>
           {/* {!table?.dense && (selectedPartnerType?.label || selectedCountry?.label) && (

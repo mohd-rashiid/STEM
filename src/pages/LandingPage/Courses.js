@@ -406,9 +406,8 @@ Learn Machine Learning,
             alignItems: 'center',
             justifyContent: 'center',
             border: '2px solid',
-            padding: 4,
+            padding: 8, // Increased padding for better spacing
             borderRadius: 45,
-            // width: 300,
           }}
           className="btn-group"
         >
@@ -416,37 +415,35 @@ Learn Machine Learning,
             value={alignment}
             exclusive
             onChange={handleChange}
-            aria-label="Platform"
+            aria-label="Platform Selection"
           >
             <ToggleButton
               id="online"
               value="online"
               className={`lab-switch-button ${alignment === 'online' ? 'active' : ''}`}
-              sx={{ fontSize: isMobile ? 12 : 14 }}
+              sx={{
+                fontSize: isMobile ? 14 : 16, // Increased font size
+                padding: '12px 24px', // Bigger touch target
+                minWidth: 120, // Ensures sufficient width
+                marginRight: 8, // Adds spacing between buttons
+              }}
             >
-              <Link
-                href="/contactUs"
-                target="_blank"
-                style={{ textDecoration: 'none', color: 'white' }}
-                rel="noreferrer"
-              >
-                Online Course
-              </Link>
+              Online Course
             </ToggleButton>
-            {/* <Link to={'#'}> */}
+
             <ToggleButton
               id="offline"
-              style={{ borderRadius: 25, marginLeft: 5 }}
               value="offline"
-              sx={{ fontSize: isMobile ? 12 : 14 }}
               className={`lab-switch-button ${alignment === 'offline' ? 'active' : ''}`}
               onClick={handleClick}
+              sx={{
+                fontSize: isMobile ? 14 : 16, // Increased font size
+                padding: '12px 24px', // Bigger touch target
+                minWidth: 120, // Ensures sufficient width
+              }}
             >
-              {/* <Link className="scroll-smooth" href="#sectionId"> */}
               Offline Centre
-              {/* </Link> */}
             </ToggleButton>
-            {/* </Link> */}
           </ToggleButtonGroup>
         </div>
       </Grid>

@@ -33,17 +33,20 @@ export function AptitudeTest() {
       img3: '/assets/imagesWeb/test/star.png',
       score: 'score 90%',
       scholarship: '75% Scholarship',
+      alt: 'star-image',
     },
     {
       img1: '/assets/imagesWeb/test/star.png',
       img2: '/assets/imagesWeb/test/star.png',
       score: 'score 75%-90%',
       scholarship: '50% Scholarship',
+      alt: 'star-image',
     },
     {
       img1: '/assets/imagesWeb/test/star.png',
       score: 'score 50%-75%',
       scholarship: '25% Scholarship',
+      alt: 'star-image',
     },
   ];
 
@@ -234,10 +237,10 @@ export function AptitudeTest() {
                 <Stack className="star-boxes">
                   <Stack display="flex" alignItems="center" justifyItems="center">
                     <Stack paddingTop={3} className="star-img-parent">
-                      <img alt={i?.img1} src={i?.img1} className="star-img" />
+                      <img alt={i?.alt} src={i?.img1} className="star-img" />
                       {i?.img2 && (
                         <img
-                          alt={i?.img1}
+                          alt={i?.alt}
                           src={i?.img2}
                           className="star-img"
                           style={{ marginLeft: 5 }}
@@ -245,7 +248,7 @@ export function AptitudeTest() {
                       )}
                       {i?.img3 && (
                         <img
-                          alt={i?.star}
+                          alt={i?.alt}
                           src={i?.img3}
                           className="star-img"
                           style={{ marginLeft: 5 }}

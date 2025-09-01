@@ -30,6 +30,8 @@ export default function NavVertical({ openNav, onCloseNav }) {
 
   const navData = useNavData();
 
+  console.log('navData =>', navData);
+
   useEffect(() => {
     if (openNav) {
       onCloseNav();

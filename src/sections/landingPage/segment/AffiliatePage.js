@@ -48,18 +48,18 @@ function AffiliatePage({ featuresBoxes }) {
             style={{
               backgroundColor: '#212121',
               border: 'none',
-              height: isMobile ? 'auto' : '500px',
+              minHeight: isMobile ? 'auto' : 500,
               borderRadius: '15px',
               padding: '10px',
               margin: '10px',
               boxShadow: 'none',
-              width: 1100,
+              width: isMobile ? '100%' : 1100,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <Grid container spacing={3}>
+            <Grid container spacing={3} alignItems="center">
               {/* Image - col-6 */}
               <Grid item xs={12} md={6}>
                 <CardContent
@@ -68,19 +68,25 @@ function AffiliatePage({ featuresBoxes }) {
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    height: '100%',
                   }}
                 >
-                  <Stack textAlign="" spacing={2} padding={0}>
-                    <Stack display="flex" alignItems="">
+                  <Stack textAlign="" spacing={2} padding={0} width="100%">
+                    <Stack
+                      display="flex"
+                      alignItems="center"
+                      justifyContent="center"
+                      width="100%"
+                      height="100%"
+                    >
                       <img
                         src="/assets/imagesWeb/partner/affiliate.png"
                         alt="mainimg"
                         style={{
-                          width: '100%',
-                          height: '100%',
+                          maxWidth: '100%',
+                          height: 'auto',
                           objectFit: 'contain',
                           borderRadius: 10,
+                          display: 'block',
                         }}
                       />
                     </Stack>
@@ -89,10 +95,22 @@ function AffiliatePage({ featuresBoxes }) {
               </Grid>
 
               {/* Inputs - col-6 */}
-              <Grid item xs={12} md={6}>
+              <Grid
+                item
+                xs={12}
+                md={6}
+                style={{
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  height: '100%',
+                }}
+              >
                 {/* Add your inputs here */}
                 <Stack className="online-offline-course-banner" sx={{ pt: 3 }}>
-                  <Typography className="lab-experience-box-title">Affiliate Marketing</Typography>
+                  <Typography className="lab-experience-box-title">
+                    Company Promoter Marketing
+                  </Typography>
                   <Stack>
                     <Typography
                       className="affiliate-box-title-description"
@@ -102,7 +120,7 @@ function AffiliatePage({ featuresBoxes }) {
                       {`Elevate your income by showcasing STEM-Xpert products within your local community, network, or
                         on social media platforms. If you're a marketing enthusiast with influential skills, adept at
                         driving traffic, and skilled in building relationships with potential customers, seize the
-                        opportunity to collaborate with STEM-Xpert and thrive as a successful Affiliate Marketer.`}
+                        opportunity to collaborate with STEM-Xpert and thrive as a successful Company Promoter Marketer.`}
                     </Typography>
                     <Typography
                       className="affiliate-box-title-description"
@@ -113,7 +131,7 @@ function AffiliatePage({ featuresBoxes }) {
                       support, along with the necessary resources for your success. Each partner
                       will receive a personalized dashboard for tracking sales activity and
                       monitoring referral income. Join forces with STEM-Xpert and embark on a
-                      journey towards lucrative affiliate marketing success.
+                      journey towards lucrative Company Promoter marketing success.
                     </Typography>
                   </Stack>
                 </Stack>
@@ -130,7 +148,7 @@ function AffiliatePage({ featuresBoxes }) {
                       className="px-5"
                       sx={{ width: 242, backgroundColor: '#05286C', boxShadow: 'none' }}
                     >
-                      Become an Affiliate Partner
+                      Become a Company Promoter
                     </Button>
                   </Link>
                 </Stack>

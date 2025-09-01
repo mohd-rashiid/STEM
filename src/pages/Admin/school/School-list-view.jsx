@@ -25,8 +25,10 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
 
 import Iconify from 'src/components/iconify';
+
 import Scrollbar from 'src/components/scrollbar';
 import { useSettingsContext } from 'src/components/settings';
+
 import CustomBreadcrumbs from 'src/components/custom-breadcrumbs';
 import {
   useTable,
@@ -48,7 +50,7 @@ import PartnerFilterToolbar from 'src/sections/admin/partner/parner-filter-Toolb
 export default function EarningListView() {
   const dispatch = useDispatch();
   const settings = useSettingsContext();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
   const { role } = useGetRoles();
 
@@ -254,7 +256,6 @@ export default function EarningListView() {
               name: 'Dashboard',
               href: paths.dashboard.root,
             },
-
             {
               name: 'School',
             },

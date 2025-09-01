@@ -24,6 +24,8 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 // import { fDate, fTime } from 'src/utils/format-time';
 
+import { isNaN } from 'lodash';
+
 import { deleteSale } from 'src/server/api/sale';
 
 import Label from 'src/components/label';
@@ -43,8 +45,31 @@ export default function LabmodelTableRow({
   loading,
   colSpan,
   sort,
+  school,
+  taxPercentage,
 }) {
-  const { title, lab_cost, _id } = row;
+  const { title, offer_price, price, _id, base_price } = row;
+
+  const directCommission = school?.direct_commission;
+  const hierarchyCommission = school?.hierarchy_commission;
+  console.log('directCommission', directCommission);
+  console.log('hierarchyCommission', hierarchyCommission);
+
+  const valuePrice = offer_price || price;
+  const finalPrice = valuePrice;
+
+  console.log('basePrice', base_price);
+  console.log('finalPrice', finalPrice);
+
+  // Calculate without tax price value
+  const priceWithoutTax = finalPrice / (1 + taxPercentage / 100) - base_price;
+  console.log('priceWithoutTax', priceWithoutTax);
+
+  const finalDirectCommission = priceWithoutTax * (directCommission / 100);
+  const finalHierarchyCommission = priceWithoutTax * (hierarchyCommission / 100);
+  console.log('finalDirectCommission', finalDirectCommission);
+  console.log('finalHierarchyCommission', finalHierarchyCommission);
+  console.log('>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>');
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
@@ -139,7 +164,6 @@ export default function LabmodelTableRow({
               }}
             />
           </TableCell> */}
-
           <TableCell>
             <ListItemText
               primary={title}
@@ -152,22 +176,26 @@ export default function LabmodelTableRow({
             />
           </TableCell>
           <TableCell>
-            <Stack direction="row" alignItems="center">
-              <Typography variant="body2" sx={{ fontWeight: 'bold' }}>
-                ₹
+            <Stack direction="row" alignItems="center" spacing={1}>
+              {offer_price > 0 && (
+                <Typography
+                  variant="caption"
+                  sx={{ color: 'text.secondary', textDecoration: 'line-through' }}
+                >
+                  ₹{price}
+                </Typography>
+              )}
+              <Typography variant="caption" sx={{ color: 'text.primary', fontWeight: 'bold' }}>
+                ₹{offer_price > 0 ? offer_price : price}
               </Typography>
-              <ListItemText
-                primary={lab_cost}
-                primaryTypographyProps={{ typography: 'body2', noWrap: true }}
-                secondaryTypographyProps={{
-                  mt: 0.5,
-                  component: 'span',
-                  typography: 'caption',
-                }}
-              />
             </Stack>
           </TableCell>
-
+          <TableCell>
+            {isNaN(finalDirectCommission) ? 'N/A' : `₹${finalDirectCommission.toFixed(2)}`}
+          </TableCell>{' '}
+          <TableCell>
+            {isNaN(finalHierarchyCommission) ? 'N/A' : `₹${finalHierarchyCommission.toFixed(2)}`}
+          </TableCell>
           <TableCell align="left">
             <Stack direction="row" spacing={1}>
               {/* View Button */}
@@ -213,7 +241,6 @@ export default function LabmodelTableRow({
               </Label>
             </Stack>
           </TableCell>
-
           {/* <TableCell>
             <ListItemText
               primary={fDate(startedDate)}
@@ -321,4 +348,6 @@ LabmodelTableRow.propTypes = {
   loading: PropTypes.bool,
   colSpan: PropTypes.number,
   sort: PropTypes.any,
+  school: PropTypes.any,
+  taxPercentage: PropTypes.any,
 };

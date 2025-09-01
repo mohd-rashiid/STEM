@@ -14,17 +14,18 @@ import TableBody from '@mui/material/TableBody';
 import IconButton from '@mui/material/IconButton';
 import TableContainer from '@mui/material/TableContainer';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
+import { Tab, Tabs, Paper, alpha, TableRow, TableCell, CircularProgress } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
-import { getAllStudents } from 'src/server/api/student';
-import { getExcelDetails } from 'src/server/api/excelDownload';
+import { getExcelDetailsV3 } from 'src/server/api/excelDownload';
+import { getAllStudents, getStudentCoursesForAdmin } from 'src/server/api/student';
 
+// import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
 import Scrollbar from 'src/components/scrollbar';
 import { useSnackbar } from 'src/components/snackbar';
@@ -57,19 +58,21 @@ export default function Student() {
   const theme = useTheme();
   const settings = useSettingsContext();
   const router = useRouter();
-  const table = useTable({ defaultOrderBy: 'createdAt' });
+  const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
 
-  const [selectedSchool, setSelectedSchool] = useState('');
+  const [type, setType] = useState('all');
 
-  const { role } = useGetRoles();
-  const { loading, studentsList, ExcelData } = useSelector((state) => ({
+  const [selectedCourse, setSelectedCourse] = useState('');
+  const [selectedStudent, setSelectedStudent] = useState('');
+
+  const { loading, studentsList, ExcelData, studentsCourses } = useSelector((state) => ({
     loading: state.student.loading,
     studentsList: state.student.students,
+    studentsCourses: state.student.adminStudentCourse,
     ExcelData: state.excel.ExcelData,
   }));
-  console.log(role, theme);
-  console.log(studentsList);
+
   // const [saleStatus, setSaleStatus] = useState('');
   // const [selectedServices, setSelectedServices] = useState([]);
 
@@ -92,24 +95,38 @@ export default function Student() {
     to: '',
   });
   // const [sort, setSort] = useState('school');
-  const identifier = 'admin-student';
+  const identifier = 'admin-student-list';
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   const [tableData, setTableData] = useState([]);
-  const totalPage = studentsList?.total;
+  const totalPage = type === 'COURSE' ? studentsCourses?.total : studentsList?.total;
 
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'createDate', label: 'Registered Date' },
     { id: 'name', label: 'Name' },
+    { id: 'school', label: 'School' },
     { id: 'phone', label: 'Phone' },
     { id: 'email', label: 'Email' },
     { id: '' },
   ];
 
-  // if (!userType === 'country_head') {
-  //   TABLE_HEAD.push({ id: 'country', label: 'Country ' });
-  // }
+  const COURSE_TABLE_HEAD = [
+    { id: '', label: 'No.' },
+    { id: 'createDate', label: 'Start Date' },
+    { id: 'contact', label: 'Contact' },
+    { id: 'school', label: 'School' },
+    { id: 'course_name', label: 'Course Name' },
+    { id: '' },
+  ];
+
+  const handleTableHead = () => {
+    if (type === 'COURSE') {
+      return COURSE_TABLE_HEAD;
+    }
+    return TABLE_HEAD;
+  };
+
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
@@ -118,7 +135,7 @@ export default function Student() {
 
       limit: storedRowsPerPage || table.rowsPerPage,
 
-      school: selectedSchool?.value,
+      school: selectedCourse?.value,
       student_type: '',
       dispatch,
     };
@@ -129,13 +146,48 @@ export default function Student() {
     table.page,
     storedRowsPerPage,
     table.rowsPerPage,
-    selectedSchool?.value,
+    selectedCourse?.value,
     sortDate,
   ]);
 
   useEffect(() => {
-    setTableData(studentsList?.students);
-  }, [studentsList]);
+    if (type === 'COURSE') {
+      const filterData = {
+        course: selectedCourse?.value,
+        student: selectedStudent?.value,
+      };
+      const credentials = {
+        page: table.page + 1,
+        search: searchText || '',
+        date: sortDate,
+        limit: storedRowsPerPage || table.rowsPerPage,
+        state: { filterData },
+        dispatch,
+      };
+      dispatch(getStudentCoursesForAdmin(credentials));
+    }
+  }, [
+    dispatch,
+    searchText,
+    table.page,
+    storedRowsPerPage,
+    table.rowsPerPage,
+    selectedCourse?.value,
+    sortDate,
+    type,
+    selectedStudent?.value,
+  ]);
+
+  console.log('studentsCourses?.studentCourses', studentsCourses?.studentCourses);
+  console.log('dirct', studentsList?.students);
+
+  useEffect(() => {
+    if (type === 'COURSE') {
+      setTableData(studentsCourses?.studentCourses);
+    } else {
+      setTableData(studentsList?.students);
+    }
+  }, [studentsCourses?.studentCourses, studentsList, type]);
 
   const dataInPage = [];
 
@@ -180,11 +232,11 @@ export default function Student() {
         break;
 
       case 'Country':
-        setSelectedSchool();
+        setSelectedCourse();
         break;
 
       case 'Reset':
-        setSelectedSchool();
+        setSelectedCourse();
 
         break;
 
@@ -204,12 +256,33 @@ export default function Student() {
       status: '',
       type: '',
       country: '',
-      school: selectedSchool?.value,
+      school: selectedCourse?.value,
       classID: '',
       dispatch,
     };
-    dispatch(getExcelDetails(credentials));
-  }, [dispatch, searchText, selectedSchool?.value]);
+    dispatch(getExcelDetailsV3(credentials));
+  }, [dispatch, searchText, selectedCourse?.value]);
+
+  useEffect(() => {
+    if (type === 'COURSE') {
+      const credentials = {
+        module_type: 'student_course',
+        sort: '',
+        date: '',
+        search: searchText || '',
+        partner: '',
+        partner_type: '',
+        lab_model: '',
+        status: '',
+        type: '',
+        country: '',
+        school: selectedCourse?.value,
+        classID: '',
+        dispatch,
+      };
+      dispatch(getExcelDetailsV3(credentials));
+    }
+  }, [dispatch, searchText, selectedCourse?.value, type]);
 
   const headers = [
     { label: 'sl', key: 'sl' },
@@ -220,7 +293,7 @@ export default function Student() {
     { label: 'Shuffle Code', key: 'shuffle_code' },
   ];
 
-  const excelDownloadData = map(ExcelData?.students, (item, key) => ({
+  const excelDownloadData = map(ExcelData?.students || ExcelData?.studentCourses, (item, key) => ({
     ...item,
     sl: key,
     name: item?.name,
@@ -229,6 +302,21 @@ export default function Student() {
 
     shuffle_code: item?.shuffle_code,
   }));
+
+  const TABS = [
+    {
+      label: 'All',
+      value: 'all',
+      count: studentsList?.total,
+      color: 'success',
+    },
+    {
+      label: 'Course',
+      value: 'COURSE',
+      count: studentsCourses?.total,
+      color: 'warning',
+    },
+  ];
 
   return (
     <>
@@ -302,7 +390,7 @@ export default function Student() {
         />
 
         <Card>
-          {/* <Tabs
+          <Tabs
             value={type}
             onChange={(e, newValue) => setType(newValue)}
             sx={{
@@ -316,29 +404,38 @@ export default function Student() {
                 value={tab.value}
                 label={tab.label}
                 iconPosition="end"
-                icon={
-                  <Label   variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'} color={tab.color}>
-                    {tab.count}
-                  </Label>
-                }
+                // icon={
+                //   <Label
+                //     variant={((tab.value === 'all' || tab.value === tab) && 'filled') || 'soft'}
+                //     color={tab.color}
+                //   >
+                //     {tab.count}
+                //   </Label>
+                // }
               />
             ))}
-          </Tabs> */}
+          </Tabs>
 
           <StudentTableToolbar
             // filters={sort}
             onFilters={(e, searchTextValue) => setSearchText(searchTextValue)}
             isSearchAvailable
-            setSelectedSchool={setSelectedSchool}
+            setSelectedCourse={setSelectedCourse}
             dateFilter={{ state: sortDate, setState: setSortDate }}
+            tab={type}
+            setSelectedStudent={setSelectedStudent}
           />
 
-          {!table?.dense && selectedSchool?.label && (
+          {!table?.dense && selectedCourse?.label && (
             <StudentFiltersResult
               filters={[
                 {
-                  title: 'School',
-                  value: selectedSchool?.label,
+                  title: 'Course',
+                  value: selectedCourse?.label,
+                },
+                {
+                  title: 'Student',
+                  value: selectedStudent?.label,
                 },
               ]}
               onFilters={handleFilters}
@@ -393,39 +490,47 @@ export default function Student() {
                 <TableHeadCustom
                   order={table.order}
                   orderBy={table.orderBy}
-                  headLabel={TABLE_HEAD}
+                  headLabel={handleTableHead()}
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
                 />
-
-                <TableBody>
-                  {(tableData || []).map((row, index) => (
-                    <StudentTableRow
-                      // setOpenCreateStudentDialog={setOpenCreateStudentDialog}
-                      // setOpenStudentId={setOpenStudentId}
-                      index={index}
-                      page={table.page + 1}
-                      rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
-                      handleEditClick={handleEditClick}
-                      key={row.id}
-                      row={row}
-                      selected={table?.selected?.includes(row.id)}
-                      onSelectRow={() => table.onSelectRow(row.id)}
-                      onViewRow={() => handleViewRow(row.id)}
-                      onEditRow={() => handleEditRow(row.id)}
-                      onDeleteRow={() => handleDeleteRow(row.id)}
-                      loading={loading}
-                      colSpan={TABLE_HEAD?.length}
-                    />
-                  ))}
-                </TableBody>
+                {loading ? (
+                  <TableBody>
+                    <TableRow>
+                      <TableCell align="center" colSpan={12} sx={{ py: 3 }}>
+                        <Paper
+                          sx={{
+                            textAlign: 'center',
+                          }}
+                        >
+                          <CircularProgress color="warning" />
+                        </Paper>
+                      </TableCell>
+                    </TableRow>
+                  </TableBody>
+                ) : (
+                  <TableBody>
+                    {(tableData || []).map((row, index) => (
+                      <StudentTableRow
+                        index={index}
+                        page={table.page + 1}
+                        rowsPerPage={storedRowsPerPage || table.rowsPerPage || 5}
+                        handleEditClick={handleEditClick}
+                        key={row.id}
+                        row={row}
+                        selected={table?.selected?.includes(row.id)}
+                        onSelectRow={() => table.onSelectRow(row.id)}
+                        onViewRow={() => handleViewRow(row.id)}
+                        onEditRow={() => handleEditRow(row.id)}
+                        onDeleteRow={() => handleDeleteRow(row.id)}
+                        loading={loading}
+                        colSpan={handleTableHead()?.length}
+                        tab={type}
+                      />
+                    ))}
+                  </TableBody>
+                )}
                 {/* <TableEmptyRows
                   height={denseHeight}
                   emptyRows={emptyRows(table.page, table.rowsPerPage, tableData?.length)}

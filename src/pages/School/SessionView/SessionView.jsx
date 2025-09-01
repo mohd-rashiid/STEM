@@ -40,7 +40,9 @@ import { createCompletedContent, getSchoolCourseDetails } from 'src/server/api/s
 import Scrollbar from 'src/components/scrollbar';
 import { useSettingsContext } from 'src/components/settings';
 
-import TabContent from './TabContent';
+import TabContentSchool from './TabContentSchool';
+
+// import TabContent from './TabContent';
 
 export default function SessionView({ minimal }) {
   const dispatch = useDispatch();
@@ -62,6 +64,8 @@ export default function SessionView({ minimal }) {
       schoolCourseDetails: state.schoolCourse.schoolCourseDetails,
       schoolUserProfile: state.schoolUser.schoolUserProfile?.school,
     }));
+
+  console.log('contentDetails', contentDetails);
 
   const [pageContent, setPageContent] = useState(1);
   const totalContent = contents?.total;
@@ -225,7 +229,7 @@ export default function SessionView({ minimal }) {
           Go back to courses
         </Button>
         <Grid container flexDirection={isMobile ? 'column' : 'row'}>
-          <Grid md="9" mb={2}>
+          <Grid md="8" mb={2}>
             <Box display="flex" justifyContent="space-between" alignItems="center">
               <Typography fontSize={24} fontWeight={700}>
                 {contentDetails?.title}
@@ -285,11 +289,11 @@ export default function SessionView({ minimal }) {
                   <Tab key={tab.value} value={tab.value} label={tab.label} />
                 ))}
               </Tabs>
-              <TabContent activeTab={activeTab} />
+              <TabContentSchool contentDetails={contentDetails} activeTab={activeTab} />
             </Stack>
           </Grid>
 
-          <Grid md="3" px={1}>
+          <Grid md="4" px={1}>
             <Scrollbar sx={{ maxHeight: '700px' }}>
               {contentLoading ? (
                 <Paper
@@ -394,7 +398,7 @@ export default function SessionView({ minimal }) {
                           key={key}
                           // to={!item?.is_free ? '#' : paths?.dashboard?.session_view(item?._id)}
                           to={paths?.dashboard?.session_view(item?._id)}
-                          state={{ schoolCourseId: item?.course?._id, page: pageContent }}
+                          state={{ schoolCourseId: school_course_id, page: pageContent }}
                           style={{ textDecoration: 'none' }}
                         >
                           <Card

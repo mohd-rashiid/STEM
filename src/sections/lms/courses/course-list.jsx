@@ -1,43 +1,51 @@
 import PropTypes from 'prop-types';
 
 import Box from '@mui/material/Box';
-import Pagination, { paginationClasses } from '@mui/material/Pagination';
+import { Stack } from '@mui/material';
+import Pagination from '@mui/material/Pagination';
 
 import CourseItem from './course-item';
 
 // ----------------------------------------------------------------------
 
-export default function CourseList({ course, page, setPage, total }) {
-  const totalPages = Math.ceil(total / 8);
+export default function CourseList({
+  course,
+  page,
+  setPage,
+  total,
+  settingsDetails,
+  handileSetPage,
+}) {
+  const totalPages = Math.ceil(total / 12);
+
   return (
     <>
+      {course?.length > 0 && (
+        <Stack sx={{ display: 'flex', justifyContent: 'flex', alignItems: 'center', mt: 5, mb: 4 }}>
+          <Pagination
+            count={totalPages}
+            page={page}
+            onChange={handileSetPage}
+            className="custom-pagination"
+          />
+        </Stack>
+      )}
       <Box
         gap={3}
+        sx={{ mb: 7 }}
         display="grid"
         gridTemplateColumns={{
           xs: 'repeat(1, 1fr)',
           sm: 'repeat(2, 1fr)',
-          md: 'repeat(4, 1fr)',
+          md: 'repeat(3, 1fr)',
+          lg: 'repeat(4, 1fr)',
         }}
       >
-        {course?.map((item) => (
-          <CourseItem key={item._id} course={item} />
-        ))}
+        {course?.map((item) =>
+            <CourseItem key={item._id} settingsDetails={settingsDetails} course={item} />
+      
+        )}
       </Box>
-
-      {course?.length > 0 && (
-        <Pagination
-          onChange={(e, value) => setPage(value)}
-          count={totalPages}
-          defaultValue={page}
-          sx={{
-            mt: 8,
-            [`& .${paginationClasses.ul}`]: {
-              justifyContent: 'center',
-            },
-          }}
-        />
-      )}
     </>
   );
 }
@@ -47,4 +55,6 @@ CourseList.propTypes = {
   page: PropTypes.number,
   total: PropTypes.number,
   setPage: PropTypes.func,
+  handileSetPage: PropTypes.any,
+  settingsDetails: PropTypes.object,
 };

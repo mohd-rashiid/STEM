@@ -8,11 +8,13 @@ import ClassIcon from '@mui/icons-material/Class';
 import SchoolIcon from '@mui/icons-material/School';
 import PeopleIcon from '@mui/icons-material/People';
 import RedeemIcon from '@mui/icons-material/Redeem';
+import ReceiptIcon from '@mui/icons-material/Receipt';
 import NoteAltIcon from '@mui/icons-material/NoteAlt';
 import Person3Icon from '@mui/icons-material/Person3';
 import PortraitIcon from '@mui/icons-material/Portrait';
 import HandshakeIcon from '@mui/icons-material/Handshake';
 import DashboardIcon from '@mui/icons-material/Dashboard';
+import LocalMallIcon from '@mui/icons-material/LocalMall';
 import ChecklistRtlIcon from '@mui/icons-material/ChecklistRtl';
 import ModelTrainingIcon from '@mui/icons-material/ModelTraining';
 
@@ -88,6 +90,13 @@ export function useNavData() {
             icon: icon('ic_order'),
             info: <Label color="warning">{counts?.totalSalesCount}</Label>,
           },
+
+          {
+            title: 'Transactions',
+            path: paths.dashboard.transactions,
+            icon: <ReceiptIcon />,
+            info: <Label color="warning">{counts?.totalTransactionCount}</Label>,
+          },
         ],
       },
       {
@@ -150,13 +159,41 @@ export function useNavData() {
           //   title: 'Support Material',
           //   path: paths.dashboard.supportMaterial,
           //   icon: icon('ic_booking'),
-          //   info: <Label color="warning">{counts?.totalSupportMaterialCount}</Label>,
+          //   info: <Label color="warning">{counts?.totalSupportMaterialCouroutnt}</Label>,
           // },
+          // {
+          //   title: 'Course',
+          //   path: paths.dashboard.course,
+          //   icon: icon('ic_external'),
+          //   info: <Label color="warning">{counts?.totalCourseCount}</Label>,
+          // },
+
           {
             title: 'Course',
-            path: paths.dashboard.course,
             icon: icon('ic_external'),
+            path: paths.dashboard.course,
+
             info: <Label color="warning">{counts?.totalCourseCount}</Label>,
+            children: [
+              {
+                title: 'Course',
+                path: paths.dashboard.course,
+              },
+              {
+                title: 'Grades',
+                path: paths.dashboard.course_grade,
+              },
+              {
+                title: 'Category',
+                path: paths.dashboard.course_category,
+              },
+            ],
+          },
+          {
+            title: 'Orders',
+            path: paths.dashboard.course_orders,
+            icon: <LocalMallIcon />,
+            info: <Label color="warning">{counts?.totalCourseOrderCount || 0}</Label>,
           },
           {
             title: 'Exams',
@@ -293,6 +330,7 @@ export function useNavData() {
           { title: 'Courses', path: paths.dashboard.course, icon: icon('ic_order') },
           { title: 'My Lab', path: paths.dashboard.lab, icon: icon('ic_ecommerce') },
           { title: 'Resources', path: paths.dashboard.school_resource, icon: icon('ic_kanban') },
+          { title: 'Students', path: paths.dashboard.school_student, icon: <Person3Icon /> },
         ],
       },
 

@@ -216,7 +216,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
   }, [dispatch, partnerCodeValue]);
 
   const PARTNER_TYPE_OPTIONS = [
-    { value: 'affiliate', label: 'Affiliate' },
+    { value: 'affiliate', label: 'Company Promoter' },
     { value: 'franchise', label: 'Learning Center' },
     { value: 'country_head', label: 'Partner' },
   ];
@@ -311,6 +311,7 @@ export default function PartnerRegistrationForm({ email, isNewUser }) {
       search: searchTextTaluk,
       dispatch,
       limit: 10,
+      district: selectedDistrict?.value,
     };
     dispatch(getAllTaluk(credentials));
   }, [dispatch, selectedState.value, selectedDistrict.value, searchTextTaluk]);

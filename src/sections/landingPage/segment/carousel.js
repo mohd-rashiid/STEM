@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/no-redundant-roles */
 import React from 'react';
 import Slider from 'react-slick';
 import PropTypes from 'prop-types';
@@ -15,9 +16,9 @@ const StyledRoot = styled('div')(({ theme }) => ({
   },
 }));
 
-const CustomDots = styled('ul')(({ theme }) => ({
+const CustomDots = styled('ul')(() => ({
   position: 'absolute',
-  bottom: '10px', // Position the dots at the bottom
+  bottom: '10px',
   left: '50%',
   transform: 'translateX(-50%)',
   display: 'flex',
@@ -25,10 +26,13 @@ const CustomDots = styled('ul')(({ theme }) => ({
   listStyle: 'none',
   padding: 0,
   margin: 0,
-  zIndex: 1, // Ensure dots are above other content
+  zIndex: 1,
+  role: 'list', // ✅ Ensures proper list structure
 }));
 
-const CustomDot = styled('li')(({ active }) => ({
+const CustomDot = styled('li', {
+  shouldForwardProp: (prop) => prop !== 'active',
+})(({ active }) => ({
   width: '8px',
   height: '8px',
   borderRadius: '50%',
@@ -37,15 +41,15 @@ const CustomDot = styled('li')(({ active }) => ({
   '&:hover': {
     backgroundColor: 'rgba(0, 0, 0, 0.5)',
   },
+  role: 'listitem', // ✅ Fixes screen reader issue
 }));
-
 export default function MiniImageCarousel({ instagramData }) {
   const { isMobile } = useDevice();
 
   // Configuration for the carousel
   const carouselSettings = {
-    dots: true,
-    dotsClass: 'slick-dots custom-dots', // Use custom dots class
+    dots: false,
+    dotsClass: 'slick-dots custom-dots',
     infinite: true,
     autoplay: true,
     autoplaySpeed: 2000,
@@ -53,16 +57,22 @@ export default function MiniImageCarousel({ instagramData }) {
     slidesToShow: isMobile ? 2 : 5,
     slidesToScroll: isMobile ? 2 : 5,
     appendDots: (dots) => (
-      <CustomDots>
+      <CustomDots role="list">
         {dots.map((dot, index) => (
-          <CustomDot key={index} active={dot.props.className.includes('slick-active')}>
+          <CustomDot
+            key={index}
+            active={dot.props.className.includes('slick-active')}
+            role="listitem"
+            tabIndex="0"
+            aria-label={`Go to slide ${index + 1}`}
+          >
             {dot}
           </CustomDot>
         ))}
       </CustomDots>
     ),
-    customPaging: () => <div />, // Custom dots handle styling
-    arrows: false, // Hide the default arrows
+    customPaging: () => <div aria-hidden="true" />, // ✅ Prevents incorrect list elements
+    arrows: false,
   };
 
   const iconImage = [
@@ -71,7 +81,7 @@ export default function MiniImageCarousel({ instagramData }) {
     { img: `/assets/imagesWeb/Home/instagram.png`, link: 'https://www.instagram.com/stem_xpert' },
     {
       img: `/assets/imagesWeb/Home/whatsapp.png`,
-      link: 'https://api.whatsapp.com/send?phone=+91 9400451133',
+      link: 'https://api.whatsapp.com/send?phone=919400451133',
     },
   ];
 

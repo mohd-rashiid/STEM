@@ -6,6 +6,10 @@ import IconButton from '@mui/material/IconButton';
 
 import { usePathname } from 'src/routes/hooks';
 
+import { useGetToken } from 'src/hooks/useHandleSessions';
+
+import { TOKEN_PREFIX } from 'src/server/api/http';
+
 import Logo from 'src/components/logo';
 import SvgColor from 'src/components/svg-color';
 import Scrollbar from 'src/components/scrollbar';
@@ -16,6 +20,7 @@ import NavList from './nav-list';
 
 export default function NavMobile({ data }) {
   const pathname = usePathname();
+  const { token } = useGetToken(TOKEN_PREFIX);
 
   const [openMenu, setOpenMenu] = useState(false);
 
@@ -53,9 +58,15 @@ export default function NavMobile({ data }) {
         <Scrollbar>
           <Logo sx={{ mx: 2.5, my: 3 }} />
 
-          {data.map((list) => (
-            <NavList key={list.title} data={list} />
-          ))}
+          {data
+            .filter((list) => {
+              if (list.title === 'My Learning') return !!token;
+              if (list.title === 'Login' || list.title === 'Sign up') return !token;
+              return true;
+            })
+            .map((list) => (
+              <NavList key={list.title} data={list} />
+            ))}
         </Scrollbar>
       </Drawer>
     </>
