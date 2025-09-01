@@ -157,6 +157,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   }, [courses?.courses]);
 
   const otherProductsTotalPage = otherProducts?.total;
+  const labModelTotalPage = labModelList?.total;
 
   const OTHER_PRODUCTS_TABLE_HEAD = [
     { id: 'title', label: 'Title' },
@@ -580,7 +581,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
           </TableContainer>
 
           <TablePaginationCustom
-            count={otherProductsTotalPage || 0}
+            count={labModelTotalPage || 0}
             page={otherProductsTable.page}
             rowsPerPage={otherProductsTable.rowsPerPage}
             onPageChange={otherProductsTable.onChangePage}
