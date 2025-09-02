@@ -19,12 +19,11 @@ export const getPaymentKey = createAsyncThunk('key/payment', async ({ dispatch }
   }
 });
 
-
 export const createOtherProductPayment = createAsyncThunk(
   'createOtherProduct/payment',
   async ({ registration, dispatch }) => {
     try {
-      const response = await post(`/payment/v2/registration/razorpay`,{registration});
+      const response = await post(`/payment/v2/registration/razorpay`, { registration });
 
       if (response) {
         return response;
@@ -85,7 +84,7 @@ export const getAllOtherProducts = createAsyncThunk(
     try {
       const response = await get(
         `/other-product/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
-          limit ?? 5
+          limit ?? 10
         }&filterValue=${filterValue || ''}&category=${category || ''}`
       );
       return response;

@@ -140,10 +140,12 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     dispatch(getPublicSettingDataTax(credentials));
   }, [dispatch]);
 
+  console.log(table);
+
   useEffect(() => {
     const courseCredentials = {
       page: table.page + 1,
-      limit: storedRowsPerPage || table.rowsPerPage,
+      limit: table.rowsPerPage || storedRowsPerPage,
       search: searchText || '',
       school: selectedSchool,
       sort: 'academy_course',
