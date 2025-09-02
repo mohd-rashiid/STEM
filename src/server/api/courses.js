@@ -10,7 +10,7 @@ export const getAllCourses = createAsyncThunk(
   async ({ page, limit, search, school, sort, labModel, dispatch }) => {
     try {
       const response = await get(
-        `/course/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 5}&sort=${
+        `/course/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 10}&sort=${
           sort || ''
         }&school=${school || ''}&lab_model=${labModel ?? ''}`
       );
@@ -28,7 +28,7 @@ export const getAllCoursesList = createAsyncThunk(
     try {
       const response = await get(
         `/course/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit || 5
+          limit || 10
         }&school=${school || ''}&lab_model=${lab_model || ''}&class=${classID || ''}&dateFrom=${
           date?.from || ''
         }&dateTo=${date?.to || ''}&sort=${sort || ''}`
@@ -509,13 +509,12 @@ export const createCourseGrade = createAsyncThunk(
 
 export const createRazorpayOrder = createAsyncThunk(
   'course-purchase/razorpay-order',
-  async ({ dispatch, type,  }) => {
+  async ({ dispatch, type }) => {
     try {
       const URL = `/payment/v2/razorpay`;
       // let response;
 
-   
-       const response = await post(URL, { type });
+      const response = await post(URL, { type });
       // }
 
       if (response) {
@@ -532,7 +531,6 @@ export const createRazorpayOrder = createAsyncThunk(
     }
   }
 );
-
 
 export const updateCourseGrade = createAsyncThunk(
   'course-grade/update',
