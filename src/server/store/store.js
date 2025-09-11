@@ -43,6 +43,7 @@ import bulkCertificateReducer from './bulkCertificate';
 import partnerCommissionReducer from './partnerCommission';
 import lmsExamCertificateReducer from './lmsExamCertificate';
 import certificateTemplateReducer from './certificateTemplate';
+import learningCenterReducer from './learningCenter';
 
 export default configureStore({
   reducer: {
@@ -89,5 +90,6 @@ export default configureStore({
     orders: ordersReducer,
     memberRole: memberRoleReducer,
     member: memberReducer,
+    learningCenter: learningCenterReducer,
   },
 });

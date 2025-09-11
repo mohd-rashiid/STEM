@@ -1,7 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
 
 import { paths } from 'src/routes/routes/paths';
-
 import {
   useSetRole,
   useSetToken,
@@ -9,7 +8,7 @@ import {
   useSetEncryptLocalData,
 } from 'src/hooks/useHandleSessions';
 
-import { get, put, post } from './http';
+import { get, put, post, LEARNING_CENTER_URL } from './http';
 import { activeSnack } from '../store/common';
 
 export const forgotPassword = createAsyncThunk(
@@ -69,6 +68,11 @@ export const passwordReset = createAsyncThunk(
             return router.push(`${paths.public.academy_login}`);
           case 'member':
             return router.push(paths.public.member_login);
+          // case 'learning_center':
+          //   return router.push(paths.public.member_login);
+          case 'learning_center':
+            window.location.href = LEARNING_CENTER_URL; // redirects outside Next.js router
+            return null;
           default:
             router.push(paths.public.admin_login);
         }
@@ -99,7 +103,9 @@ export const confirmPassword = createAsyncThunk(
             return router.push(paths.public.school_login);
           case 'student':
             return router.push(paths.public.academy_login);
-
+          case 'learning_center':
+            window.location.href = LEARNING_CENTER_URL; // redirects outside Next.js router
+            return null;
           default:
             router.push(paths.public.admin_login);
         }
