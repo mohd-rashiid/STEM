@@ -25,7 +25,7 @@ export const PROD_LEARNING_CENTER = 'https://center.stem-xpert.com/';
 
 export const LEARNING_CENTER_URL = env === 'prod' ? PROD_LEARNING_CENTER : DEV_LEARNING_CENTER;
 
-export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL;
+// export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL;
 
 export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL ;
 
