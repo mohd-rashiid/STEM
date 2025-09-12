@@ -167,6 +167,7 @@ export default function LearningCenterDialog({
       country_code: '',
       email: '',
       category: 'BASIC',
+      pincode: '',
       // BASIC
     };
   }, [
@@ -622,7 +623,7 @@ export default function LearningCenterDialog({
                       <TextField
                         {...params}
                         label="Taluk"
-                        required={selectedCountryId?.value}
+                        // required={selectedCountryId?.value}
                         name="taluk"
                         onChange={(e) => handleTextFieldChangeTaluk(e.target.value)}
                         inputProps={{
@@ -659,10 +660,10 @@ export default function LearningCenterDialog({
               <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
                 <RHFTextField
                   label="Pincode"
-                  required
+                  // required
                   size="small"
                   name="address.pincode"
-                  type="text"
+                  type="number"
                   placeholder="Pincode"
                 />
               </Grid>
