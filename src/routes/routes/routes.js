@@ -97,7 +97,6 @@ const PartnerTypePartnerView = lazy(() => import('src/pages/Partner/partnerType/
 const PartneredSchools = lazy(
   () => import('src/pages/Partner/partneredSchools/partner-school-list-view')
 );
-
 const CreatePassword = lazy(() => import('src/sections/auth/new-password-view'));
 
 // const PartnerRegistrationView = lazy(
