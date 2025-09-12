@@ -132,7 +132,7 @@ export default function LearningCenterDialog({
     address: Yup.object().shape({
       address_line1: Yup.string().required('address is required'),
       address_line2: Yup.string(),
-      pincode: Yup.number().required('Pincode is required'),
+      pincode: Yup.number(),
       country: Yup.object().shape({ label: Yup.string(), value: Yup.string() }),
       state: Yup.object().shape({ label: Yup.string(), value: Yup.string() }),
       district: Yup.object().shape({ label: Yup.string(), value: Yup.string() }),
