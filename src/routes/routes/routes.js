@@ -624,7 +624,6 @@ const adminRoutes = [
   //   path: 'certificate',
   //   element: <StudentCertificate2 />,
   // },
-
   { path: 'region', element: <RegionPage /> },
   { path: 'other-products', element: <OtherProducts /> },
 
