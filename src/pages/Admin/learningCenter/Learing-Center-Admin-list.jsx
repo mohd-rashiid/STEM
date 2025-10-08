@@ -90,8 +90,9 @@ export default function LearingCenter() {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'name', label: 'Name' },
-    { id: 'phone', label: 'Phone' },
+    { id: 'contact', label: 'Contact' },
     { id: 'email', label: 'Email' },
+    { id: 'location', label: 'Location' },
     { id: 'category', label: 'Category' },
 
     // { id: 'status', label: 'Status' },
@@ -162,7 +163,7 @@ export default function LearingCenter() {
     [dataInPage?.length, enqueueSnackbar, table, tableData]
   );
 
-  const handleDeleteRows = () => {};
+  const handleDeleteRows = () => { };
 
   const handleEditRow = useCallback(
     (id) => {
@@ -219,7 +220,7 @@ export default function LearingCenter() {
   };
   return (
     <>
-      <MetaHelmet title="Learning Center" />
+      <MetaHelmet title="Learning Centre" />
 
       {openCreateLearningCenterDialog && (
         <CreateLearningCenterDialog
@@ -233,7 +234,7 @@ export default function LearingCenter() {
 
       <Container maxWidth={settings.themeStretch ? false : 'xl'}>
         <CustomBreadcrumbs
-          heading="Learning Center"
+          heading="Learning Centre"
           links={[
             {
               name: 'Dashboard',
@@ -241,7 +242,7 @@ export default function LearingCenter() {
             },
 
             {
-              name: 'Learning Center',
+              name: 'Learning Centre',
             },
           ]}
           action={
@@ -252,7 +253,7 @@ export default function LearingCenter() {
                 variant="contained"
                 startIcon={<Iconify icon="mingcute:add-line" />}
               >
-                Learning Center
+                Learning Centre
               </Button>
               {/* </Link> */}
             </Stack>
@@ -372,12 +373,12 @@ export default function LearingCenter() {
                   rowCount={tableData?.length}
                   numSelected={table.selected?.length}
                   onSort={table.onSort}
-                  // onSelectAllRows={(checked) =>
-                  //   table.onSelectAllRows(
-                  //     checked,
-                  //     tableData.map((row) => row.id)
-                  //   )
-                  // }
+                // onSelectAllRows={(checked) =>
+                //   table.onSelectAllRows(
+                //     checked,
+                //     tableData.map((row) => row.id)
+                //   )
+                // }
                 />
 
                 {loading && (

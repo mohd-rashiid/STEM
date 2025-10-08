@@ -9,9 +9,9 @@ import { useDispatch } from 'react-redux';
 // import { usePopover } from 'src/components/custom-popover';
 import DeleteConfirmDialog from 'src/sections/common/DeleteConfirm';
 import { useState } from 'react';
-import { deleteLerningCenter } from 'src/server/api/learningCenter';
+import { deleteLearningCenter } from 'src/server/api/learningCenter';
 
-export default function LearingCenterTableRow({
+export default function LearningCenterTableRow({
   row,
   selected,
   handleEditClick,
@@ -21,7 +21,7 @@ export default function LearingCenterTableRow({
   sort,
   onChangeStatus,
 }) {
-  const { name, _id, phone, country_code, category, email } = row;
+  const { name, _id, phone, country_code, category, email, contactPerson, location } = row;
   const dispatch = useDispatch();
   const [openDeleteConfirmDialog, setOpenDeleteConfirmDialog] = useState(false);
 
@@ -46,7 +46,7 @@ export default function LearingCenterTableRow({
       learningCenterId: _id,
       handleCloseDeleteDialog,
     };
-    dispatch(deleteLerningCenter(credentials));
+    dispatch(deleteLearningCenter(credentials));
   };
   const handleStatus = (value) => {
     switch (value) {
@@ -90,8 +90,14 @@ export default function LearingCenterTableRow({
           </TextMaxLine>
         </TableCell>
         <TableCell sx={{ whiteSpace: 'nowrap' }}>
-          {phone ? `+${country_code || ''}-${phone}` : '---'}
+          {contactPerson}
+
+          <br />
+          <Typography variant="caption">
+            {phone ? `+${country_code || ''} ${phone}` : '---'}
+          </Typography>
         </TableCell>
+
         {/* <TableCell>
           <Stack direction="row" alignItems="center">
             <Switch
@@ -115,6 +121,14 @@ export default function LearingCenterTableRow({
             <Typography variant="caption">{email || '--'}</Typography>
           </TextMaxLine>
         </TableCell>{' '}
+        <TableCell sx={{ whiteSpace: 'nowrap' }}>
+          {location || '---'}
+
+          {/* <br />
+          <Typography variant="caption">
+            {phone ? `+${country_code || ''} ${phone}` : '---'}
+          </Typography> */}
+        </TableCell>
         <TableCell>
           <Label
             variant="soft"
@@ -141,7 +155,7 @@ export default function LearingCenterTableRow({
   );
 }
 
-LearingCenterTableRow.propTypes = {
+LearningCenterTableRow.propTypes = {
   row: PropTypes.object,
   selected: PropTypes.bool,
   handleEditClick: PropTypes.func,

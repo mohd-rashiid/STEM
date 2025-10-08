@@ -267,10 +267,10 @@ export function useNavData() {
         ],
       },
       {
-        subheader: 'Learning Center',
+        subheader: 'Learning Centre',
         items: [
           {
-            title: 'Learning Center',
+            title: 'Learning Centre',
             path: paths.dashboard.learing_center,
             icon: <SchoolRoundedIcon fontSize="small" />,
             info: <Label color="warning">{counts?.totalLearningCenterCount ?? 0}</Label>,

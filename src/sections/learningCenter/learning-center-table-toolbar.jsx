@@ -28,7 +28,7 @@ export default function LearingCenterTableToolbar({ onFilters, isSearchAvailable
         <TextField
           fullWidth
           onChange={handleFilterName}
-          placeholder="Search a Learning Center"
+          placeholder="Search a Learning Centre"
           size="small"
           InputProps={{
             startAdornment: (

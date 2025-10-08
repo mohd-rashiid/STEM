@@ -126,6 +126,8 @@ export default function LearningCenterDialog({
   const FormSchema = Yup.object().shape({
     name: Yup.string().required('Name is required'),
     phone: Yup.string(),
+    contactPerson: Yup.string(),
+    location: Yup.string(),
     country_code: Yup.string(),
     email: Yup.string(),
     available_space: Yup.string(),
@@ -145,6 +147,8 @@ export default function LearningCenterDialog({
       return {
         name: isUpdate?.name || '',
         phone: isUpdate?.phone || '',
+        contactPerson: isUpdate?.contactPerson || '',
+        location: isUpdate?.location || '',
         country_code: isUpdate?.country_code || '',
         email: isUpdate?.email || '',
         available_space: isUpdate?.available_space || '',
@@ -168,12 +172,16 @@ export default function LearningCenterDialog({
       email: '',
       category: 'BASIC',
       pincode: '',
+      contactPerson: '',
+      location: '',
       // BASIC
     };
   }, [
     isUpdate?._id,
     isUpdate?.name,
     isUpdate?.phone,
+    isUpdate?.contactPerson,
+    isUpdate?.location,
     isUpdate?.country_code,
     isUpdate?.email,
     isUpdate?.available_space,
@@ -412,7 +420,7 @@ export default function LearningCenterDialog({
           <CloseIcon sx={{ fontSize: '20px' }} />
         </IconButton>
         <DialogTitle id="responsive-dialog-title" sx={{ pb: 0 }}>
-          {isUpdate?._id ? 'Update Learning Center' : 'Create Learning Center'}
+          {isUpdate?._id ? 'Update Learning Centre' : 'Create Learning Centre'}
         </DialogTitle>
         <DialogContent sx={{ minWidth: '450px' }}>
           <FormProvider methods={methods} onSubmit={onSubmit}>
@@ -497,18 +505,68 @@ export default function LearningCenterDialog({
                 />
               </Grid>
               <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                <RHFTextField
+                  name="location"
+                  label="Location"
+                  type="string"
+                  placeholder="Location"
+                  size="small"
+                />
+              </Grid>{' '}
+              <Grid xs={12} my={1} item>
+                <Divider />
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                <RHFTextField
+                  name="contactPerson"
+                  label="Contact Person"
+                  type="string"
+                  placeholder="Contact Person"
+                  size="small"
+                />
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
                 <RHFPhoneField
                   name="phone"
                   label="Phone Number"
-                  required
                   type="number"
                   size="small"
                   countryCode={countryCode}
                   setCountryCode={setCountryCode}
                 />
               </Grid>{' '}
-              <Grid xs={12} my={1} item>
-                <Divider />
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                <RHFTextField
+                  label="Address Line 1"
+                  required
+                  name="address.address_line1"
+                  type="text"
+                  placeholder="Address Line 1"
+                  multiline
+                  size="small"
+                  rows={2}
+                />
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                <RHFTextField
+                  label="Address Line 2"
+                  name="address.address_line2"
+                  type="text"
+                  placeholder="Address Line 2"
+                  multiline
+                  size="small"
+                  rows={2}
+                />
+              </Grid>
+              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
+                <RHFTextField
+                  label="Pincode"
+                  // required
+                  size="small"
+                  name="address.pincode"
+                  type="number"
+                  placeholder="Pincode"
+                />
               </Grid>
               <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
                 <Autocomplete
@@ -633,39 +691,6 @@ export default function LearningCenterDialog({
                     )}
                   />
                 )}
-              </Grid>
-              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
-                <RHFTextField
-                  label="Address Line 1"
-                  required
-                  name="address.address_line1"
-                  type="text"
-                  placeholder="Address Line 1"
-                  multiline
-                  size="small"
-                  rows={2}
-                />
-              </Grid>
-              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
-                <RHFTextField
-                  label="Address Line 2"
-                  name="address.address_line2"
-                  type="text"
-                  placeholder="Address Line 2"
-                  multiline
-                  size="small"
-                  rows={2}
-                />
-              </Grid>
-              <Grid item xs={12} md={6} lg={6} sm={6} pl={2}>
-                <RHFTextField
-                  label="Pincode"
-                  // required
-                  size="small"
-                  name="address.pincode"
-                  type="number"
-                  placeholder="Pincode"
-                />
               </Grid>
             </Grid>
             <Stack sx={{}}>

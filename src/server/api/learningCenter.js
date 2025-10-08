@@ -122,7 +122,7 @@ export const updateLearningCenterDetails = createAsyncThunk(
   }
 );
 
-export const deleteLerningCenter = createAsyncThunk(
+export const deleteLearningCenter = createAsyncThunk(
   'learning-center/delete',
   async ({ learningCenterId, dispatch, handleCloseDeleteDialog }) => {
     try {

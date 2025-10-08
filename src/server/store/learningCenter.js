@@ -4,7 +4,7 @@ import { covertToJSON } from '../../utils/stateToJson';
 import { changeMemberRoleStatus } from '../api/memberRole';
 import {
   createLerningCenter,
-  deleteLerningCenter,
+  deleteLearningCenter,
   getAllLearningCenterList,
   getLearningCenterDetails,
   updateLearningCenterDetails,
@@ -79,11 +79,11 @@ export const learningCenterSlice = createSlice({
     },
 
     // delete
-    [deleteLerningCenter.pending]: (state) => {
+    [deleteLearningCenter.pending]: (state) => {
       state.loading = true;
     },
 
-    [deleteLerningCenter.fulfilled]: (state, action) => {
+    [deleteLearningCenter.fulfilled]: (state, action) => {
       const jsonState = covertToJSON(state)?.learningCenters;
       const modifiedLearningCenterList = {
         ...jsonState,
@@ -95,7 +95,7 @@ export const learningCenterSlice = createSlice({
       state.learningCenters = modifiedLearningCenterList;
       state.error = {};
     },
-    [deleteLerningCenter.rejected]: (state, action) => {
+    [deleteLearningCenter.rejected]: (state, action) => {
       state.loading = false;
       state.error = action.error;
     },
