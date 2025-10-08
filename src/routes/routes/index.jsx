@@ -83,8 +83,6 @@ function getMemberRoutesFromPermissions(permissions = []) {
   return filteredMemberRoutes;
 }
 
-
-
 export default function Router() {
   const { role } = useGetRoles();
 
