@@ -1,5 +1,6 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
+import { useSnackbar } from 'notistack';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -23,6 +24,7 @@ import { bgGradient } from 'src/theme/css';
 import {
   adminLoginApi,
   loginSchoolApi,
+  memberLoginApi,
   studentLoginApi,
   loginPartnerApi,
 } from 'src/server/api/auth';
@@ -35,6 +37,7 @@ export default function LoginView({ role }) {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const location = useLocation();
+  const { enqueueSnackbar } = useSnackbar();
 
   const { error, loading } = useSelector((state) => ({
     error: state.auth.error,
@@ -71,7 +74,8 @@ export default function LoginView({ role }) {
       state: loginFormData,
       dispatch,
       navigate,
-      isExam: isAcadamyExam || '',
+      enqueueSnackbar,
+      isExam: isAcadamyExam,
     };
 
     switch (role) {
@@ -89,7 +93,9 @@ export default function LoginView({ role }) {
       case AuthRoles.school:
         dispatch(loginSchoolApi(credentials));
         break;
-
+      case AuthRoles.member:
+        dispatch(memberLoginApi(credentials));
+        break;
       default:
         break;
     }
@@ -158,7 +164,7 @@ export default function LoginView({ role }) {
       <Typography sx={{ fontSize: '.7rem', color: '#9EA0A3' }}>
         Please provide your credentials
       </Typography>
-      {role !== 'Admin' && (
+      {role !== 'Admin' && role !== 'Member' && (
         <Stack direction="row" spacing={0.5} my={1}>
           <Typography variant="body2">New user?</Typography>
 

@@ -76,7 +76,13 @@ export default function AccountPopover({ changeTheme }) {
     OPTIONS.push({
       label: 'Profile',
       linkTo:
-        role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+        // role === 'student' ? paths.auth.student_profile : `${paths.dashboard.profile}#general`,
+        // eslint-disable-next-line no-nested-ternary
+        role === 'student'
+          ? paths.auth.student_profile
+          : role === 'member'
+            ? paths.dashboard.member_profile
+            : `${paths.dashboard.profile}#general`,
     });
   }
   // if (role === 'student') {
@@ -104,6 +110,8 @@ export default function AccountPopover({ changeTheme }) {
       navigate(paths.public.partner_login);
     } else if (role === 'school_user') {
       navigate(paths.public.school_login);
+    } else if (role === 'member') {
+      navigate(paths.public.member_login);
     } else {
       navigate(paths.public.academy_landing);
     }

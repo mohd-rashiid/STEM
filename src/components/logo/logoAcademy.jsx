@@ -48,7 +48,7 @@ const LogoAcademy = forwardRef(({ disabledLink = false, theme, color, sx, ...oth
       ) : (
         <Box
           sx={{
-            height:  isMobile ? 40 :80, // wrapper fixed height
+            height: isMobile ? 40 : 80, // wrapper fixed height
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'flex-start',

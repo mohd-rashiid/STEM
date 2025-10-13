@@ -45,7 +45,7 @@ export default function SchoolProfileView() {
     },
   ];
 
-  if (role === 'super_admin') {
+  if (role === 'super_admin' || role === 'member') {
     TABS.push({
       value: 'update',
       label: 'Update School',
@@ -62,6 +62,8 @@ export default function SchoolProfileView() {
     switch (role) {
       case 'super_admin':
         return schoolDetails?.findSchool;
+      case 'member':
+        return schoolDetails?.findSchool;
       case 'school_user':
         return schoolUserProfile?.school;
       default:
@@ -70,7 +72,7 @@ export default function SchoolProfileView() {
   };
 
   useEffect(() => {
-    if (role === 'super_admin') {
+    if (role === 'super_admin' || role === 'member') {
       const credentials = {
         schoolId: params?.id,
         dispatch,

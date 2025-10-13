@@ -34,6 +34,8 @@ export default function PartnerCommissionTableRow({
   index,
   page,
   rowsPerPage,
+  isDeleteAllowed,
+  isUpdateAllowed,
 }) {
   const { country, partner_type, hierarchy_commission, direct_commission, _id, type, priority } =
     row;
@@ -113,7 +115,7 @@ export default function PartnerCommissionTableRow({
               }}
             />
           </TableCell> */}
-        {role === 'super_admin' && <TableCell>{country?.name}</TableCell>}
+        {(role === 'super_admin' || role === 'member') && <TableCell>{country?.name}</TableCell>}
         {/* <TableCell>
             <Label
               variant="soft"
@@ -177,9 +179,13 @@ export default function PartnerCommissionTableRow({
           </TableCell>
         )}
 
-        {role === 'super_admin' && (
+        {(role === 'super_admin' || role === 'member') && (
           <TableCell align="right" sx={{ px: 1 }}>
-            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+            <IconButton
+              disabled={!isUpdateAllowed && !isDeleteAllowed}
+              color={popover.open ? 'inherit' : 'default'}
+              onClick={popover.onOpen}
+            >
               <Iconify icon="eva:more-vertical-fill" />
             </IconButton>
           </TableCell>
@@ -197,29 +203,30 @@ export default function PartnerCommissionTableRow({
           <Iconify icon="solar:eye-bold" />
           View
         </MenuItem> */}
-
-        <MenuItem
-          onClick={() => {
-            handleEditClick(row);
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:pen-bold" />
-          Edit
-        </MenuItem>
-
+        {isUpdateAllowed && (
+          <MenuItem
+            onClick={() => {
+              handleEditClick(row);
+              popover.onClose();
+            }}
+          >
+            <Iconify icon="solar:pen-bold" />
+            Edit
+          </MenuItem>
+        )}
         <Divider sx={{ borderStyle: 'dashed' }} />
-
-        <MenuItem
-          onClick={() => {
-            confirm.onTrue();
-            popover.onClose();
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          <Iconify icon="solar:trash-bin-trash-bold" />
-          Delete
-        </MenuItem>
+        {isDeleteAllowed && (
+          <MenuItem
+            onClick={() => {
+              confirm.onTrue();
+              popover.onClose();
+            }}
+            sx={{ color: 'error.main' }}
+          >
+            <Iconify icon="solar:trash-bin-trash-bold" />
+            Delete
+          </MenuItem>
+        )}
       </CustomPopover>
 
       <ConfirmDialog
@@ -250,4 +257,6 @@ PartnerCommissionTableRow.propTypes = {
   index: PropTypes.any,
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
+  isDeleteAllowed: PropTypes.any,
+  isUpdateAllowed: PropTypes.any,
 };

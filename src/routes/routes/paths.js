@@ -15,6 +15,8 @@ export const paths = {
   public: {
     landing: '/landing',
     admin_login: '/admin-login',
+    member_login: '/member-login',
+
     partner_login: '/partner-login',
     school_login: '/school-login',
     partner_regstration: '/partner/registration',
@@ -35,7 +37,7 @@ export const paths = {
     course_checkout: (title) => `${ROOTS.LMS}/course/checkout/${title}`,
     student_courses: `${ROOTS.LMS}/courses`,
     payment_successpage: `${ROOTS.LMS}/payment-success`,
-    
+
     // (id) => `${ROOTS.LMS}/payment-success/${id}`,
     payment_failurepage: (id) => `${ROOTS.LMS}/payment-failure/${id}`,
   },
@@ -73,7 +75,7 @@ export const paths = {
     onBoarding: '/on-boarding',
 
     profile: `${ROOTS.DASHBOARD}/profile`,
-
+    member_profile: `${ROOTS.DASHBOARD}/member-profile`,
     region: `${ROOTS.DASHBOARD}/region`,
     other_product: `${ROOTS.DASHBOARD}/other-products`,
     bulk_certificate: `${ROOTS.DASHBOARD}/bulk-certificate`,
@@ -93,10 +95,10 @@ export const paths = {
     sale: `${ROOTS.DASHBOARD}/sale`,
     sale_view: (id) => `${ROOTS.DASHBOARD}/sale/${id}`,
 
-    labModel: `${ROOTS.DASHBOARD}/labModel`,
+    labModel: `${ROOTS.DASHBOARD}/lab-model`,
 
     school: `${ROOTS.DASHBOARD}/school`,
-    resource: `${ROOTS.DASHBOARD}/resource`,
+    resource: `${ROOTS.DASHBOARD}/resources`,
     subscription: `${ROOTS.DASHBOARD}/subscription`,
     // class: `${ROOTS.DASHBOARD}/class`,
     schoolOld: `${ROOTS.DASHBOARD}/oldSchool`,
@@ -104,6 +106,12 @@ export const paths = {
     school_view: (id) => `${ROOTS.DASHBOARD}/school/singleView/${id}`,
     school_update: (id) => `${ROOTS.DASHBOARD}/school/update/${id}`,
 
+    memberRoles: `${ROOTS.DASHBOARD}/member-role`,
+    memberRole_create: `${ROOTS.DASHBOARD}/member-role/create`,
+    memberRole_view: (id) => `${ROOTS.DASHBOARD}/member-role/${id}`,
+
+    members: `${ROOTS.DASHBOARD}/member`,
+    learing_center: `${ROOTS.DASHBOARD}/learing-center`,
     sale_items: `${ROOTS.DASHBOARD}/sale-items`,
     partnership_schools: `${ROOTS.DASHBOARD}/partnership-schools`,
     partnership_schools_view: (id) => `${ROOTS.DASHBOARD}/partnership-schools/${id}`,
@@ -159,4 +167,5 @@ export const AuthRoles = {
   partner: 'Partner',
   school: 'School',
   academy: 'Student',
+  member: 'Member',
 };

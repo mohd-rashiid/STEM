@@ -3,11 +3,18 @@ import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 
 import Button from '@mui/material/Button';
-import Divider from '@mui/material/Divider';
 import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
-import { Stack, Typography, IconButton, ListItemText, CircularProgress } from '@mui/material';
+import {
+  Stack,
+  Tooltip,
+  Divider,
+  Typography,
+  IconButton,
+  ListItemText,
+  CircularProgress,
+} from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
@@ -38,6 +45,8 @@ export default function StudentCertificateTableRow({
   rowsPerPage,
   studentId,
   handleDownloadPDF,
+  isUpdateAllowed,
+  isDeleteAllowed,
 }) {
   // const certificateRef = useRef(null);
   const {
@@ -186,28 +195,38 @@ export default function StudentCertificateTableRow({
           View
         </MenuItem> */}
 
-        <MenuItem
-          onClick={() => {
-            onEditRow();
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:pen-bold" />
-          Edit
-        </MenuItem>
+        <Tooltip title={isUpdateAllowed ? 'Edit' : "You don't have permission"}>
+          <span>
+            <MenuItem
+              disabled={!isUpdateAllowed}
+              onClick={() => {
+                onEditRow();
+                popover.onClose();
+              }}
+            >
+              <Iconify icon="solar:pen-bold" />
+              Edit
+            </MenuItem>
+          </span>
+        </Tooltip>
 
         <Divider sx={{ borderStyle: 'dashed' }} />
 
-        <MenuItem
-          onClick={() => {
-            confirm.onTrue();
-            popover.onClose();
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          <Iconify icon="solar:trash-bin-trash-bold" />
-          Delete
-        </MenuItem>
+        <Tooltip title={isDeleteAllowed ? 'Delete' : "You don't have permission"}>
+          <span>
+            <MenuItem
+              disabled={!isDeleteAllowed}
+              onClick={() => {
+                confirm.onTrue();
+                popover.onClose();
+              }}
+              sx={{ color: 'error.main' }}
+            >
+              <Iconify icon="solar:trash-bin-trash-bold" />
+              Delete
+            </MenuItem>
+          </span>
+        </Tooltip>
       </CustomPopover>
 
       <ConfirmDialog
@@ -240,4 +259,6 @@ StudentCertificateTableRow.propTypes = {
   page: PropTypes.any,
   studentId: PropTypes.any,
   handleDownloadPDF: PropTypes.any,
+  isUpdateAllowed: PropTypes.any,
+  isDeleteAllowed: PropTypes.any,
 };

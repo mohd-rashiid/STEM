@@ -12,6 +12,7 @@ import {
   CardMedia,
   Typography,
   Pagination,
+  IconButton,
   CardContent,
   paginationClasses,
 } from '@mui/material';
@@ -30,9 +31,19 @@ ClassData.propTypes = {
   page: PropTypes.any,
   setPage: PropTypes.any,
   total: PropTypes.any,
+  isUpdateAllowed: PropTypes.any,
+  isDeleteAllowed: PropTypes.any,
 };
 
-export default function ClassData({ classes, handleEditClass, page, setPage, total }) {
+export default function ClassData({
+  isUpdateAllowed,
+  isDeleteAllowed,
+  classes,
+  handleEditClass,
+  page,
+  setPage,
+  total,
+}) {
   const dispatch = useDispatch();
   const { deleteMessage } = useSelector((state) => ({
     deleteMessage: state.class.deleteMessage,
@@ -114,22 +125,34 @@ export default function ClassData({ classes, handleEditClass, page, setPage, tot
                       </Stack>
                     </Box>
                     <Stack direction="row" spacing={1}>
-                      <Tooltip title="Edit">
-                        <Iconify
-                          onClick={() => handleEditClass(item)}
-                          sx={{
-                            cursor: 'pointer',
-                            width: '20px',
-                          }}
-                          icon="solar:pen-bold"
-                        />
+                      <Tooltip title={isUpdateAllowed ? 'Edit' : "You don't have permission"}>
+                        <span>
+                          <IconButton
+                            disabled={!isUpdateAllowed}
+                            onClick={() => handleEditClass(item)}
+                            sx={{ cursor: 'pointer' }}
+                          >
+                            {' '}
+                            <Iconify
+                              sx={{
+                                cursor: 'pointer',
+                                width: '20px',
+                              }}
+                              icon="solar:pen-bold"
+                            />
+                          </IconButton>
+                        </span>
                       </Tooltip>
-                      <Tooltip title="Delete">
-                        <Iconify
-                          onClick={() => handleDelete(item?._id)}
-                          sx={{ cursor: 'pointer', color: 'red' }}
-                          icon="solar:trash-bin-trash-bold"
-                        />
+                      <Tooltip title={isDeleteAllowed ? 'Delete' : "You don't have permission"}>
+                        <span>
+                          <IconButton
+                            disabled={!isDeleteAllowed}
+                            onClick={() => handleDelete(item?._id)}
+                            sx={{ cursor: 'pointer', color: 'red' }}
+                          >
+                            <Iconify icon="solar:trash-bin-trash-bold" />
+                          </IconButton>
+                        </span>
                       </Tooltip>
                     </Stack>
                   </Grid>

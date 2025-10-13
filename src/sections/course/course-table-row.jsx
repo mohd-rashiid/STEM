@@ -1,20 +1,16 @@
+import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
 
-import { Stack, Switch, TableRow, TableCell, IconButton, Typography } from '@mui/material';
+import { Stack, Switch, Tooltip, TableRow, TableCell, IconButton, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
-
-// import { useBoolean } from 'src/hooks/use-boolean';
-
-import { useState } from 'react';
 
 import { updateCourseDetails } from 'src/server/api/courses';
 
 import Label from 'src/components/label';
 import Iconify from 'src/components/iconify';
-// import { usePopover } from 'src/components/custom-popover';
 
 export default function CourseTableRow({
   row,
@@ -26,6 +22,9 @@ export default function CourseTableRow({
   rowsPerPage,
   sort,
   setSort,
+  isDetailsReadAllowed,
+  isDeleteAllowed,
+  isUpdateAllowed,
 }) {
   const {
     title,
@@ -41,14 +40,12 @@ export default function CourseTableRow({
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  // const confirm = useBoolean();
-  // const popover = usePopover();
 
   const [isActive, setIsActive] = useState(is_active);
 
-  const handleToggleActive = (e) => {
-    const newActiveState = !isActive; // Toggle the state
-    setIsActive(newActiveState); // Update UI immediately
+  const handleToggleActive = () => {
+    const newActiveState = !isActive;
+    setIsActive(newActiveState);
 
     const UpdateCredentials = {
       state: { title: row?.title, is_active: newActiveState },
@@ -71,6 +68,7 @@ export default function CourseTableRow({
       </TableCell>
 
       <TableCell>{title}</TableCell>
+
       {(sort === 'academy_course' || sort === 'all') && (
         <>
           <TableCell>{base_price ? `₹${base_price}` : '---'}</TableCell>
@@ -108,8 +106,6 @@ export default function CourseTableRow({
 
       <TableCell align="left">
         <Stack sx={{ alignItems: 'flex-start' }} spacing={0.5}>
-          {' '}
-          {/* Changed from 'left' to 'flex-start' */}
           <Label
             color={is_academy_course ? 'info' : 'default'}
             sx={{
@@ -125,8 +121,8 @@ export default function CourseTableRow({
               variant="caption"
               sx={{
                 fontSize: '12px',
-                fontWeight: 400, // Fixed typo 'fontWight'
-                mt: 0.5, // Removed ml:1.5
+                fontWeight: 400,
+                mt: 0.5,
               }}
             >
               {lab_model?.title}
@@ -134,22 +130,42 @@ export default function CourseTableRow({
           )}
         </Stack>
       </TableCell>
+
       <TableCell align="right">
-        <Stack flexDirection="column" alignItems="start" justifyContent="flex-start">
-          <Switch checked={is_active} onChange={handleToggleActive} />
-          <Typography sx={{ width: '55px', textAlign: 'center' }} variant="caption">
-            {is_active ? 'Published' : 'Draft'}
-          </Typography>
-        </Stack>
+        <Tooltip title={isUpdateAllowed ? '' : "You don't have permission"}>
+          <Stack flexDirection="column" alignItems="start" justifyContent="flex-start">
+            <Switch disabled={!isUpdateAllowed} checked={isActive} onChange={handleToggleActive} />
+            <Typography sx={{ width: '55px', textAlign: 'center' }} variant="caption">
+              {isActive ? 'Published' : 'Draft'}
+            </Typography>
+          </Stack>
+        </Tooltip>
       </TableCell>
 
       <TableCell align="left" sx={{ px: 1 }}>
-        <IconButton onClick={() => handleEditClick(row)} sx={{ color: 'gray', ml: 1 }}>
-          <Iconify icon="solar:pen-bold" />
-        </IconButton>
-        <IconButton onClick={() => handleViewClick(_id)} sx={{ color: 'gray' }}>
-          <Iconify icon="solar:eye-bold" />
-        </IconButton>
+        <Tooltip title={isUpdateAllowed ? 'Edit Category' : "You don't have permission"}>
+          <span>
+            <IconButton
+              disabled={!isUpdateAllowed}
+              onClick={() => handleEditClick(row)}
+              sx={{ color: 'gray', ml: 1 }}
+            >
+              <Iconify icon="solar:pen-bold" />
+            </IconButton>
+          </span>
+        </Tooltip>
+
+        <Tooltip title={isDetailsReadAllowed ? 'View Details' : "You don't have permission"}>
+          <span>
+            <IconButton
+              disabled={!isDetailsReadAllowed}
+              onClick={() => handleViewClick(_id)}
+              sx={{ color: 'gray' }}
+            >
+              <Iconify icon="solar:eye-bold" />
+            </IconButton>
+          </span>
+        </Tooltip>
       </TableCell>
     </TableRow>
   );
@@ -165,4 +181,7 @@ CourseTableRow.propTypes = {
   rowsPerPage: PropTypes.number,
   sort: PropTypes.string,
   setSort: PropTypes.func,
+  isDetailsReadAllowed: PropTypes.any,
+  isDeleteAllowed: PropTypes.any,
+  isUpdateAllowed: PropTypes.any,
 };

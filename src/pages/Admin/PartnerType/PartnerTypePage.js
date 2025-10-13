@@ -13,6 +13,7 @@ import {
   Stack,
   Paper,
   Button,
+  Tooltip,
   TableRow,
   TableBody,
   TableCell,
@@ -24,6 +25,8 @@ import {
   // TablePagination,
   CircularProgress,
 } from '@mui/material';
+
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllCountry } from 'src/server/api/country';
@@ -59,7 +62,7 @@ const TABLE_HEAD = [
 export default function PartnerType() {
   const dispatch = useDispatch();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
-
+  const { isUpdateAllowed, isCreateAllowed, isDeleteAllowed } = usePermission('PARTNER_TYPE');
   const { loading, partnerTypesList, ExcelData, countryList } = useSelector((state) => ({
     loading: state.partnerType.loading,
     partnerTypesList: state.partnerType.partnerType,
@@ -272,14 +275,16 @@ export default function PartnerType() {
               </CSVLink>
             </Button>
           )}
-          <Button
-            onClick={() => setOpenCreatePartnerTypeDialog(true)}
-            variant="contained"
-            startIcon={<Iconify icon="eva:plus-fill" />}
-            type="button"
-          >
-            New Partner Type
-          </Button>
+          {isCreateAllowed && (
+            <Button
+              onClick={() => setOpenCreatePartnerTypeDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="eva:plus-fill" />}
+              type="button"
+            >
+              New Partner Type
+            </Button>
+          )}
         </Stack>
       </Stack>
       <Card sx={{ padding: 3 }}>
@@ -409,20 +414,35 @@ export default function PartnerType() {
 
                         <TableCell align="right">
                           <Stack direction="row" alignItems="center" justifyContent="end">
-                            <IconButton
-                              size="large"
-                              color="inherit"
-                              onClick={() => handleEditClick(item)}
+                            <Tooltip
+                              title={isUpdateAllowed ? 'Edit Details' : "You don't have permission"}
                             >
-                              <Iconify icon="eva:edit-fill" />
-                            </IconButton>
-                            <IconButton
-                              size="large"
-                              color="error"
-                              onClick={() => handleDeleteClick(item)}
+                              <span>
+                                <IconButton
+                                  disabled={!isUpdateAllowed}
+                                  size="large"
+                                  color="inherit"
+                                  onClick={() => handleEditClick(item)}
+                                >
+                                  <Iconify icon="eva:edit-fill" />
+                                </IconButton>
+                              </span>
+                            </Tooltip>
+
+                            <Tooltip
+                              title={isDeleteAllowed ? 'Delete' : "You don't have permission"}
                             >
-                              <Iconify icon="eva:trash-2-outline" />
-                            </IconButton>
+                              <span>
+                                <IconButton
+                                  disabled={!isDeleteAllowed}
+                                  size="large"
+                                  color="error"
+                                  onClick={() => handleDeleteClick(item)}
+                                >
+                                  <Iconify icon="eva:trash-2-outline" />
+                                </IconButton>
+                              </span>
+                            </Tooltip>
                           </Stack>
                         </TableCell>
                       </TableRow>

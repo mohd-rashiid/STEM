@@ -6,23 +6,16 @@ import TableRow from '@mui/material/TableRow';
 import MenuItem from '@mui/material/MenuItem';
 import TableCell from '@mui/material/TableCell';
 import IconButton from '@mui/material/IconButton';
-import { Box, Switch, Typography } from '@mui/material';
+import { Box, Switch, Tooltip, Typography } from '@mui/material';
 
 import { useBoolean } from 'src/hooks/use-boolean';
-import { useGetRoles } from 'src/hooks/useHandleSessions';
-// import { useGetEncryptLocalData } from 'src/hooks/useHandleSessions';
-
-// import { fDate, fTime } from 'src/utils/format-time';
-
-import { Link } from 'react-router-dom';
+// import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { deleteCourseGrade, updateCourseGradeStatus } from 'src/server/api/courses';
 
 import Iconify from 'src/components/iconify';
 import { ConfirmDialog } from 'src/components/custom-dialog';
 import CustomPopover, { usePopover } from 'src/components/custom-popover';
-
-// ----------------------------------------------------------------------
 
 export default function CourseGradeTableRow({
   row,
@@ -38,14 +31,16 @@ export default function CourseGradeTableRow({
   page,
   rowsPerPage,
   sort,
+  isDetailsReadAllowed,
+  isDeleteAllowed,
+  isUpdateAllowed,
 }) {
   const { title, _id, is_active } = row;
 
   const dispatch = useDispatch();
   const confirm = useBoolean();
   const popover = usePopover();
-  const { role } = useGetRoles();
-  console.log(role);
+  // const { role } = useGetRoles();
 
   const handleDeleteConfirmClick = (id) => {
     const credentials = {
@@ -57,13 +52,8 @@ export default function CourseGradeTableRow({
     confirm.onFalse();
   };
 
-  const handleToggleActive = (e, value) => {
-    console.log('value=>', e.target.checked);
-
+  const handleToggleActive = (e) => {
     const UpdateCredentials = {
-      // state: {
-      //   is_active: e.target.checked,
-      // },
       gradeId: _id,
       dispatch,
     };
@@ -74,34 +64,13 @@ export default function CourseGradeTableRow({
   return (
     <>
       <TableRow hover selected={selected}>
-        {/* <TableCell padding="checkbox">
-            <Checkbox checked={selected} onClick={onSelectRow} />
-          </TableCell> */}
         <TableCell>
           <Typography sx={{ textTransform: 'capitalize', marginLeft: '5px' }} variant="caption">
-            {/* {index + 1}    */}
             {(page - 1) * rowsPerPage + index + 1}
           </Typography>
         </TableCell>
 
-        <TableCell
-          component={Link}
-          // to={paths.dashboard.course_view(_id)}
-          sx={{
-            textDecoration: 'none',
-          }}
-        >
-          {title}
-        </TableCell>
-        {/* <TableCell
-          // component={Link}
-          // to={paths.dashboard.course_view(_id)}
-          sx={{
-            textDecoration: 'none',
-          }}
-        >
-          {priority}
-        </TableCell> */}
+        <TableCell sx={{ textDecoration: 'none' }}>{title}</TableCell>
 
         <TableCell align="left">
           <Box
@@ -111,7 +80,7 @@ export default function CourseGradeTableRow({
             justifyContent="start"
             width="54px"
           >
-            <Switch checked={is_active} onChange={(e) => handleToggleActive(e)} />
+            <Switch checked={is_active} onChange={handleToggleActive} />
             <Typography textAlign="center" variant="caption">
               {is_active ? 'Published' : 'Draft'}
             </Typography>
@@ -119,9 +88,11 @@ export default function CourseGradeTableRow({
         </TableCell>
 
         <TableCell align="right" sx={{ px: 1 }}>
-          <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
-            <Iconify icon="eva:more-vertical-fill" />
-          </IconButton>
+          <Tooltip title="More actions">
+            <IconButton color={popover.open ? 'inherit' : 'default'} onClick={popover.onOpen}>
+              <Iconify icon="eva:more-vertical-fill" />
+            </IconButton>
+          </Tooltip>
         </TableCell>
       </TableRow>
 
@@ -131,26 +102,36 @@ export default function CourseGradeTableRow({
         arrow="right-top"
         sx={{ width: 160 }}
       >
-        <MenuItem
-          onClick={() => {
-            handleEditClick(row);
-            popover.onClose();
-          }}
-        >
-          <Iconify icon="solar:pen-bold" />
-          Edit
-        </MenuItem>
+        <Tooltip title={isUpdateAllowed ? 'Edit Grade' : "You don't have permission"}>
+          <span>
+            <MenuItem
+              disabled={!isUpdateAllowed}
+              onClick={() => {
+                handleEditClick(row);
+                popover.onClose();
+              }}
+            >
+              <Iconify icon="solar:pen-bold" />
+              Edit
+            </MenuItem>
+          </span>
+        </Tooltip>
 
-        <MenuItem
-          onClick={() => {
-            confirm.onTrue();
-            popover.onClose();
-          }}
-          sx={{ color: 'error.main' }}
-        >
-          <Iconify icon="solar:trash-bin-trash-bold" />
-          Delete
-        </MenuItem>
+        <Tooltip title={isDeleteAllowed ? 'Delete Grade' : "You don't have permission"}>
+          <span>
+            <MenuItem
+              disabled={!isDeleteAllowed}
+              onClick={() => {
+                confirm.onTrue();
+                popover.onClose();
+              }}
+              sx={{ color: 'error.main' }}
+            >
+              <Iconify icon="solar:trash-bin-trash-bold" />
+              Delete
+            </MenuItem>
+          </span>
+        </Tooltip>
       </CustomPopover>
 
       <ConfirmDialog
@@ -182,4 +163,7 @@ CourseGradeTableRow.propTypes = {
   rowsPerPage: PropTypes.any,
   page: PropTypes.any,
   sort: PropTypes.any,
+  isDetailsReadAllowed: PropTypes.any,
+  isDeleteAllowed: PropTypes.any,
+  isUpdateAllowed: PropTypes.any,
 };

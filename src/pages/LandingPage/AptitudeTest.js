@@ -9,6 +9,7 @@ import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 
 import BrandImages from 'src/sections/landingPage/segment/BrandImages';
 import { useDevice } from 'src/sections/landingPage/hooks/useResponsive';
+import QuickRegisterForm from 'src/sections/lms/courses/quikRegister/quickregisterForm';
 
 export function AptitudeTest() {
   const isMobiles = useDevice();
@@ -190,9 +191,9 @@ export function AptitudeTest() {
           </Typography>
         </Box>
       </Container>
-      {/* <Stack>
-        <RegisterForm />
-      </Stack> */}
+      <Stack>
+        <QuickRegisterForm />
+      </Stack>
       {/* <Container>
         <Grid
           container

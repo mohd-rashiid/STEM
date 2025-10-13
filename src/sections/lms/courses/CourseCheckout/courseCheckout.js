@@ -310,14 +310,13 @@ const CheckoutPage = () => {
 
   /// ///////// RAZORPAY START ////////////////////
 
-  
   // step 2 (call razorpay order after valid address )
   const handleCreateRazorpayOrder = (billing_address) => {
     if (!selectedAddress?._id) {
       setSelectedAddress(billing_address);
     }
 
-    dispatch(createRazorpayOrder({ dispatch,type: 'COURSE' }));
+    dispatch(createRazorpayOrder({ dispatch, type: 'COURSE' }));
   };
 
   // // step 3 (front end razorpay initiate)

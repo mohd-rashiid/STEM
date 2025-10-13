@@ -19,6 +19,7 @@ import { paths } from 'src/routes/routes/paths';
 
 import { useBoolean } from 'src/hooks/use-boolean';
 import { useGetRoles } from 'src/hooks/useHandleSessions';
+import { usePermission } from 'src/hooks/useHandlePermission';
 
 import { getAllSchoolV3 } from 'src/server/api/school';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
@@ -52,6 +53,8 @@ export default function EarningListView() {
   const settings = useSettingsContext();
   const table = useTable({ defaultOrderBy: 'createdAt', defaultRowsPerPage: 10 });
   const confirm = useBoolean();
+  const { isDetailsReadAllowed, isDeleteAllowed, isCreateAllowed } = usePermission('SCHOOL');
+
   const { role } = useGetRoles();
 
   const { loading, schoolList, ExcelData, excelLoading } = useSelector((state) => ({
@@ -89,7 +92,7 @@ export default function EarningListView() {
     { id: 'email', label: 'Email' },
     { id: 'lab_model', label: 'Lab Model', align: 'center' },
   ];
-  if (role === 'super_admin') {
+  if (role === 'super_admin' || role === 'member') {
     TABLE_HEAD.push({ id: 'partner', label: 'Partner' }, { id: '' });
   }
 
@@ -294,13 +297,15 @@ export default function EarningListView() {
                   </CSVLink>
                 </Button>
               )}
-              <Button
-                onClick={() => setOpenCreateSchoolDialog(true)}
-                variant="contained"
-                startIcon={<Iconify icon="mingcute:add-line" />}
-              >
-                New School
-              </Button>
+              {isCreateAllowed && (
+                <Button
+                  onClick={() => setOpenCreateSchoolDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  New School
+                </Button>
+              )}
             </Stack>
           }
           sx={{
@@ -394,6 +399,8 @@ export default function EarningListView() {
                         selected={table?.selected?.includes(row.id)}
                         loading={loading}
                         colSpan={TABLE_HEAD?.length}
+                        isDetailsReadAllowed={isDetailsReadAllowed}
+                        isDeleteAllowed={isDeleteAllowed}
                       />
                     ))}
                   </TableBody>

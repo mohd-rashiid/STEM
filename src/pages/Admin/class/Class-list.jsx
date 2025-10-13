@@ -6,6 +6,8 @@ import { Box, Stack, Button, Typography } from '@mui/material';
 
 import { paths } from 'src/routes/routes/paths';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { getClasses } from 'src/server/api/class';
 import { MetaHelmet } from 'src/layouts/Helmet/Helmet';
 import { getAllSessions } from 'src/server/api/session';
@@ -30,6 +32,8 @@ export default function ClassList() {
   const [classData, setClassData] = useState({});
   const [openCreateSessionDialog, setOpenCreateSessionDialog] = useState(false);
   const [sessionData, setSessionData] = useState({});
+  const { isCreateAllowed, isUpdateAllowed, isDeleteAllowed } = usePermission('CLASS');
+
   const { classes, labModel, sessionList } = useSelector((state) => ({
     loading: state.certificateTemplate.loading,
     classes: state.class.classes,
@@ -215,13 +219,17 @@ export default function ClassList() {
             },
           ]}
           action={
-            <Button
-              onClick={() => setOpenCreateClassDialog(true)}
-              variant="contained"
-              startIcon={<Iconify icon="mingcute:add-line" />}
-            >
-              New Class
-            </Button>
+            <Box>
+              {isCreateAllowed && (
+                <Button
+                  onClick={() => setOpenCreateClassDialog(true)}
+                  variant="contained"
+                  startIcon={<Iconify icon="mingcute:add-line" />}
+                >
+                  New Class
+                </Button>
+              )}
+            </Box>
           }
           sx={{
             mb: { xs: 3, md: 5 },
@@ -253,6 +261,8 @@ export default function ClassList() {
         </Stack>
         <ClassToolBar filterData={filterData} />
         <ClassData
+          isUpdateAllowed={isUpdateAllowed}
+          isDeleteAllowed={isDeleteAllowed}
           classes={classes}
           handleEditClass={handleEditClass}
           page={pageClass}

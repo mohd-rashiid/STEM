@@ -63,8 +63,8 @@ export default function Youtube({ link, onStateChange }) {
             // backgroundColor: 'blue',
           }}
         >
-          <Grid container direction="row" width="100%"  className="bg-color">
-            <Grid className="react-player" width="100%" >
+          <Grid container direction="row" width="100%" className="bg-color">
+            <Grid className="react-player" width="100%">
               <YouTube
                 videoId={link}
                 id={link}

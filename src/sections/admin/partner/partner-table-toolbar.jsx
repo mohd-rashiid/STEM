@@ -172,14 +172,16 @@ export default function PartnerTableToolbar({
   };
 
   useEffect(() => {
-    const credentials = {
-      page: '',
-      search: partnerTypeSearchText,
-      dispatch,
-      limit: 10,
-    };
-    dispatch(getAllPartnerType(credentials));
-  }, [dispatch, partnerTypeSearchText]);
+    if (sortType === 'sub_head') {
+      const credentials = {
+        page: '',
+        search: partnerTypeSearchText,
+        dispatch,
+        limit: 10,
+      };
+      dispatch(getAllPartnerType(credentials));
+    }
+  }, [dispatch, partnerTypeSearchText, sortType]);
 
   const optionPartnerType = [
     { label: 'All', value: '' },

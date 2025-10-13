@@ -10,6 +10,20 @@
 .slick-slide.slick-cloned .all-item {
   display: none !important;
 }
+.member {
+  .small-select .MuiFormControl-root .css-ssonly-MuiInputBase-root-MuiOutlinedInput-root {
+    padding-top: 2px !important;
+    height: 38px !important;
+  }
+}
+.memberRole {
+  .css-jpnrz7-MuiFormControlLabel-root {
+    margin-right: 0px !important;
+  }
+  .css-jpnrz7-MuiFormControlLabel-root .MuiFormControlLabel-label {
+    font-size: 12px !important;
+  }
+}
 .custom-phone-input {
   .css-gcgov3-MuiOutlinedInput-notchedOutline {
     border: none;

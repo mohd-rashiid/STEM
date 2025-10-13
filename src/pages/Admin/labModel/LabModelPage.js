@@ -32,6 +32,8 @@ import Iconify from 'src/components/iconify';
 import { map } from 'lodash';
 import { CSVLink } from 'react-csv';
 
+import { usePermission } from 'src/hooks/useHandlePermission';
+
 import { getExcelDetails } from 'src/server/api/excelDownload';
 
 // import TextMaxLine from 'src/components/text-max-line';
@@ -99,6 +101,8 @@ export default function LabModel() {
   const [limit, setLimit] = useState('');
   const total = labModelList?.total;
   const identifier = 'admin-labModel';
+  const { isCreateAllowed, isUpdateAllowed } = usePermission('LAB_MODEL');
+
   const storedRowsPerPage = sessionStorage.getItem(`rowsPerPage_${identifier}`);
 
   useEffect(() => {
@@ -284,14 +288,16 @@ export default function LabModel() {
               </CSVLink>
             </Button>
           )}
-          <Button
-            onClick={() => setOpenCreateLabModelDialog(true)}
-            variant="contained"
-            startIcon={<Iconify icon="eva:plus-fill" />}
-            type="button"
-          >
-            New Lab Model
-          </Button>
+          {isCreateAllowed && (
+            <Button
+              onClick={() => setOpenCreateLabModelDialog(true)}
+              variant="contained"
+              startIcon={<Iconify icon="eva:plus-fill" />}
+              type="button"
+            >
+              New Lab Model
+            </Button>
+          )}
         </Stack>
       </Stack>
       <Card sx={{ padding: 2 }}>
@@ -500,6 +506,7 @@ export default function LabModel() {
                             <IconButton
                               size="large"
                               color="inherit"
+                              disabled={!isUpdateAllowed}
                               onClick={() => handleEditClick(item)}
                             >
                               <Iconify icon="eva:edit-fill" />
