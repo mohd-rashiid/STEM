@@ -415,10 +415,17 @@ const Footer = () => {
                 www.STEM-xpert.com
               </a>{' '}
               <span style={{ color: '#d9cbcb' }}>All rights reserved. Powered by</span>{' '}
-              <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
+              <a
+                href="https://STEM-xpert.com/"
+                style={{ textDecoration: 'none', color: '#2B70F5' }}
+              >
+                {' '}
+                STEM-xpert
+              </a>
+              {/* <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
                 {' '}
                 osperb
-              </a>
+              </a> */}
             </Typography>
           </Stack>
         </>
