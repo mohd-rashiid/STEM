@@ -48,7 +48,9 @@ export default function CreateOtherProduct() {
   const [appSectionImagePreview, setAppSectionImagePreview] = useState([]);
 
   const [appCTAImagePreview, setAppCTAImagePreview] = useState([]);
-  const [webCTAImagePreview, setWebCTAImagePreview] = useState([]);
+  const [webCTAImagePreview, setWebCTAImagePreview] = useState();
+
+  console.log(webCTAImagePreview);
 
   const [activeTab, setActiveTab] = useState('basicDetail');
 
@@ -167,13 +169,29 @@ export default function CreateOtherProduct() {
       setWebSectionImagePreview(otherProductDetails?.web_section_images);
       setAppSectionImagePreview(otherProductDetails?.app_section_images);
       setAppCTAImagePreview(
-        otherProductDetails?.cta_action_mobile?.image
-          ? [otherProductDetails.cta_action_mobile.image]
-          : []
+        otherProductDetails?.cta_action_mobile?.url && [
+          {
+            public_id:
+              otherProductDetails.cta_action_mobile.public_id &&
+              otherProductDetails.cta_action_mobile.public_id,
+            url:
+              otherProductDetails.cta_action_mobile.url &&
+              otherProductDetails.cta_action_mobile.url,
+          },
+        ]
       );
 
       setWebCTAImagePreview(
-        otherProductDetails?.cta_action_web?.image ? [otherProductDetails.cta_action_web.image] : []
+        otherProductDetails?.cta_action_web?.url && [
+          {
+            public_id:
+              otherProductDetails.cta_action_web.image?.public_id &&
+              otherProductDetails.cta_action_web.image?.public_id,
+            url:
+              otherProductDetails.cta_action_web.image?.url &&
+              otherProductDetails.cta_action_web.image?.url,
+          },
+        ]
       );
     }
   }, [otherProductDetails]);
