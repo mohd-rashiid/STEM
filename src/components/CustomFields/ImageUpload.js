@@ -47,6 +47,7 @@ export const FileUploadCustom = ({
   isResource,
 }) => {
   const dispatch = useDispatch();
+
   // const uploadBaseUrl = `/file/admin/upload`;
   // const deleteDefaultUrl = deleteUrl || '/file/admin/delete';
   const uploadBaseUrl = `/file/v5/admin/upload/folder`;
@@ -121,6 +122,8 @@ export const FileUploadCustom = ({
               setUploadLoad(false);
             }
           } catch (error) {
+            console.log(error);
+
             setUploadLoad(false);
             dispatch(activeSnack({ type: 'error', message: 'Upload Fail' }));
           }
@@ -431,46 +434,50 @@ export const FileUploadCustom = ({
               ))}
             </Grid>
           </DndProvider>
-          <Stack
-            mt={3}
-            sx={{
-              backgroundColor: '#DFE3E8',
-              borderRadius: 2,
-              width: bannerTab === 'mobile' ? '33%' : '50%',
-              p: 6,
-            }}
-          >
-            <div {...getRootProps()}>
-              <input {...getInputProps()} />
-              <Stack
-                direction="column"
-                alignItems="center"
-                sx={{
-                  cursor: 'pointer',
-                }}
-              >
-                <Iconify icon="ri:upload-cloud-2-line" sx={{ width: 50, height: 50 }} />
-                <Typography textAlign="center" variant="subtitle1" py={1}>
-                  Click or drop Images here to upload
-                </Typography>
-                {!isSection && (
-                  <Typography textAlign="center" variant="body2" color="#637381" pb={1}>
-                    {bannerTab === 'mobile'
-                      ? 'Upload images with a 1:1 aspect ratio'
-                      : 'Upload images with a 16:5 aspect ratio'}
+          {!isMultiple && imagesPreview?.length >= 1 ? (
+            ''
+          ) : (
+            <Stack
+              mt={3}
+              sx={{
+                backgroundColor: '#DFE3E8',
+                borderRadius: 2,
+                width: bannerTab === 'mobile' ? '33%' : '50%',
+                p: 6,
+              }}
+            >
+              <div {...getRootProps()}>
+                <input {...getInputProps()} />
+                <Stack
+                  direction="column"
+                  alignItems="center"
+                  sx={{
+                    cursor: 'pointer',
+                  }}
+                >
+                  <Iconify icon="ri:upload-cloud-2-line" sx={{ width: 50, height: 50 }} />
+                  <Typography textAlign="center" variant="subtitle1" py={1}>
+                    Click or drop Images here to upload
                   </Typography>
-                )}
+                  {!isSection && (
+                    <Typography textAlign="center" variant="body2" color="#637381" pb={1}>
+                      {bannerTab === 'mobile'
+                        ? 'Upload images with a 1:1 aspect ratio'
+                        : 'Upload images with a 16:5 aspect ratio'}
+                    </Typography>
+                  )}
 
-                <Button variant="contained" color="inherit" size="small">
-                  {title || 'Upload Image'}{' '}
-                  {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
-                </Button>
-                {fileSizeIssue && (
-                  <Chip sx={{ mx: 1 }} label={fileSizeIssue} color="error" variant="outlined" />
-                )}
-              </Stack>
-            </div>
-          </Stack>
+                  <Button variant="contained" color="inherit" size="small">
+                    {title || 'Upload Image'}{' '}
+                    {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
+                  </Button>
+                  {fileSizeIssue && (
+                    <Chip sx={{ mx: 1 }} label={fileSizeIssue} color="error" variant="outlined" />
+                  )}
+                </Stack>
+              </div>
+            </Stack>
+          )}
         </>
       )}
     </div>

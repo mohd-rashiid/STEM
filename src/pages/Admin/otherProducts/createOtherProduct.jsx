@@ -25,6 +25,7 @@ import BannersSection from 'src/sections/otherProducts/BannersSection';
 import SectionDetails from 'src/sections/otherProducts/SectionsDetails';
 import FormDataSection from 'src/sections/otherProducts/FormDataSection';
 import BasicDetailsSection from 'src/sections/otherProducts/BasicDetailsSection';
+import CTADetails from 'src/sections/otherProducts/CTADetails';
 
 // ----------------------------------------------------------------------
 
@@ -45,6 +46,10 @@ export default function CreateOtherProduct() {
   const [appBannerPreview, setAppBannerPreview] = useState([]);
   const [webSectionImagePreview, setWebSectionImagePreview] = useState([]);
   const [appSectionImagePreview, setAppSectionImagePreview] = useState([]);
+
+  const [appCTAImagePreview, setAppCTAImagePreview] = useState([]);
+  const [webCTAImagePreview, setWebCTAImagePreview] = useState([]);
+
   const [activeTab, setActiveTab] = useState('basicDetail');
 
   const handleSetselectedCategory = (category) => {
@@ -60,6 +65,7 @@ export default function CreateOtherProduct() {
     { value: 'formData', label: 'Form Data' },
     { value: 'banners', label: 'Banners' },
     { value: 'sections', label: 'Sections' },
+    { value: 'cta', label: 'CTA' },
   ];
 
   const validateBasePrice = (value, context) => {
@@ -81,6 +87,16 @@ export default function CreateOtherProduct() {
     title: Yup.string().required('Title is required'),
     description: Yup.string(),
     category: Yup.string(),
+    cta_action_web: Yup.object().shape({
+      link: Yup.string(),
+      public_id: Yup.string(),
+      url: Yup.string(),
+    }),
+    cta_action_mobile: Yup.object().shape({
+      link: Yup.string(),
+      public_id: Yup.string(),
+      url: Yup.string(),
+    }),
     base_price: Yup.number()
       .required('Base Price is required')
       .test(
@@ -116,6 +132,10 @@ export default function CreateOtherProduct() {
         base_price: otherProductDetails?.base_price,
         price: otherProductDetails?.price,
         offer_price: otherProductDetails?.offer_price,
+        cta_action_mobile: {
+          link: otherProductDetails?.cta_action_mobile?.link,
+        },
+        cta_action_web: { link: otherProductDetails?.cta_action_web?.link },
 
         is_payment_required: otherProductDetails?.is_payment_required,
       };
@@ -126,6 +146,12 @@ export default function CreateOtherProduct() {
       base_price: 0,
       price: 0,
       offer_price: 0,
+      cta_action_web: {
+        link: '',
+      },
+      cta_action_mobile: {
+        link: '',
+      },
       // partner_commission_amount: 0,
       // partner_commission_percentage: 0,
       is_payment_required: false,
@@ -140,6 +166,15 @@ export default function CreateOtherProduct() {
       setAppBannerPreview(otherProductDetails?.app_banner_images);
       setWebSectionImagePreview(otherProductDetails?.web_section_images);
       setAppSectionImagePreview(otherProductDetails?.app_section_images);
+      setAppCTAImagePreview(
+        otherProductDetails?.cta_action_mobile?.image
+          ? [otherProductDetails.cta_action_mobile.image]
+          : []
+      );
+
+      setWebCTAImagePreview(
+        otherProductDetails?.cta_action_web?.image ? [otherProductDetails.cta_action_web.image] : []
+      );
     }
   }, [otherProductDetails]);
 
@@ -175,6 +210,8 @@ export default function CreateOtherProduct() {
   }, [dispatch, params?.id]);
 
   const onSubmit = handleSubmit(async (data) => {
+    console.log('data =>', data);
+
     const filteredFormData = formFieldData?.map((item) => ({
       is_default_field: item?.is_default_field,
       default_field: item?.default_field,
@@ -193,6 +230,16 @@ export default function CreateOtherProduct() {
         app_section_images: appSectionImagePreview,
         web_section_images: webSectionImagePreview,
         form_data_fields: filteredFormData,
+        cta_action_web: {
+          public_id: webCTAImagePreview[0]?.public_id && webCTAImagePreview[0]?.public_id,
+          url: webCTAImagePreview[0]?.url && webCTAImagePreview[0]?.url,
+          link: data?.cta_action_web?.link,
+        },
+        cta_action_mobile: {
+          public_id: appCTAImagePreview[0]?.public_id && appCTAImagePreview[0]?.public_id,
+          url: appCTAImagePreview[0]?.url && appCTAImagePreview[0]?.url,
+          link: data?.cta_action_mobile?.link,
+        },
       },
       dispatch,
     };
@@ -257,6 +304,14 @@ export default function CreateOtherProduct() {
         app_section_images: appSectionImagePreview || [],
         web_section_images: webSectionImagePreview || [],
         form_data_fields: filteredFormData,
+        cta_action_web: {
+          image: webCTAImagePreview[0],
+          link: otherProductDetails?.cta_action_web?.link,
+        },
+        cta_action_mobile: {
+          image: appCTAImagePreview[0],
+          link: otherProductDetails?.cta_action_mobile?.link,
+        },
       },
       dispatch,
     };
@@ -264,6 +319,8 @@ export default function CreateOtherProduct() {
       updateOtherProductDetails({ ...credentials, otherProductId: otherProductDetails?._id })
     );
   };
+
+  console.log(appCTAImagePreview);
 
   return (
     <>
@@ -336,6 +393,16 @@ export default function CreateOtherProduct() {
                   setWebImagePreview={setWebSectionImagePreview}
                   appImagePreview={appSectionImagePreview}
                   setAppImagePreview={setAppSectionImagePreview}
+                  updateProductWhenImageChange={updateProductWhenImageChange}
+                  isUpdate={otherProductDetails?._id}
+                />
+              )}
+              {activeTab === 'cta' && (
+                <CTADetails
+                  webImagePreview={webCTAImagePreview}
+                  setWebImagePreview={setWebCTAImagePreview}
+                  appImagePreview={appCTAImagePreview}
+                  setAppImagePreview={setAppCTAImagePreview}
                   updateProductWhenImageChange={updateProductWhenImageChange}
                   isUpdate={otherProductDetails?._id}
                 />
