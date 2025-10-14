@@ -259,7 +259,7 @@ function MobileFooter({ company, quick }) {
                   style={{ textDecoration: 'none', color: '#2B70F5' }}
                 >
                   {' '}
-                  STEM-xpert
+                  STEM-Xpert
                 </a>
               </span>
             </span>
