@@ -420,7 +420,7 @@ const Footer = () => {
                 style={{ textDecoration: 'none', color: '#2B70F5' }}
               >
                 {' '}
-                STEM-xpert
+                STEM-Xpert
               </a>
               {/* <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
                 {' '}

@@ -395,7 +395,7 @@ const Footer = () => {
               >
                 {' '}
                 {/* osperb */}
-                STEM-xpert
+                STEM-Xpert
               </a>
             </Typography>
           </Stack>
