@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 import { useTheme } from '@emotion/react';
 import { Stack } from '@mui/joy';
 import InfoIcon from '@mui/icons-material/Info';
-import { Tab, Tabs, alpha, Paper, Typography, } from '@mui/material'; // 👈 added TextField, Grid
-import {  FileUploadCustomWithLink } from 'src/components/CustomFields/ImageUploadWithLink';
+import { Tab, Tabs, alpha, Paper, Typography } from '@mui/material'; // 👈 added TextField, Grid
+import { FileUploadCustomWithLink } from 'src/components/CustomFields/ImageUploadWithLink';
 
 SectionDetails.propTypes = {
   webImagePreview: PropTypes.any,
@@ -100,8 +100,6 @@ export default function SectionDetails({
             isSection
           />
         )}
-
-       
       </Paper>
     </Stack>
   );

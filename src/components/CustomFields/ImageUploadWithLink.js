@@ -391,20 +391,20 @@ export const FileUploadCustomWithLink = ({
           <DndProvider backend={HTML5Backend}>
             <Grid item container spacing={2}>
               {imagesPreview?.map((img, index) => (
-              <BannerImageComponent
-  key={img.public_id || index}
-  index={index}
-  moveImage={moveImage}
-  img={img}
-  handleRemove={handleRemove}
-  deleteLoad={deleteLoad}
-  bannerTab={bannerTab}
-  onLinkChange={(idx, value) => {
-    const updated = [...imagesPreview];
-    updated[idx].link = value;
-    setImagesPreview(updated);
-  }}
-/>
+                <BannerImageComponent
+                  key={img.public_id || index}
+                  index={index}
+                  moveImage={moveImage}
+                  img={img}
+                  handleRemove={handleRemove}
+                  deleteLoad={deleteLoad}
+                  bannerTab={bannerTab}
+                  onLinkChange={(idx, value) => {
+                    const updated = [...imagesPreview];
+                    updated[idx].link = value;
+                    setImagesPreview(updated);
+                  }}
+                />
 
                 // <Grid item md={bannerTab === 'mobile' ? 4 : 6} key={key}>
                 //   <Stack position="relative">
@@ -556,9 +556,7 @@ export const BannerImageComponent = ({
               cursor: 'grab',
               opacity: isDragging ? 0.5 : 1,
               filter:
-                deleteLoad?.status && deleteLoad?.id === img?.public_id
-                  ? 'grayscale(1)'
-                  : 'none',
+                deleteLoad?.status && deleteLoad?.id === img?.public_id ? 'grayscale(1)' : 'none',
             }}
           />
           {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
@@ -598,4 +596,3 @@ BannerImageComponent.propTypes = {
   index: PropTypes.any,
   onLinkChange: PropTypes.func, // 👈 new prop
 };
-
