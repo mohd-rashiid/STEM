@@ -37,6 +37,9 @@ export default function SectionDetails({
     { value: 'mobile', label: 'Mobile' },
   ];
 
+  console.log(webImagePreview);
+  console.log(appImagePreview);
+
   return (
     <Stack mx={5}>
       <Tabs
