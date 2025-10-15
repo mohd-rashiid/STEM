@@ -17,6 +17,8 @@ function WhatsappIcon({ link, isWeb }) {
     otherProductData: state.otherProducts.alldatas,
   }));
 
+  console.log(otherProductData);
+
   const formatedtitle = params?.title?.replaceAll('-', ' ');
 
   useEffect(() => {
@@ -29,19 +31,19 @@ function WhatsappIcon({ link, isWeb }) {
   const isPageRoute = !!params?.title;
 
   // If we're on /page/{title} and payment is required, show sticky image
-  if (!isWeb && isPageRoute && otherProductData?.is_payment_required) {
+  if (!isWeb && isPageRoute && otherProductData?.cta_action_mobile?.url) {
     return (
       <Box sx={{ width: '100%' }} position="fixed" bottom={isWeb ? 100 : 0} right={isWeb ? 50 : 0}>
         <a
           target="_blank"
-          href={`https://api.whatsapp.com/send?phone=${link}&text=Hi`}
+          href={otherProductData?.cta_action_mobile?.link}
           style={{ textDecoration: 'none' }}
           rel="noreferrer"
         >
           <Stack direction="row" spacing={1} alignItems="center" width="100%">
             <CardMedia
               component="img"
-              src={whatsappSticky}
+              src={otherProductData?.cta_action_mobile?.url || whatsappSticky}
               loading="eager"
               alt="whatsapp"
               sx={{ objectFit: 'contain', width: '100%', height: '100%' }}

@@ -50,6 +50,7 @@ export default function SectionDetails({
 
   const images = sectionTab === 'web' ? webImagePreview : appImagePreview;
 
+
   return (
     <Stack mx={5}>
       <Tabs
