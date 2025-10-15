@@ -31,25 +31,24 @@ export default function SectionDetails({
   };
 
   // 🧩 handle link change
-  const handleLinkChange = (index, value) => {
-    if (sectionTab === 'web') {
-      const updated = [...webImagePreview];
-      updated[index].link = value;
-      setWebImagePreview(updated);
-    } else {
-      const updated = [...appImagePreview];
-      updated[index].link = value;
-      setAppImagePreview(updated);
-    }
-  };
+  // const handleLinkChange = (index, value) => {
+  //   if (sectionTab === 'web') {
+  //     const updated = [...webImagePreview];
+  //     updated[index].link = value;
+  //     setWebImagePreview(updated);
+  //   } else {
+  //     const updated = [...appImagePreview];
+  //     updated[index].link = value;
+  //     setAppImagePreview(updated);
+  //   }
+  // };
 
   const SECTIONTABS = [
     { value: 'web', label: 'Web' },
     { value: 'mobile', label: 'Mobile' },
   ];
 
-  const images = sectionTab === 'web' ? webImagePreview : appImagePreview;
-
+  // const images = sectionTab === 'web' ? webImagePreview : appImagePreview;
 
   return (
     <Stack mx={5}>
