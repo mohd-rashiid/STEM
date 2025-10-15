@@ -392,46 +392,47 @@ export const FileUploadCustom = ({
         <>
           <DndProvider backend={HTML5Backend}>
             <Grid item container spacing={2}>
-              {imagesPreview?.map((img, index) => (
-                <BannerImageComponent
-                  key={img.public_id}
-                  index={index}
-                  moveImage={moveImage}
-                  img={img}
-                  handleRemove={handleRemove}
-                  deleteLoad={deleteLoad}
-                  bannerTab={bannerTab}
-                />
-                // <Grid item md={bannerTab === 'mobile' ? 4 : 6} key={key}>
-                //   <Stack position="relative">
-                //     <img
-                //       alt={img?.public_id}
-                //       src={img?.url}
-                //       style={{
-                //         aspectRatio: bannerTab === 'mobile' ? 1 / 1 : 16 / 9,
-                //         objectFit: 'cover',
-                //         borderRadius: 10,
-                //         filter:
-                //           deleteLoad?.status && deleteLoad?.id === img?.public_id
-                //             ? 'grayscale(1)'
-                //             : 'none',
-                //       }}
-                //     />
-                //     {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
-                //       <CircularProgress size={14} sx={{ mx: 1 }} />
-                //     ) : (
-                //       <Box position="absolute" right={0} top={5}>
-                //         <IconButton
-                //           onClick={() => handleRemove(img?.public_id)}
-                //           sx={{ width: 30, height: 30, mx: 1, backgroundColor: '#DFE3E8' }}
-                //         >
-                //           <DeleteIcon fontSize="small" color="error" />
-                //         </IconButton>
-                //       </Box>
-                //     )}
-                //   </Stack>
-                // </Grid>
-              ))}
+              {imagesPreview?.length > 0 &&
+                imagesPreview?.map((img, index) => (
+                  <BannerImageComponent
+                    key={img.public_id}
+                    index={index}
+                    moveImage={moveImage}
+                    img={img}
+                    handleRemove={handleRemove}
+                    deleteLoad={deleteLoad}
+                    bannerTab={bannerTab}
+                  />
+                  // <Grid item md={bannerTab === 'mobile' ? 4 : 6} key={key}>
+                  //   <Stack position="relative">
+                  //     <img
+                  //       alt={img?.public_id}
+                  //       src={img?.url}
+                  //       style={{
+                  //         aspectRatio: bannerTab === 'mobile' ? 1 / 1 : 16 / 9,
+                  //         objectFit: 'cover',
+                  //         borderRadius: 10,
+                  //         filter:
+                  //           deleteLoad?.status && deleteLoad?.id === img?.public_id
+                  //             ? 'grayscale(1)'
+                  //             : 'none',
+                  //       }}
+                  //     />
+                  //     {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
+                  //       <CircularProgress size={14} sx={{ mx: 1 }} />
+                  //     ) : (
+                  //       <Box position="absolute" right={0} top={5}>
+                  //         <IconButton
+                  //           onClick={() => handleRemove(img?.public_id)}
+                  //           sx={{ width: 30, height: 30, mx: 1, backgroundColor: '#DFE3E8' }}
+                  //         >
+                  //           <DeleteIcon fontSize="small" color="error" />
+                  //         </IconButton>
+                  //       </Box>
+                  //     )}
+                  //   </Stack>
+                  // </Grid>
+                ))}
             </Grid>
           </DndProvider>
           {!isMultiple && imagesPreview?.length >= 1 ? (

@@ -43,7 +43,7 @@ function WhatsappIcon({ link, isWeb }) {
           <Stack direction="row" spacing={1} alignItems="center" width="100%">
             <CardMedia
               component="img"
-              src={whatsappSticky}
+              src={otherProductData?.cta_action_mobile?.url || whatsappSticky}
               loading="eager"
               alt="whatsapp"
               sx={{ objectFit: 'contain', width: '100%', height: '100%' }}

@@ -249,13 +249,13 @@ export default function CreateOtherProduct() {
         web_section_images: webSectionImagePreview,
         form_data_fields: filteredFormData,
         cta_action_web: {
-          public_id: webCTAImagePreview[0]?.public_id && webCTAImagePreview[0]?.public_id,
-          url: webCTAImagePreview[0]?.url && webCTAImagePreview[0]?.url,
+          public_id: (webCTAImagePreview?.[0] && webCTAImagePreview[0]?.public_id) || '',
+          url: (webCTAImagePreview?.[0] && webCTAImagePreview[0]?.url) || '',
           link: data?.cta_action_web?.link,
         },
         cta_action_mobile: {
-          public_id: appCTAImagePreview[0]?.public_id && appCTAImagePreview[0]?.public_id,
-          url: appCTAImagePreview[0]?.url && appCTAImagePreview[0]?.url,
+          public_id: (appCTAImagePreview?.[0] && appCTAImagePreview[0]?.public_id) || '',
+          url: (appCTAImagePreview?.[0] && appCTAImagePreview[0]?.url) || '',
           link: data?.cta_action_mobile?.link,
         },
       },
