@@ -400,8 +400,9 @@ export const FileUploadCustomWithLink = ({
                   deleteLoad={deleteLoad}
                   bannerTab={bannerTab}
                   onLinkChange={(idx, value) => {
-                    const updated = [...imagesPreview];
-                    updated[idx].link = value;
+                    const updated = imagesPreview.map((image, i) =>
+                      i === idx ? { ...image, link: value } : img
+                    );
                     setImagesPreview(updated);
                   }}
                 />
@@ -581,6 +582,9 @@ export const BannerImageComponent = ({
           placeholder="Enter link (e.g. https://example.com)"
           value={img?.link || ''}
           onChange={(e) => onLinkChange(index, e.target.value)}
+          sx={{
+            mt: 1,
+          }}
         />
       </Stack>
     </Grid>
