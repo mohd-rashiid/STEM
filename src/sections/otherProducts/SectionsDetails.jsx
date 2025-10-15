@@ -1,12 +1,10 @@
 import PropTypes from 'prop-types';
 import React, { useState } from 'react';
 import { useTheme } from '@emotion/react';
-
 import { Stack } from '@mui/joy';
 import InfoIcon from '@mui/icons-material/Info';
-import { Tab, Tabs, alpha, Paper, Typography } from '@mui/material';
-
-import { FileUploadCustom } from 'src/components/CustomFields/ImageUpload';
+import { Tab, Tabs, alpha, Paper, Typography } from '@mui/material'; // 👈 added TextField, Grid
+import { FileUploadCustomWithLink } from 'src/components/CustomFields/ImageUploadWithLink';
 
 SectionDetails.propTypes = {
   webImagePreview: PropTypes.any,
@@ -32,13 +30,26 @@ export default function SectionDetails({
     setSectionTab(newValue);
   };
 
+  // 🧩 handle link change
+  const handleLinkChange = (index, value) => {
+    if (sectionTab === 'web') {
+      const updated = [...webImagePreview];
+      updated[index].link = value;
+      setWebImagePreview(updated);
+    } else {
+      const updated = [...appImagePreview];
+      updated[index].link = value;
+      setAppImagePreview(updated);
+    }
+  };
+
   const SECTIONTABS = [
     { value: 'web', label: 'Web' },
     { value: 'mobile', label: 'Mobile' },
   ];
 
-  console.log(webImagePreview);
-  console.log(appImagePreview);
+  const images = sectionTab === 'web' ? webImagePreview : appImagePreview;
+
 
   return (
     <Stack mx={5}>
@@ -53,13 +64,15 @@ export default function SectionDetails({
           <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
         ))}
       </Tabs>
+
       <Stack direction="row" spacing={1} alignItems="center" my={2}>
         <InfoIcon fontSize="small" sx={{ color: '#009C85' }} />
         <Typography variant="body2">Hold and drag images to reorder</Typography>
       </Stack>
+
       <Paper sx={{ backgroundColor: '#F4F6F8', p: 3 }}>
         {sectionTab === 'web' ? (
-          <FileUploadCustom
+          <FileUploadCustomWithLink
             uploadUrl="stemxpert"
             setImagesPreview={setWebImagePreview}
             imagesPreview={webImagePreview}
@@ -73,7 +86,7 @@ export default function SectionDetails({
             isSection
           />
         ) : (
-          <FileUploadCustom
+          <FileUploadCustomWithLink
             uploadUrl="stemxpert"
             setImagesPreview={setAppImagePreview}
             imagesPreview={appImagePreview}

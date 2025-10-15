@@ -206,9 +206,10 @@ export default function CreateOtherProduct() {
     watch,
     handleSubmit,
     setValue,
-    // formState: {  },
-  } = methods;
 
+    formState: { errors },
+  } = methods;
+  console.log('errors>>>>>>>>>.', errors);
   const isPaymentRequired = watch('is_payment_required');
 
   useEffect(() => {

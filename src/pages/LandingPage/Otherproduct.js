@@ -136,7 +136,7 @@ export default function OtherProduct() {
         </Stack>
 
         <Stack mb={6}>
-          {handleSection()?.length > 0 && (
+          {/* {handleSection()?.length > 0 && (
             <>
               {handleSection()?.map((img, index) => (
                 <CardMedia
@@ -149,7 +149,40 @@ export default function OtherProduct() {
                 />
               ))}
             </>
-          )}
+          )} */}
+          {handleSection()?.map((img, index) => {
+            const hasLink = Boolean(img?.link);
+
+            const handleClick = () => {
+              if (hasLink) {
+                window.open(img.link, '_blank'); // opens in new tab
+              }
+            };
+
+            return (
+              <Box
+                key={index}
+                sx={{
+                  cursor: hasLink ? 'pointer' : 'default',
+                  mb: 3,
+                }}
+                onClick={handleClick}
+              >
+                <CardMedia
+                  component="img"
+                  src={img?.url}
+                  alt=""
+                  sx={{
+                    objectFit: 'contain',
+                    width: '100%',
+                    borderRadius: 2,
+                    transition: 'transform 0.3s ease',
+                    // '&:hover': hasLink ? { transform: 'scale(1.02)' } : {},
+                  }}
+                />
+              </Box>
+            );
+          })}
         </Stack>
 
         {/* New Special Offer Section */}
