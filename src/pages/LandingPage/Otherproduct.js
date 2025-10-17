@@ -7,7 +7,7 @@ import { useLocation } from 'react-router';
 import 'slick-carousel/slick/slick-theme.css';
 
 import { styled } from '@mui/material/styles';
-import { Box, Stack, CardMedia, Container, Typography } from '@mui/material';
+import { Box, Stack, CardMedia, Typography, Container } from '@mui/material';
 
 import OtherProductForm from './Otherproductform';
 import { useDevice } from '../../sections/landingPage/hooks/useResponsive';
@@ -125,8 +125,8 @@ export default function OtherProduct() {
         </Stack>
       )}
 
-      <Container maxWidth="xl" sx={{ my: 6 }}>
-        <Stack my={4} px={4}>
+      <Container maxWidth="xl" sx={{ my: 6, px: '0px !important' }}>
+        <Stack my={4} px={0}>
           <Typography textAlign="center" variant="h3" color="white">
             {productData?.title}
           </Typography>
@@ -164,7 +164,7 @@ export default function OtherProduct() {
                 key={index}
                 sx={{
                   cursor: hasLink ? 'pointer' : 'default',
-                  mb: 3,
+                  // mb: 3,
                 }}
                 onClick={handleClick}
               >
@@ -175,7 +175,7 @@ export default function OtherProduct() {
                   sx={{
                     objectFit: 'contain',
                     width: '100%',
-                    borderRadius: 2,
+                    // borderRadius: 2,
                     transition: 'transform 0.3s ease',
                     // '&:hover': hasLink ? { transform: 'scale(1.02)' } : {},
                   }}
