@@ -86,7 +86,7 @@ export default function CreateOtherProduct() {
   };
 
   const otherProductSchema = Yup.object().shape({
-    title: Yup.string().required('Title is required'),
+    title: Yup.string(),
     description: Yup.string(),
     category: Yup.string(),
     cta_action_web: Yup.object().shape({

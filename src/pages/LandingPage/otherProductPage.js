@@ -36,7 +36,12 @@ export default function OtherProductPage() {
   }, [dispatch, formatedtitle]);
 
   return (
-    <Container maxWidth="xl">
+    <Container
+      maxWidth="xl"
+      sx={{
+        px: '0px !important',
+      }}
+    >
       <MetaHead
         title={formatedtitle}
         description=""
