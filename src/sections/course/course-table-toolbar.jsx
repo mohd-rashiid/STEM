@@ -13,6 +13,8 @@ import { useGetRoles } from 'src/hooks/useHandleSessions';
 import { getAllLabModel } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
+// import { OspSelectAutocomplete } from 'src/components/hook-form';
+import { getAllCourseCategoryList, getAllCourseGradeList } from 'src/server/api/courses';
 
 export default function CourseTableToolbar({
   filters,
@@ -23,14 +25,23 @@ export default function CourseTableToolbar({
   dateFilter,
   setPage,
   setSort,
+  selectCategory,
+  selectGrade,
+  setSelectCategory,
+  setSelectGrade,
 }) {
   const dispatch = useDispatch();
-  const { labModelList } = useSelector((state) => ({
+  const { labModelList, categoryList, gradeList } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
+    categoryList: state.Course.courseCategory,
+    gradeList: state.Course.courseGrade,
   }));
   const { role } = useGetRoles();
   const [searchValueLabModel, setSearchValueLabModel] = useState('');
   const [viewAllDrafts, setViewAllDrafts] = useState();
+  const [searchCategory, setSearchCategory] = useState('');
+
+  const [searchGrade, setSearchGrade] = useState('');
 
   const handleFilterName = useCallback(
     (event) => {
@@ -72,6 +83,52 @@ export default function CourseTableToolbar({
     setSort(newValue ? 'inActive' : '');
     setPage(0);
   };
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchCategory,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCourseCategoryList(credentials));
+  }, [dispatch, searchCategory]);
+
+  const handleChangeCategory = (_, value) => {
+    setSelectCategory(value);
+  };
+  const handleTextFieldChangeCategory = (event) => {
+    setSearchCategory(event.target.value);
+  };
+  const optionCategory = [
+    ...(categoryList?.courseCategories || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchGrade,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCourseGradeList(credentials));
+  }, [dispatch, searchGrade]);
+
+  const handleTextFieldChangeGrade = (event) => {
+    setSearchGrade(event.target.value);
+  };
+  const handleChangeGrade = (_, value) => {
+    setSelectGrade(value);
+  };
+  const optionGrade = [
+    ...(gradeList?.grades || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
 
   return (
     <Stack
@@ -119,6 +176,48 @@ export default function CourseTableToolbar({
             />
           ))}
         <Stack direction="row" alignItems="center" spacing={1}>
+          <Stack width="100%">
+            <Autocomplete
+              id="state-select-demo"
+              options={optionCategory}
+              autoHighlight
+              onChange={handleChangeCategory}
+              getOptionLabel={(option) => option.label}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="Category"
+                  onChange={handleTextFieldChangeCategory}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+          <Stack width="100%">
+            <Autocomplete
+              id="state-select-demo"
+              options={optionGrade}
+              autoHighlight
+              onChange={handleChangeGrade}
+              getOptionLabel={(option) => option.label}
+              renderInput={(params) => (
+                <TextField
+                  {...params}
+                  label="S"
+                  onChange={handleTextFieldChangeGrade}
+                  inputProps={{
+                    ...params.inputProps,
+                    autoComplete: 'new-password',
+                  }}
+                />
+              )}
+            />
+          </Stack>
+        </Stack>
+        <Stack direction="row" alignItems="center" spacing={1}>
           <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '12px' }}>
             View All Drafts
           </Typography>
@@ -142,4 +241,8 @@ CourseTableToolbar.propTypes = {
   setSelectedClass: PropTypes.any,
   setPage: PropTypes.any,
   setSort: PropTypes.func.isRequired,
+  selectCategory: PropTypes.any,
+  selectGrade: PropTypes.any,
+  setSelectCategory: PropTypes.any,
+  setSelectGrade: PropTypes.any,
 };
