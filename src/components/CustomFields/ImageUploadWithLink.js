@@ -401,7 +401,7 @@ export const FileUploadCustomWithLink = ({
                   bannerTab={bannerTab}
                   onLinkChange={(idx, value) => {
                     const updated = imagesPreview.map((image, i) =>
-                      i === idx ? { ...image, link: value } : img
+                      i === idx ? { ...image, link: value } : image
                     );
                     setImagesPreview(updated);
                   }}
@@ -520,6 +520,7 @@ export const BannerImageComponent = ({
   index,
   moveImage,
   onLinkChange,
+  key,
 }) => {
   const ItemType = 'IMAGE';
 
@@ -542,7 +543,7 @@ export const BannerImageComponent = ({
   });
 
   return (
-    <Grid item md={bannerTab === 'mobile' ? 4 : 6} xs={12} sm={6}>
+    <Grid item md={bannerTab === 'mobile' ? 4 : 6} xs={12} sm={6} key={key}>
       <Stack spacing={1}>
         {/* 🖼️ Image */}
         <Stack position="relative">
@@ -576,6 +577,7 @@ export const BannerImageComponent = ({
 
         {/* 🧩 New: Banner link field */}
         <TextField
+          key={key}
           fullWidth
           size="small"
           label="Banner Link"
@@ -593,6 +595,7 @@ export const BannerImageComponent = ({
 
 BannerImageComponent.propTypes = {
   bannerTab: PropTypes.any,
+  key: PropTypes.any,
   img: PropTypes.any,
   deleteLoad: PropTypes.any,
   handleRemove: PropTypes.any,
