@@ -127,9 +127,11 @@ export default function OtherProduct() {
 
       <Container maxWidth="xl" sx={{ my: 6, px: '0px !important' }}>
         <Stack my={4} px={0}>
-          <Typography textAlign="center" variant="h3" color="white">
-            {productData?.title}
-          </Typography>
+          {productData?.is_show_title && (
+            <Typography textAlign="center" variant="h3" color="white">
+              {productData?.title}
+            </Typography>
+          )}
           <Box color="white" width="100%">
             {description ? parse(String(description)) : ''}
           </Box>
