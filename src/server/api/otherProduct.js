@@ -84,7 +84,7 @@ export const getAllOtherProducts = createAsyncThunk(
     try {
       const response = await get(
         `/other-product/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
-          limit ?? 5
+          limit ?? 10
         }&filterValue=${filterValue || ''}&category=${category || ''}`
       );
       return response;
