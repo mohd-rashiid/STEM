@@ -125,7 +125,7 @@ export default function OtherProduct() {
         </Stack>
       )}
 
-      <Container maxWidth="xl" sx={{ my: 6, px: '0px !important' }}>
+      <Container maxWidth="xl" sx={{ my: 0, px: '0px !important' }}>
         <Stack my={4} px={0}>
           {productData?.is_show_title && (
             <Typography textAlign="center" variant="h3" color="white">
