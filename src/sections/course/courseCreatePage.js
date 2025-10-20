@@ -156,6 +156,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         value: Yup.string(),
       })
     ),
+    other_product: Yup.object().shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    }),
     grades: Yup.array().of(
       Yup.object().shape({
         label: Yup.string(),
@@ -176,14 +180,26 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     [courseDetails]
   );
 
+  // const defaultOtherProduct = useMemo(
+  //   () =>
+  //     courseDetails?.other_product
+  //       ? {
+  //           label: courseDetails.other_product.title || '',
+  //           value: courseDetails.other_product._id || '',
+  //         }
+  //       : null,
+  //   [courseDetails]
+  // );
+
   const defaultOtherProduct = useMemo(
-    () =>
-      courseDetails?.otherProduct?.map((item) => ({
-        label: item?.title || '',
-        value: item?._id || '',
-      })) || [],
+    () => ({
+      label: courseDetails?.other_product?.title || '',
+      value: courseDetails?.other_product?._id || '',
+    }),
     [courseDetails]
   );
+
+  console.log(courseDetails);
 
   const defaultGrade = useMemo(
     () =>
@@ -193,8 +209,6 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       })) || [],
     [courseDetails]
   );
-
-  console.log(courseDetails);
 
   const defaultValues = useMemo(() => {
     if (courseDetails?._id) {
@@ -218,7 +232,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         keywords: courseDetails?.keywords,
         topics_covered: courseDetails?.topics_covered || [],
         projects: courseDetails?.projects,
-        other_products: defaultOtherProduct,
+        other_product: defaultOtherProduct,
       };
     }
 
@@ -243,8 +257,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       keywords: [],
       topics_covered: [],
       projects: [],
+      other_product: {},
     };
   }, [courseDetails, defaultCategory, defaultGrade, defaultOtherProduct]);
+  console.log(defaultValues);
 
   useEffect(() => {
     if (courseDetails?._id) {
@@ -309,6 +325,15 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   useEffect(() => {
     reset(defaultValues);
   }, [defaultValues, reset]);
+
+  useEffect(() => {
+    setSelectedOtherProduct({
+      label: courseDetails?.other_product?.title,
+      value: courseDetails?.other_product?._id,
+    });
+  }, [courseDetails?.other_product?._id, courseDetails?.other_product?.title]);
+
+  console.log(selectedOtherProduct);
 
   // useEffect(() => {
   //   // setSelectedClass({
@@ -1030,7 +1055,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
                   id="lab-model-select"
                   options={optionOtherProducts}
                   autoHighlight
-                  // value={selectedOtherProduct}
+                  value={selectedOtherProduct}
                   getOptionLabel={(option) => option.label}
                   onChange={handleOtherProductsAutocompleteChange}
                   renderOption={(props, option) => (
@@ -1043,7 +1068,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
                     <TextField
                       {...params}
                       label="Other Products"
-                      name="other_products"
+                      name="other_product"
                       onChange={handleOtherProductsTextFieldChange}
                       inputProps={{
                         ...params.inputProps,

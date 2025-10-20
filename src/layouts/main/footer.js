@@ -398,7 +398,6 @@ const Footer = () => {
                 style={{ textDecoration: 'none', color: '#2B70F5' }}
               >
                 {' '}
-
                 STEM-Xpert
               </a>
             </Typography>

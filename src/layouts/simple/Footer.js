@@ -415,7 +415,6 @@ const Footer = () => {
                 www.STEM-xpert.com
               </a>{' '}
               <span style={{ color: '#d9cbcb' }}>All rights reserved. Powered by</span>{' '}
-
               <a
                 href="https://STEM-xpert.com/"
                 style={{ textDecoration: 'none', color: '#2B70F5' }}
