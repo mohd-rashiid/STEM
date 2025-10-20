@@ -56,6 +56,7 @@ import FormProvider, {
   // RHFRadioGroup,
   OspSelectAutocomplete,
 } from 'src/components/hook-form';
+import { getAllOtherProducts } from 'src/server/api/otherProduct';
 
 NewCourseCRUDPage.propTypes = {
   open: PropTypes.bool,
@@ -66,14 +67,20 @@ NewCourseCRUDPage.propTypes = {
 export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   // const theme = useTheme();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const { categoryList, gradeList, labModelList, courseDetails } = useSelector((state) => ({
-    labModelList: state.labModel.labModel,
-    categoryList: state.Course.courseCategory,
-    gradeList: state.Course.courseGrade,
-    courseDetails: state?.Course?.courseDetails,
-  }));
+  const { allOtherProducts, categoryList, gradeList, labModelList, courseDetails } = useSelector(
+    (state) => ({
+      labModelList: state.labModel.labModel,
+      categoryList: state.Course.courseCategory,
+      gradeList: state.Course.courseGrade,
+      courseDetails: state?.Course?.courseDetails,
+      allOtherProducts: state.otherProducts.allOtherProducts,
+    })
+  );
   const params = useParams();
   const navigate = useNavigate();
+
+  const [selectedOtherProduct, setSelectedOtherProduct] = useState('');
+  const [otherProductSearchText, setOtherProductSearchText] = useState('');
 
   // const isUpdateData = !!courseDetails?._id;
 
@@ -338,6 +345,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
         lab_model: selectedLabModel?.value || null,
+        other_product: selectedOtherProduct?.value || null,
       },
       dispatch,
       navigate,
@@ -351,6 +359,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         grades: data?.grades?.map((i) => i?.value),
         lab_model: selectedLabModel?.value || null,
         course_type: data?.is_paid_course ? 'PAID' : 'FREE',
+        other_product: selectedOtherProduct?.value || null,
       },
       CourseId: courseDetails?._id,
       dispatch,
@@ -514,6 +523,33 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       value: results?._id,
     })),
   ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: otherProductSearchText,
+      limit: 10,
+      dispatch,
+    };
+    dispatch(getAllOtherProducts(credentials));
+  }, [dispatch, otherProductSearchText]);
+
+  const optionOtherProducts = [
+    { label: 'All', value: '' },
+    ...(allOtherProducts.otherProducts || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleOtherProductsAutocompleteChange = (e, newValue) => {
+    setSelectedOtherProduct(newValue || '');
+    // setOtherProduct(newValue?.value || '');
+  };
+
+  const handleOtherProductsTextFieldChange = (event) => {
+    setOtherProductSearchText(event.target.value);
+  };
   const languageOptions = [
     {
       label: 'Select..',
@@ -946,32 +982,66 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
               <Typography fontSize={12} fontWeight={600}>
                 Is Course Kit Required?
               </Typography>
-              <RHFSwitch name="is_kit_required" disabled />
+              <RHFSwitch name="is_kit_required" />
             </Stack>
           </Grid>
           {isKitRequired && (
-            <Grid item xs={12}>
-              <Stack direction="row" spacing={2} alignItems="center">
-                <RHFTextField
-                  name="search_kit"
-                  type="text"
-                  label="Search Kit"
-                  placeholder="Search for a kit"
-                  fullWidth
-                  sx={{ height: '54px' }}
+            //  =>>>> do not remove this code, it is for future use <<<<<<<<<=////////////////////////////
+
+            // <Grid item xs={12}>
+            //   <Stack direction="row" spacing={2} alignItems="center">
+            //     <RHFTextField
+            //       name="search_kit"
+            //       type="text"
+            //       label="Search Kit"
+            //       placeholder="Search for a kit"
+            //       fullWidth
+            //       sx={{ height: '54px' }}
+            //     />
+            //     <Button
+            //       variant="contained"
+            //       sx={{
+            //         height: '54px',
+            //         minWidth: '100px',
+            //         backgroundColor: '#FDA92D',
+            //         color: 'white',
+            //       }}
+            //     >
+            //       + Add
+            //     </Button>
+            //   </Stack>
+            // </Grid>
+            <Grid container spacing={3} py={1} pl={2.5}>
+              <Grid item xs={12} md={6}>
+                {/* <Stack direction="row" spacing={2} alignItems="center"> */}
+                <Autocomplete
+                  id="lab-model-select"
+                  options={optionOtherProducts}
+                  autoHighlight
+                  // value={selectedOtherProduct}
+                  getOptionLabel={(option) => option.label}
+                  onChange={handleOtherProductsAutocompleteChange}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { flexShrink: 0 } }} {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  // eslint-disable-next-line no-shadow
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Other Products"
+                      name="other_products"
+                      onChange={handleOtherProductsTextFieldChange}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password', // Disable autocomplete and autofill
+                      }}
+                    />
+                  )}
                 />
-                <Button
-                  variant="contained"
-                  sx={{
-                    height: '54px',
-                    minWidth: '100px',
-                    backgroundColor: '#FDA92D',
-                    color: 'white',
-                  }}
-                >
-                  + Add
-                </Button>
-              </Stack>
+                {/* </Stack> */}
+              </Grid>
             </Grid>
           )}
         </Grid>

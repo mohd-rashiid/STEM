@@ -30,7 +30,7 @@ export default function EarningTableRow({
   filterData,
 }) {
   const {
-    commission_percentage,
+    // commission_percentage,
     // total_price,
     createdAt,
     status,
@@ -85,7 +85,7 @@ export default function EarningTableRow({
           primary={
             <>
               ₹ {commission_amount.toFixed(2)}&nbsp;
-              <span style={{ color: 'gray' }}>({commission_percentage}%)</span>
+              {/* <span style={{ color: 'gray' }}>({commission_percentage}%)</span> */}
             </>
           }
           primaryTypographyProps={{ typography: 'body2', noWrap: true }}

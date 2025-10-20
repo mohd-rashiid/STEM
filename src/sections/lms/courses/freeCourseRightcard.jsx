@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Box, Stack, Button, Divider, CardMedia, Typography } from '@mui/material';
+import { Box, Stack, Button, Divider, CardMedia, Typography, Link } from '@mui/material';
 
 import { useRouter } from 'src/routes/hooks';
 import { paths } from 'src/routes/routes/paths';
@@ -16,7 +16,6 @@ import { createStudentCourse } from 'src/server/api/student';
 import { getCheckCourseEnroll } from 'src/server/api/content';
 
 import Label from 'src/components/label';
-
 import PreviewModal from './PreviewModal';
 import EnrolledModal from './EnrolledModal';
 
@@ -286,7 +285,7 @@ export default function FreeCourseRightCard({
                     : ''}
                 </Typography>
               </Stack>
-              {courseDetails?.is_kit_required && (
+              {/* {courseDetails?.is_kit_required && (
                 <Stack direction="row" justifyContent="space-between">
                   <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
                     Require kit
@@ -302,6 +301,48 @@ export default function FreeCourseRightCard({
                   >
                     Yes click here
                   </Label>
+                </Stack>
+              )} */}
+              {courseDetails?.is_kit_required && (
+                <Stack direction="row" justifyContent="space-between">
+                  <Typography sx={{ fontSize: '14px', color: '#212B36' }} fontWeight={500}>
+                    Kit
+                  </Typography>
+                  <Link
+                    href={paths.public.other_product_view(courseDetails?.other_product?.title)}
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <Label
+                      variant="soft"
+                      sx={{
+                        backgroundColor: '#FFF6D5',
+                        color: '#1A447B',
+                        border: '1px solid #E5C5A1',
+                        p: 1,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Yes click here
+                    </Label>
+                  </Link>
+                  {/* <Stack>
+                  <Link
+                    href={paths.public.other_product_view(courseDetails?.other_product?._id)}
+                    style={{ textDecoration: 'none' }}
+                  >
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        // backgroundColor: '#FFF6D5',
+                        color: '#637381', // border: '1px solid #E5C5A1',
+                        // p: 1,
+                      }}
+                    >
+                      {' '}
+                      Yes click here
+                    </Typography>
+                  </Link>
+                </Stack> */}
                 </Stack>
               )}
             </Stack>
