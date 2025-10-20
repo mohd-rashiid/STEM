@@ -17,7 +17,7 @@ import {
 
 import { usePathname } from 'src/routes/hooks';
 
-import { frontEndUrl } from 'src/server/api/http';
+import { academyURL, frontEndUrl } from 'src/server/api/http';
 import MetaHead from 'src/layouts/Helmet/metaHead';
 
 import VideoPlayer from 'src/sections/landingPage/segment/VideoPlayer';
@@ -225,19 +225,23 @@ Learn Machine Learning,
                   >
                     <Grid container spacing={2}>
                       <Grid item xs={5} md={5}>
-                        <Link href="/academy/home" className="course-offline">
+                        <Link href={academyURL} className="course-offline">
                           <Button className="course-main-button1-mobile">
                             Locate Our Offline Centers
                           </Button>
                         </Link>
                       </Grid>
                       <Grid item xs={4} md={4}>
-                        <Link href="/academy/home" target="_blank" rel="noreferrer">
+                        <Link href={academyURL} target="_blank" rel="noreferrer">
                           <Button className="course-main-button2-mobile"> Join Free Courses</Button>
                         </Link>
                       </Grid>
                       <Grid item xs={3} md={3}>
-                        <Link href="/academy-registration" target="_blank" rel="noreferrer">
+                        <Link
+                          href={`${academyURL}academy-registration`}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
                           <Button className="course-main-button1-mobile">Register</Button>
                         </Link>
                       </Grid>
@@ -303,7 +307,7 @@ Learn Machine Learning,
                     {/* <Grid container spacing={1}>
                     <Grid item xs={5} md={5}> */}
                     <Link
-                      href="/academy/home"
+                      href={academyURL}
                       target="_blank"
                       rel="noreferrer"
                       className="course-offline"
@@ -314,14 +318,18 @@ Learn Machine Learning,
                     </Link>
                     {/* </Grid>
                     <Grid item xs={5} md={4}> */}
-                    <Link href="/academy/home" target="_blank" rel="noreferrer">
+                    <Link href={academyURL} target="_blank" rel="noreferrer">
                       <Button className="course-main-button2" sx={{ px: 3, width: 220 }} fullWidth>
                         Join Free Courses
                       </Button>
                     </Link>
                     {/* </Grid>
                     <Grid item xs={2} md={3}> */}
-                    <Link href="/academy-registration" target="_blank" rel="noreferrer">
+                    <Link
+                      href={`${academyURL}academy-registration`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
                       <Button className="course-main-button1" sx={{ px: 3 }} fullWidth>
                         Register
                       </Button>
@@ -713,7 +721,7 @@ Learn Machine Learning,
       <Stack textAlign="center" justifyContent="center" alignItems="center" mx={isMobile ? 2 : 0}>
         <Button
           component={Link}
-          href="/academy-registration"
+          href={academyURL}
           target="_blank"
           rel="noreferrer"
           variant="outlined"
