@@ -176,6 +176,15 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     [courseDetails]
   );
 
+  const defaultOtherProduct = useMemo(
+    () =>
+      courseDetails?.otherProduct?.map((item) => ({
+        label: item?.title || '',
+        value: item?._id || '',
+      })) || [],
+    [courseDetails]
+  );
+
   const defaultGrade = useMemo(
     () =>
       courseDetails?.grades?.map((item) => ({
@@ -184,6 +193,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       })) || [],
     [courseDetails]
   );
+
+  console.log(courseDetails);
 
   const defaultValues = useMemo(() => {
     if (courseDetails?._id) {
@@ -207,6 +218,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         keywords: courseDetails?.keywords,
         topics_covered: courseDetails?.topics_covered || [],
         projects: courseDetails?.projects,
+        other_products: defaultOtherProduct,
       };
     }
 
@@ -232,7 +244,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       topics_covered: [],
       projects: [],
     };
-  }, [courseDetails, defaultCategory, defaultGrade]);
+  }, [courseDetails, defaultCategory, defaultGrade, defaultOtherProduct]);
 
   useEffect(() => {
     if (courseDetails?._id) {
