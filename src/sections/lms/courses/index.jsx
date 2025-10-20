@@ -34,11 +34,11 @@ export default function CourseListView({
           setSelectedCourseCategory={setSelectedCourseCategory}
         />
       )}
-      <Box sx={{ mb: 3, color: 'gray', textAlign: 'center' }}>
-        <Typography sx={{ fontWeight: 'bold' }}>
+      <Box sx={{ mb: 3, color: '#eb4117', textAlign: 'center' }}>
+        <Typography sx={{ fontWeight: 'bold', textTransform: 'capitalize' }}>
           {selectedCourseCategory?.description
             ? selectedCourseCategory?.description
-            : 'From curiosity to creation — explore STEM with hands-on courses in coding, robotics, AI & more for future-ready minds.'}
+            : 'From Curiosity to Creation — Explore STEM with Hands-on Courses in Coding, Robotics, Artificial Intelligence & more for Future-ready Minds.'}
         </Typography>
       </Box>
 
