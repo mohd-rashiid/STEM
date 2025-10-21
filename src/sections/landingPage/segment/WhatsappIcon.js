@@ -35,7 +35,7 @@ function WhatsappIcon({ link, isWeb }) {
     return (
       <Box sx={{ width: '100%' }} position="fixed" bottom={isWeb ? 100 : 0} right={isWeb ? 50 : 0}>
         <a
-          target="_blank"
+          // target="_blank"
           href={otherProductData?.cta_action_mobile?.link}
           style={{ textDecoration: 'none' }}
           rel="noreferrer"
