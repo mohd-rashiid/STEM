@@ -166,7 +166,7 @@ export default function OtherProduct() {
                 key={index}
                 sx={{
                   cursor: hasLink ? 'pointer' : 'default',
-                  p:'0px !important'
+                  p: '0px !important',
                   // mb: 3,
                 }}
                 onClick={handleClick}
