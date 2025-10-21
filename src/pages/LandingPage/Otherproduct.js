@@ -7,7 +7,7 @@ import { useLocation } from 'react-router';
 import 'slick-carousel/slick/slick-theme.css';
 
 import { styled } from '@mui/material/styles';
-import { Box, Stack, CardMedia, Typography, Container } from '@mui/material';
+import { Box, Stack, CardMedia, Typography, Container, Button } from '@mui/material';
 
 import OtherProductForm from './Otherproductform';
 import { useDevice } from '../../sections/landingPage/hooks/useResponsive';
@@ -162,10 +162,11 @@ export default function OtherProduct() {
             };
 
             return (
-              <Box
+              <Button
                 key={index}
                 sx={{
                   cursor: hasLink ? 'pointer' : 'default',
+                  p:'0px !important'
                   // mb: 3,
                 }}
                 onClick={handleClick}
@@ -182,7 +183,7 @@ export default function OtherProduct() {
                     // '&:hover': hasLink ? { transform: 'scale(1.02)' } : {},
                   }}
                 />
-              </Box>
+              </Button>
             );
           })}
         </Stack>

@@ -17,7 +17,7 @@ function WhatsappIcon({ link, isWeb }) {
     otherProductData: state.otherProducts.alldatas,
   }));
 
-  console.log(otherProductData);
+  // console.log(otherProductData);
 
   const formatedtitle = params?.title?.replaceAll('-', ' ');
 
@@ -30,13 +30,34 @@ function WhatsappIcon({ link, isWeb }) {
   // Check if the current route is /page/{title}
   const isPageRoute = !!params?.title;
 
+  const handleWhatsAppClick = (e) => {
+    const Newlink = otherProductData?.cta_action_mobile?.link;
+
+    // prevent blank tab if link is missing
+    if (!Newlink) {
+      e.preventDefault();
+      console.warn('⚠️ WhatsApp link missing, click ignored');
+      return;
+    }
+
+    // fire pixel event only if valid link exists
+    if (window.fbq) {
+      window.fbq('track', 'ClickWhatsAppSticky', {
+        title: formatedtitle,
+        link: Newlink,
+      });
+    }
+  };
+
   // If we're on /page/{title} and payment is required, show sticky image
   if (!isWeb && isPageRoute && otherProductData?.cta_action_mobile?.url) {
     return (
       <Box sx={{ width: '100%' }} position="fixed" bottom={isWeb ? 100 : 0} right={isWeb ? 50 : 0}>
         <a
-          // target="_blank"
-          href={otherProductData?.cta_action_mobile?.link}
+          target="_blank"
+          onClick={handleWhatsAppClick}
+          // href={otherProductData?.cta_action_mobile?.link}
+          href={otherProductData?.cta_action_mobile?.link || '#'}
           style={{ textDecoration: 'none' }}
           rel="noreferrer"
         >
