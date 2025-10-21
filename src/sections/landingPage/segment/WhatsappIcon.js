@@ -12,6 +12,7 @@ import whatsappSticky from 'src/assets/other/WhatsappSticky.jpeg';
 function WhatsappIcon({ link, isWeb }) {
   const dispatch = useDispatch();
   const params = useParams();
+  const { fbq } = window;
 
   const { otherProductData } = useSelector((state) => ({
     otherProductData: state.otherProducts.alldatas,
@@ -48,6 +49,26 @@ function WhatsappIcon({ link, isWeb }) {
   //     });
   //   }
   // };
+  // Define this function inside your component
+  const handleButtonClick = (e) => {
+    e.stopPropagation(); // prevent bubbling
+    // ...
+    // Fire Facebook Pixel event
+    if (typeof fbq === 'function') {
+      fbq('track', 'Lead', {});
+      console.log('Facebook Pixel Lead event triggered.');
+    } else {
+      console.warn('Facebook Pixel (fbq) is not available.');
+    }
+
+    // Open the link if valid
+    const newlink = otherProductData?.cta_action_mobile?.link;
+    if (newlink && newlink.trim() !== '') {
+      window.open(newlink, '_blank', 'noopener,noreferrer');
+    } else {
+      console.log('No valid link available');
+    }
+  };
 
   // If we're on /page/{title} and payment is required, show sticky image
   if (!isWeb && isPageRoute && otherProductData?.cta_action_mobile?.url) {
@@ -71,19 +92,7 @@ function WhatsappIcon({ link, isWeb }) {
             />
           </Stack>
         </a> */}
-        <Button
-          onClick={(e) => {
-            e.stopPropagation(); // stop any bubbling events
-            const newlink = otherProductData?.cta_action_mobile?.link;
-            if (newlink && newlink.trim() !== '') {
-              window.open(newlink, '_blank', 'noopener,noreferrer');
-            } else {
-              // Do nothing — completely prevent navigation
-              console.log('No valid link available');
-            }
-          }}
-          sx={{ p: 0, minWidth: 0 }}
-        >
+        <Button onClick={handleButtonClick} sx={{ p: 0, minWidth: 0 }}>
           <CardMedia
             component="img"
             src={otherProductData?.cta_action_mobile?.url || whatsappSticky}
