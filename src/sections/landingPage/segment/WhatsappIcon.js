@@ -2,7 +2,7 @@ import PropTypes from 'prop-types';
 import { useEffect, React } from 'react';
 import { useParams } from 'react-router';
 import { useDispatch, useSelector } from 'react-redux';
-import { Box, CardMedia, Stack, Typography } from '@mui/material';
+import { Box, Button, CardMedia, Stack, Typography } from '@mui/material';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import { getallotherproductpublic } from 'src/server/api/otherProduct';
 
@@ -30,32 +30,32 @@ function WhatsappIcon({ link, isWeb }) {
   // Check if the current route is /page/{title}
   const isPageRoute = !!params?.title;
 
-  const handleWhatsAppClick = (e) => {
-    const Newlink = otherProductData?.cta_action_mobile?.link;
+  // const handleWhatsAppClick = (e) => {
+  //   const Newlink = otherProductData?.cta_action_mobile?.link;
 
-    // prevent blank tab if link is missing
-    if (!Newlink) {
-      e.preventDefault();
-      console.warn('⚠️ WhatsApp link missing, click ignored');
-      return;
-    }
+  //   // prevent blank tab if link is missing
+  //   if (!Newlink) {
+  //     e.preventDefault();
+  //     console.warn('⚠️ WhatsApp link missing, click ignored');
+  //     return;
+  //   }
 
-    // fire pixel event only if valid link exists
-    if (window.fbq) {
-      window.fbq('track', 'ClickWhatsAppSticky', {
-        title: formatedtitle,
-        link: Newlink,
-      });
-    }
-  };
+  //   // fire pixel event only if valid link exists
+  //   if (window.fbq) {
+  //     window.fbq('track', 'ClickWhatsAppSticky', {
+  //       title: formatedtitle,
+  //       link: Newlink,
+  //     });
+  //   }
+  // };
 
   // If we're on /page/{title} and payment is required, show sticky image
   if (!isWeb && isPageRoute && otherProductData?.cta_action_mobile?.url) {
     return (
       <Box sx={{ width: '100%' }} position="fixed" bottom={isWeb ? 100 : 0} right={isWeb ? 50 : 0}>
-        <a
+        {/* <a
           target="_blank"
-          onClick={handleWhatsAppClick}
+          // onClick={handleWhatsAppClick}
           // href={otherProductData?.cta_action_mobile?.link}
           href={otherProductData?.cta_action_mobile?.link || '#'}
           style={{ textDecoration: 'none' }}
@@ -70,7 +70,27 @@ function WhatsappIcon({ link, isWeb }) {
               sx={{ objectFit: 'contain', width: '100%', height: '100%' }}
             />
           </Stack>
-        </a>
+        </a> */}
+        <Button
+          onClick={(e) => {
+            e.stopPropagation(); // stop any bubbling events
+            const newlink = otherProductData?.cta_action_mobile?.link;
+            if (newlink && newlink.trim() !== '') {
+              window.open(newlink, '_blank', 'noopener,noreferrer');
+            } else {
+              // Do nothing — completely prevent navigation
+              console.log('No valid link available');
+            }
+          }}
+          sx={{ p: 0, minWidth: 0 }}
+        >
+          <CardMedia
+            component="img"
+            src={otherProductData?.cta_action_mobile?.url || whatsappSticky}
+            alt="whatsapp"
+            sx={{ objectFit: 'contain', width: '100%', height: '100%' }}
+          />
+        </Button>
       </Box>
     );
   }
