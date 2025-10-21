@@ -52,7 +52,7 @@ function WhatsappIcon({ link, isWeb }) {
   // Define this function inside your component
   const handleButtonClick = (e) => {
     e.stopPropagation(); // prevent bubbling
-
+// ...
     // Fire Facebook Pixel event
     if (typeof fbq === 'function') {
       fbq('track', 'Lead', {});
