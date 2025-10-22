@@ -38,15 +38,13 @@
           })),
           q = null === S || void 0 === S ? void 0 : S.search.substring(1),
           z = (0, A.C)(),
-          F = o
-            .Ik()
-            .shape({
-              email: o
-                .Yj()
-                .required('Email is required')
-                .email('Email must be a valid email address'),
-              password: o.Yj().required('Password is required'),
-            }),
+          F = o.Ik().shape({
+            email: o
+              .Yj()
+              .required('Email is required')
+              .email('Email must be a valid email address'),
+            password: o.Yj().required('Password is required'),
+          }),
           L = (0, n.mN)({ resolver: (0, l.t)(F), defaultValues: { email: '', password: '' } }),
           {
             handleSubmit: P,

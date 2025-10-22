@@ -54,24 +54,20 @@
             U((0, j.ZG)(e));
           }
         }, [U, null === D || void 0 === D ? void 0 : D.id]);
-        const k = o
-            .Ik()
-            .shape({
-              title: o.Yj().required('Title is required'),
-              description: o.Yj(),
-              options: o
-                .YO()
-                .of(
-                  o.Ik({
-                    module: o.Yj(),
-                    is_create_option_allowed: o.lc(),
-                    is_list_read_option_allowed: o.lc(),
-                    is_details_read_option_allowed: o.lc(),
-                    is_update_option_allowed: o.lc(),
-                    is_delete_option_allowed: o.lc(),
-                  })
-                ),
-            }),
+        const k = o.Ik().shape({
+            title: o.Yj().required('Title is required'),
+            description: o.Yj(),
+            options: o.YO().of(
+              o.Ik({
+                module: o.Yj(),
+                is_create_option_allowed: o.lc(),
+                is_list_read_option_allowed: o.lc(),
+                is_details_read_option_allowed: o.lc(),
+                is_update_option_allowed: o.lc(),
+                is_delete_option_allowed: o.lc(),
+              })
+            ),
+          }),
           M = (0, t.useMemo)(() => {
             var e;
             return {

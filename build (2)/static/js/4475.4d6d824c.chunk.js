@@ -211,30 +211,26 @@
           [Ee, Te] = (0, n.useState)(''),
           [Re, De] = (0, n.useState)(''),
           [ze, Be] = (0, n.useState)('91'),
-          He = t
-            .Ik()
-            .shape({
-              name: t.Yj().required('Name is required'),
-              phone: t.Yj(),
-              country_code: t.Yj(),
-              email: t.Yj().email(),
-              qualification: t.Yj(),
-              type: t.Yj(),
-              country: t.Ik().shape({ label: t.Yj(), value: t.Yj() }),
-              other_country: t.Yj(),
-              address: t
-                .Ik()
-                .shape({
-                  address_line1: t.Yj().required('address is required'),
-                  address_line2: t.Yj(),
-                  pincode: t.ai().required('Pincode is required'),
-                  state: t.Ik().shape({ label: t.Yj(), value: t.Yj() }),
-                  district: t.Ik().shape({ label: t.Yj(), value: t.Yj() }),
-                  taluk: t.Ik().shape({ label: t.Yj(), value: t.Yj() }),
-                  other_state: t.Yj(),
-                  other_district: t.Yj(),
-                }),
+          He = t.Ik().shape({
+            name: t.Yj().required('Name is required'),
+            phone: t.Yj(),
+            country_code: t.Yj(),
+            email: t.Yj().email(),
+            qualification: t.Yj(),
+            type: t.Yj(),
+            country: t.Ik().shape({ label: t.Yj(), value: t.Yj() }),
+            other_country: t.Yj(),
+            address: t.Ik().shape({
+              address_line1: t.Yj().required('address is required'),
+              address_line2: t.Yj(),
+              pincode: t.ai().required('Pincode is required'),
+              state: t.Ik().shape({ label: t.Yj(), value: t.Yj() }),
+              district: t.Ik().shape({ label: t.Yj(), value: t.Yj() }),
+              taluk: t.Ik().shape({ label: t.Yj(), value: t.Yj() }),
+              other_state: t.Yj(),
+              other_district: t.Yj(),
             }),
+          }),
           Fe =
             null === re || void 0 === re || null === (l = re.partnerTypes) || void 0 === l
               ? void 0

@@ -1256,24 +1256,20 @@
             };
             j((0, fe.I)(e));
           }, [j, V, null === B || void 0 === B ? void 0 : B.value]);
-        const Te = ce
-            .Ik()
-            .shape({
-              name: ce.Yj().required('Name is required'),
-              phone: ce.Yj().required('Phone required'),
-              qualification: ce.Yj(),
-              partner_type: ce.Ik(),
-              address: ce
-                .Ik()
-                .shape({
-                  address_line1: ce.Yj(),
-                  address_line2: ce.Yj(),
-                  pincode: ce.ai().required('Pincode is required'),
-                  state: ce.Ik(),
-                  district: ce.Ik(),
-                  taluk: ce.Ik(),
-                }),
+        const Te = ce.Ik().shape({
+            name: ce.Yj().required('Name is required'),
+            phone: ce.Yj().required('Phone required'),
+            qualification: ce.Yj(),
+            partner_type: ce.Ik(),
+            address: ce.Ik().shape({
+              address_line1: ce.Yj(),
+              address_line2: ce.Yj(),
+              pincode: ce.ai().required('Pincode is required'),
+              state: ce.Ik(),
+              district: ce.Ik(),
+              taluk: ce.Ik(),
             }),
+          }),
           Ie =
             `+${(null === _ || void 0 === _ ? void 0 : _.countryCode) || '91'}${null === _ || void 0 === _ || null === (a = _.phone) || void 0 === a ? void 0 : a.replace(/\s+/g, '')}` ||
             '',

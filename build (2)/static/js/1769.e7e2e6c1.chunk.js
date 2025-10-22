@@ -332,15 +332,13 @@
             (x(null !== n && void 0 !== n && n.flag_image ? [n.flag_image] : []),
             w((null === n || void 0 === n ? void 0 : n.flag_image) || ''));
         }, [u, n]);
-        const I = p
-            .Ik()
-            .shape({
-              name: p.Yj().required('Name is required'),
-              country_code: p.Yj().required('Country code is required'),
-              currency: p.Yj().required('Currency is required'),
-              currency_symbol: p.Yj().required('Currency symbol is required'),
-              flag_image: p.gl().required('Flag image is required').nullable(),
-            }),
+        const I = p.Ik().shape({
+            name: p.Yj().required('Name is required'),
+            country_code: p.Yj().required('Country code is required'),
+            currency: p.Yj().required('Currency is required'),
+            currency_symbol: p.Yj().required('Currency symbol is required'),
+            flag_image: p.gl().required('Flag image is required').nullable(),
+          }),
           R = (0, m.mN)({ resolver: (0, v.t)(I), defaultValues: _ }),
           { reset: N, handleSubmit: W } = R,
           F = () => {

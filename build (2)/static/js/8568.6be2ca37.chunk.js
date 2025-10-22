@@ -65,17 +65,15 @@
                   : e._id) || '',
             };
           }, [S]),
-          R = r
-            .Ik()
-            .shape({
-              country: r.Yj(),
-              partner_type: r.Ik(),
-              direct_commission: r.Yj(),
-              hierarchy_commission: r.Yj(),
-              sale_item_type: r.Yj(),
-              priority: r.ai(),
-              type: r.Yj(),
-            }),
+          R = r.Ik().shape({
+            country: r.Yj(),
+            partner_type: r.Ik(),
+            direct_commission: r.Yj(),
+            hierarchy_commission: r.Yj(),
+            sale_item_type: r.Yj(),
+            priority: r.ai(),
+            type: r.Yj(),
+          }),
           V = { name: 'India', value: '65793b3996de9e6cb2a1d969' },
           U = (0, l.useMemo)(
             () =>

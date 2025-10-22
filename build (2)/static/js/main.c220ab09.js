@@ -14239,17 +14239,15 @@
             null === re || void 0 === re ? void 0 : re.grade,
             J,
           ]);
-          const we = r
-              .Ik()
-              .shape({
-                name: r.Yj().required('Name is required'),
-                email: r
-                  .Yj()
-                  .required('Email is required')
-                  .email('Email must be a valid email address'),
-                phone: r.Yj().required('Phone required'),
-                grade: r.Yj().required('Grade is required'),
-              }),
+          const we = r.Ik().shape({
+              name: r.Yj().required('Name is required'),
+              email: r
+                .Yj()
+                .required('Email is required')
+                .email('Email must be a valid email address'),
+              phone: r.Yj().required('Phone required'),
+              grade: r.Yj().required('Grade is required'),
+            }),
             [Se, Ee] = (0, a.useState)('91'),
             Ce = () => {
               return 'partner' === J
@@ -19381,28 +19379,24 @@
           (0, o.useEffect)(() => {
             V(le);
           }, [le]);
-          const de = ce
-              .Ik()
-              .shape({
-                name: ce.Yj().required('Name is required'),
-                phone: ce.Yj().required('Phone required'),
-                email: ce.Yj().email(),
-                partner: ce.Ik(),
-                lab_model: ce.Ik(),
-                address: ce
-                  .Ik()
-                  .shape({
-                    address_line1: ce.Yj(),
-                    address_line2: ce.Yj(),
-                    pincode: ce.ai(),
-                    other_country: ce.Yj(),
-                    other_state: ce.Yj(),
-                    other_district: ce.Yj(),
-                    country: ce.Ik(),
-                    state: ce.Ik(),
-                    district: ce.Ik(),
-                  }),
+          const de = ce.Ik().shape({
+              name: ce.Yj().required('Name is required'),
+              phone: ce.Yj().required('Phone required'),
+              email: ce.Yj().email(),
+              partner: ce.Ik(),
+              lab_model: ce.Ik(),
+              address: ce.Ik().shape({
+                address_line1: ce.Yj(),
+                address_line2: ce.Yj(),
+                pincode: ce.ai(),
+                other_country: ce.Yj(),
+                other_state: ce.Yj(),
+                other_district: ce.Yj(),
+                country: ce.Ik(),
+                state: ce.Ik(),
+                district: ce.Ik(),
               }),
+            }),
             we =
               null !== m && void 0 !== m && m.installation_date
                 ? ue()(null === m || void 0 === m ? void 0 : m.installation_date).format(
@@ -105759,15 +105753,13 @@
                       ((this.yaxisLabels = this.graphics.group({ class: 'apexcharts-yaxis' })),
                       e.forEach(function (e, a) {
                         var s = e.length === n.globals.dataPoints,
-                          l = t.graphics
-                            .group()
-                            .attr({
-                              class: 'apexcharts-series',
-                              'data:longestSeries': s,
-                              seriesName: A.escapeString(n.globals.seriesNames[a]),
-                              rel: a + 1,
-                              'data:realIndex': a,
-                            });
+                          l = t.graphics.group().attr({
+                            class: 'apexcharts-series',
+                            'data:longestSeries': s,
+                            seriesName: A.escapeString(n.globals.seriesNames[a]),
+                            rel: a + 1,
+                            'data:realIndex': a,
+                          });
                         (t.dataRadiusOfPercent[a] = []),
                           (t.dataRadius[a] = []),
                           (t.angleArr[a] = []),
@@ -135046,14 +135038,12 @@
                         const e = 'GetMetadata',
                           t = this.#c.get(e);
                         if (t) return t;
-                        const n = this.messageHandler
-                          .sendWithPromise(e, null)
-                          .then((e) => ({
-                            info: e[0],
-                            metadata: e[1] ? new _metadata.Metadata(e[1]) : null,
-                            contentDispositionFilename: this._fullReader?.filename ?? null,
-                            contentLength: this._fullReader?.contentLength ?? null,
-                          }));
+                        const n = this.messageHandler.sendWithPromise(e, null).then((e) => ({
+                          info: e[0],
+                          metadata: e[1] ? new _metadata.Metadata(e[1]) : null,
+                          contentDispositionFilename: this._fullReader?.filename ?? null,
+                          contentLength: this._fullReader?.contentLength ?? null,
+                        }));
                         return this.#c.set(e, n), n;
                       }
                       getMarkInfo() {
@@ -179466,16 +179456,14 @@
               });
           }
           required(e) {
-            return super
-              .required(e)
-              .withMutation((t) =>
-                t.test({
-                  message: e || _.required,
-                  name: 'required',
-                  skipAbsent: !0,
-                  test: (e) => !!e.length,
-                })
-              );
+            return super.required(e).withMutation((t) =>
+              t.test({
+                message: e || _.required,
+                name: 'required',
+                skipAbsent: !0,
+                test: (e) => !!e.length,
+              })
+            );
           }
           notRequired() {
             return super
@@ -277735,13 +277723,11 @@
       const s = () => {
           r(!1);
         },
-        l = oc
-          .Ik()
-          .shape({
-            alt_text: oc.Ik().shape({ english: oc.Yj(), arabic: oc.Yj() }),
-            link: oc.Yj(),
-            link_type: oc.Yj(),
-          }),
+        l = oc.Ik().shape({
+          alt_text: oc.Ik().shape({ english: oc.Yj(), arabic: oc.Yj() }),
+          link: oc.Yj(),
+          link_type: oc.Yj(),
+        }),
         c = (0, e.useMemo)(() => {
           var e, t;
           return {
@@ -277951,42 +277937,36 @@
         [d, u] = (0, e.useState)([]),
         [p, h] = (0, e.useState)([]);
       console.log('settingsDetails', l);
-      const f = oc
-          .Ik()
-          .shape({
-            contact_details: oc
-              .Ik()
-              .shape({
-                phone: oc
-                  .Yj()
-                  .required('Phone required')
-                  .min(10, 'Phone must be at least 10 characters')
-                  .max(15, 'Phone must not exceed 15 characters'),
-                email: oc.Yj().email(),
-                whatsapp_number: oc.Yj(),
-              }),
-            social_links: oc
-              .Ik()
-              .shape({
-                whatsapp: oc.ai(),
-                whatsapp_chanel: oc.Yj(),
-                instagram: oc.Yj(),
-                facebook: oc.Yj(),
-                linkedIn: oc.Yj(),
-                x: oc.Yj(),
-              }),
-            defaultCurrency: oc.Yj(),
-            defaultCurrencySymbol: oc.Yj(),
-            tax_percentage: oc.ai(),
-            discount_text: oc.Yj(),
-            exam_introduction: oc.Yj(),
-            question_limit: oc.ai(),
-            instagram_token: oc.Yj(),
-            banner: oc.Ik().shape({ show_banner: oc.lc(), banner_text: oc.Yj(), date: oc.p6() }),
-            academy_course_discount: oc
-              .Ik()
-              .shape({ is_site_wide_discount: oc.lc(), site_wide_discount_percentage: oc.Yj() }),
+      const f = oc.Ik().shape({
+          contact_details: oc.Ik().shape({
+            phone: oc
+              .Yj()
+              .required('Phone required')
+              .min(10, 'Phone must be at least 10 characters')
+              .max(15, 'Phone must not exceed 15 characters'),
+            email: oc.Yj().email(),
+            whatsapp_number: oc.Yj(),
           }),
+          social_links: oc.Ik().shape({
+            whatsapp: oc.ai(),
+            whatsapp_chanel: oc.Yj(),
+            instagram: oc.Yj(),
+            facebook: oc.Yj(),
+            linkedIn: oc.Yj(),
+            x: oc.Yj(),
+          }),
+          defaultCurrency: oc.Yj(),
+          defaultCurrencySymbol: oc.Yj(),
+          tax_percentage: oc.ai(),
+          discount_text: oc.Yj(),
+          exam_introduction: oc.Yj(),
+          question_limit: oc.ai(),
+          instagram_token: oc.Yj(),
+          banner: oc.Ik().shape({ show_banner: oc.lc(), banner_text: oc.Yj(), date: oc.p6() }),
+          academy_course_discount: oc
+            .Ik()
+            .shape({ is_site_wide_discount: oc.lc(), site_wide_discount_percentage: oc.Yj() }),
+        }),
         g =
           null !== l && void 0 !== l && null !== (t = l.banner) && void 0 !== t && t.date
             ? Ml()(
@@ -300540,52 +300520,49 @@
                           children:
                             null === u || void 0 === u
                               ? void 0
-                              : u
-                                  .slice(0, 7)
-                                  .map((e, t) =>
-                                    (0, x.jsx)(
-                                      da.Ay,
-                                      {
-                                        item: !0,
-                                        xs: 6,
-                                        sm: 2,
-                                        children: (0, x.jsx)(v.A, {
-                                          paddingTop: 2,
-                                          children: (0, x.jsx)(I.A, {
-                                            className: 'course-boxes',
-                                            children: (0, x.jsxs)(I.A, {
-                                              display: 'flex',
-                                              alignItems: 'center',
-                                              justifyItems: 'center',
-                                              children: [
-                                                (0, x.jsx)(I.A, {
-                                                  paddingTop: 3,
-                                                  className: 'img-parent',
-                                                  children: (0, x.jsx)('img', {
-                                                    alt: 'Interactive STEM courses in Robotics, AI, and Coding for kids',
-                                                    src:
-                                                      null === e || void 0 === e ? void 0 : e.img,
-                                                    style: {
-                                                      height: '100%',
-                                                      width: '100%',
-                                                      objectFit: 'contain',
-                                                    },
-                                                    className: 'img-container-course',
-                                                  }),
+                              : u.slice(0, 7).map((e, t) =>
+                                  (0, x.jsx)(
+                                    da.Ay,
+                                    {
+                                      item: !0,
+                                      xs: 6,
+                                      sm: 2,
+                                      children: (0, x.jsx)(v.A, {
+                                        paddingTop: 2,
+                                        children: (0, x.jsx)(I.A, {
+                                          className: 'course-boxes',
+                                          children: (0, x.jsxs)(I.A, {
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyItems: 'center',
+                                            children: [
+                                              (0, x.jsx)(I.A, {
+                                                paddingTop: 3,
+                                                className: 'img-parent',
+                                                children: (0, x.jsx)('img', {
+                                                  alt: 'Interactive STEM courses in Robotics, AI, and Coding for kids',
+                                                  src: null === e || void 0 === e ? void 0 : e.img,
+                                                  style: {
+                                                    height: '100%',
+                                                    width: '100%',
+                                                    objectFit: 'contain',
+                                                  },
+                                                  className: 'img-container-course',
                                                 }),
-                                                (0, x.jsx)(I.A, {
-                                                  className: 'course-box-title',
-                                                  children:
-                                                    null === e || void 0 === e ? void 0 : e.title,
-                                                }),
-                                              ],
-                                            }),
+                                              }),
+                                              (0, x.jsx)(I.A, {
+                                                className: 'course-box-title',
+                                                children:
+                                                  null === e || void 0 === e ? void 0 : e.title,
+                                              }),
+                                            ],
                                           }),
                                         }),
-                                      },
-                                      t
-                                    )
-                                  ),
+                                      }),
+                                    },
+                                    t
+                                  )
+                                ),
                         })
                       : (0, x.jsx)(x.Fragment, {
                           children:
@@ -300652,52 +300629,49 @@
                           children:
                             null === u || void 0 === u
                               ? void 0
-                              : u
-                                  .slice(0, 7)
-                                  .map((e, t) =>
-                                    (0, x.jsx)(
-                                      da.Ay,
-                                      {
-                                        item: !0,
-                                        xs: 12,
-                                        sm: 4,
-                                        children: (0, x.jsx)(v.A, {
-                                          paddingTop: 2,
-                                          children: (0, x.jsx)(I.A, {
-                                            className: 'course-boxes',
-                                            children: (0, x.jsxs)(I.A, {
-                                              display: 'flex',
-                                              alignItems: 'center',
-                                              justifyItems: 'center',
-                                              children: [
-                                                (0, x.jsx)(I.A, {
-                                                  paddingTop: 3,
-                                                  className: 'img-parent',
-                                                  children: (0, x.jsx)('img', {
-                                                    alt: 'Interactive STEM courses in Robotics, AI, and Coding for kids',
-                                                    src:
-                                                      null === e || void 0 === e ? void 0 : e.img,
-                                                    style: {
-                                                      height: '100%',
-                                                      width: '100%',
-                                                      objectFit: 'contain',
-                                                    },
-                                                    className: 'img-container-course',
-                                                  }),
+                              : u.slice(0, 7).map((e, t) =>
+                                  (0, x.jsx)(
+                                    da.Ay,
+                                    {
+                                      item: !0,
+                                      xs: 12,
+                                      sm: 4,
+                                      children: (0, x.jsx)(v.A, {
+                                        paddingTop: 2,
+                                        children: (0, x.jsx)(I.A, {
+                                          className: 'course-boxes',
+                                          children: (0, x.jsxs)(I.A, {
+                                            display: 'flex',
+                                            alignItems: 'center',
+                                            justifyItems: 'center',
+                                            children: [
+                                              (0, x.jsx)(I.A, {
+                                                paddingTop: 3,
+                                                className: 'img-parent',
+                                                children: (0, x.jsx)('img', {
+                                                  alt: 'Interactive STEM courses in Robotics, AI, and Coding for kids',
+                                                  src: null === e || void 0 === e ? void 0 : e.img,
+                                                  style: {
+                                                    height: '100%',
+                                                    width: '100%',
+                                                    objectFit: 'contain',
+                                                  },
+                                                  className: 'img-container-course',
                                                 }),
-                                                (0, x.jsx)(I.A, {
-                                                  className: 'course-box-title',
-                                                  children:
-                                                    null === e || void 0 === e ? void 0 : e.title,
-                                                }),
-                                              ],
-                                            }),
+                                              }),
+                                              (0, x.jsx)(I.A, {
+                                                className: 'course-box-title',
+                                                children:
+                                                  null === e || void 0 === e ? void 0 : e.title,
+                                              }),
+                                            ],
                                           }),
                                         }),
-                                      },
-                                      t
-                                    )
-                                  ),
+                                      }),
+                                    },
+                                    t
+                                  )
+                                ),
                         })
                       : (0, x.jsx)(x.Fragment, {
                           children:
@@ -305346,79 +305320,75 @@
                 children: [
                   (0, x.jsx)(da.Ay, {
                     sx: { display: 'flex', alignItems: 'center', justifyContent: 'center' },
-                    children: g
-                      .slice(0, 4)
-                      .map((e, t) =>
-                        (0, x.jsx)(
-                          I.A,
-                          {
-                            className: 'franchisee-partner-boxes',
-                            mx: 2,
-                            my: 3,
-                            children: (0, x.jsxs)(I.A, {
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyItems: 'center',
-                              px: 2,
-                              children: [
-                                (0, x.jsx)(I.A, {
-                                  paddingTop: 3,
-                                  className: 'lab-curriculum-img-parent',
-                                  children: (0, x.jsx)('img', {
-                                    alt: 'STEM-Xpert partner program for innovation and technology',
-                                    src: null === e || void 0 === e ? void 0 : e.img,
-                                    style: { height: '100%', width: '100%', objectFit: 'contain' },
-                                    className: 'img-container-lab-curriculum',
-                                  }),
+                    children: g.slice(0, 4).map((e, t) =>
+                      (0, x.jsx)(
+                        I.A,
+                        {
+                          className: 'franchisee-partner-boxes',
+                          mx: 2,
+                          my: 3,
+                          children: (0, x.jsxs)(I.A, {
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyItems: 'center',
+                            px: 2,
+                            children: [
+                              (0, x.jsx)(I.A, {
+                                paddingTop: 3,
+                                className: 'lab-curriculum-img-parent',
+                                children: (0, x.jsx)('img', {
+                                  alt: 'STEM-Xpert partner program for innovation and technology',
+                                  src: null === e || void 0 === e ? void 0 : e.img,
+                                  style: { height: '100%', width: '100%', objectFit: 'contain' },
+                                  className: 'img-container-lab-curriculum',
                                 }),
-                                (0, x.jsx)(I.A, {
-                                  className: 'lab-curriculum-box-title',
-                                  children: null === e || void 0 === e ? void 0 : e.title,
-                                }),
-                              ],
-                            }),
-                          },
-                          t
-                        )
-                      ),
+                              }),
+                              (0, x.jsx)(I.A, {
+                                className: 'lab-curriculum-box-title',
+                                children: null === e || void 0 === e ? void 0 : e.title,
+                              }),
+                            ],
+                          }),
+                        },
+                        t
+                      )
+                    ),
                   }),
                   (0, x.jsx)(da.Ay, {
                     sx: { display: 'flex', alignItems: 'center', justifyContent: 'center' },
-                    children: g
-                      .slice(4, 8)
-                      .map((e, t) =>
-                        (0, x.jsx)(
-                          I.A,
-                          {
-                            className: 'franchisee-partner-boxes',
-                            mx: 2,
-                            my: 3,
-                            children: (0, x.jsxs)(I.A, {
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyItems: 'center',
-                              px: 2,
-                              children: [
-                                (0, x.jsx)(I.A, {
-                                  paddingTop: 3,
-                                  className: 'lab-curriculum-img-parent',
-                                  children: (0, x.jsx)('img', {
-                                    alt: "Join STEM-Xpert's partner program for AI and robotics",
-                                    src: null === e || void 0 === e ? void 0 : e.img,
-                                    style: { height: '100%', width: '100%', objectFit: 'contain' },
-                                    className: 'img-container-lab-curriculum',
-                                  }),
+                    children: g.slice(4, 8).map((e, t) =>
+                      (0, x.jsx)(
+                        I.A,
+                        {
+                          className: 'franchisee-partner-boxes',
+                          mx: 2,
+                          my: 3,
+                          children: (0, x.jsxs)(I.A, {
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyItems: 'center',
+                            px: 2,
+                            children: [
+                              (0, x.jsx)(I.A, {
+                                paddingTop: 3,
+                                className: 'lab-curriculum-img-parent',
+                                children: (0, x.jsx)('img', {
+                                  alt: "Join STEM-Xpert's partner program for AI and robotics",
+                                  src: null === e || void 0 === e ? void 0 : e.img,
+                                  style: { height: '100%', width: '100%', objectFit: 'contain' },
+                                  className: 'img-container-lab-curriculum',
                                 }),
-                                (0, x.jsx)(I.A, {
-                                  className: 'lab-curriculum-box-title',
-                                  children: null === e || void 0 === e ? void 0 : e.title,
-                                }),
-                              ],
-                            }),
-                          },
-                          t
-                        )
-                      ),
+                              }),
+                              (0, x.jsx)(I.A, {
+                                className: 'lab-curriculum-box-title',
+                                children: null === e || void 0 === e ? void 0 : e.title,
+                              }),
+                            ],
+                          }),
+                        },
+                        t
+                      )
+                    ),
                   }),
                 ],
               }),
@@ -310838,30 +310808,28 @@
           S((0, Qc.qW)(e));
         }
       }, [S, null === m || void 0 === m ? void 0 : m.id]);
-      const q = oc
-          .Ik()
-          .shape({
-            title: oc.Yj(),
-            description: oc.Yj(),
-            base_price: oc.ai().nullable(),
-            price: oc.ai().nullable(),
-            offer_price: oc.ai().nullable(),
-            is_academy_course: oc.lc(),
-            is_exclusive: oc.lc(),
-            is_kit_required: oc.lc(),
-            duration: oc.Yj(),
-            course_type: oc.Yj(),
-            highlights: oc.Yj(),
-            learning_outcomes: oc.Yj(),
-            video_language: oc.Yj(),
-            class: oc.Yj(),
-            categories: oc.YO().of(oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() })),
-            other_product: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
-            grades: oc.YO().of(oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() })),
-            keywords: oc.YO().of(oc.Yj()),
-            topic_covered: oc.YO().of(oc.Yj()),
-            projects: oc.YO().of(oc.Yj()),
-          }),
+      const q = oc.Ik().shape({
+          title: oc.Yj(),
+          description: oc.Yj(),
+          base_price: oc.ai().nullable(),
+          price: oc.ai().nullable(),
+          offer_price: oc.ai().nullable(),
+          is_academy_course: oc.lc(),
+          is_exclusive: oc.lc(),
+          is_kit_required: oc.lc(),
+          duration: oc.Yj(),
+          course_type: oc.Yj(),
+          highlights: oc.Yj(),
+          learning_outcomes: oc.Yj(),
+          video_language: oc.Yj(),
+          class: oc.Yj(),
+          categories: oc.YO().of(oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() })),
+          other_product: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
+          grades: oc.YO().of(oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() })),
+          keywords: oc.YO().of(oc.Yj()),
+          topic_covered: oc.YO().of(oc.Yj()),
+          projects: oc.YO().of(oc.Yj()),
+        }),
         H = (0, e.useMemo)(() => {
           var e;
           return (
@@ -312286,26 +312254,22 @@
         [$, W] = (0, e.useState)(''),
         [q, H] = (0, e.useState)(1),
         G = '660f7c95ca0f7e05752a3820' === E,
-        V = oc
-          .Ik()
-          .shape({
-            name: oc.Yj().required('Title is required'),
-            grade: oc.Yj(),
-            partner_code: oc.Yj(),
-            email: oc.Yj().email().required('Email is required'),
-            address: oc
-              .Ik()
-              .shape({
-                address_line1: oc.Yj(),
-                address_line2: oc.Yj(),
-                state: oc.Yj(),
-                district: oc.Yj(),
-                country: oc.Yj(),
-                other_country: oc.Yj(),
-                other_state: oc.Yj(),
-                other_district: oc.Yj(),
-              }),
+        V = oc.Ik().shape({
+          name: oc.Yj().required('Title is required'),
+          grade: oc.Yj(),
+          partner_code: oc.Yj(),
+          email: oc.Yj().email().required('Email is required'),
+          address: oc.Ik().shape({
+            address_line1: oc.Yj(),
+            address_line2: oc.Yj(),
+            state: oc.Yj(),
+            district: oc.Yj(),
+            country: oc.Yj(),
+            other_country: oc.Yj(),
+            other_state: oc.Yj(),
+            other_district: oc.Yj(),
           }),
+        }),
         Y = (0, e.useMemo)(
           () => ({
             name: '',
@@ -312938,26 +312902,22 @@
         [F, B] = (0, e.useState)(''),
         [z, U] = (0, e.useState)(1),
         $ = '660f7c95ca0f7e05752a3820' === E,
-        W = oc
-          .Ik()
-          .shape({
-            name: oc.Yj().required('Title is required'),
-            partner_code: oc.Yj(),
-            email: oc.Yj().email().required('Email is required'),
-            address: oc
-              .Ik()
-              .shape({
-                address_line1: oc.Yj(),
-                address_line2: oc.Yj(),
-                pincode: oc.ai(),
-                state: oc.Yj(),
-                district: oc.Yj(),
-                country: oc.Yj(),
-                other_country: oc.Yj(),
-                other_state: oc.Yj(),
-                other_district: oc.Yj(),
-              }),
+        W = oc.Ik().shape({
+          name: oc.Yj().required('Title is required'),
+          partner_code: oc.Yj(),
+          email: oc.Yj().email().required('Email is required'),
+          address: oc.Ik().shape({
+            address_line1: oc.Yj(),
+            address_line2: oc.Yj(),
+            pincode: oc.ai(),
+            state: oc.Yj(),
+            district: oc.Yj(),
+            country: oc.Yj(),
+            other_country: oc.Yj(),
+            other_state: oc.Yj(),
+            other_district: oc.Yj(),
           }),
+        }),
         q = (0, e.useMemo)(
           () => ({
             name: '',
@@ -313618,32 +313578,28 @@
         [W, q] = (0, e.useState)(''),
         [H, G] = (0, e.useState)(1),
         V = '660f7c95ca0f7e05752a3820' === (null === T || void 0 === T ? void 0 : T.value),
-        Y = oc
-          .Ik()
-          .shape({
-            name: oc.Yj().required('Name is required'),
-            phone: oc.Yj(),
-            country_code: oc.Yj(),
-            email: oc.Yj().email(),
-            qualification: oc.Yj(),
-            type: oc.Yj(),
-            password: oc.Yj(),
-            partner_code: oc.Yj(),
-            country: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
-            other_country: oc.Yj(),
-            address: oc
-              .Ik()
-              .shape({
-                address_line1: oc.Yj().required('address is required'),
-                address_line2: oc.Yj(),
-                pincode: oc.ai().required('Pincode is required'),
-                state: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
-                district: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
-                taluk: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
-                other_state: oc.Yj(),
-                other_district: oc.Yj(),
-              }),
+        Y = oc.Ik().shape({
+          name: oc.Yj().required('Name is required'),
+          phone: oc.Yj(),
+          country_code: oc.Yj(),
+          email: oc.Yj().email(),
+          qualification: oc.Yj(),
+          type: oc.Yj(),
+          password: oc.Yj(),
+          partner_code: oc.Yj(),
+          country: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
+          other_country: oc.Yj(),
+          address: oc.Ik().shape({
+            address_line1: oc.Yj().required('address is required'),
+            address_line2: oc.Yj(),
+            pincode: oc.ai().required('Pincode is required'),
+            state: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
+            district: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
+            taluk: oc.Ik().shape({ label: oc.Yj(), value: oc.Yj() }),
+            other_state: oc.Yj(),
+            other_district: oc.Yj(),
           }),
+        }),
         X = (0, e.useMemo)(
           () => ({
             name: '',
@@ -317064,14 +317020,12 @@
           ],
         });
       },
-      d_ = oc
-        .Ik()
-        .shape({
-          name: oc.Yj().required('Name is required'),
-          email: oc.Yj().email('Invalid email').required('Email is required'),
-          class: oc.Ik().required('Class is required'),
-          division: oc.Ik().required('Division is required'),
-        });
+      d_ = oc.Ik().shape({
+        name: oc.Yj().required('Name is required'),
+        email: oc.Yj().email('Invalid email').required('Email is required'),
+        class: oc.Ik().required('Class is required'),
+        division: oc.Ik().required('Division is required'),
+      });
     function u_(t) {
       var n, r;
       let { open: o, onClose: a, isUpdate: s } = t;

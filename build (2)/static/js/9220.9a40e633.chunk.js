@@ -31,20 +31,16 @@
         q = s(77105),
         R = s(93453),
         S = s(70579);
-      const W = t
-        .Ik()
-        .shape({
-          email: t.Yj().email('Invalid email').required('Email is required'),
-          password: t
-            .Yj()
-            .when('isReturningUser', { is: !0, then: t.Yj().required('Password is required') }),
-          otp: t
-            .Yj()
-            .when('isOtpRequired', {
-              is: !0,
-              then: t.Yj().length(4, 'OTP must be 4 digits').required('OTP is required'),
-            }),
-        });
+      const W = t.Ik().shape({
+        email: t.Yj().email('Invalid email').required('Email is required'),
+        password: t
+          .Yj()
+          .when('isReturningUser', { is: !0, then: t.Yj().required('Password is required') }),
+        otp: t.Yj().when('isOtpRequired', {
+          is: !0,
+          then: t.Yj().length(4, 'OTP must be 4 digits').required('OTP is required'),
+        }),
+      });
       function I() {
         const e = (0, d.wA)(),
           i = (0, r.Zp)(),

@@ -24,14 +24,12 @@
         w = s(70579);
       function y() {
         var e;
-        const a = r
-            .Ik()
-            .shape({
-              email: r
-                .Yj()
-                .required('Email is required')
-                .email('Email must be a valid email address'),
-            }),
+        const a = r.Ik().shape({
+            email: r
+              .Yj()
+              .required('Email is required')
+              .email('Email must be a valid email address'),
+          }),
           s = (0, c.wA)(),
           { enqueueSnackbar: n } = (0, t.dh)(),
           y = (0, l.zy)(),

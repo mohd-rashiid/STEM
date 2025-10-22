@@ -303,13 +303,11 @@
       const ce = function (e) {
         let { isUpdateMaterial: i, setIsUpdateMaterial: l } = e;
         const t = (0, n.wA)(),
-          s = z
-            .Ik()
-            .shape({
-              title: z.Yj().required('Title is required'),
-              description: z.Yj(),
-              video_url: z.Yj(),
-            }),
+          s = z.Ik().shape({
+            title: z.Yj().required('Title is required'),
+            description: z.Yj(),
+            video_url: z.Yj(),
+          }),
           r = null === i || void 0 === i ? void 0 : i.data,
           [a, u] = (0, o.useState)([]),
           p = {
@@ -668,13 +666,11 @@
             })),
             r = l,
             [u, p] = (0, o.useState)([]),
-            x = z
-              .Ik()
-              .shape({
-                title: z.Yj().required('Title is required'),
-                description: z.Yj(),
-                video_url: z.Yj(),
-              }),
+            x = z.Ik().shape({
+              title: z.Yj().required('Title is required'),
+              description: z.Yj(),
+              video_url: z.Yj(),
+            }),
             h = { title: '', description: '', video_url: '', lab_model: l },
             v = (0, L.mN)({ resolver: (0, q.t)(x), defaultValues: h }),
             {

@@ -153,15 +153,13 @@
             memberRoles: e.memberRole.memberRoles,
             isEmailValid: e.member.isEmailValid,
           })),
-          P = q
-            .Ik()
-            .shape({
-              name: q.Yj().required('Name is required'),
-              phone: q.Yj(),
-              country_code: q.Yj(),
-              email: q.Yj(),
-              is_active: q.zM(),
-            }),
+          P = q.Ik().shape({
+            name: q.Yj().required('Name is required'),
+            phone: q.Yj(),
+            country_code: q.Yj(),
+            email: q.Yj(),
+            is_active: q.zM(),
+          }),
           k = (0, o.useMemo)(
             () =>
               null !== t && void 0 !== t && t._id

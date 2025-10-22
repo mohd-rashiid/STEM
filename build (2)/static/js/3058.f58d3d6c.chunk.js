@@ -225,12 +225,10 @@
           [v, p] = (0, i.useState)(),
           [f, g] = (0, i.useState)(''),
           { loading: j } = (0, s.d4)((e) => ({ loading: e.bulkCertificate.loading })),
-          m = q
-            .Ik()
-            .shape({
-              title: q.Yj().required('Title is required'),
-              type: q.Yj().required('Type is required'),
-            }),
+          m = q.Ik().shape({
+            title: q.Yj().required('Title is required'),
+            type: q.Yj().required('Type is required'),
+          }),
           b = (0, i.useMemo)(() => ({ title: '', type: '' }), []),
           A = (0, z.mN)({ resolver: (0, N.t)(m), defaultValues: b }),
           {
