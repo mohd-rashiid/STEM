@@ -54,18 +54,16 @@ function WhatsappIcon({ link, isWeb }) {
     e.stopPropagation(); // prevent bubbling
     // ...
     // Fire Facebook Pixel event
-  if (typeof fbq === 'function') {
-  fbq('track', 'Lead', {
-    value: 0,
-    currency: 'INR',
-    
-  });
+    if (typeof fbq === 'function') {
+      fbq('track', 'Lead', {
+        value: 0,
+        currency: 'INR',
+      });
 
-  console.log('Facebook Pixel Lead event triggered.');
-} else {
-  console.warn('Facebook Pixel (fbq) is not available.');
-}
-
+      console.log('Facebook Pixel Lead event triggered.');
+    } else {
+      console.warn('Facebook Pixel (fbq) is not available.');
+    }
 
     // Open the link if valid
     const newlink = otherProductData?.cta_action_mobile?.link;

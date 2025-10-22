@@ -200,8 +200,5 @@
     "4475.4d6d824c.chunk.js.map": "/static/js/4475.4d6d824c.chunk.js.map",
     "8463.5d469f6a.chunk.js.map": "/static/js/8463.5d469f6a.chunk.js.map"
   },
-  "entrypoints": [
-    "static/css/main.9bec9997.css",
-    "static/js/main.c220ab09.js"
-  ]
+  "entrypoints": ["static/css/main.9bec9997.css", "static/js/main.c220ab09.js"]
 }
