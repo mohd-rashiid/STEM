@@ -79,7 +79,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   const params = useParams();
   const navigate = useNavigate();
 
-  const [selectedOtherProduct, setSelectedOtherProduct] = useState('');
+  const [selectedOtherProduct, setSelectedOtherProduct] = useState('hi');
   const [otherProductSearchText, setOtherProductSearchText] = useState('');
 
   // const isUpdateData = !!courseDetails?._id;
@@ -89,6 +89,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   //   setOpenSchoolId({});
   // };
   const dispatch = useDispatch();
+
+  console.log(selectedOtherProduct);
 
   // const defaultClass = useMemo(
   //   () => ({
@@ -327,11 +329,15 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   }, [defaultValues, reset]);
 
   useEffect(() => {
-    setSelectedOtherProduct({
-      label: courseDetails?.other_product?.title,
-      value: courseDetails?.other_product?._id,
-    });
-  }, [courseDetails?.other_product?._id, courseDetails?.other_product?.title]);
+    if (courseDetails?._id && courseDetails?.is_kit_required) {
+      setSelectedOtherProduct({
+        label: courseDetails?.other_product?.title,
+        value: courseDetails?.other_product?._id,
+      });
+    } else {
+      setSelectedOtherProduct();
+    }
+  }, [courseDetails]);
 
   console.log(selectedOtherProduct);
 
@@ -567,6 +573,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       search: otherProductSearchText,
       limit: 10,
       dispatch,
+      is_active: true,
     };
     dispatch(getAllOtherProducts(credentials));
   }, [dispatch, otherProductSearchText]);
@@ -580,6 +587,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   ];
 
   const handleOtherProductsAutocompleteChange = (e, newValue) => {
+    console.log(newValue);
+
     setSelectedOtherProduct(newValue || '');
     // setOtherProduct(newValue?.value || '');
   };
@@ -1050,7 +1059,6 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             // </Grid>
             <Grid container spacing={3} py={1} pl={2.5}>
               <Grid item xs={12} md={6}>
-                {/* <Stack direction="row" spacing={2} alignItems="center"> */}
                 <Autocomplete
                   id="lab-model-select"
                   options={optionOtherProducts}
@@ -1077,8 +1085,13 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
                     />
                   )}
                 />
-                {/* </Stack> */}
               </Grid>
+              {/* <OspSelectAutocomplete
+                name="other_product"
+                label="Other Product"
+                handleTextFieldChange={handleOtherProductsTextFieldChange}
+                options={optionOtherProducts}
+              /> */}
             </Grid>
           )}
         </Grid>

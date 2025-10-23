@@ -151,6 +151,10 @@ export default function CoursePage() {
     }
   };
 
+  const handleClickOnline = () => {
+    window.open(academyURL, '_blank', 'noopener,noreferrer');
+  };
+
   return (
     <>
       <MetaHead
@@ -428,6 +432,7 @@ Learn Machine Learning,
             <ToggleButton
               id="online"
               value="online"
+              onClick={handleClickOnline}
               className={`lab-switch-button ${alignment === 'online' ? 'active' : ''}`}
               sx={{
                 fontSize: isMobile ? 14 : 16, // Increased font size
