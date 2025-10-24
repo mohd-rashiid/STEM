@@ -95,7 +95,7 @@ export default function SubPartnerPage({ filterData }) {
     { _id: 'name', label: 'Name', alignRight: false },
     { _id: 'phone', label: 'Phone', alignRight: false },
     { _id: 'type', label: 'Type', alignRight: false },
-    { _id: 'partner_type', label: 'Partner Type', alignRight: false },
+    { _id: 'partner_type', label: 'Partner Type / Region', alignRight: false },
     { _id: 'head_partner', label: 'Head Partner', alignRight: false },
     { _id: 'createdAt', label: 'Joined on', alignRight: false },
     // { _id: '', label: 'Action', alignRight: true },
@@ -418,6 +418,9 @@ export default function SubPartnerPage({ filterData }) {
                         ) : (
                           '---'
                         )}
+                        <Typography sx={{ pt: 0.5, color: '#919EAB', textTransform: 'capitalize' }}>
+                          {partner_type?.partner_looking_area} {partner_type?.region_type}
+                        </Typography>
                       </TableCell>
                       <TableCell align="left">{head_partner?.name}</TableCell>
                       <TableCell align="left">{fDate(createdAt)}</TableCell>

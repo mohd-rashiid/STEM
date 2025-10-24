@@ -79,10 +79,39 @@ export default function CreatePartnerTypeDialog({
   const [selectedCountry, setSelectedCountry] = useState();
   const [searchCountryText, setSearchCountryText] = useState('');
 
+  const [selectedRegionType, setSelectedRegionType] = useState();
+
+  const regionTypeOptions = [
+    {
+      label: 'Country',
+      value: 'country',
+    },
+    {
+      label: 'State',
+      value: 'state',
+    },
+    {
+      label: 'District',
+      value: 'district',
+    },
+    {
+      label: 'Taluk',
+      value: 'taluk',
+    },
+  ];
+
   const defaultCountry = useMemo(
     () => ({
       label: isUpdate?.country?.name || '',
       value: isUpdate?.country?._id || '',
+    }),
+    [isUpdate]
+  );
+
+  const defaultRegionType = useMemo(
+    () => ({
+      label: isUpdate?.region_type || '',
+      value: isUpdate?.region_type || '',
     }),
     [isUpdate]
   );
@@ -139,6 +168,7 @@ export default function CreatePartnerTypeDialog({
         title: isUpdate?.title || '',
         priority: isUpdate?.priority || 0,
         type: isUpdate?.type || '',
+        region_type: defaultRegionType,
       };
     }
     return {
@@ -157,6 +187,7 @@ export default function CreatePartnerTypeDialog({
     isUpdate?.type,
     defaultCountry,
     defaultPartnerType,
+    defaultRegionType,
   ]);
 
   const {
@@ -181,6 +212,7 @@ export default function CreatePartnerTypeDialog({
     // setSelectedPartnerTypeId('');
     // setPartnerType('');
   };
+
   useEffect(() => {
     setSelectedPartnerType({
       label: isUpdate?.head_partner_type?.title || '',
@@ -189,6 +221,10 @@ export default function CreatePartnerTypeDialog({
     setSelectedCountry({
       label: isUpdate?.country?.name || '',
       value: isUpdate?.country?._id || '',
+    });
+    setSelectedRegionType({
+      label: isUpdate?.region_type,
+      value: isUpdate?.region_type ?? '',
     });
   }, [isUpdate]);
 
@@ -211,6 +247,7 @@ export default function CreatePartnerTypeDialog({
         head_partner_type: selectedPartnerType?.value || null,
         country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
         priority: parseInt(formData?.priority, 10),
+        region_type: selectedRegionType?.value || null,
       },
       dispatch,
       handleClose,
@@ -226,6 +263,7 @@ export default function CreatePartnerTypeDialog({
           head_partner_type: selectedPartnerType?.value || null,
           country: selectedCountry?.value || partnerDetails?.findPartner?.country?._id,
           priority: parseInt(formData?.priority, 10),
+          region_type: selectedRegionType?.value || null,
         },
         partnerTypeId: isUpdate?._id,
         dispatch,
@@ -296,6 +334,34 @@ export default function CreatePartnerTypeDialog({
                         // name="head_partner_type"
                         required
                         onChange={(e) => setSearchCountryText(e.target.value)}
+                        inputProps={{
+                          ...params.inputProps,
+                        }}
+                        size="medium"
+                      />
+                    )}
+                  />
+                  <Autocomplete
+                    id="partner-select-demo"
+                    sx={{ width: '100%', mb: 0 }}
+                    options={regionTypeOptions}
+                    autoHighlight
+                    getOptionLabel={(option) => option.label}
+                    isOptionEqualToValue={(option, value) => option.value === value.value}
+                    renderOption={(props, option) => (
+                      <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                        {option?.label}
+                      </Box>
+                    )}
+                    // value={selectedCountry}
+                    defaultValue={defaultRegionType}
+                    onChange={(e, values) => setSelectedRegionType(values)}
+                    renderInput={(params) => (
+                      <TextField
+                        {...params}
+                        label="Region Type"
+                        // name="head_partner_type"
+                        // onChange={(e) => setSearchCountryText(e.target.value)}
                         inputProps={{
                           ...params.inputProps,
                         }}
