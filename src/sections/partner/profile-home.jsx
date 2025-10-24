@@ -64,6 +64,22 @@ export default function ProfileHome({ info, posts }) {
           
 
         )} */}
+
+        <Stack spacing={1}>
+          {partnerDetails?.partner_type?.title && (
+            <Chip
+              label={`${partnerDetails?.partner_type?.title || ''}${
+                partnerDetails?.partner_type?.region_type
+                  ? ` (${partnerDetails.partner_type.region_type})`
+                  : ''
+              }`}
+              color="warning"
+            />
+          )}
+          {/* {!partnerDetails?.partner_type?.region_type && (
+            <Chip label={partnerDetails?.partner_type?.region_type || 'test'} />
+          )} */}
+        </Stack>
       </Stack>
 
       <Stack spacing={2} sx={{ p: 3 }}>
@@ -141,39 +157,6 @@ export default function ProfileHome({ info, posts }) {
     </Card>
   );
 
-  const partnerType = (
-    <Card
-      sx={{
-        mt: 1,
-        pb: 1,
-      }}
-    >
-      <CardHeader title="Partner Type" />
-
-      <Stack px={3} pt={1}>
-        {/* {partnerDetails?.partner_type?.title && (
-          <>
-            <Chip color="warning" label={partnerDetails?.partner_type?.title} />
-            {partnerDetails?.partner_type?.region_type && (
-              <Chip
-                sx={{
-                  textTransform: 'capitalize',
-                }}
-                color="warning"
-                label={partnerDetails?.partner_type?.region_type}
-              />
-            )}
-          </>
-        )} */}
-        <Typography variant="body2">Title: {partnerDetails?.partner_type?.title}</Typography>
-        <Typography variant="body2">Region: {partnerDetails?.partner_type?.region}</Typography>
-        <Typography variant="body2">
-          Looking For: {partnerDetails?.partner_type?.partner_looking_area || 'malappuram'}
-        </Typography>
-      </Stack>
-    </Card>
-  );
-
   return (
     <Grid container spacing={3}>
       <Grid xs={12} md={4}>
@@ -186,7 +169,6 @@ export default function ProfileHome({ info, posts }) {
 
       <Grid xs={12} md={8}>
         <Stack spacing={3}>{renderAbout}</Stack>
-        {partnerType}
       </Grid>
     </Grid>
   );

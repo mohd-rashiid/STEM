@@ -366,7 +366,8 @@ export default function SubPartnerPage({ filterData }) {
               />
               <TableBody>
                 {partnersList?.partners?.map((item) => {
-                  const { _id, name, type, head_partner, phone, partner_type, createdAt } = item;
+                  const { _id, name, type, head_partner, phone, partner_type, createdAt, address } =
+                    item;
                   const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                   return (
                     <TableRow
@@ -419,7 +420,14 @@ export default function SubPartnerPage({ filterData }) {
                           '---'
                         )}
                         <Typography sx={{ pt: 0.5, color: '#919EAB', textTransform: 'capitalize' }}>
-                          {partner_type?.partner_looking_area} {partner_type?.region_type}
+                          <Typography
+                            sx={{ pt: 0.5, color: '#919EAB', textTransform: 'capitalize' }}
+                          >
+                            {partner_type?.region_type === 'state' && address?.state?.name}
+                            {partner_type?.region_type === 'country' && address?.country?.name}
+                            {partner_type?.region_type === 'district' && address?.district?.name}
+                            {partner_type?.region_type === 'taluk' && address?.taluk?.name}{' '}
+                          </Typography>
                         </Typography>
                       </TableCell>
                       <TableCell align="left">{head_partner?.name}</TableCell>

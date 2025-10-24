@@ -357,6 +357,7 @@ export default function PartnerPage({ filterData }) {
                     partner_type,
                     createdAt,
                     country_code,
+                    address,
                   } = item;
                   const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                   const formattedCountryCode = country_code?.startsWith('+')
@@ -414,7 +415,10 @@ export default function PartnerPage({ filterData }) {
                           '---'
                         )}
                         <Typography sx={{ pt: 0.5, color: '#919EAB', textTransform: 'capitalize' }}>
-                          {partner_type?.partner_looking_area} {partner_type?.region_type}
+                          {partner_type?.region_type === 'state' && address?.state?.name}
+                          {partner_type?.region_type === 'country' && address?.country?.name}
+                          {partner_type?.region_type === 'district' && address?.district?.name}
+                          {partner_type?.region_type === 'taluk' && address?.taluk?.name}{' '}
                         </Typography>
                       </TableCell>
                       <TableCell align="left">{head_partner?.name}</TableCell>

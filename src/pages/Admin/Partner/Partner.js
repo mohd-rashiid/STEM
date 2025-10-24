@@ -116,7 +116,8 @@ export default function PartnerPage() {
   const TABLE_HEAD = [
     { _id: 'name', label: 'name', alignRight: false },
     { _id: 'contact', label: 'Contact', alignRight: false },
-    { _id: 'type', label: 'Type / Region', alignRight: false },
+    { _id: 'type', label: 'Type', alignRight: false },
+    { _id: 'region', label: 'Partner Type / Region', alignRight: false },
     { _id: 'head_partner', label: 'Head Partner', alignRight: false },
     { _id: 'country', label: 'country', alignRight: false },
     { _id: '', label: 'Action', alignRight: false },
@@ -561,6 +562,7 @@ export default function PartnerPage() {
                       country,
                       other_country,
                       country_code,
+                      address,
                     } = item;
                     // const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                     const formattedCountryCode = country_code?.startsWith('+')
@@ -624,10 +626,16 @@ export default function PartnerPage() {
                             type !== 'affiliate' && (
                               <Chip label={type?.replace('_', ' ')} color="warning" size="small" />
                             )}
+                        </TableCell>
+                        <TableCell align="left">
                           <Typography
                             sx={{ pt: 0.5, color: '#919EAB', textTransform: 'capitalize' }}
                           >
-                            {partner_type?.partner_looking_area} {partner_type?.region_type}
+                            {partner_type?.title} <br />
+                            {partner_type?.region_type === 'state' && address?.state?.name}
+                            {partner_type?.region_type === 'country' && address?.country?.name}
+                            {partner_type?.region_type === 'district' && address?.district?.name}
+                            {partner_type?.region_type === 'taluk' && address?.taluk?.name}
                           </Typography>
                         </TableCell>
                         <TableCell align="left">{head_partner?.name || '---'}</TableCell>
