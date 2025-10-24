@@ -100,7 +100,7 @@ export default function ResourceView() {
     if (platFormTypeType) {
       platform_Type = platFormTypeType.value;
     }
-    console.log('platform_Type',platFormTypeType)
+    console.log('platform_Type', platFormTypeType);
     const credentials = {
       page: pageResource,
       search: searchText || '',
@@ -126,7 +126,6 @@ export default function ResourceView() {
     selectedCourse?.value,
     platFormTypeType,
   ]);
-
 
   useEffect(() => {
     setTableData(resources?.resources);

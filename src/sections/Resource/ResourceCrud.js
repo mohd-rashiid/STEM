@@ -1,6 +1,6 @@
 // import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import {  useForm } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
 // import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -555,7 +555,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       label: 'Basic Details',
       value: 'basic_details',
     },
-   
+
     {
       label: 'Platform',
       value: 'platform',
@@ -577,7 +577,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   // ];
   const platformDetails = (
     <Stack spacing={3} sx={{ pt: 3, pl: 2, mt: 2 }}>
-    kkkk
+      kkkk
     </Stack>
   );
   return (
@@ -588,10 +588,18 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <DialogTitle id="responsive-dialog-title" sx={{pb:0}}>
+        <DialogTitle id="responsive-dialog-title" sx={{ pb: 0 }}>
           {isUpdate?._id ? 'Update Resource' : 'New Resource'}
         </DialogTitle>
-        <DialogContent sx={{ minWidth: '460px',minHeight:'480px' ,display:'flex',justifyContent:'space-between',flexDirection:'column' }}>
+        <DialogContent
+          sx={{
+            minWidth: '460px',
+            minHeight: '480px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            flexDirection: 'column',
+          }}
+        >
           <Tabs
             value={tabValue}
             onChange={(e, newValue) => {
