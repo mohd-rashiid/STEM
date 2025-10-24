@@ -413,7 +413,7 @@ const publicRoutes = [
       </RegisterLayout>
     ),
   },
-   {
+  {
     path: 'company-promotor/registration',
     element: (
       <RegisterLayout

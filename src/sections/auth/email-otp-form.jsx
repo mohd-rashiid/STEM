@@ -102,11 +102,11 @@ export default function EmailOtpForm({ name }) {
     };
     if (isOtp?.value && handleUserData()?.user) {
       dispatch(otpVerification(otpCredentials));
-    } else if (name === 'Partner'|| name === 'Company Promotor') {
+    } else if (name === 'Partner' || name === 'Company Promotor') {
       dispatch(emailVerifyPartner(credentials));
     } else if (name === 'School') {
       dispatch(emailVerifySchool(credentials));
-    } 
+    }
   });
 
   const handleResendOtp = () => {
@@ -188,7 +188,10 @@ export default function EmailOtpForm({ name }) {
             <RHFCode length={4} name="otp" />
             <Typography variant="caption" color="text.disabled" display="flex" gap={0.5}>
               {`Didn't get your code? Resend`}
-              {isOtp?.value && (name === 'Partner' || name === 'Company Promotor'? loadingPartner : loadingSchool) ? (
+              {isOtp?.value &&
+              (name === 'Partner' || name === 'Company Promotor'
+                ? loadingPartner
+                : loadingSchool) ? (
                 <CircularProgress color="primary" size={15} />
               ) : (
                 <Typography
