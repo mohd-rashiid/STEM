@@ -55,6 +55,7 @@ export default function ResourceView() {
   const [resourceData, setResourceData] = useState({});
   const [category, setCategory] = useState('');
   const [fileType, setSlectedFiletype] = useState('');
+  const [platFormTypeType, setSlectedPlatFormType] = useState('');
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -94,7 +95,12 @@ export default function ResourceView() {
     if (fileType) {
       file_Type = fileType.value.toUpperCase();
     }
+    let platform_Type;
 
+    if (platFormTypeType) {
+      platform_Type = platFormTypeType.value;
+    }
+    console.log('platform_Type',platFormTypeType)
     const credentials = {
       page: pageResource,
       search: searchText || '',
@@ -102,6 +108,7 @@ export default function ResourceView() {
       dispatch,
       category,
       fileType: file_Type,
+      Platform: platform_Type,
       labModel: selectedLabModel?.value,
       course: selectedCourse?.value,
     };
@@ -117,7 +124,9 @@ export default function ResourceView() {
     fileType,
     selectedLabModel?.value,
     selectedCourse?.value,
+    platFormTypeType,
   ]);
+
 
   useEffect(() => {
     setTableData(resources?.resources);
@@ -221,6 +230,7 @@ export default function ResourceView() {
             category={category}
             setCategory={setCategory}
             setSlectedFiletype={setSlectedFiletype}
+            setSlectedPlatFormType={setSlectedPlatFormType}
             setPageResource={setPageResource}
           />
         </Card>

@@ -38,14 +38,14 @@ export const createResource = createAsyncThunk(
 
 export const getAllResources = createAsyncThunk(
   'resource/list',
-  async ({ page, search, dispatch, fileType, limit, category, labModel, course, exam }) => {
+  async ({ page, search, dispatch, fileType, limit, category, labModel, course, exam,Platform }) => {
     try {
       const response = await get(
         `/resources/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 5
         }&category=${category || ''}&lab_models=${labModel || ''}&courses=${course || ''}&exam=${
           exam || ''
-        }&media_type=${fileType || ''}`
+        }&media_type=${fileType || ''}&Platform=${Platform||''}`
       );
       console.log(response);
       if (response) {

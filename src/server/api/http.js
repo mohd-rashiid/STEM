@@ -27,10 +27,10 @@ export const LEARNING_CENTER_URL = env === 'prod' ? PROD_LEARNING_CENTER : DEV_L
 
 // export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL;
 
-export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL;
+export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL;
 
 const axios = axiosApi.create({
-  baseURL: env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL,
+  baseURL: env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL,
 });
 
 axios.interceptors.request.use(

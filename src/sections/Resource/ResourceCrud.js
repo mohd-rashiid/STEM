@@ -1,6 +1,6 @@
 // import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import { useForm } from 'react-hook-form';
+import {  useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
 // import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -20,6 +20,8 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  Tabs,
+  Tab,
 } from '@mui/material';
 
 // import download from 'src/assets/other/download.png';
@@ -60,6 +62,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     labModelList: state.labModel.labModel,
     courseList: state.Course.course,
   }));
+  const [tabValue, setTabValue] = useState('basic_details');
 
   // const ResourceSchema = Yup.object().shape({
   //   title: Yup.string(),
@@ -547,7 +550,36 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       dispatch(createResource(credentialsCreate));
     }
   });
-
+  const sortOptions = [
+    {
+      label: 'Basic Details',
+      value: 'basic_details',
+    },
+   
+    {
+      label: 'Platform',
+      value: 'platform',
+    },
+  ];
+  // const platformOptions = [
+  //   {
+  //     label: 'Academy',
+  //     value: 'academy',
+  //   },
+  //   {
+  //     label: 'School',
+  //     value: 'school',
+  //   },
+  //   {
+  //     label: 'Stem Centre',
+  //     value: 'stem_center',
+  //   },
+  // ];
+  const platformDetails = (
+    <Stack spacing={3} sx={{ pt: 3, pl: 2, mt: 2 }}>
+    kkkk
+    </Stack>
+  );
   return (
     <div>
       <Dialog
@@ -556,12 +588,27 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <DialogTitle id="responsive-dialog-title">
+        <DialogTitle id="responsive-dialog-title" sx={{pb:0}}>
           {isUpdate?._id ? 'Update Resource' : 'New Resource'}
         </DialogTitle>
-        <DialogContent sx={{ minWidth: '450px' }}>
+        <DialogContent sx={{ minWidth: '460px',minHeight:'480px' ,display:'flex',justifyContent:'space-between',flexDirection:'column' }}>
+          <Tabs
+            value={tabValue}
+            onChange={(e, newValue) => {
+              setTabValue(newValue);
+              // table.setPage(0);
+            }}
+            sx={{ borderBottom: '2px solid #919EAB14' }}
+          >
+            {sortOptions?.map((tab) => (
+              <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
+            ))}
+          </Tabs>
           <FormProvider methods={methods} onSubmit={onSubmit}>
-            {renderForm}
+            {/* {renderForm} */}
+            {tabValue === 'basic_details' && renderForm}
+            {tabValue === 'Platform' && platformDetails}
+
             <Stack direction="column">
               <DialogActions
                 sx={{
