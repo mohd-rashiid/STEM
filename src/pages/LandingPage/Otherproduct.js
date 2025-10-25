@@ -1,3 +1,5 @@
+/* global fbq */
+
 import { useRef } from 'react';
 import Slider from 'react-slick';
 import parse from 'html-react-parser';
@@ -7,7 +9,7 @@ import { useLocation } from 'react-router';
 import 'slick-carousel/slick/slick-theme.css';
 
 import { styled } from '@mui/material/styles';
-import { Box, Stack, CardMedia, Typography, Container, Button } from '@mui/material';
+import { Box, Stack, CardMedia, Typography, Container } from '@mui/material';
 
 import OtherProductForm from './Otherproductform';
 import { useDevice } from '../../sections/landingPage/hooks/useResponsive';
@@ -126,7 +128,17 @@ export default function OtherProduct() {
       )}
 
       <Container maxWidth="xl" sx={{ my: 0, px: '0px !important' }}>
-        <Stack my={4} px={0}>
+        {/* <Stack my={4} px={0}>
+          {productData?.is_show_title && (
+            <Typography textAlign="center" variant="h3" color="white">
+              {productData?.title}
+            </Typography>
+          )}
+          <Box color="white" width="100%">
+            {description ? parse(String(description)) : ''}
+          </Box>
+        </Stack> */}
+        <Stack my={productData?.is_show_title ? 4 : 0} px={0}>
           {productData?.is_show_title && (
             <Typography textAlign="center" variant="h3" color="white">
               {productData?.title}
@@ -155,21 +167,50 @@ export default function OtherProduct() {
           {handleSection()?.map((img, index) => {
             const hasLink = Boolean(img?.link);
 
-            const handleClick = () => {
-              if (hasLink) {
-                window.open(img.link, '_blank'); // opens in new tab
-              }
-            };
+            // const handleClick = () => {
+            //   if (hasLink) {
+            //     window.open(img.link, '_blank'); // opens in new tab
+            //   }
+            // };
 
             return (
-              <Button
+              // <Button
+              //   key={index}
+              //   sx={{
+              //     cursor: hasLink ? 'pointer' : 'default',
+              //     p: '0px !important',
+              //     // mb: 3,
+              //   }}
+              //   onClick={handleClick}
+              // >
+              //   <CardMedia
+              //     component="img"
+              //     src={img?.url}
+              //     alt=""
+              //     sx={{
+              //       objectFit: 'contain',
+              //       width: '100%',
+              //       // borderRadius: 2,
+              //       transition: 'transform 0.3s ease',
+              //       // '&:hover': hasLink ? { transform: 'scale(1.02)' } : {},
+              //     }}
+              //   />
+              // </Button>
+              <a
                 key={index}
-                sx={{
-                  cursor: hasLink ? 'pointer' : 'default',
-                  p: '0px !important',
-                  // mb: 3,
+                href={hasLink ? img.link : undefined} // real link
+                target={hasLink ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                style={{ display: 'block', cursor: hasLink ? 'pointer' : 'default' }}
+                onClick={() => {
+                  if (hasLink && typeof fbq === 'function') {
+                    fbq('trackCustom', 'SectionLinkClick', {
+                      link: img.link,
+                      image: img.url,
+                      sectionIndex: index,
+                    });
+                  }
                 }}
-                onClick={handleClick}
               >
                 <CardMedia
                   component="img"
@@ -178,12 +219,10 @@ export default function OtherProduct() {
                   sx={{
                     objectFit: 'contain',
                     width: '100%',
-                    // borderRadius: 2,
                     transition: 'transform 0.3s ease',
-                    // '&:hover': hasLink ? { transform: 'scale(1.02)' } : {},
                   }}
                 />
-              </Button>
+              </a>
             );
           })}
         </Stack>
