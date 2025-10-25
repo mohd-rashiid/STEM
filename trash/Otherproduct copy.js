@@ -203,7 +203,7 @@ export default function OtherProduct() {
                 target={hasLink ? '_blank' : undefined}
                 rel="noopener noreferrer"
                 style={{ display: 'block', cursor: hasLink ? 'pointer' : 'default' }}
-                
+
                 // onClick={() => {
                 //   if (hasLink && typeof fbq === 'function') {
                 //     fbq('trackCustom', 'SectionLinkClick', {
