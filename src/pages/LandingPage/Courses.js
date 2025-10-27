@@ -756,7 +756,7 @@ Learn Machine Learning,
           paddingBottom: 2,
         }}
       >
-        <Form />
+        <Form link={academyURL} />
       </Stack>
       {/* brands */}
       <Stack sx={{ padding: isMobile ? '' : 3 }}>
