@@ -140,14 +140,12 @@ export default function OtherProduct() {
         </Stack>
 
         <Stack mb={6}>
-         
           {handleSection()?.map((img, index) => {
             const hasLink = Boolean(img?.link);
             return (
-             
               <a
                 key={index}
-                href={hasLink ? img.link : '#'} 
+                href={hasLink ? img.link : '#'}
                 target={hasLink ? '_blank' : undefined}
                 rel="noopener noreferrer"
                 style={{ display: 'block', cursor: hasLink ? 'pointer' : 'default' }}
@@ -165,7 +163,7 @@ export default function OtherProduct() {
                     e.preventDefault();
                     return;
                   }
-                  
+
                   // Fire Facebook Pixel event
                   if (typeof fbq === 'function') {
                     fbq('trackCustom', 'SectionLinkClick', {
