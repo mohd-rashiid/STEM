@@ -8,7 +8,6 @@ import { useBoolean } from 'src/hooks/use-boolean';
 
 import { _jobs } from 'src/_mock';
 
-import PartnerRegistrationForm from './partner-registration-form';
 import PartnerRegistrationSuccessDialog from './partner-success-dialog';
 import CompanyPromotorRegistrationForm from './company-promotor-registration-form';
 

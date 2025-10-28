@@ -22,6 +22,7 @@ import {
   DialogActions,
   Tabs,
   Tab,
+  Card,
 } from '@mui/material';
 
 // import download from 'src/assets/other/download.png';
@@ -256,7 +257,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
 
   const fileType = [
     {
-      label: 'Select..',
+      label: 'Select File Type',
       value: '',
     },
     {
@@ -294,10 +295,18 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
         {error.message && <Alert severity="error">{error?.message}</Alert>}
       </Stack>
+
       <Stack spacing={2} direction="row" mb="24px">
-        <RHFTextField name="title" type="text" label="Title" size="small" />
+        <RHFTextField
+          name="title"
+          type="text"
+          label="Title"
+          placeholder="Enter Resource Title"
+          size="small"
+        />
       </Stack>
-      <Stack spacing={2} direction="row" mb="24px">
+
+      {/* <Stack spacing={2} direction="row" mb="24px">
         <RHFSelect
           native
           name="category"
@@ -312,7 +321,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             </option>
           ))}
         </RHFSelect>
-      </Stack>
+      </Stack> */}
       {category === 'school' && (
         <Stack spacing={2} direction="row" mb="24px">
           <OspSelectAutocomplete
@@ -387,7 +396,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         </Stack>
       )} */}
 
-      <Stack spacing={2} direction="row" mt="30px" mb="24px">
+      <Typography variant="subtitle2">Upload a file or specify a URL</Typography>
+      <Stack spacing={2} direction="row" my={2}>
         <RHFSelect
           native
           name="media_type"
@@ -403,10 +413,9 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           ))}
         </RHFSelect>
       </Stack>
-
       {!isExternalUrl && (
         <Stack my={1}>
-          {/* <FileUploadCustom
+            {/* <FileUploadCustom
             uploadUrl="stemxpert"
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
@@ -414,15 +423,16 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             imageSize={4}
             isResource
           /> */}
-          <ResourceFileUpload
-            uploadUrl="stemxpert"
-            setImagesPreview={setFilePreview}
-            imagesPreview={filePreview}
-            title="Upload File"
-            imageSize={4}
-            isResource
-          />
-          {/* <ResourceFileUpload
+
+            <ResourceFileUpload
+              uploadUrl="stemxpert"
+              setImagesPreview={setFilePreview}
+              imagesPreview={filePreview}
+              title="Upload File"
+              imageSize={4}
+              isResource
+            />
+            {/* <ResourceFileUpload
             uploadUrl="stemxpert"
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
@@ -430,7 +440,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             imageSize={4}
             isResource
           /> */}
-        </Stack>
+          </Stack>
       )}
       {/* <Stack flexDirection="row">
         {filePreview?.map((img, key) => (
@@ -489,21 +499,36 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         ))}
       </Stack> */}
       {filePreview && filePreview?.length <= 0 && (
-        <Stack direction="row" alignItems="center" ml={0.7} mb={1.5}>
-          <Typography variant="subtitle2">Is External Url ?</Typography>
-          <Switch
-            name="is_external_url"
-            color="primary"
-            size="medium"
-            checked={isExternalUrl}
-            onChange={() => setIsExternalUrl(!isExternalUrl)}
-          />
-        </Stack>
-      )}
-      {isExternalUrl && (
-        <Stack spacing={2} direction="row" mb="24px">
-          <RHFTextField name="external_url" type="text" size="small" label="External Url" />
-        </Stack>
+        <Card variant="outlined" sx={{ p: 1, pl: 1.5, boxShadow: 'unset', mt: 2 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+            width="100%"
+            ml={0.7}
+            mb={1.5}
+          >
+            <Typography variant="subtitle2">Is External URL ?</Typography>
+            <Switch
+              name="is_external_url"
+              color="primary"
+              size="medium"
+              checked={isExternalUrl}
+              onChange={() => setIsExternalUrl(!isExternalUrl)}
+            />
+          </Stack>
+          {isExternalUrl && (
+            <Stack spacing={2} direction="row">
+              <RHFTextField
+                name="external_url"
+                type="text"
+                size="small"
+                label="URL"
+                placeholder="Paste here"
+              />
+            </Stack>
+          )}
+        </Card>
       )}
     </>
   );
@@ -552,12 +577,12 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   });
   const sortOptions = [
     {
-      label: 'Basic Details',
+      label: 'Details',
       value: 'basic_details',
     },
 
     {
-      label: 'Platform',
+      label: 'Publishing',
       value: 'platform',
     },
   ];
@@ -594,7 +619,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         <DialogContent
           sx={{
             minWidth: '460px',
-            minHeight: '480px',
+            minHeight: '200px',
             display: 'flex',
             justifyContent: 'space-between',
             flexDirection: 'column',

@@ -88,6 +88,8 @@ export default function ResourceView() {
   if (category === 'exam') {
     TABLE_HEAD.splice(4, 0, { id: 'exam', label: 'Exam' });
   }
+  
+  // console.log('category>>>>>>>>>>>', category);
 
   useEffect(() => {
     let file_Type;
@@ -95,20 +97,20 @@ export default function ResourceView() {
     if (fileType) {
       file_Type = fileType.value.toUpperCase();
     }
-    let platform_Type;
+    // let platform_Type;
 
-    if (platFormTypeType) {
-      platform_Type = platFormTypeType.value;
-    }
-    console.log('platform_Type', platFormTypeType);
+    // if (platFormTypeType) {
+    //   platform_Type = platFormTypeType.va                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  lue;
+    // }
+    // console.log('platform_Type', platFormTypeType);
     const credentials = {
       page: pageResource,
       search: searchText || '',
       limit: 18,
       dispatch,
-      category,
+      category:category?.value,
       fileType: file_Type,
-      Platform: platform_Type,
+      Platform: platFormTypeType,
       labModel: selectedLabModel?.value,
       course: selectedCourse?.value,
     };
@@ -230,6 +232,7 @@ export default function ResourceView() {
             setCategory={setCategory}
             setSlectedFiletype={setSlectedFiletype}
             setSlectedPlatFormType={setSlectedPlatFormType}
+            platFormTypeType={platFormTypeType}
             setPageResource={setPageResource}
           />
         </Card>

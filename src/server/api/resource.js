@@ -56,7 +56,7 @@ export const getAllResources = createAsyncThunk(
           limit || 5
         }&category=${category || ''}&lab_models=${labModel || ''}&courses=${course || ''}&exam=${
           exam || ''
-        }&media_type=${fileType || ''}&Platform=${Platform || ''}`
+        }&media_type=${fileType || ''}&platform=${Platform || ''}`
       );
       console.log(response);
       if (response) {
