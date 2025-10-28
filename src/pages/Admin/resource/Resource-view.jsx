@@ -88,7 +88,7 @@ export default function ResourceView() {
   if (category === 'exam') {
     TABLE_HEAD.splice(4, 0, { id: 'exam', label: 'Exam' });
   }
-  
+
   // console.log('category>>>>>>>>>>>', category);
 
   useEffect(() => {
@@ -108,7 +108,7 @@ export default function ResourceView() {
       search: searchText || '',
       limit: 18,
       dispatch,
-      category:category?.value,
+      category: category?.value,
       fileType: file_Type,
       Platform: platFormTypeType,
       labModel: selectedLabModel?.value,

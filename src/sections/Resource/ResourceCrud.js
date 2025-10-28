@@ -415,7 +415,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       </Stack>
       {!isExternalUrl && (
         <Stack my={1}>
-            {/* <FileUploadCustom
+          {/* <FileUploadCustom
             uploadUrl="stemxpert"
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
@@ -424,15 +424,15 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             isResource
           /> */}
 
-            <ResourceFileUpload
-              uploadUrl="stemxpert"
-              setImagesPreview={setFilePreview}
-              imagesPreview={filePreview}
-              title="Upload File"
-              imageSize={4}
-              isResource
-            />
-            {/* <ResourceFileUpload
+          <ResourceFileUpload
+            uploadUrl="stemxpert"
+            setImagesPreview={setFilePreview}
+            imagesPreview={filePreview}
+            title="Upload File"
+            imageSize={4}
+            isResource
+          />
+          {/* <ResourceFileUpload
             uploadUrl="stemxpert"
             setImagesPreview={setFilePreview}
             imagesPreview={filePreview}
@@ -440,7 +440,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             imageSize={4}
             isResource
           /> */}
-          </Stack>
+        </Stack>
       )}
       {/* <Stack flexDirection="row">
         {filePreview?.map((img, key) => (
