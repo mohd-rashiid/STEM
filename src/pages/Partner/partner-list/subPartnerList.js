@@ -95,7 +95,7 @@ export default function SubPartnerPage({ filterData }) {
     { _id: 'name', label: 'Name', alignRight: false },
     { _id: 'phone', label: 'Phone', alignRight: false },
     { _id: 'type', label: 'Type', alignRight: false },
-    { _id: 'partner_type', label: 'Partner Type', alignRight: false },
+    { _id: 'partner_type', label: 'Partner Type / Region', alignRight: false },
     { _id: 'head_partner', label: 'Head Partner', alignRight: false },
     { _id: 'createdAt', label: 'Joined on', alignRight: false },
     // { _id: '', label: 'Action', alignRight: true },
@@ -366,7 +366,8 @@ export default function SubPartnerPage({ filterData }) {
               />
               <TableBody>
                 {partnersList?.partners?.map((item) => {
-                  const { _id, name, type, head_partner, phone, partner_type, createdAt } = item;
+                  const { _id, name, type, head_partner, phone, partner_type, createdAt, address } =
+                    item;
                   const selectedStaff = selectedStaffIds.indexOf(_id) !== -1;
                   return (
                     <TableRow
@@ -418,6 +419,16 @@ export default function SubPartnerPage({ filterData }) {
                         ) : (
                           '---'
                         )}
+                        <Typography sx={{ pt: 0.5, color: '#919EAB', textTransform: 'capitalize' }}>
+                          <Typography
+                            sx={{ pt: 0.5, color: '#919EAB', textTransform: 'capitalize' }}
+                          >
+                            {partner_type?.region_type === 'state' && address?.state?.name}
+                            {partner_type?.region_type === 'country' && address?.country?.name}
+                            {partner_type?.region_type === 'district' && address?.district?.name}
+                            {partner_type?.region_type === 'taluk' && address?.taluk?.name}{' '}
+                          </Typography>
+                        </Typography>
                       </TableCell>
                       <TableCell align="left">{head_partner?.name}</TableCell>
                       <TableCell align="left">{fDate(createdAt)}</TableCell>

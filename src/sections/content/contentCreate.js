@@ -21,6 +21,8 @@ import {
   IconButton,
   DialogTitle,
   DialogContent,
+  Tabs,
+  Tab,
 } from '@mui/material';
 
 // components
@@ -48,6 +50,7 @@ export default function CreateContentDialog({
   const theme = useTheme();
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const params = useParams();
+  const [tabValue, setTabValue] = useState('basic_details');
 
   const { loading } = useSelector((state) => ({
     loading: state.country.loading,
@@ -68,6 +71,17 @@ export default function CreateContentDialog({
   const [isFree, setIsFree] = useState(true);
 
   console.log(isFree);
+
+  const tabOptions = [
+    {
+      label: 'Details',
+      value: 'details',
+    },
+    {
+      label: 'Uploads',
+      value: 'uploads',
+    },
+  ];
 
   const handleStatusChange = () => {
     setIsFree(!isFree);
@@ -443,6 +457,18 @@ export default function CreateContentDialog({
           {isUpdate?._id ? 'Update Content' : 'Create Content'}
         </DialogTitle>
         <DialogContent sx={{ minWidth: '500px' }}>
+          <Tabs
+            value={tabValue}
+            onChange={(e, newValue) => {
+              setTabValue(newValue);
+              // table.setPage(0);
+            }}
+            sx={{ borderBottom: '2px solid #919EAB14' }}
+          >
+            {tabOptions?.map((tab) => (
+              <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
+            ))}
+          </Tabs>
           <FormProvider methods={methods} onSubmit={onSubmit}>
             {renderCourseForm}
           </FormProvider>

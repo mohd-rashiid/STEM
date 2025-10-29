@@ -256,6 +256,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     phone: Yup.string().required('Phone required'),
     qualification: Yup.string(),
     partner_type: Yup.object(),
+    partner_looking_area: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string(),
       address_line2: Yup.string(),
@@ -286,6 +287,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       // type: partnerDetails?.type === 'country_head' ? 'Partner' : partnerDetails?.type || '',
       type: partnerDetails?.type,
       country: defaultCountry || {},
+      partner_looking_area: partnerDetails?.partner_looking_area,
     }),
     [
       partnerDetails?.name,
@@ -295,6 +297,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       partnerDetails?.address?.pincode,
       partnerDetails?.partner_type,
       partnerDetails?.type,
+      partnerDetails?.partner_looking_area,
       phone,
       defaultState,
       defaultDistrict,
@@ -581,6 +584,14 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 required
               />
               <RHFTextField name="qualification" label="Qualification" />
+            </Stack>
+            <Stack spacing={1.5}>
+              <RHFTextField
+                name="partner_looking_area"
+                type="text"
+                placeholder="Partner Looking For"
+                label="Looking For"
+              />
             </Stack>
           </Stack>
         </Card>

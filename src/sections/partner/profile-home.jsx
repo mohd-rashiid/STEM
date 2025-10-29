@@ -59,9 +59,27 @@ export default function ProfileHome({ info, posts }) {
         justifyContent="space-between"
       >
         <Typography variant="subtitle1">About</Typography>
-        {partnerDetails?.partner_type?.title && (
-          <Chip color="warning" label={partnerDetails?.partner_type?.title} />
-        )}
+
+        {/* {partnerDetails?.partner_type?.region_type && (
+          
+
+        )} */}
+
+        <Stack spacing={1}>
+          {partnerDetails?.partner_type?.title && (
+            <Chip
+              label={`${partnerDetails?.partner_type?.title || ''}${
+                partnerDetails?.partner_type?.region_type
+                  ? ` (${partnerDetails.partner_type.region_type})`
+                  : ''
+              }`}
+              color="warning"
+            />
+          )}
+          {/* {!partnerDetails?.partner_type?.region_type && (
+            <Chip label={partnerDetails?.partner_type?.region_type || 'test'} />
+          )} */}
+        </Stack>
       </Stack>
 
       <Stack spacing={2} sx={{ p: 3 }}>
