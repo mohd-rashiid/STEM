@@ -1389,7 +1389,9 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
                           size="small"
                           sx={{ p: 0.5 }}
                         />
-                        <Typography variant="body2">{i.label}</Typography>
+                        <Typography variant="body2" pr={1} mt={0.3}>
+                          {i.label}
+                        </Typography>
                       </Box>
                     ))}
                   </Stack>
