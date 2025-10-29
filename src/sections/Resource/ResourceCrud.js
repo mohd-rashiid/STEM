@@ -228,32 +228,32 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   const category = watch('category');
   const urlLink = watch('external_url');
 
-  const types = [
-    {
-      label: 'Select..',
-      value: '',
-    },
-    {
-      label: 'School',
-      value: 'school',
-    },
-    {
-      label: 'Course',
-      value: 'course',
-    },
-    // {
-    //   label: 'Products',
-    //   value: 'product',
-    // },
-    {
-      label: 'Learning Center',
-      value: 'learning_center',
-    },
-    // {
-    //   label: 'Product',
-    //   value: 'product',
-    // },
-  ];
+  // const types = [
+  //   {
+  //     label: 'Select..',
+  //     value: '',
+  //   },
+  //   {
+  //     label: 'School',
+  //     value: 'school',
+  //   },
+  //   {
+  //     label: 'Course',
+  //     value: 'course',
+  //   },
+  //   // {
+  //   //   label: 'Products',
+  //   //   value: 'product',
+  //   // },
+  //   {
+  //     label: 'Learning Center',
+  //     value: 'learning_center',
+  //   },
+  //   // {
+  //   //   label: 'Product',
+  //   //   value: 'product',
+  //   // },
+  // ];
 
   const fileType = [
     {
