@@ -134,7 +134,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     base_price: Yup.number().nullable(),
     price: Yup.number().nullable(),
     offer_price: Yup.number().nullable(),
-    is_academy_course: Yup.bool(),
+    // is_academy_course: Yup.bool(),
     is_exclusive: Yup.bool(),
     is_kit_required: Yup.bool(),
     duration: Yup.string(),
@@ -178,7 +178,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
 
   const defaultLabModels = useMemo(
     () =>
-      courseDetails?.labModel?.map((item) => ({
+      courseDetails?.lab_models?.map((item) => ({
         label: item?.title || '',
         value: item?._id || '',
       })) || [],
@@ -210,14 +210,16 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         duration: courseDetails?.duration || '',
         is_kit_required: courseDetails?.is_kit_required ?? false,
         is_exclusive: courseDetails?.is_exclusive ?? false,
-        is_academy_course: courseDetails?.is_academy_course ?? false,
+        // is_academy_course: courseDetails?.is_academy_course ?? false,
         categories: defaultCategory || [],
         grades: defaultGrade || [],
         keywords: courseDetails?.keywords,
         topics_covered: courseDetails?.topics_covered || [],
         projects: courseDetails?.projects,
-        platform: courseDetails?.platform,
-        labModel: defaultLabModels,
+        platform: courseDetails?.platform?.map((i) => i),
+        lab_models: defaultLabModels,
+        center_category: courseDetails?.center_category,
+        course_type: courseDetails?.course_type,
       };
     }
 
@@ -236,16 +238,19 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       duration: '',
       is_kit_required: false,
       is_exclusive: false,
-      is_academy_course: false,
+      // is_academy_course: false,
       is_paid_course: true,
       categories: [],
       keywords: [],
       topics_covered: [],
       projects: [],
       platform: [],
-      labModel: [],
+      lab_models: [],
+      center_category: [],
     };
   }, [courseDetails, defaultCategory, defaultGrade, defaultLabModels]);
+
+  console.log('defaultValues =>>>>>>>>>>>', defaultValues);
 
   useEffect(() => {
     if (courseDetails?._id) {
@@ -254,6 +259,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       /* empty */
     }
   }, [dispatch, courseDetails]);
+
+  console.log(courseDetails);
 
   const methods = useForm({
     resolver: yupResolver(RegisterSchoolSchema),
@@ -358,11 +365,11 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     const createCredentials = {
       state: {
         ...data,
-        course_type: data?.is_paid_course ? 'PAID' : 'FREE',
+        // course_type: data?.course_type ? 'PAID' : 'FREE',
         images: courseImagePreview,
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
-        lab_model: data?.lab_model?.map((i) => i?.value) || null,
+        lab_models: data?.lab_models?.map((i) => i?.value) || null,
         center_category: selectedStemCenter,
       },
       dispatch,
@@ -375,8 +382,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         images: courseImagePreview,
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
-        lab_model: data?.lab_model?.map((i) => i?.value) || null,
-        course_type: data?.is_paid_course ? 'PAID' : 'FREE',
+        lab_models: data?.lab_models?.map((i) => i?.value) || null,
+        // course_type: data?.is_paid_course ? 'PAID' : 'FREE',
         center_category: selectedStemCenter,
       },
       CourseId: courseDetails?._id,
@@ -1097,8 +1104,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           }}
         >
           <Stack direction="row" spacing={1}>
-            <Controller
-              name="is_paid_course"
+            {/* <Controller
+              name="course_type"
               control={control}
               rules={{
                 validate: (value) => typeof value === 'boolean' || 'Select Paid or Free',
@@ -1157,12 +1164,74 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
                   </>
                 );
               }}
+            /> */}
+
+            <Controller
+              name="course_type"
+              control={control}
+              rules={{
+                validate: (value) => typeof value === 'boolean' || 'Select Paid or Free',
+              }}
+              render={({ field }) => {
+                const { value = null, onChange } = field;
+
+                return (
+                  <Stack direction="row" spacing={1}>
+                    <Button
+                      onClick={() => onChange(true)}
+                      variant={value === true ? 'contained' : 'outlined'}
+                      color={value === true ? 'warning' : 'inherit'}
+                      sx={{
+                        borderRadius: '8px',
+                        textTransform: 'capitalize',
+                        fontWeight: 500,
+                        border: 'none',
+                        transition: '0.2s',
+                        borderColor: '#FFA726',
+                        '&:hover': {
+                          border: 'none',
+                        },
+                        ...(value === true && {
+                          color: '#fff',
+                          borderColor: '#FFA726',
+                        }),
+                      }}
+                    >
+                      Paid
+                    </Button>
+
+                    <Button
+                      onClick={() => onChange(false)}
+                      variant={value === false ? 'contained' : 'outlined'}
+                      color={value === false ? 'warning' : 'inherit'}
+                      sx={{
+                        borderRadius: '8px',
+                        textTransform: 'capitalize',
+                        fontWeight: 500,
+                        border: 'none',
+                        transition: '0.2s',
+                        borderColor: '#FFA726',
+                        '&:hover': {
+                          border: 'none',
+                        },
+                        ...(value === false && {
+                          backgroundColor: '#FFA726',
+                          color: '#fff',
+                          borderColor: '#FFA726',
+                        }),
+                      }}
+                    >
+                      Free
+                    </Button>
+                  </Stack>
+                );
+              }}
             />
           </Stack>
         </Box>
       </Stack>
       <Grid container spacing={3} pt={3} width="100%">
-        {watch('is_paid_course') && (
+        {watch('course_type') && (
           <>
             <Grid item xs={12} md={4}>
               <RHFTextField
@@ -1212,10 +1281,6 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     </Stack>
   );
 
-  const [academySelect, setAcademySelect] = useState(false);
-  const [schoolSelect, setSchoolSelect] = useState(false);
-  const [stemCenterSelect, setStemCenterSelect] = useState(false);
-
   const stemCenterOptions = [
     {
       label: 'Basic',
@@ -1239,6 +1304,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     );
   };
 
+  console.log(watch('platform'));
+
   const platformDetails = (
     <Stack spacing={3} sx={{ pt: 3, pl: 2, mt: 2 }}>
       <Controller
@@ -1247,7 +1314,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         rules={{
           validate: (value) => value?.length > 0 || 'Select at least one platform',
         }}
-        render={({ field, fieldState }) => {
+        render={({ field }) => {
           const { value = [], onChange } = field;
 
           const handleSelect = (val) => {
@@ -1259,123 +1326,132 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           };
 
           return (
-            <Stack spacing={1}>
-              <Stack direction="column" spacing={2}>
-                {/* {platformOptions.map((item) => { */}
-                {/* const isSelected = value.includes(item.value); */}
-                <Box
-                  // key={item.value}
+            <Stack spacing={2}>
+              {/* ACADEMY */}
+              <Box
+                sx={{
+                  border: '1px solid #DFE3E8',
+                  borderRadius: '8px',
+                  p: 1.2,
+                  width: '50%',
+                  cursor: 'pointer',
+                  // backgroundColor: value.includes('ACADEMY') ? '#F4F6F8' : '#fff',
+                }}
+              >
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  spacing={1}
                   onClick={() => handleSelect('ACADEMY')}
-                  sx={{
-                    border: '1px solid #DFE3E8',
-                    width: '50%',
-                    borderRadius: '8px',
-                    p: 1.2,
-                    cursor: 'pointer',
-                    transition: '0.2s',
-                    backgroundColor: '#fff',
-                  }}
                 >
-                  <Stack direction="row" alignItems="center" spacing={1}>
-                    {/* <CheckBoxIcon fontSize="small" color="warning" />
-                    <CheckBoxOutlineBlankIcon fontSize="small" /> */}
+                  <Checkbox
+                    color="success"
+                    checked={value.includes('ACADEMY')}
+                    onChange={() => handleSelect('ACADEMY')}
+                  />
+                  <Typography variant="body2">Academy</Typography>
+                </Stack>
+                {value.includes('ACADEMY') && isAcademy}
+              </Box>
 
-                    <Checkbox fontSize="small" onChange={() => setAcademySelect(true)} />
-                    <Typography variant="body2" color="text.primary">
-                      Academy
-                    </Typography>
-                  </Stack>
-                  {academySelect && isAcademy}
-                </Box>
-                <Box
-                  // key={item.value}
+              {/* SCHOOL */}
+              <Box
+                sx={{
+                  border: '1px solid #DFE3E8',
+                  borderRadius: '8px',
+                  p: 1.2,
+                  width: '50%',
+                  cursor: 'pointer',
+                  // backgroundColor: value.includes('SCHOOL') ? '#F4F6F8' : '#fff',
+                }}
+              >
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  spacing={1}
                   onClick={() => handleSelect('SCHOOL')}
-                  sx={{
-                    border: '1px solid #DFE3E8',
-                    width: '50%',
-                    borderRadius: '8px',
-                    p: 1.2,
-                    cursor: 'pointer',
-                    transition: '0.2s',
-                    backgroundColor: '#fff',
-                  }}
                 >
-                  <Stack direction="row" alignItems="center" spacing={1}>
-                    <Checkbox fontSize="small" onChange={() => setSchoolSelect(true)} />
-                    <Typography variant="body2" color="text.primary">
-                      School
-                    </Typography>
+                  <Checkbox
+                    checked={value.includes('SCHOOL')}
+                    onChange={() => handleSelect('SCHOOL')}
+                    color="success"
+                  />
+                  <Typography variant="body2">School</Typography>
+                </Stack>
+                {value.includes('SCHOOL') && (
+                  <Stack p={3}>
+                    <OspSelectAutocomplete
+                      name="lab_models"
+                      label="Lab Models"
+                      handleTextFieldChange={handleTextFieldChangeLabModel}
+                      options={optionLabModel}
+                      multiple
+                    />
                   </Stack>
-                  {schoolSelect && (
-                    <Stack p={3}>
-                      <OspSelectAutocomplete
-                        name="lab_model"
-                        label="Lab Models"
-                        handleTextFieldChange={handleTextFieldChangeLabModel}
-                        options={optionLabModel}
-                        multiple
-                      />
-                    </Stack>
-                  )}
-                </Box>
-                <Box
-                  // key={item.value}
-                  // onClick={() => handleSelect(item.value)}
+                )}
+              </Box>
+
+              {/* STEM CENTER */}
+              <Box
+                sx={{
+                  border: '1px solid #DFE3E8',
+                  borderRadius: '8px',
+                  p: 1.2,
+                  width: '50%',
+                  cursor: 'pointer',
+                  // backgroundColor: value.includes('STEM_CENTER') ? '#F4F6F8' : '#fff',
+                }}
+              >
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  spacing={1}
                   onClick={() => handleSelect('STEM_CENTER')}
-                  sx={{
-                    border: '1px solid #DFE3E8',
-                    width: '50%',
-                    borderRadius: '8px',
-                    p: 1.2,
-                    cursor: 'pointer',
-                    transition: '0.2s',
-                    backgroundColor: '#fff',
-                  }}
                 >
-                  <Stack direction="row" alignItems="center" spacing={1}>
-                    <Checkbox fontSize="small" onChange={() => setStemCenterSelect(true)} />
-                    <Typography variant="body2" color="text.primary">
-                      Stem Centre
-                    </Typography>
+                  <Checkbox
+                    color="success"
+                    checked={value.includes('STEM_CENTER')}
+                    onChange={() => handleSelect('STEM_CENTER')}
+                  />
+                  <Typography variant="body2">Stem Centre</Typography>
+                </Stack>
+                {value.includes('STEM_CENTER') && (
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="start"
+                    spacing={1}
+                    pl={4}
+                    pt={1}
+                  >
+                    {stemCenterOptions.map((i) => (
+                      <Box
+                        key={i.value}
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          border: '0.35px solid #DFE3E8',
+                          p: '6px',
+                          borderRadius: '8px',
+                        }}
+                      >
+                        <Checkbox
+                          checked={selectedStemCenter?.includes(i.value)}
+                          onChange={() => handleToggle(i.value)}
+                          size="small"
+                          sx={{ p: 0.5 }}
+                        />
+                        <Typography variant="body2">{i.label}</Typography>
+                      </Box>
+                    ))}
                   </Stack>
-                  {stemCenterSelect && (
-                    <Stack
-                      direction="row"
-                      alignItems="center"
-                      justifyContent="start"
-                      spacing={1}
-                      pl={4}
-                      pt={1}
-                    >
-                      {stemCenterOptions.map((i) => (
-                        <Box
-                          sx={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            border: '0.35px solid #DFE3E8',
-                            p: '6px',
-                            borderRadius: '8px',
-                          }}
-                        >
-                          <Checkbox
-                            checked={selectedStemCenter?.includes(i.value)}
-                            onChange={() => handleToggle(i.value)}
-                            size="small"
-                            sx={{ p: 0.5 }}
-                          />
-                          <Typography variant="body2">{i.label}</Typography>
-                        </Box>
-                      ))}
-                    </Stack>
-                  )}
-                </Box>
-                {/* );
-                })} */}
-              </Stack>
+                )}
+              </Box>
             </Stack>
           );
         }}
       />
+
       <Grid container justifyContent="flex-end" spacing={2} sx={{ pr: 2 }}>
         <Grid item>
           <Button
