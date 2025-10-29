@@ -10,7 +10,11 @@ import { LoadingButton } from '@mui/lab';
 import { useTheme } from '@mui/material/styles';
 import CloseIcon from '@mui/icons-material/Close';
 import useMediaQuery from '@mui/material/useMediaQuery';
+import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
+import YouTubeIcon from '@mui/icons-material/YouTube';
 // @mui
+import DeleteIcon from '@mui/icons-material/Delete';
+
 import {
   Grid,
   Stack,
@@ -39,6 +43,7 @@ import FormProvider, {
   OspSelectAutocomplete,
 } from 'src/components/hook-form';
 import { getAllLabModel } from 'src/server/api/labModel';
+import { PdfUploadCustomContent } from 'src/components/CustomFields/pdfUploadNewContent';
 
 CreateContentDialog.propTypes = {
   open: PropTypes.bool,
@@ -562,14 +567,14 @@ export default function CreateContentDialog({
   );
 
   const uploadSection = (
-    <Stack>
-      <Grid container spacing={1.5}>
+    <Stack pb={3} pt={3}>
+      {/* <Grid container spacing={1.5}>
         <Grid item md={6} lg={12}>
           <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 1.5 }}>
             {isAcademyCourse ? 'Upload Study Material' : 'Upload PDF'}
           </Typography>
 
-          <PdfUploadCustom
+          <PdfUploadCustomContent
             uploadUrl=""
             setImagesPreview={setPdfPreview}
             imagesPreview={pdfPreview}
@@ -586,7 +591,7 @@ export default function CreateContentDialog({
           <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 1.5 }}>
             Upload Training PDF
           </Typography>
-          <PdfUploadCustom
+          <PdfUploadCustomContent
             uploadUrl="stemxpert"
             setImagesPreview={setTrainingPdfPreview}
             imagesPreview={trainingPdfPreview}
@@ -600,8 +605,8 @@ export default function CreateContentDialog({
             // isUpdate={isUpdateData}
           />
         </Grid>
-      </Grid>
-      <Grid item xs={12} md={6}>
+      </Grid> */}
+      {/* <Grid item xs={12} md={6}>
         <RHFTextField
           name="video_url"
           label="YouTube Id"
@@ -610,6 +615,96 @@ export default function CreateContentDialog({
           fullWidth
           required={is_preview}
         />
+      </Grid> */}
+      <Grid container spacing={3}>
+        <Grid item md={6}>
+          <Box
+            sx={{
+              border: '1px solid #DFE3E8',
+              borderRadius: '12px',
+              cursor: 'pointer',
+              pb: 2,
+            }}
+          >
+            <Typography sx={{ fontWeight: 600, fontSize: '12px' }} pl={3} pt={2}>
+              Video
+            </Typography>
+            <Stack direction="row" alignItems="center" justifyContent="space-between" pr={2}>
+              <Stack className="content-video-field" p={2} width="50%">
+                <RHFTextField
+                  name="video_url"
+                  label="YouTube Id"
+                  type="text"
+                  placeholder="YouTube video URL"
+                  required={is_preview}
+                />
+              </Stack>
+              <Stack>
+                <Box>
+                  <Typography display="flex" alignItems="center">
+                    Platforms <KeyboardArrowDownIcon fontSize="small" />
+                  </Typography>
+                </Box>
+              </Stack>
+            </Stack>
+            <Stack direction="row" alignItems="center" justifyContent="space-between" pl={2}>
+              <Stack
+                sx={{
+                  backgroundColor: '#F6F7F8',
+                  p: 0.5,
+                  borderRadius: '8px',
+                  width: '100%',
+                }}
+              >
+                <Typography color="text.primary" fontSize={12} display="flex" alignItems="center">
+                  <YouTubeIcon
+                    sx={{
+                      mr: 0.5,
+                    }}
+                    color="error"
+                  />
+                  https://www.youtube.com/watch?v{watch('video_url')}
+                </Typography>
+              </Stack>
+              <IconButton
+                // onClick={() => handleRemove(img?.public_id)}
+                color="error"
+                sx={{ width: 30, height: 30, mx: 1 }}
+              >
+                <DeleteIcon fontSize="small" />
+              </IconButton>
+            </Stack>
+          </Box>
+        </Grid>
+        <Grid item md={6}>
+          <Box
+            sx={{
+              border: '1px solid #DFE3E8',
+              borderRadius: '8px',
+              p: 0.3,
+              cursor: 'pointer',
+            }}
+          >
+            <Typography sx={{ fontWeight: 600, fontSize: '12px' }} pl={1} pt={1}>
+              Trainer ppt
+            </Typography>
+
+            <Stack pl={1} mt={1.5}>
+              <PdfUploadCustomContent
+                uploadUrl=""
+                setImagesPreview={setPdfPreview}
+                imagesPreview={pdfPreview}
+                title="Upload Pdf"
+                // isMultiple
+                onChangeUpdate={updateContentWhenFileChange}
+                isUpdate={isUpdateData}
+                // isLogo={true}
+                imageSize={4}
+                width="100%"
+              />
+            </Stack>
+          </Box>
+        </Grid>
       </Grid>
     </Stack>
   );
