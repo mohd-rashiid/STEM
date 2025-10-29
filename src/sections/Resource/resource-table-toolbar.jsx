@@ -10,7 +10,7 @@ import { Box, Tab, Tabs, alpha } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { getAllCourses } from 'src/server/api/courses';
+import {  getAllCoursesList } from 'src/server/api/courses';
 import { getAllLabModel } from 'src/server/api/labModel';
 
 import Label from 'src/components/label';
@@ -99,7 +99,7 @@ export default function ResourceTableToolbar({
       dispatch,
       limit: 10,
     };
-    dispatch(getAllCourses(credentials));
+    dispatch(getAllCoursesList(credentials));
   }, [dispatch, courseSearchText]);
 
   const optionCourse = [
