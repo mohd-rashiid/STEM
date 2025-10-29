@@ -18,7 +18,6 @@ export const PRO_BASE_URL = 'https://api.stem-xpert.com/';
 
 export const LOC_BASE_URL = 'http://192.168.1.5:8080/';
 
-
 export const RESOURCE_BASE_URL = '/file/v5/admin/upload/folder';
 export const RESOURCE_DELETE_URL = '/file/v5/admin/delete';
 

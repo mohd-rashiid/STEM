@@ -624,7 +624,7 @@ export function useNavData() {
             icon: icon('ic_folder'),
             info: <Label color="warning">{counts?.totalRegistrationCount || 0}</Label>,
           },
-           {
+          {
             title: 'Resources',
             path: paths.dashboard.resource,
             info: <Label color="warning">{counts?.totalResoucesCount || 0}</Label>,
