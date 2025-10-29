@@ -1,3 +1,4 @@
+/* eslint-disable no-nested-ternary */
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { Controller, useForm } from 'react-hook-form';
@@ -219,7 +220,12 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         platform: courseDetails?.platform?.map((i) => i),
         lab_models: defaultLabModels,
         center_category: courseDetails?.center_category,
-        course_type: courseDetails?.course_type,
+        course_type:
+          courseDetails?.course_type === 'PAID'
+            ? true
+            : courseDetails?.course_type === 'FREE'
+              ? false
+              : null,
       };
     }
 
@@ -365,7 +371,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     const createCredentials = {
       state: {
         ...data,
-        // course_type: data?.course_type ? 'PAID' : 'FREE',
+        course_type: data?.course_type === 'true' ? 'PAID' : 'FREE',
         images: courseImagePreview,
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
@@ -384,6 +390,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         grades: data?.grades?.map((i) => i?.value),
         lab_models: data?.lab_models?.map((i) => i?.value) || null,
         // course_type: data?.is_paid_course ? 'PAID' : 'FREE',
+        course_type: data?.course_type === 'true' ? 'PAID' : 'FREE',
+
         center_category: selectedStemCenter,
       },
       CourseId: courseDetails?._id,
@@ -1085,6 +1093,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     </Stack>
   );
 
+  console.log(watch('course_type'));
+
   const isAcademy = (
     <Stack pl={4}>
       <Stack>
@@ -1104,68 +1114,6 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           }}
         >
           <Stack direction="row" spacing={1}>
-            {/* <Controller
-              name="course_type"
-              control={control}
-              rules={{
-                validate: (value) => typeof value === 'boolean' || 'Select Paid or Free',
-              }}
-              render={({ field }) => {
-                const { value, onChange } = field;
-
-                return (
-                  <>
-                    <Button
-                      onClick={() => onChange(true)}
-                      variant={value === true ? 'contained' : 'outlined'}
-                      color={value === true ? 'warning' : 'inherit'}
-                      sx={{
-                        borderRadius: '8px',
-                        textTransform: 'capitalize',
-                        fontWeight: 500,
-                        border: 'none',
-                        transition: '0.2s',
-                        borderColor: '#FFA726',
-                        '&:hover': {
-                          border: 'none',
-                        },
-                        ...(value === true && {
-                          color: '#fff',
-                          borderColor: '#FFA726',
-                        }),
-                      }}
-                    >
-                      Paid
-                    </Button>
-
-                    <Button
-                      onClick={() => onChange(false)}
-                      variant={value === false ? 'contained' : 'outlined'}
-                      color={value === false ? 'warning' : 'inherit'}
-                      sx={{
-                        borderRadius: '8px',
-                        textTransform: 'capitalize',
-                        fontWeight: 500,
-                        border: 'none',
-                        transition: '0.2s',
-                        borderColor: '#FFA726',
-                        '&:hover': {
-                          border: 'none',
-                        },
-                        ...(value === false && {
-                          backgroundColor: '#FFA726',
-                          color: '#fff',
-                          borderColor: '#FFA726',
-                        }),
-                      }}
-                    >
-                      Free
-                    </Button>
-                  </>
-                );
-              }}
-            /> */}
-
             <Controller
               name="course_type"
               control={control}
