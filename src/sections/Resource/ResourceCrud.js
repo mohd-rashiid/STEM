@@ -20,6 +20,9 @@ import {
   DialogTitle,
   DialogContent,
   DialogActions,
+  Tabs,
+  Tab,
+  Card,
 } from '@mui/material';
 
 // import download from 'src/assets/other/download.png';
@@ -60,6 +63,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     labModelList: state.labModel.labModel,
     courseList: state.Course.course,
   }));
+  const [tabValue, setTabValue] = useState('basic_details');
 
   // const ResourceSchema = Yup.object().shape({
   //   title: Yup.string(),
@@ -224,36 +228,36 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   const category = watch('category');
   const urlLink = watch('external_url');
 
-  const types = [
-    {
-      label: 'Select..',
-      value: '',
-    },
-    {
-      label: 'School',
-      value: 'school',
-    },
-    {
-      label: 'Course',
-      value: 'course',
-    },
-    // {
-    //   label: 'Products',
-    //   value: 'product',
-    // },
-    {
-      label: 'Learning Center',
-      value: 'learning_center',
-    },
-    // {
-    //   label: 'Product',
-    //   value: 'product',
-    // },
-  ];
+  // const types = [
+  //   {
+  //     label: 'Select..',
+  //     value: '',
+  //   },
+  //   {
+  //     label: 'School',
+  //     value: 'school',
+  //   },
+  //   {
+  //     label: 'Course',
+  //     value: 'course',
+  //   },
+  //   // {
+  //   //   label: 'Products',
+  //   //   value: 'product',
+  //   // },
+  //   {
+  //     label: 'Learning Center',
+  //     value: 'learning_center',
+  //   },
+  //   // {
+  //   //   label: 'Product',
+  //   //   value: 'product',
+  //   // },
+  // ];
 
   const fileType = [
     {
-      label: 'Select..',
+      label: 'Select File Type',
       value: '',
     },
     {
@@ -291,10 +295,18 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       <Stack sx={{ width: '100%', marginBottom: '15px' }} spacing={2}>
         {error.message && <Alert severity="error">{error?.message}</Alert>}
       </Stack>
+
       <Stack spacing={2} direction="row" mb="24px">
-        <RHFTextField name="title" type="text" label="Title" size="small" />
+        <RHFTextField
+          name="title"
+          type="text"
+          label="Title"
+          placeholder="Enter Resource Title"
+          size="small"
+        />
       </Stack>
-      <Stack spacing={2} direction="row" mb="24px">
+
+      {/* <Stack spacing={2} direction="row" mb="24px">
         <RHFSelect
           native
           name="category"
@@ -309,7 +321,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             </option>
           ))}
         </RHFSelect>
-      </Stack>
+      </Stack> */}
       {category === 'school' && (
         <Stack spacing={2} direction="row" mb="24px">
           <OspSelectAutocomplete
@@ -384,7 +396,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         </Stack>
       )} */}
 
-      <Stack spacing={2} direction="row" mt="30px" mb="24px">
+      <Typography variant="subtitle2">Upload a file or specify a URL</Typography>
+      <Stack spacing={2} direction="row" my={2}>
         <RHFSelect
           native
           name="media_type"
@@ -400,7 +413,6 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           ))}
         </RHFSelect>
       </Stack>
-
       {!isExternalUrl && (
         <Stack my={1}>
           {/* <FileUploadCustom
@@ -411,6 +423,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
             imageSize={4}
             isResource
           /> */}
+
           <ResourceFileUpload
             uploadUrl="stemxpert"
             setImagesPreview={setFilePreview}
@@ -486,21 +499,36 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         ))}
       </Stack> */}
       {filePreview && filePreview?.length <= 0 && (
-        <Stack direction="row" alignItems="center" ml={0.7} mb={1.5}>
-          <Typography variant="subtitle2">Is External Url ?</Typography>
-          <Switch
-            name="is_external_url"
-            color="primary"
-            size="medium"
-            checked={isExternalUrl}
-            onChange={() => setIsExternalUrl(!isExternalUrl)}
-          />
-        </Stack>
-      )}
-      {isExternalUrl && (
-        <Stack spacing={2} direction="row" mb="24px">
-          <RHFTextField name="external_url" type="text" size="small" label="External Url" />
-        </Stack>
+        <Card variant="outlined" sx={{ p: 1, pl: 1.5, boxShadow: 'unset', mt: 2 }}>
+          <Stack
+            direction="row"
+            alignItems="center"
+            justifyContent="space-between"
+            width="100%"
+            ml={0.7}
+            mb={1.5}
+          >
+            <Typography variant="subtitle2">Is External URL ?</Typography>
+            <Switch
+              name="is_external_url"
+              color="primary"
+              size="medium"
+              checked={isExternalUrl}
+              onChange={() => setIsExternalUrl(!isExternalUrl)}
+            />
+          </Stack>
+          {isExternalUrl && (
+            <Stack spacing={2} direction="row">
+              <RHFTextField
+                name="external_url"
+                type="text"
+                size="small"
+                label="URL"
+                placeholder="Paste here"
+              />
+            </Stack>
+          )}
+        </Card>
       )}
     </>
   );
@@ -547,7 +575,36 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       dispatch(createResource(credentialsCreate));
     }
   });
+  const sortOptions = [
+    {
+      label: 'Details',
+      value: 'basic_details',
+    },
 
+    {
+      label: 'Publishing',
+      value: 'platform',
+    },
+  ];
+  // const platformOptions = [
+  //   {
+  //     label: 'Academy',
+  //     value: 'academy',
+  //   },
+  //   {
+  //     label: 'School',
+  //     value: 'school',
+  //   },
+  //   {
+  //     label: 'Stem Centre',
+  //     value: 'stem_center',
+  //   },
+  // ];
+  const platformDetails = (
+    <Stack spacing={3} sx={{ pt: 3, pl: 2, mt: 2 }}>
+      kkkk
+    </Stack>
+  );
   return (
     <div>
       <Dialog
@@ -556,12 +613,35 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         onClose={handleClose}
         aria-labelledby="responsive-dialog-title"
       >
-        <DialogTitle id="responsive-dialog-title">
+        <DialogTitle id="responsive-dialog-title" sx={{ pb: 0 }}>
           {isUpdate?._id ? 'Update Resource' : 'New Resource'}
         </DialogTitle>
-        <DialogContent sx={{ minWidth: '450px' }}>
+        <DialogContent
+          sx={{
+            minWidth: '460px',
+            minHeight: '200px',
+            display: 'flex',
+            justifyContent: 'space-between',
+            flexDirection: 'column',
+          }}
+        >
+          <Tabs
+            value={tabValue}
+            onChange={(e, newValue) => {
+              setTabValue(newValue);
+              // table.setPage(0);
+            }}
+            sx={{ borderBottom: '2px solid #919EAB14' }}
+          >
+            {sortOptions?.map((tab) => (
+              <Tab key={tab.value} value={tab.value} label={tab.label} iconPosition="end" />
+            ))}
+          </Tabs>
           <FormProvider methods={methods} onSubmit={onSubmit}>
-            {renderForm}
+            {/* {renderForm} */}
+            {tabValue === 'basic_details' && renderForm}
+            {tabValue === 'Platform' && platformDetails}
+
             <Stack direction="column">
               <DialogActions
                 sx={{
