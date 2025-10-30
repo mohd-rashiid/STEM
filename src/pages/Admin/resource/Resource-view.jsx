@@ -237,11 +237,20 @@ export default function ResourceView() {
           />
         </Card>
         {loading ? (
-          <CircularProgress size={35} color="inherit" sx={{ display: 'flex', m: 'auto', mt: 1 }} />
+          <Stack height="350px" alignItems="center" justifyContent="center">
+            <Box display="flex" justifyContent="center" alignItems="center">
+              <CircularProgress
+                size={35}
+                color="inherit"
+                sx={{ display: 'flex', m: 'auto', mt: 1 }}
+              />
+            </Box>
+          </Stack>
         ) : (
           <Box
             gap={3}
             display="grid"
+            // sx={{ minHeight: '400px' }}
             mt={2}
             gridTemplateColumns={{
               xs: 'repeat(1, 1fr)',

@@ -225,7 +225,7 @@ export function useNavData() {
           {
             title: 'Resources',
             path: paths.dashboard.resource,
-            info: <Label color="warning">{counts?.totalResoucesCount || 0}</Label>,
+            info: <Label color="warning">{counts?.totalResourcesCount || 0}</Label>,
             icon: icon('ic_kanban'),
           },
           {
@@ -501,7 +501,7 @@ export function useNavData() {
               name: 'RESOURCES',
 
               path: paths.dashboard.resource,
-              info: <Label color="warning">{counts?.totalResoucesCount || 0}</Label>,
+              info: <Label color="warning">{counts?.totalResourcesCount || 0}</Label>,
               icon: icon('ic_kanban'),
             },
             {
@@ -626,8 +626,8 @@ export function useNavData() {
           },
           {
             title: 'Resources',
-            path: paths.dashboard.resource,
-            info: <Label color="warning">{counts?.totalResoucesCount || 0}</Label>,
+            path: paths.dashboard.partner_resource,
+            info: <Label color="warning">{counts?.totalResourcesCount || 0}</Label>,
             icon: icon('ic_kanban'),
           },
         ],

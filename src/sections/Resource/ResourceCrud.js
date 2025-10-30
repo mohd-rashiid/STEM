@@ -69,9 +69,11 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   }));
   const [tabValue, setTabValue] = useState('basic_details');
   const [selectedStemCenter, setSelectedStemCenter] = useState([]);
-  // useEffect(() => {
-  //   setSelectedStemCenter(courseDetails?.center_category);
-  // }, [courseDetails?.center_category]);
+
+  useEffect(() => {
+    setSelectedStemCenter(isUpdate?.center_categories);
+  }, [isUpdate?.center_categories]);
+
   const ResourceSchema = Yup.object().shape({
     title: Yup.string(),
     // category: Yup.string(),
@@ -109,7 +111,14 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       })) || [],
     [isUpdate]
   );
-
+  const defaultMemberRole = useMemo(
+    () =>
+      isUpdate?.member_roles?.map((item) => ({
+        label: item?.title || '',
+        value: item?._id || '',
+      })) || [],
+    [isUpdate]
+  );
   const defaultCourses = useMemo(
     () =>
       isUpdate?.courses?.map((item) => ({
@@ -128,25 +137,35 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   const [isExternalUrl, setIsExternalUrl] = useState(false);
   const [filePreview, setFilePreview] = useState([]);
 
+  console.log('isUpdate?.external_url', isUpdate?.external_url);
+
   const defaultValues = useMemo(
     () => ({
       title: isUpdate?.title || '',
       category: isUpdate?.category || '',
       media_type: isUpdate?.media_type || '',
       labmodels: defaultLabModel || [],
+      member_roles: defaultMemberRole || [],
+
       courses: defaultCourses || [],
       external_url: isUpdate?.external_url || '',
-      center_category: isUpdate?.center_category,
       course_type: isUpdate?.course_type,
+      platform: isUpdate?.platform?.map((i) => i),
+      center_categories: isUpdate?.center_categories,
+
+      // file_type: isUpdate?.file_type,
+      // media_type: isUpdate?.media_type,
     }),
     [
       isUpdate?.title,
       isUpdate?.category,
       isUpdate?.media_type,
       isUpdate?.external_url,
-      isUpdate?.center_category,
       isUpdate?.course_type,
+      isUpdate?.platform,
+      isUpdate?.center_categories,
       defaultLabModel,
+      defaultMemberRole,
       defaultCourses,
     ]
   );
@@ -167,6 +186,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
       );
     }
   }, [isUpdate]);
+
+  console.log('file Tyle>>>>>>>>', isUpdate?.file_type);
 
   useEffect(() => {
     if (
@@ -346,7 +367,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     const coursesData = data?.courses?.map((item) => item?.value);
     const memberRoleData = data?.member_roles?.map((item) => item?.value);
 
-    const availableForPartner = data?.platform?.includes('PARTNER_PANEL');
+    // const availableForPartner = data?.platform?.includes('PARTNER_PANEL');
 
     const credentialsCreate = {
       state: {
@@ -359,7 +380,9 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         member_roles: memberRoleData || [],
         lab_models: labModels || [],
         courses: coursesData || [],
-        available_for_partner: availableForPartner,
+        media_type: data?.media_type,
+        // available_for_partner: availableForPartner,
+        platform: data?.platform,
       },
       dispatch,
       handleClose,
@@ -372,7 +395,6 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         state: {
           // ...data,
           title: data?.title,
-
           file_url: (!isExternalUrl && filePreview[0] && filePreview[0]) || {},
           is_external_url: isExternalUrl,
           external_url: (isExternalUrl && data?.external_url) || '',
@@ -380,7 +402,9 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
           courses: coursesData || [],
           member_roles: memberRoleData || [],
           center_categories: selectedStemCenter,
-          available_for_partner: availableForPartner,
+          // available_for_partner: availableForPartner,
+          media_type: data?.media_type,
+          platform: data?.platform,
         },
         resourceId: isUpdate?._id,
         dispatch,
@@ -434,6 +458,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
     },
   ];
   const handlePrevTab = () => {
+    // eslint-disable-next-line no-constant-condition
     if ('publish') {
       setTabValue('basic_details');
     } else {
@@ -879,7 +904,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
                   </Stack>
                 )}
               </Box>
-              {/* MEMBER_ROLE */}
+              {/* MEMBER_PANEL */}
               <Box
                 sx={{
                   border: '1px solid #DFE3E8',
@@ -894,16 +919,16 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
                   direction="row"
                   alignItems="center"
                   spacing={1}
-                  onClick={() => handleSelect('MEMBER_ROLE')}
+                  onClick={() => handleSelect('MEMBER_PANEL')}
                 >
                   <Checkbox
-                    checked={value.includes('MEMBER_ROLE')}
-                    onChange={() => handleSelect('MEMBER_ROLE')}
+                    checked={value.includes('MEMBER_PANEL')}
+                    onChange={() => handleSelect('MEMBER_PANEL')}
                     color="success"
                   />
                   <Typography variant="body2">Member Panel</Typography>
                 </Stack>
-                {value.includes('MEMBER_ROLE') && (
+                {value.includes('MEMBER_PANEL') && (
                   <Stack p={3}>
                     <OspSelectAutocomplete
                       name="member_roles"
@@ -995,7 +1020,7 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
         </DialogTitle>
         <DialogContent
           sx={{
-            minWidth: '460px',
+            minWidth: '600px',
             minHeight: '200px',
             display: 'flex',
             justifyContent: 'space-between',

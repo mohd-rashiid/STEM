@@ -174,31 +174,31 @@ export default function ResourceTableToolbar({
       value: 'ACADEMY',
       label: 'Academy',
       color: 'info',
-      count: resourcesCount?.schoolResourcesCount || 0,
+      count: resourcesCount?.academy || 0,
     },
     {
       value: 'SCHOOL',
       label: 'School',
       color: 'success',
-      count: resourcesCount?.courseResourcesCount || 0,
+      count: resourcesCount?.school || 0,
     },
     {
       value: 'STEM_CENTER',
       label: 'Stem Centre',
       color: 'error',
-      count: resourcesCount?.learningCenterResourcesCount || 0,
+      count: resourcesCount?.stemCenter || 0,
     },
     {
       value: 'MEMBER_PANEL',
       label: 'Member Panel',
       color: 'primary',
-      count: resourcesCount?.productResourcesCount || 0,
+      count: resourcesCount?.memberPanel || 0,
     },
     {
       value: 'PARTNER_PANEL',
       label: 'Partner Panel',
       color: 'secondary',
-      count: resourcesCount?.productResourcesCount || 0,
+      count: resourcesCount?.partnerPanel || 0,
     },
   ];
 
