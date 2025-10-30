@@ -214,15 +214,16 @@ export const PdfUploadCustomContent = ({
       {theme?.type === 'basic' && imagesPreview?.length >= 1 && (
         <Stack flexDirection="column">
           {imagesPreview?.map((img, key) => (
-            <Stack
-              key={key}
-              sx={{ width: '100%', backgroundColor: 'ThreeDFace', borderRadius: '8px', p: 0 }}
-              direction="row"
-              alignItems="center"
-              justifyContent="space-between"
-            >
-              <Stack direction="row" alignItems="center" pl={1}>
-                {/* <img
+            <Stack direction="row" alignItems="center">
+              <Stack
+                key={key}
+                sx={{ width: '100%', backgroundColor: '#F6F7F8', borderRadius: '8px', p: 0.5 }}
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+              >
+                <Stack direction="row" alignItems="center" pl={1}>
+                  {/* <img
                   alt={img?.public_id}
                   src={img?.url}
                   style={{
@@ -236,23 +237,37 @@ export const PdfUploadCustomContent = ({
                   }}
                 /> */}
 
-                <img
-                  alt={img?.public_id}
-                  src={download}
-                  style={{
-                    width: '20px',
-                    height: '20px',
-                    objectFit: 'contain',
-                    borderRadius: '5px',
-                    filter:
-                      deleteLoad?.status && deleteLoad?.id === img?.public_id
-                        ? 'grayscale(1)'
-                        : 'none',
-                  }}
-                />
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '100%', pl: 1 }}>
-                  <Typography sx={{ fontSize: '10px' }}>{img?.url}</Typography>
-                </Box>
+                  <img
+                    alt={img?.public_id}
+                    src={download}
+                    style={{
+                      width: '20px',
+                      height: '20px',
+                      objectFit: 'contain',
+                      borderRadius: '5px',
+                      filter:
+                        deleteLoad?.status && deleteLoad?.id === img?.public_id
+                          ? 'grayscale(1)'
+                          : 'none',
+                    }}
+                  />
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '100%', pl: 1 }}>
+                    <Typography sx={{ fontSize: '10px' }}>{img?.url}</Typography>
+                  </Box>
+                </Stack>
+
+                {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
+                  <CircularProgress size={14} sx={{ mx: 1 }} />
+                ) : (
+                  // <IconButton
+                  //   onClick={() => handleRemove(img?.public_id)}
+                  //   color="error"
+                  //   sx={{ width: 30, height: 30, mx: 1 }}
+                  // >
+                  //   <DeleteIcon fontSize="small" />
+                  // </IconButton>
+                  ''
+                )}
               </Stack>
               <IconButton
                 onClick={() => handleRemove(img?.public_id)}
@@ -261,18 +276,6 @@ export const PdfUploadCustomContent = ({
               >
                 <DeleteIcon fontSize="small" />
               </IconButton>
-              {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
-                <CircularProgress size={14} sx={{ mx: 1 }} />
-              ) : (
-                // <IconButton
-                //   onClick={() => handleRemove(img?.public_id)}
-                //   color="error"
-                //   sx={{ width: 30, height: 30, mx: 1 }}
-                // >
-                //   <DeleteIcon fontSize="small" />
-                // </IconButton>
-                ''
-              )}
             </Stack>
           ))}
         </Stack>

@@ -1,7 +1,7 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useParams } from 'react-router';
-import { Controller, useForm } from 'react-hook-form';
+import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -44,6 +44,7 @@ import FormProvider, {
 } from 'src/components/hook-form';
 import { getAllLabModel } from 'src/server/api/labModel';
 import { PdfUploadCustomContent } from 'src/components/CustomFields/pdfUploadNewContent';
+import PlatformSelectPopup from './plaformsSelect';
 
 CreateContentDialog.propTypes = {
   open: PropTypes.bool,
@@ -64,6 +65,13 @@ export default function CreateContentDialog({
   const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const params = useParams();
   const [tabValue, setTabValue] = useState('details');
+  // const [isOpenPlatform, setIsOpenPlatform] = useState(true);
+
+  const [isOpenPlatform, setIsOpenPlatform] = useState({
+    data: {},
+
+    status: false,
+  });
 
   const { loading, labModelList } = useSelector((state) => ({
     loading: state.country.loading,
@@ -80,8 +88,10 @@ export default function CreateContentDialog({
   // const [selectedCourse, setSelectedCourse] = useState('');
   // const [searchValueCourse, setSearchValueCourse] = useState('');
 
-  const [pdfPreview, setPdfPreview] = useState([]);
-  const [trainingPdfPreview, setTrainingPdfPreview] = useState([]);
+  const [trainerPPT, setTrainerPPT] = useState([]);
+  const [studentMateriel, setStudentMateriel] = useState([]);
+  const [trainerMaterial, setTrainerMaterial] = useState([]);
+  const [activitySheet, setActivitySheet] = useState([]);
   const [isFree, setIsFree] = useState(true);
 
   console.log(isFree);
@@ -116,15 +126,68 @@ export default function CreateContentDialog({
     is_preview: Yup.boolean(),
     // platforms: Yup.array().of(Yup.string()),
 
-    platforms: Yup.array().of(
-      Yup.object().shape({
-        type: Yup.string()
-          .oneOf(['ACADEMY', 'SCHOOL', 'STEM_CENTER'])
-          .required('Platform type is required'),
-        lab_models: Yup.array().of(Yup.string()).optional(),
-        center_category: Yup.array().of(Yup.string()).optional(),
-      })
-    ),
+    platforms: Yup.array()
+      .of(
+        Yup.object().shape({
+          type: Yup.string().required(),
+
+          lab_models: Yup.array()
+            .transform((value) =>
+              Array.isArray(value)
+                ? value.map((item) => (typeof item === 'string' ? item : item?.value))
+                : []
+            )
+            .of(Yup.string())
+            .when('type', {
+              is: 'SCHOOL',
+              then: (schema) => schema.min(1, 'Select at least one lab model').required(),
+              otherwise: (schema) => schema.notRequired(),
+            }),
+
+          center_categories: Yup.array()
+            .of(Yup.string())
+            .when('type', {
+              is: 'STEM_CENTER',
+              then: (schema) => schema.min(1, 'Select at least one category').required(),
+              otherwise: (schema) => schema.notRequired(),
+            }),
+        })
+      )
+      .min(1, 'Select at least one platform')
+      .required('Platforms are required'),
+
+    // platforms: Yup.array().of(
+    //   Yup.object().shape({
+    //     type: Yup.string(),
+    //     lab_models: Yup.array().of(Yup.string()),
+    //     center_categories: Yup.array().of(Yup.string()),
+    //   })
+    // ),
+    // platforms: Yup.array()
+    //   .of(
+    //     Yup.object().shape({
+    //       type: Yup.string().required(),
+    //       lab_models: Yup.array()
+    //         .of(Yup.string())
+    //         .when('type', {
+    //           is: 'SCHOOL',
+    //           then: (schema) => schema.min(1, 'Select at least one lab model'),
+    //           otherwise: (schema) => schema.notRequired(),
+    //         }),
+    //       center_category: Yup.array()
+    //         .of(Yup.string())
+    //         .when('type', {
+    //           is: 'STEM_CENTER',
+    //           then: (schema) => schema.min(1, 'Select at least one category'),
+    //           otherwise: (schema) => schema.notRequired(),
+    //         }),
+    //     })
+    //   )
+    //   .min(1, 'Select at least one platform')
+    //   .required('Platforms are required'),
+
+    // .min(1, 'Select at least one platform')
+    // .required('Platforms are required')
   });
 
   const defaultValues = useMemo(() => {
@@ -147,14 +210,16 @@ export default function CreateContentDialog({
         // platforms: isUpdate?.platforms?.map((i) => i),
         platforms:
           isUpdate?.platforms?.map((p) => ({
-            type: p?.type || '',
-            lab_models: Array.isArray(p?.lab_models)
-              ? p.lab_models.map((i) => ({
-                  label: i?.title || '',
-                  value: i?._id || '',
-                }))
-              : [],
-            center_category: Array.isArray(p?.center_category) ? p.center_category : [],
+            type: p.type,
+            ...(p.lab_models
+              ? {
+                  lab_models: p.lab_models.map((lm) => ({
+                    label: lm.title,
+                    value: lm._id,
+                  })),
+                }
+              : {}),
+            ...(p.center_categories ? { center_categories: p.center_categories } : {}),
           })) || [],
       };
     }
@@ -170,7 +235,7 @@ export default function CreateContentDialog({
     };
   }, [isUpdate, isFree]);
 
-  console.log('defaultValues =>>>>>>>>>', isUpdate);
+  console.log('defaultValues =>>>>>>>>>>>>>>>>>>>>>', defaultValues);
 
   useEffect(() => {
     setIsFree(isUpdate?.is_free);
@@ -201,6 +266,7 @@ export default function CreateContentDialog({
     watch,
     handleSubmit,
     control,
+    setValue,
     formState: { isSubmitting, errors },
   } = methods;
 
@@ -212,8 +278,8 @@ export default function CreateContentDialog({
 
   useEffect(() => {
     if (isUpdate?._id) {
-      setPdfPreview(isUpdate?.pdf_url);
-      setTrainingPdfPreview(isUpdate?.training_pdf_url);
+      setTrainerPPT(isUpdate?.pdf_url);
+      // setTrainingPdfPreview(isUpdate?.training_pdf_url);
     }
   }, [isUpdate]);
 
@@ -224,23 +290,37 @@ export default function CreateContentDialog({
   const onSubmit = handleSubmit(async (data) => {
     console.log('data =>>>>>>>>>>>>>>>>>>>>>', data);
 
-    const formattedData = {
-      platforms: data.platforms.map((p) => {
-        const cleaned = { type: p.type };
-        if (p.lab_models?.length) cleaned.lab_models = p.lab_models;
-        if (p.center_category?.length) cleaned.center_category = p.center_category;
-        return cleaned;
-      }),
-    };
+    const cleanedPlatformsCreate = platforms.map((p) => {
+      const base = { type: p.type };
+      if (p.lab_models?.length) base.lab_models = p.lab_models;
+      if (p.center_categories?.length) base.center_categories = p.center_categories;
+      return base;
+    });
+
+    const cleanedPlatformsUpdate = data?.platforms.map((p) => {
+      const base = { type: p.type };
+
+      if (p.lab_models?.length) {
+        base.lab_models = p.lab_models.map((lm) => (typeof lm === 'string' ? lm : lm.value));
+      }
+
+      if (p.center_categories?.length) {
+        base.center_categories = p.center_categories;
+      }
+
+      return base;
+    });
+
+    console.log('cleanedPlatformsUpdate =>>>>>', cleanedPlatformsUpdate);
 
     const CreateCredentials = {
       state: {
         ...data,
         is_free: isFree,
-        training_pdf_url: trainingPdfPreview,
-        pdf_url: pdfPreview,
+        // training_pdf_url: trainingPdfPreview,
+        pdf_url: trainerPPT,
         course: params?.id,
-        platforms: formattedData?.platforms,
+        platforms: cleanedPlatformsCreate,
       },
       dispatch,
       handleClose,
@@ -251,11 +331,11 @@ export default function CreateContentDialog({
       state: {
         ...data,
         is_free: isFree,
-        training_pdf_url: trainingPdfPreview,
-        pdf_url: pdfPreview,
+        // training_pdf_url: trainingPdfPreview,
+        pdf_url: trainerPPT,
         course: params?.id,
         // center_category: selectedStemCenter,
-        platforms: formattedData?.platforms,
+        platforms: cleanedPlatformsUpdate,
       },
       ContentId: isUpdate?._id,
       dispatch,
@@ -280,44 +360,44 @@ export default function CreateContentDialog({
   const is_preview = watch('is_preview');
 
   const isUpdateData = !!isUpdate?._id;
-  const updateContentWhenFileChange = (newFileId, type, newImageObj) => {
-    if (type === 'remove') {
-      const newFile = pdfPreview?.filter((i) => i?.public_id !== newFileId);
-      if (newFileId) {
-        const credential = {
-          state: {
-            ...isUpdate,
-            is_free: isFree,
-            training_pdf_url: trainingPdfPreview || [],
-            course: params?.id,
-            pdf_url: newFile?.length > 0 ? newFile : [],
-          },
-          ContentId: isUpdate?._id,
-          dispatch,
-        };
-        dispatch(updateContentDetails(credential));
-      }
-    }
-  };
-  const updateContentWhenMaterialChange = (newFileId, type, newImageObj) => {
-    if (type === 'remove') {
-      const newFile = trainingPdfPreview?.filter((i) => i?.public_id !== newFileId);
-      if (newFileId) {
-        const credential = {
-          state: {
-            ...isUpdate,
-            is_free: isFree,
-            training_pdf_url: newFile?.length > 0 ? newFile : [],
-            course: params?.id,
-            pdf_url: pdfPreview || [],
-          },
-          ContentId: isUpdate?._id,
-          dispatch,
-        };
-        dispatch(updateContentDetails(credential));
-      }
-    }
-  };
+  // const updateContentWhenFileChange = (newFileId, type, newImageObj) => {
+  //   if (type === 'remove') {
+  //     const newFile = trainerPPT?.filter((i) => i?.public_id !== newFileId);
+  //     if (newFileId) {
+  //       const credential = {
+  //         state: {
+  //           ...isUpdate,
+  //           is_free: isFree,
+  //           training_pdf_url: trainingPdfPreview || [],
+  //           course: params?.id,
+  //           pdf_url: newFile?.length > 0 ? newFile : [],
+  //         },
+  //         ContentId: isUpdate?._id,
+  //         dispatch,
+  //       };
+  //       dispatch(updateContentDetails(credential));
+  //     }
+  //   }
+  // };
+  // const updateContentWhenMaterialChange = (newFileId, type, newImageObj) => {
+  //   if (type === 'remove') {
+  //     const newFile = trainingPdfPreview?.filter((i) => i?.public_id !== newFileId);
+  //     if (newFileId) {
+  //       const credential = {
+  //         state: {
+  //           ...isUpdate,
+  //           is_free: isFree,
+  //           training_pdf_url: newFile?.length > 0 ? newFile : [],
+  //           course: params?.id,
+  //           pdf_url: trainerPPT || [],
+  //         },
+  //         ContentId: isUpdate?._id,
+  //         dispatch,
+  //       };
+  //       dispatch(updateContentDetails(credential));
+  //     }
+  //   }
+  // };
   // useEffect(() => {
   //   const credentials = {
   //     page: 1,
@@ -346,6 +426,53 @@ export default function CreateContentDialog({
   // is_free
   // is_youtube
 
+  const { fields, append, remove, update } = useFieldArray({
+    control,
+    name: 'platforms',
+  });
+
+  const platforms = watch('platforms') || [];
+
+  const findPlatformIndex = (type) => fields.findIndex((p) => p.type === type);
+  const hasPlatform = (type) => findPlatformIndex(type) !== -1;
+
+  // ✅ Toggle platforms (prevent duplicates)
+  const handleTogglePlatform = (type) => {
+    const idx = findPlatformIndex(type);
+    if (idx !== -1) {
+      remove(idx);
+    } else {
+      const base = { type };
+      if (type === 'SCHOOL') base.lab_models = [];
+      if (type === 'STEM_CENTER') base.center_categories = [];
+      append(base);
+    }
+  };
+
+  // ✅ Update lab models only for SCHOOL
+  const handleLabModelsChange = (_, newValue) => {
+    console.log('newValue=>>>>>>>>>.', newValue);
+
+    const idx = findPlatformIndex('SCHOOL');
+    if (idx === -1) return;
+
+    const safe = Array.isArray(newValue) ? newValue : [];
+    const values = safe.map((i) => i.value);
+
+    console.log('values =>>>>>>>>>>>>>>>>>>>>>', values);
+
+    update(idx, {
+      ...fields[idx],
+      lab_models: values,
+    });
+  };
+
+  // ✅ Update center category only for STEM_CENTER
+  const handleStemCenterChange = (updated) => {
+    const idx = findPlatformIndex('STEM_CENTER');
+    if (idx === -1) return;
+    update(idx, { ...platforms[idx], center_categories: updated });
+  };
   const stemCenterOptions = [
     {
       label: 'Basic',
@@ -384,253 +511,176 @@ export default function CreateContentDialog({
     })),
   ];
 
+  console.log(defaultValues);
+
   const handleToggle = (value) => {
     setSelectedStemCenter((prev = []) =>
       prev?.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
     );
   };
 
+  const selectedLabModelIds = fields[findPlatformIndex('SCHOOL')]?.lab_models || [];
+
+  const selectedLabModelOptions = selectedLabModelIds
+    .map((id) => optionLabModel.find((opt) => opt.value === id))
+    .filter(Boolean); // removes undefined
+
   const platformDetails = (
     <Stack spacing={3} sx={{ pt: 0, pl: 0, mt: 0 }}>
-      <Controller
-        name="platforms"
-        control={control}
-        rules={{
-          validate: (value) => value?.length > 0 || 'Select at least one platform',
-        }}
-        render={({ field }) => {
-          const { value = [], onChange } = field;
+      <Stack spacing={2}>
+        <Box
+          sx={{
+            border: '1px solid #DFE3E8',
+            borderRadius: '8px',
+            p: 0.3,
+            cursor: 'pointer',
+          }}
+        >
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={1}
+            onClick={() => handleTogglePlatform('ACADEMY')}
+          >
+            <Checkbox
+              color="success"
+              checked={hasPlatform('ACADEMY')}
+              // onChange={() => handleTogglePlatform('ACADEMY')}
+            />
+            <Typography variant="body2">Academy</Typography>
+          </Stack>
+        </Box>
 
-          const findPlatform = (type) => value.find((p) => p.type === type);
-          const hasPlatform = (type) => !!findPlatform(type);
+        {/* SCHOOL */}
+        <Box
+          sx={{
+            border: '1px solid #DFE3E8',
+            borderRadius: '8px',
+            p: 0.3,
+            cursor: 'pointer',
+          }}
+        >
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={1}
+            onClick={() => handleTogglePlatform('SCHOOL')}
+          >
+            <Checkbox
+              checked={hasPlatform('SCHOOL')}
+              // onChange={() => handleTogglePlatform('SCHOOL')}
+              color="success"
+            />
+            <Typography variant="body2">School</Typography>
+          </Stack>
 
-          const handleTogglePlatform = (type) => {
-            if (hasPlatform(type)) {
-              onChange(value.filter((p) => p.type !== type));
-            } else {
-              onChange([...value, { type }]);
-            }
-          };
-
-          const handleLabModelsChange = (labModels) => {
-            const safeLabModels = Array.isArray(labModels) ? labModels : []; // ✅ always array
-            const updated = value.map((p) =>
-              p.type === 'SCHOOL' ? { ...p, lab_models: safeLabModels.map((i) => i.value) } : p
-            );
-            onChange(updated);
-          };
-
-          const handleStemCenterChange = (selected) => {
-            const updated = value.map((p) =>
-              p.type === 'STEM_CENTER' ? { ...p, center_category: selected } : p
-            );
-            onChange(updated);
-          };
-
-          return (
-            <Stack spacing={2}>
-              {/* ACADEMY */}
-              <Box
-                sx={{
-                  border: '1px solid #DFE3E8',
-                  borderRadius: '8px',
-                  p: 0.3,
-                  cursor: 'pointer',
-                }}
-              >
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  spacing={1}
-                  onClick={() => handleTogglePlatform('ACADEMY')}
-                >
-                  <Checkbox
-                    color="success"
-                    checked={hasPlatform('ACADEMY')}
-                    onChange={() => handleTogglePlatform('ACADEMY')}
-                  />
-                  <Typography variant="body2">Academy</Typography>
-                </Stack>
-              </Box>
-
-              {/* SCHOOL */}
-              <Box
-                sx={{
-                  border: '1px solid #DFE3E8',
-                  borderRadius: '8px',
-                  p: 0.3,
-                  cursor: 'pointer',
-                }}
-              >
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  spacing={1}
-                  onClick={() => handleTogglePlatform('SCHOOL')}
-                >
-                  <Checkbox
-                    checked={hasPlatform('SCHOOL')}
-                    onChange={() => handleTogglePlatform('SCHOOL')}
-                    color="success"
-                  />
-                  <Typography variant="body2">School</Typography>
-                </Stack>
-
-                {hasPlatform('SCHOOL') && (
-                  <Stack p={3}>
-                    <OspSelectAutocomplete
-                      name="lab_models"
-                      label="Lab Models"
-                      options={optionLabModel}
-                      multiple
-                      value={
-                        optionLabModel.filter((opt) =>
-                          findPlatform('SCHOOL')?.lab_models?.includes(opt.value)
-                        ) || []
-                      }
-                      onChange={(newValue) => handleLabModelsChange(newValue || [])}
-                    />
-                  </Stack>
-                )}
-              </Box>
-
-              {/* STEM CENTER */}
-              <Box
-                sx={{
-                  border: '1px solid #DFE3E8',
-                  borderRadius: '8px',
-                  p: 0.3,
-                  cursor: 'pointer',
-                }}
-              >
-                <Stack
-                  direction="row"
-                  alignItems="center"
-                  spacing={1}
-                  onClick={() => handleTogglePlatform('STEM_CENTER')}
-                >
-                  <Checkbox
-                    color="success"
-                    checked={hasPlatform('STEM_CENTER')}
-                    onChange={() => handleTogglePlatform('STEM_CENTER')}
-                  />
-                  <Typography variant="body2">Stem Centre</Typography>
-                </Stack>
-
-                {hasPlatform('STEM_CENTER') && (
-                  <Stack
-                    direction="row"
-                    alignItems="center"
-                    justifyContent="start"
-                    spacing={1}
-                    pl={4}
-                    pt={1}
-                  >
-                    {stemCenterOptions.map((i) => (
-                      <Box
-                        key={i.value}
-                        sx={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          border: '0.35px solid #DFE3E8',
-                          p: '6px',
-                          borderRadius: '8px',
-                        }}
-                      >
-                        <Checkbox
-                          checked={
-                            findPlatform('STEM_CENTER')?.center_category?.includes(i.value) || false
-                          }
-                          onChange={() => {
-                            const current = findPlatform('STEM_CENTER')?.center_category || [];
-                            const updated = current.includes(i.value)
-                              ? current.filter((v) => v !== i.value)
-                              : [...current, i.value];
-                            handleStemCenterChange(updated);
-                          }}
-                          size="small"
-                          sx={{ p: 0.5 }}
-                        />
-                        <Typography variant="body2" pr={1} mt={0.3}>
-                          {i.label}
-                        </Typography>
-                      </Box>
-                    ))}
-                  </Stack>
-                )}
-              </Box>
+          {hasPlatform('SCHOOL') && (
+            <Stack p={3}>
+              <OspSelectAutocomplete
+                name={`platforms.${findPlatformIndex('SCHOOL')}.lab_models`}
+                label="Lab Models"
+                options={optionLabModel}
+                multiple
+                value={selectedLabModelOptions}
+                onChange={(event, newValue) => handleLabModelsChange(event, newValue || [])}
+              />
             </Stack>
-          );
-        }}
-      />
+          )}
+        </Box>
+
+        {/* STEM CENTER */}
+        <Box
+          sx={{
+            border: '1px solid #DFE3E8',
+            borderRadius: '8px',
+            p: 0.3,
+            cursor: 'pointer',
+          }}
+        >
+          <Stack
+            direction="row"
+            alignItems="center"
+            spacing={1}
+            onClick={() => handleTogglePlatform('STEM_CENTER')}
+          >
+            <Checkbox
+              color="success"
+              checked={hasPlatform('STEM_CENTER')}
+              // onChange={() => handleTogglePlatform('STEM_CENTER')}
+            />
+            <Typography variant="body2">Stem Centre</Typography>
+          </Stack>
+
+          {hasPlatform('STEM_CENTER') && (
+            <Stack
+              direction="row"
+              alignItems="center"
+              justifyContent="start"
+              spacing={1}
+              pl={4}
+              pt={1}
+            >
+              {stemCenterOptions.map((i) => {
+                const idx = findPlatformIndex('STEM_CENTER');
+                const selected = platforms[idx]?.center_categories?.includes(i.value) || false;
+
+                return (
+                  <Box
+                    key={i.value}
+                    sx={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      border: '0.35px solid #DFE3E8',
+                      p: '6px',
+                      borderRadius: '8px',
+                    }}
+                  >
+                    <Checkbox
+                      checked={selected}
+                      onChange={() => {
+                        const current = platforms[idx]?.center_categories || [];
+                        const updated = selected
+                          ? current.filter((v) => v !== i.value)
+                          : [...current, i.value];
+                        handleStemCenterChange(updated);
+                      }}
+                      size="small"
+                      sx={{ p: 0.5 }}
+                    />
+                    <Typography variant="body2" pr={1} mt={0.3}>
+                      {i.label}
+                    </Typography>
+                  </Box>
+                );
+              })}
+            </Stack>
+          )}
+        </Box>
+      </Stack>
     </Stack>
   );
 
+  const handleRemoveVideoUrl = () => {
+    setValue('video_url', ''); // ✅ clears the field value
+  };
+
   const uploadSection = (
     <Stack pb={3} pt={3}>
-      {/* <Grid container spacing={1.5}>
-        <Grid item md={6} lg={12}>
-          <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 1.5 }}>
-            {isAcademyCourse ? 'Upload Study Material' : 'Upload PDF'}
-          </Typography>
-
-          <PdfUploadCustomContent
-            uploadUrl=""
-            setImagesPreview={setPdfPreview}
-            imagesPreview={pdfPreview}
-            title="Upload Pdf"
-            // isMultiple
-            onChangeUpdate={updateContentWhenFileChange}
-            isUpdate={isUpdateData}
-            // isLogo={true}
-            imageSize={4}
-            width="100%"
-          />
-        </Grid>
-        <Grid item md={6} lg={12}>
-          <Typography sx={{ fontWeight: 600, fontSize: '12px', mb: 2, mt: 1.5 }}>
-            Upload Training PDF
-          </Typography>
-          <PdfUploadCustomContent
-            uploadUrl="stemxpert"
-            setImagesPreview={setTrainingPdfPreview}
-            imagesPreview={trainingPdfPreview}
-            title="Upload Training PDF"
-            onChangeUpdate={updateContentWhenMaterialChange}
-            isUpdate={isUpdateData}
-            // isMultiple
-            // isLogo={true}
-            imageSize={4}
-            width="100%"
-            // isUpdate={isUpdateData}
-          />
-        </Grid>
-      </Grid> */}
-      {/* <Grid item xs={12} md={6}>
-        <RHFTextField
-          name="video_url"
-          label="YouTube Id"
-          type="text"
-          placeholder="YouTube video URL"
-          fullWidth
-          required={is_preview}
-        />
-      </Grid> */}
-      <Grid container spacing={3}>
+      <Grid container>
         <Grid item md={6}>
           <Box
             sx={{
               border: '1px solid #DFE3E8',
               borderRadius: '12px',
               cursor: 'pointer',
-              pb: 2,
+              pb: 0.5,
             }}
           >
             <Typography sx={{ fontWeight: 600, fontSize: '12px' }} pl={3} pt={2}>
               Video
             </Typography>
             <Stack direction="row" alignItems="center" justifyContent="space-between" pr={2}>
-              <Stack className="content-video-field" p={2} width="50%">
+              <Stack className="content-video-field" px={2} py={1} width="50%">
                 <RHFTextField
                   name="video_url"
                   label="YouTube Id"
@@ -640,43 +690,51 @@ export default function CreateContentDialog({
                 />
               </Stack>
               <Stack>
-                <Box>
+                <Box onClick={() => setIsOpenPlatform({ status: true })}>
                   <Typography display="flex" alignItems="center">
                     Platforms <KeyboardArrowDownIcon fontSize="small" />
                   </Typography>
                 </Box>
               </Stack>
             </Stack>
-            <Stack direction="row" alignItems="center" justifyContent="space-between" pl={2}>
+            {watch('video_url') && (
               <Stack
-                sx={{
-                  backgroundColor: '#F6F7F8',
-                  p: 0.5,
-                  borderRadius: '8px',
-                  width: '100%',
-                }}
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+                pl={2}
+                pb={1}
               >
-                <Typography color="text.primary" fontSize={12} display="flex" alignItems="center">
-                  <YouTubeIcon
-                    sx={{
-                      mr: 0.5,
-                    }}
-                    color="error"
-                  />
-                  https://www.youtube.com/watch?v{watch('video_url')}
-                </Typography>
+                <Stack
+                  sx={{
+                    backgroundColor: '#F6F7F8',
+                    p: 0.5,
+                    borderRadius: '8px',
+                    width: '100%',
+                  }}
+                >
+                  <Typography color="text.primary" fontSize={12} display="flex" alignItems="center">
+                    <YouTubeIcon
+                      sx={{
+                        mr: 0.5,
+                      }}
+                      color="error"
+                    />
+                    https://www.youtube.com/watch?v{watch('video_url')}
+                  </Typography>
+                </Stack>
+                <IconButton
+                  onClick={() => handleRemoveVideoUrl()}
+                  color="error"
+                  sx={{ width: 30, height: 30, mx: 1 }}
+                >
+                  <DeleteIcon fontSize="small" />
+                </IconButton>
               </Stack>
-              <IconButton
-                // onClick={() => handleRemove(img?.public_id)}
-                color="error"
-                sx={{ width: 30, height: 30, mx: 1 }}
-              >
-                <DeleteIcon fontSize="small" />
-              </IconButton>
-            </Stack>
+            )}
           </Box>
         </Grid>
-        <Grid item md={6}>
+        <Grid item md={6} pl={4}>
           <Box
             sx={{
               border: '1px solid #DFE3E8',
@@ -689,19 +747,146 @@ export default function CreateContentDialog({
               Trainer ppt
             </Typography>
 
-            <Stack pl={1} mt={1.5}>
-              <PdfUploadCustomContent
-                uploadUrl=""
-                setImagesPreview={setPdfPreview}
-                imagesPreview={pdfPreview}
-                title="Upload Pdf"
-                // isMultiple
-                onChangeUpdate={updateContentWhenFileChange}
-                isUpdate={isUpdateData}
-                // isLogo={true}
-                imageSize={4}
-                width="100%"
-              />
+            <Stack direction="row" alignItems="center" justifyContent="space-between" pb={1}>
+              <Stack pl={1} mt={1.5}>
+                <PdfUploadCustomContent
+                  uploadUrl=""
+                  setImagesPreview={setTrainerPPT}
+                  imagesPreview={trainerPPT}
+                  title="Upload Pdf"
+                  // isMultiple
+                  // onChangeUpdate={updateContentWhenFileChange}
+                  isUpdate={isUpdateData}
+                  // isLogo={true}
+                  imageSize={4}
+                  width="100%"
+                />
+              </Stack>
+              <Stack px={2}>
+                <Box>
+                  <Typography display="flex" alignItems="center">
+                    Platforms <KeyboardArrowDownIcon fontSize="small" />
+                  </Typography>
+                </Box>
+              </Stack>
+            </Stack>
+          </Box>
+        </Grid>
+      </Grid>
+      <Grid container my={2}>
+        <Grid item md={6}>
+          <Box
+            sx={{
+              border: '1px solid #DFE3E8',
+              borderRadius: '8px',
+              p: 0.3,
+              cursor: 'pointer',
+            }}
+          >
+            <Typography sx={{ fontWeight: 600, fontSize: '12px' }} pl={1} pt={1}>
+              Student Material
+            </Typography>
+
+            <Stack direction="row" alignItems="center" justifyContent="space-between" pb={1}>
+              <Stack pl={1} mt={1.5}>
+                <PdfUploadCustomContent
+                  uploadUrl=""
+                  setImagesPreview={setTrainerPPT}
+                  imagesPreview={trainerPPT}
+                  title="Upload Pdf"
+                  // isMultiple
+                  // onChangeUpdate={updateContentWhenFileChange}
+                  isUpdate={isUpdateData}
+                  // isLogo={true}
+                  imageSize={4}
+                  width="100%"
+                />
+              </Stack>
+              <Stack px={2}>
+                <Box>
+                  <Typography display="flex" alignItems="center">
+                    Platforms <KeyboardArrowDownIcon fontSize="small" />
+                  </Typography>
+                </Box>
+              </Stack>
+            </Stack>
+          </Box>
+        </Grid>
+        <Grid item md={6} pl={4}>
+          <Box
+            sx={{
+              border: '1px solid #DFE3E8',
+              borderRadius: '8px',
+              p: 0.3,
+              cursor: 'pointer',
+            }}
+          >
+            <Typography sx={{ fontWeight: 600, fontSize: '12px' }} pl={1} pt={1}>
+              Training Material
+            </Typography>
+
+            <Stack direction="row" alignItems="center" justifyContent="space-between" pb={1}>
+              <Stack pl={1} mt={1.5}>
+                <PdfUploadCustomContent
+                  uploadUrl=""
+                  setImagesPreview={setTrainerPPT}
+                  imagesPreview={trainerPPT}
+                  title="Upload Pdf"
+                  // isMultiple
+                  // onChangeUpdate={updateContentWhenFileChange}
+                  isUpdate={isUpdateData}
+                  // isLogo={true}
+                  imageSize={4}
+                  width="100%"
+                />
+              </Stack>
+              <Stack px={2}>
+                <Box>
+                  <Typography display="flex" alignItems="center">
+                    Platforms <KeyboardArrowDownIcon fontSize="small" />
+                  </Typography>
+                </Box>
+              </Stack>
+            </Stack>
+          </Box>
+        </Grid>
+      </Grid>
+      <Grid container>
+        <Grid item md={6}>
+          <Box
+            sx={{
+              border: '1px solid #DFE3E8',
+              borderRadius: '8px',
+              p: 0.3,
+              cursor: 'pointer',
+            }}
+          >
+            <Typography sx={{ fontWeight: 600, fontSize: '12px' }} pl={1} pt={1}>
+              Activity Sheet
+            </Typography>
+
+            <Stack direction="row" alignItems="center" justifyContent="space-between" pb={1}>
+              <Stack pl={1} mt={1.5}>
+                <PdfUploadCustomContent
+                  uploadUrl=""
+                  setImagesPreview={setTrainerPPT}
+                  imagesPreview={trainerPPT}
+                  title="Upload Pdf"
+                  // isMultiple
+                  // onChangeUpdate={updateContentWhenFileChange}
+                  isUpdate={isUpdateData}
+                  // isLogo={true}
+                  imageSize={4}
+                  width="100%"
+                />
+              </Stack>
+              <Stack px={2}>
+                <Box>
+                  <Typography display="flex" alignItems="center">
+                    Platforms <KeyboardArrowDownIcon fontSize="small" />
+                  </Typography>
+                </Box>
+              </Stack>
             </Stack>
           </Box>
         </Grid>
@@ -809,6 +994,7 @@ export default function CreateContentDialog({
           type="submit"
           variant="contained"
           size="medium"
+          disabled={platforms?.length === 0}
           loading={isSubmitting || loading}
           sx={{ color: 'white' }}
           color="warning"
@@ -820,6 +1006,15 @@ export default function CreateContentDialog({
   );
   return (
     <div>
+      {isOpenPlatform?.status && (
+        <PlatformSelectPopup
+          open={isOpenPlatform?.status}
+          setOpen={setIsOpenPlatform}
+          isUpdate={isOpenPlatform?.data}
+          control={control}
+          watch={watch}
+        />
+      )}
       <Dialog
         open={open}
         onClose={handleClose}
