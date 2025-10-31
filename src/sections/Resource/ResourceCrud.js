@@ -298,6 +298,8 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   // const category = watch('category');
   const urlLink = watch('external_url');
 
+  console.log('urlLink>........', urlLink);
+
   // const types = [
   //   {
   //     label: 'Select..',
@@ -351,15 +353,18 @@ export default function ResourceCrud({ open, setOpen, isUpdate, setResourceData,
   useEffect(() => {
     if (!isExternalUrl) {
       setValue('external_url', '');
+    } else {
+      setValue('external_url', isUpdate?.external_url);
     }
-  }, [isExternalUrl, setValue]);
+  }, [isExternalUrl, isUpdate?.external_url, setValue]);
 
+  // console.log(external_url)
   // const handleRemoveFile = () => {
   //   setFilePreview([]);
   // };
 
   // const extension = filePreview && filePreview[0]?.url.split('.').pop().toLowerCase();
-
+  console.log(isExternalUrl);
   const onSubmit = handleSubmit(async (data) => {
     // Ensure file category is in uppercase
 
