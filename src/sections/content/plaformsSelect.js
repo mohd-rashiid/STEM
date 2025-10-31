@@ -1,16 +1,8 @@
-import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import { useFieldArray, useForm } from 'react-hook-form';
-import { useMemo, useEffect } from 'react';
-import { yupResolver } from '@hookform/resolvers/yup';
-
-import { LoadingButton } from '@mui/lab';
-// @mui
+import { useFieldArray, useFormContext } from 'react-hook-form';
 import {
-  Grid,
   Stack,
   Dialog,
-  CardMedia,
   Typography,
   DialogContent,
   Box,
@@ -18,15 +10,7 @@ import {
   DialogTitle,
   IconButton,
 } from '@mui/material';
-
-// components
-
-import FormProvider, {
-  RHFTextField,
-  RHFRadioGroup,
-  OspSelectAutocomplete,
-} from 'src/components/hook-form';
-import { getAllLabModel } from 'src/server/api/labModel';
+import { OspSelectAutocomplete } from 'src/components/hook-form';
 import { useSelector } from 'react-redux';
 import CloseIcon from '@mui/icons-material/Close';
 
@@ -34,9 +18,13 @@ PlatformSelectPopup.propTypes = {
   open: PropTypes.bool,
   setOpen: PropTypes.func,
   isUpdate: PropTypes.object,
+  // Parent RHF control to bind to external form
+  control: PropTypes.any,
+  // Field path for platforms array, e.g. 'content_materials.video.platforms'
+  name: PropTypes.string,
 };
 
-export default function PlatformSelectPopup({ open, setOpen, isUpdate }) {
+export default function PlatformSelectPopup({ open, setOpen, isUpdate, control, name }) {
   // const theme = useTheme();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const { labModelList } = useSelector((state) => ({
@@ -53,48 +41,10 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate }) {
     })),
   ];
 
-  const AltTextSchema = Yup.object().shape({
-    alt_text: Yup.object().shape({
-      english: Yup.string(),
-      arabic: Yup.string(),
-    }),
-    link: Yup.string(),
-    link_type: Yup.string(),
-  });
-
-  const defaultValues = useMemo(
-    () => ({
-      alt_text: {
-        english: isUpdate?.alt_text?.english || '',
-        arabic: isUpdate?.alt_text?.arabic || '',
-      },
-      link: isUpdate?.link,
-      link_type: isUpdate?.link_type || 'INTERNAL',
-    }),
-    [isUpdate]
-  );
-
-  const methods = useForm({
-    resolver: yupResolver(AltTextSchema),
-    defaultValues,
-  });
-
-  const {
-    reset,
-    handleSubmit,
-    control,
-    watch,
-    formState: { isSubmitting },
-  } = methods;
-
-  const handleClear = () => {
-    reset(defaultValues);
-    handleClose();
-  };
-
-  useEffect(() => {
-    reset(defaultValues);
-  }, [isUpdate, reset, defaultValues]);
+  // Bind to parent's RHF array at dynamic name
+  // We don't keep a local form here; this component directly edits parent's field array
+  const context = useFormContext?.() || {};
+  const ctxControl = control || context.control;
 
   // const onSubmit = handleSubmit(async (data) => {
   //   // console.log(data);
@@ -118,11 +68,12 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate }) {
   ];
 
   const { fields, append, remove, update } = useFieldArray({
-    control,
-    name: 'platforms',
+    control: ctxControl,
+    name: name || 'platforms',
   });
 
-  const platforms = watch('platforms') || [];
+  // Minimal mirror of current values using fields; handlers will use fields directly
+  const platforms = fields || [];
 
   const findPlatformIndex = (type) => fields.findIndex((p) => p.type === type);
   const hasPlatform = (type) => findPlatformIndex(type) !== -1;
@@ -162,7 +113,7 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate }) {
   const handleStemCenterChange = (updated) => {
     const idx = findPlatformIndex('STEM_CENTER');
     if (idx === -1) return;
-    update(idx, { ...platforms[idx], center_categories: updated });
+    update(idx, { ...fields[idx], center_categories: updated });
   };
 
   const selectedLabModelIds = fields[findPlatformIndex('SCHOOL')]?.lab_models || [];

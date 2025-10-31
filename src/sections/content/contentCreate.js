@@ -1,15 +1,15 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { useParams } from 'react-router';
-import { Controller, useFieldArray, useForm } from 'react-hook-form';
+import { useFieldArray, useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { LoadingButton } from '@mui/lab';
-import { useTheme } from '@mui/material/styles';
+// import { useTheme } from '@mui/material/styles';
 import CloseIcon from '@mui/icons-material/Close';
-import useMediaQuery from '@mui/material/useMediaQuery';
+// import useMediaQuery from '@mui/material/useMediaQuery';
 import KeyboardArrowDownIcon from '@mui/icons-material/KeyboardArrowDown';
 import YouTubeIcon from '@mui/icons-material/YouTube';
 // @mui
@@ -35,7 +35,7 @@ import {
 
 import { createContent, updateContentDetails } from 'src/server/api/content';
 
-import { PdfUploadCustom } from 'src/components/CustomFields/pdfUploadNew';
+// import { PdfUploadCustom } from 'src/components/CustomFields/pdfUploadNew';
 import FormProvider, {
   RHFEditor,
   RHFCheckbox,
@@ -61,15 +61,14 @@ export default function CreateContentDialog({
   setOpenContentId,
   isAcademyCourse,
 }) {
-  const theme = useTheme();
-  const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
+  // const theme = useTheme();
+  // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
   const params = useParams();
   const [tabValue, setTabValue] = useState('details');
   // const [isOpenPlatform, setIsOpenPlatform] = useState(true);
 
   const [isOpenPlatform, setIsOpenPlatform] = useState({
     data: {},
-
     status: false,
   });
 
@@ -110,7 +109,7 @@ export default function CreateContentDialog({
   const handleStatusChange = () => {
     setIsFree(!isFree);
   };
-  const [selectedStemCenter, setSelectedStemCenter] = useState([]);
+  // const [selectedStemCenter, setSelectedStemCenter] = useState([]);
 
   const ContentSchema = Yup.object().shape({
     title: Yup.string().required('Title is required'),
@@ -127,10 +126,10 @@ export default function CreateContentDialog({
     // platforms: Yup.array().of(Yup.string()),
 
     platforms: Yup.array()
+      .transform((value) => (Array.isArray(value) ? value.filter((p) => p && p.type) : []))
       .of(
         Yup.object().shape({
-          type: Yup.string().required(),
-
+          type: Yup.string().required('Select a platform type'),
           lab_models: Yup.array()
             .transform((value) =>
               Array.isArray(value)
@@ -138,19 +137,8 @@ export default function CreateContentDialog({
                 : []
             )
             .of(Yup.string())
-            .when('type', {
-              is: 'SCHOOL',
-              then: (schema) => schema.min(1, 'Select at least one lab model').required(),
-              otherwise: (schema) => schema.notRequired(),
-            }),
-
-          center_categories: Yup.array()
-            .of(Yup.string())
-            .when('type', {
-              is: 'STEM_CENTER',
-              then: (schema) => schema.min(1, 'Select at least one category').required(),
-              otherwise: (schema) => schema.notRequired(),
-            }),
+            .notRequired(),
+          center_categories: Yup.array().of(Yup.string()).notRequired(),
         })
       )
       .min(1, 'Select at least one platform')
@@ -201,6 +189,73 @@ export default function CreateContentDialog({
         is_youtube: isUpdate?.is_youtube || true,
         is_free: isFree || true,
         is_preview: isUpdate?.is_preview,
+        content_materials: {
+          video: {
+            video_id: isUpdate?.content_materials?.video?.video_id || isUpdate?.video_url || '',
+            platforms:
+              (isUpdate?.content_materials?.video?.platforms || []).map((p) => ({
+                type: p.type,
+                ...(p.lab_models
+                  ? {
+                      lab_models: p.lab_models.map((lm) => ({ label: lm.title, value: lm._id })),
+                    }
+                  : {}),
+                ...(p.center_categories ? { center_categories: p.center_categories } : {}),
+              })) || [],
+          },
+          student_material: {
+            document_url: isUpdate?.content_materials?.student_material?.document_url || '',
+            platforms:
+              (isUpdate?.content_materials?.student_material?.platforms || []).map((p) => ({
+                type: p.type,
+                ...(p.lab_models
+                  ? {
+                      lab_models: p.lab_models.map((lm) => ({ label: lm.title, value: lm._id })),
+                    }
+                  : {}),
+                ...(p.center_categories ? { center_categories: p.center_categories } : {}),
+              })) || [],
+          },
+          activity_sheet: {
+            document_url: isUpdate?.content_materials?.activity_sheet?.document_url || '',
+            platforms:
+              (isUpdate?.content_materials?.activity_sheet?.platforms || []).map((p) => ({
+                type: p.type,
+                ...(p.lab_models
+                  ? {
+                      lab_models: p.lab_models.map((lm) => ({ label: lm.title, value: lm._id })),
+                    }
+                  : {}),
+                ...(p.center_categories ? { center_categories: p.center_categories } : {}),
+              })) || [],
+          },
+          trainer_ppt: {
+            document_url: isUpdate?.content_materials?.trainer_ppt?.document_url || '',
+            platforms:
+              (isUpdate?.content_materials?.trainer_ppt?.platforms || []).map((p) => ({
+                type: p.type,
+                ...(p.lab_models
+                  ? {
+                      lab_models: p.lab_models.map((lm) => ({ label: lm.title, value: lm._id })),
+                    }
+                  : {}),
+                ...(p.center_categories ? { center_categories: p.center_categories } : {}),
+              })) || [],
+          },
+          trainer_material: {
+            document_url: isUpdate?.content_materials?.trainer_material?.document_url || '',
+            platforms:
+              (isUpdate?.content_materials?.trainer_material?.platforms || []).map((p) => ({
+                type: p.type,
+                ...(p.lab_models
+                  ? {
+                      lab_models: p.lab_models.map((lm) => ({ label: lm.title, value: lm._id })),
+                    }
+                  : {}),
+                ...(p.center_categories ? { center_categories: p.center_categories } : {}),
+              })) || [],
+          },
+        },
         // platforms:
         //   isUpdate?.platforms?.map((p) => ({
         //     type: p?.type || '',
@@ -232,6 +287,13 @@ export default function CreateContentDialog({
       is_youtube: true,
       is_free: true,
       platforms: [],
+      content_materials: {
+        video: { video_id: '', platforms: [] },
+        student_material: { document_url: '', platforms: [] },
+        activity_sheet: { document_url: '', platforms: [] },
+        trainer_ppt: { document_url: '', platforms: [] },
+        trainer_material: { document_url: '', platforms: [] },
+      },
     };
   }, [isUpdate, isFree]);
 
@@ -283,12 +345,50 @@ export default function CreateContentDialog({
     }
   }, [isUpdate]);
 
-  useEffect(() => {
-    setSelectedStemCenter(isUpdate?.center_category);
-  }, [isUpdate?.center_category]);
+  // useEffect(() => {
+  //   setSelectedStemCenter(isUpdate?.center_category);
+  // }, [isUpdate?.center_category]);
 
   const onSubmit = handleSubmit(async (data) => {
     console.log('data =>>>>>>>>>>>>>>>>>>>>>', data);
+    // helper to normalize platforms lists
+    const cleanPlatforms = (arr = []) =>
+      (arr || []).map((p) => {
+        const base = { type: p.type };
+        if (p.lab_models?.length)
+          base.lab_models = p.lab_models.map((lm) => (typeof lm === 'string' ? lm : lm.value));
+        if (p.center_categories?.length) base.center_categories = p.center_categories;
+        return base;
+      });
+
+    // map uploads -> document_url object (first file object if available)
+    // const firstFileObj = (list) =>
+    //   Array.isArray(list) && list[0]
+    //     ? { public_id: list[0]?.public_id, url: list[0]?.url }
+    //     : undefined;
+
+    const content_materials = {
+      video: {
+        video_id: data?.content_materials?.video?.video_id || data?.video_url || '',
+        platforms: cleanPlatforms(data?.content_materials?.video?.platforms),
+      },
+      student_material: {
+        document_url: data?.content_materials?.student_material?.document_url || studentMateriel,
+        platforms: cleanPlatforms(data?.content_materials?.student_material?.platforms),
+      },
+      activity_sheet: {
+        document_url: data?.content_materials?.activity_sheet?.document_url || activitySheet,
+        platforms: cleanPlatforms(data?.content_materials?.activity_sheet?.platforms),
+      },
+      trainer_ppt: {
+        document_url: data?.content_materials?.trainer_ppt?.document_url || trainerPPT,
+        platforms: cleanPlatforms(data?.content_materials?.trainer_ppt?.platforms),
+      },
+      trainer_material: {
+        document_url: data?.content_materials?.trainer_material?.document_url || trainerMaterial,
+        platforms: cleanPlatforms(data?.content_materials?.trainer_material?.platforms),
+      },
+    };
 
     const cleanedPlatformsCreate = platforms.map((p) => {
       const base = { type: p.type };
@@ -313,6 +413,8 @@ export default function CreateContentDialog({
 
     console.log('cleanedPlatformsUpdate =>>>>>', cleanedPlatformsUpdate);
 
+    console.log('trainerPPT=>>>>>>>>>>>>>>>>>>>', trainerPPT);
+
     const CreateCredentials = {
       state: {
         ...data,
@@ -321,6 +423,7 @@ export default function CreateContentDialog({
         pdf_url: trainerPPT,
         course: params?.id,
         platforms: cleanedPlatformsCreate,
+        content_materials,
       },
       dispatch,
       handleClose,
@@ -336,6 +439,7 @@ export default function CreateContentDialog({
         course: params?.id,
         // center_category: selectedStemCenter,
         platforms: cleanedPlatformsUpdate,
+        content_materials,
       },
       ContentId: isUpdate?._id,
       dispatch,
@@ -488,7 +592,7 @@ export default function CreateContentDialog({
     },
   ];
 
-  const [searchLabModel, setSearchLabModel] = useState('');
+  const [searchLabModel] = useState('');
 
   useEffect(() => {
     const credentials = {
@@ -500,9 +604,9 @@ export default function CreateContentDialog({
     dispatch(getAllLabModel(credentials));
   }, [dispatch, searchLabModel]);
 
-  const handleTextFieldChangeLabModel = (event) => {
-    setSearchLabModel(event?.target?.value);
-  };
+  // const handleTextFieldChangeLabModel = (event) => {
+  //   setSearchLabModel(event?.target?.value);
+  // };
 
   const optionLabModel = [
     ...(labModelList?.labModels || []).map((results) => ({
@@ -513,11 +617,11 @@ export default function CreateContentDialog({
 
   console.log(defaultValues);
 
-  const handleToggle = (value) => {
-    setSelectedStemCenter((prev = []) =>
-      prev?.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
-    );
-  };
+  // const handleToggle = (value) => {
+  //   setSelectedStemCenter((prev = []) =>
+  //     prev?.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
+  //   );
+  // };
 
   const selectedLabModelIds = fields[findPlatformIndex('SCHOOL')]?.lab_models || [];
 
@@ -682,15 +786,22 @@ export default function CreateContentDialog({
             <Stack direction="row" alignItems="center" justifyContent="space-between" pr={2}>
               <Stack className="content-video-field" px={2} py={1} width="50%">
                 <RHFTextField
-                  name="video_url"
+                  name="content_materials.video.video_id"
                   label="YouTube Id"
                   type="text"
-                  placeholder="YouTube video URL"
+                  placeholder="YouTube video ID"
                   required={is_preview}
                 />
               </Stack>
               <Stack>
-                <Box onClick={() => setIsOpenPlatform({ status: true })}>
+                <Box
+                  onClick={() =>
+                    setIsOpenPlatform({
+                      status: true,
+                      data: { name: 'content_materials.video.platforms' },
+                    })
+                  }
+                >
                   <Typography display="flex" alignItems="center">
                     Platforms <KeyboardArrowDownIcon fontSize="small" />
                   </Typography>
@@ -763,7 +874,14 @@ export default function CreateContentDialog({
                 />
               </Stack>
               <Stack px={2}>
-                <Box>
+                <Box
+                  onClick={() =>
+                    setIsOpenPlatform({
+                      status: true,
+                      data: { name: 'content_materials.trainer_ppt.platforms' },
+                    })
+                  }
+                >
                   <Typography display="flex" alignItems="center">
                     Platforms <KeyboardArrowDownIcon fontSize="small" />
                   </Typography>
@@ -791,8 +909,8 @@ export default function CreateContentDialog({
               <Stack pl={1} mt={1.5}>
                 <PdfUploadCustomContent
                   uploadUrl=""
-                  setImagesPreview={setTrainerPPT}
-                  imagesPreview={trainerPPT}
+                  setImagesPreview={setStudentMateriel}
+                  imagesPreview={studentMateriel}
                   title="Upload Pdf"
                   // isMultiple
                   // onChangeUpdate={updateContentWhenFileChange}
@@ -803,7 +921,14 @@ export default function CreateContentDialog({
                 />
               </Stack>
               <Stack px={2}>
-                <Box>
+                <Box
+                  onClick={() =>
+                    setIsOpenPlatform({
+                      status: true,
+                      data: { name: 'content_materials.student_material.platforms' },
+                    })
+                  }
+                >
                   <Typography display="flex" alignItems="center">
                     Platforms <KeyboardArrowDownIcon fontSize="small" />
                   </Typography>
@@ -829,8 +954,8 @@ export default function CreateContentDialog({
               <Stack pl={1} mt={1.5}>
                 <PdfUploadCustomContent
                   uploadUrl=""
-                  setImagesPreview={setTrainerPPT}
-                  imagesPreview={trainerPPT}
+                  setImagesPreview={setTrainerMaterial}
+                  imagesPreview={trainerMaterial}
                   title="Upload Pdf"
                   // isMultiple
                   // onChangeUpdate={updateContentWhenFileChange}
@@ -841,7 +966,14 @@ export default function CreateContentDialog({
                 />
               </Stack>
               <Stack px={2}>
-                <Box>
+                <Box
+                  onClick={() =>
+                    setIsOpenPlatform({
+                      status: true,
+                      data: { name: 'content_materials.trainer_material.platforms' },
+                    })
+                  }
+                >
                   <Typography display="flex" alignItems="center">
                     Platforms <KeyboardArrowDownIcon fontSize="small" />
                   </Typography>
@@ -869,8 +1001,8 @@ export default function CreateContentDialog({
               <Stack pl={1} mt={1.5}>
                 <PdfUploadCustomContent
                   uploadUrl=""
-                  setImagesPreview={setTrainerPPT}
-                  imagesPreview={trainerPPT}
+                  setImagesPreview={setActivitySheet}
+                  imagesPreview={activitySheet}
                   title="Upload Pdf"
                   // isMultiple
                   // onChangeUpdate={updateContentWhenFileChange}
@@ -881,7 +1013,14 @@ export default function CreateContentDialog({
                 />
               </Stack>
               <Stack px={2}>
-                <Box>
+                <Box
+                  onClick={() =>
+                    setIsOpenPlatform({
+                      status: true,
+                      data: { name: 'content_materials.activity_sheet.platforms' },
+                    })
+                  }
+                >
                   <Typography display="flex" alignItems="center">
                     Platforms <KeyboardArrowDownIcon fontSize="small" />
                   </Typography>
@@ -1006,15 +1145,6 @@ export default function CreateContentDialog({
   );
   return (
     <div>
-      {isOpenPlatform?.status && (
-        <PlatformSelectPopup
-          open={isOpenPlatform?.status}
-          setOpen={setIsOpenPlatform}
-          isUpdate={isOpenPlatform?.data}
-          control={control}
-          watch={watch}
-        />
-      )}
       <Dialog
         open={open}
         onClose={handleClose}
@@ -1051,6 +1181,16 @@ export default function CreateContentDialog({
           </Tabs>
 
           <FormProvider methods={methods} onSubmit={onSubmit}>
+            {isOpenPlatform?.status && (
+              <PlatformSelectPopup
+                key={isOpenPlatform?.data?.name || 'platform-popup'}
+                open={isOpenPlatform?.status}
+                setOpen={setIsOpenPlatform}
+                isUpdate={isOpenPlatform?.data}
+                control={control}
+                name={isOpenPlatform?.data?.name}
+              />
+            )}
             {tabValue === 'details' && renderCourseForm}
             {tabValue === 'uploads' && uploadSection}
           </FormProvider>
