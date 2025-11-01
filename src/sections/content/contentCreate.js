@@ -93,7 +93,7 @@ export default function CreateContentDialog({
   const [activitySheet, setActivitySheet] = useState([]);
   const [isFree, setIsFree] = useState(true);
 
-  console.log(isFree);
+  console.log('activitySheet =>>>>>>>>>', activitySheet);
 
   const tabOptions = [
     {
@@ -116,12 +116,12 @@ export default function CreateContentDialog({
     description: Yup.string(),
     priority: Yup.number(),
     type: Yup.string(),
-    video_url: Yup.string().when('is_preview', {
-      is: true,
-      then: (schema) => schema.required('Video URL is required for preview content'),
-      otherwise: (schema) => schema,
-    }),
-    is_youtube: Yup.bool(),
+    // video_url: Yup.string().when('is_preview', {
+    //   is: true,
+    //   then: (schema) => schema.required('Video URL is required for preview content'),
+    //   otherwise: (schema) => schema,
+    // }),
+    // is_youtube: Yup.bool(),
     is_preview: Yup.boolean(),
     // platforms: Yup.array().of(Yup.string()),
 
@@ -178,6 +178,45 @@ export default function CreateContentDialog({
     // .required('Platforms are required')
   });
 
+  useEffect(() => {
+    // console.log('isUpdate =>>>>>>>>>', isUpdate);
+    if (isUpdate?._id) {
+      // Set as array of objects with public_id and url properties
+      // Format: [{ public_id: "...", url: "..." }]
+      const studentDoc = isUpdate?.content_materials?.student_material?.document_url;
+      setStudentMateriel(studentDoc && studentDoc.public_id && studentDoc.url ? [studentDoc] : []);
+
+      const activityDoc = isUpdate?.content_materials?.activity_sheet?.document_url;
+      setActivitySheet(
+        activityDoc && activityDoc.public_id && activityDoc.url ? [activityDoc] : []
+      );
+
+      const trainerMaterialDoc = isUpdate?.content_materials?.trainer_material?.document_url;
+      setTrainerMaterial(
+        trainerMaterialDoc && trainerMaterialDoc.public_id && trainerMaterialDoc.url
+          ? [trainerMaterialDoc]
+          : []
+      );
+
+      const trainerPptDoc = isUpdate?.content_materials?.trainer_ppt?.document_url;
+      setTrainerPPT(
+        trainerPptDoc && trainerPptDoc.public_id && trainerPptDoc.url ? [trainerPptDoc] : []
+      );
+      // setTrainingPdfPreview(isUpdate?.training_pdf_url);
+    } else {
+      // Reset to empty arrays when creating new content
+      setStudentMateriel([]);
+      setActivitySheet([]);
+      setTrainerMaterial([]);
+      setTrainerPPT([]);
+    }
+  }, [isUpdate]);
+
+  console.log('trainerPPT =>>>>>>>>>>>>>>>>>>>.', trainerPPT);
+  console.log('studentMateriel =>>>>>>>>>>>>>>>>>>>.', studentMateriel);
+  console.log('activitySheet =>>>>>>>>>>>>>>>>>>>.', activitySheet);
+  console.log('trainerMaterial =>>>>>>>>>>>>>>>>>>>.', trainerMaterial);
+
   const defaultValues = useMemo(() => {
     if (isUpdate?._id) {
       return {
@@ -185,13 +224,13 @@ export default function CreateContentDialog({
         description: isUpdate?.description || '',
         priority: isUpdate?.priority || 0,
         type: isUpdate?.type || '',
-        video_url: isUpdate?.video_url || '',
-        is_youtube: isUpdate?.is_youtube || true,
+        // video_url: isUpdate?.video_url || '',
+        // is_youtube: isUpdate?.is_youtube || true,
         is_free: isFree || true,
         is_preview: isUpdate?.is_preview,
         content_materials: {
           video: {
-            video_id: isUpdate?.content_materials?.video?.video_id || isUpdate?.video_url || '',
+            video_id: isUpdate?.content_materials?.video?.video_id || '',
             platforms:
               (isUpdate?.content_materials?.video?.platforms || []).map((p) => ({
                 type: p.type,
@@ -204,52 +243,52 @@ export default function CreateContentDialog({
               })) || [],
           },
           student_material: {
-            document_url: isUpdate?.content_materials?.student_material?.document_url || '',
+            document_url: isUpdate?.content_materials?.student_material?.document_url?.url || '',
             platforms:
               (isUpdate?.content_materials?.student_material?.platforms || []).map((p) => ({
                 type: p.type,
                 ...(p.lab_models
                   ? {
-                      lab_models: p.lab_models.map((lm) => ({ label: lm.title, value: lm._id })),
+                      lab_models: p.lab_models.map((lm) => ({ label: lm?.title, value: lm?._id })),
                     }
                   : {}),
                 ...(p.center_categories ? { center_categories: p.center_categories } : {}),
               })) || [],
           },
           activity_sheet: {
-            document_url: isUpdate?.content_materials?.activity_sheet?.document_url || '',
+            document_url: isUpdate?.content_materials?.activity_sheet?.document_url?.url || '',
             platforms:
               (isUpdate?.content_materials?.activity_sheet?.platforms || []).map((p) => ({
                 type: p.type,
                 ...(p.lab_models
                   ? {
-                      lab_models: p.lab_models.map((lm) => ({ label: lm.title, value: lm._id })),
+                      lab_models: p.lab_models.map((lm) => ({ label: lm?.title, value: lm?._id })),
                     }
                   : {}),
                 ...(p.center_categories ? { center_categories: p.center_categories } : {}),
               })) || [],
           },
           trainer_ppt: {
-            document_url: isUpdate?.content_materials?.trainer_ppt?.document_url || '',
+            document_url: isUpdate?.content_materials?.trainer_ppt?.document_url?.url || '',
             platforms:
               (isUpdate?.content_materials?.trainer_ppt?.platforms || []).map((p) => ({
                 type: p.type,
                 ...(p.lab_models
                   ? {
-                      lab_models: p.lab_models.map((lm) => ({ label: lm.title, value: lm._id })),
+                      lab_models: p.lab_models.map((lm) => ({ label: lm?.title, value: lm?._id })),
                     }
                   : {}),
                 ...(p.center_categories ? { center_categories: p.center_categories } : {}),
               })) || [],
           },
           trainer_material: {
-            document_url: isUpdate?.content_materials?.trainer_material?.document_url || '',
+            document_url: isUpdate?.content_materials?.trainer_material?.document_url?.url || '',
             platforms:
               (isUpdate?.content_materials?.trainer_material?.platforms || []).map((p) => ({
                 type: p.type,
                 ...(p.lab_models
                   ? {
-                      lab_models: p.lab_models.map((lm) => ({ label: lm.title, value: lm._id })),
+                      lab_models: p.lab_models.map((lm) => ({ label: lm?.title, value: lm?._id })),
                     }
                   : {}),
                 ...(p.center_categories ? { center_categories: p.center_categories } : {}),
@@ -269,8 +308,8 @@ export default function CreateContentDialog({
             ...(p.lab_models
               ? {
                   lab_models: p.lab_models.map((lm) => ({
-                    label: lm.title,
-                    value: lm._id,
+                    label: lm?.title,
+                    value: lm?._id,
                   })),
                 }
               : {}),
@@ -283,8 +322,6 @@ export default function CreateContentDialog({
       description: '',
       priority: 0,
       type: '',
-      video_url: '',
-      is_youtube: true,
       is_free: true,
       platforms: [],
       content_materials: {
@@ -338,12 +375,7 @@ export default function CreateContentDialog({
     reset(defaultValues);
   };
 
-  useEffect(() => {
-    if (isUpdate?._id) {
-      setTrainerPPT(isUpdate?.pdf_url);
-      // setTrainingPdfPreview(isUpdate?.training_pdf_url);
-    }
-  }, [isUpdate]);
+  // Removed duplicate useEffect - file initialization is now handled in the main useEffect above
 
   // useEffect(() => {
   //   setSelectedStemCenter(isUpdate?.center_category);
@@ -355,9 +387,14 @@ export default function CreateContentDialog({
     const cleanPlatforms = (arr = []) =>
       (arr || []).map((p) => {
         const base = { type: p.type };
-        if (p.lab_models?.length)
+        // Only include lab_models when type is SCHOOL
+        if (p.type === 'SCHOOL' && p.lab_models?.length) {
           base.lab_models = p.lab_models.map((lm) => (typeof lm === 'string' ? lm : lm.value));
-        if (p.center_categories?.length) base.center_categories = p.center_categories;
+        }
+        // Only include center_categories when type is STEM_CENTER
+        if (p.type === 'STEM_CENTER' && p.center_categories?.length) {
+          base.center_categories = p.center_categories;
+        }
         return base;
       });
 
@@ -367,44 +404,83 @@ export default function CreateContentDialog({
     //     ? { public_id: list[0]?.public_id, url: list[0]?.url }
     //     : undefined;
 
+    // Helper to get document_url object - ensure we return full object with public_id and url
+    const getDocumentUrl = (formDataPath, stateArray) => {
+      // First check if form data has the document_url (from update mode)
+      const formDoc = formDataPath;
+      if (formDoc && formDoc.public_id && formDoc.url) {
+        return formDoc;
+      }
+      // Otherwise, use the uploaded file from state (single file mode replaces, so use first item)
+      if (stateArray && Array.isArray(stateArray) && stateArray.length > 0) {
+        const file = stateArray[0];
+        if (file && file.public_id && file.url) {
+          return file;
+        }
+      }
+      return undefined;
+    };
+
     const content_materials = {
       video: {
         video_id: data?.content_materials?.video?.video_id || data?.video_url || '',
         platforms: cleanPlatforms(data?.content_materials?.video?.platforms),
       },
       student_material: {
-        document_url: data?.content_materials?.student_material?.document_url || studentMateriel,
+        document_url: getDocumentUrl(
+          data?.content_materials?.student_material?.document_url,
+          studentMateriel
+        ),
         platforms: cleanPlatforms(data?.content_materials?.student_material?.platforms),
       },
       activity_sheet: {
-        document_url: data?.content_materials?.activity_sheet?.document_url || activitySheet,
+        document_url: getDocumentUrl(
+          data?.content_materials?.activity_sheet?.document_url,
+          activitySheet
+        ),
         platforms: cleanPlatforms(data?.content_materials?.activity_sheet?.platforms),
       },
       trainer_ppt: {
-        document_url: data?.content_materials?.trainer_ppt?.document_url || trainerPPT,
+        document_url: getDocumentUrl(
+          data?.content_materials?.trainer_ppt?.document_url,
+          trainerPPT
+        ),
         platforms: cleanPlatforms(data?.content_materials?.trainer_ppt?.platforms),
       },
       trainer_material: {
-        document_url: data?.content_materials?.trainer_material?.document_url || trainerMaterial,
+        document_url: getDocumentUrl(
+          data?.content_materials?.trainer_material?.document_url,
+          trainerMaterial
+        ),
         platforms: cleanPlatforms(data?.content_materials?.trainer_material?.platforms),
       },
     };
 
+    console.log('content_materials =>>>>>>>>>>>>>>>>>>>>>', content_materials);
+
     const cleanedPlatformsCreate = platforms.map((p) => {
       const base = { type: p.type };
-      if (p.lab_models?.length) base.lab_models = p.lab_models;
-      if (p.center_categories?.length) base.center_categories = p.center_categories;
+      // Only include lab_models when type is SCHOOL
+      if (p.type === 'SCHOOL' && p.lab_models?.length) {
+        base.lab_models = p.lab_models.map((lm) => (typeof lm === 'string' ? lm : lm.value));
+      }
+      // Only include center_categories when type is STEM_CENTER
+      if (p.type === 'STEM_CENTER' && p.center_categories?.length) {
+        base.center_categories = p.center_categories;
+      }
       return base;
     });
 
     const cleanedPlatformsUpdate = data?.platforms.map((p) => {
       const base = { type: p.type };
 
-      if (p.lab_models?.length) {
+      // Only include lab_models when type is SCHOOL
+      if (p.type === 'SCHOOL' && p.lab_models?.length) {
         base.lab_models = p.lab_models.map((lm) => (typeof lm === 'string' ? lm : lm.value));
       }
 
-      if (p.center_categories?.length) {
+      // Only include center_categories when type is STEM_CENTER
+      if (p.type === 'STEM_CENTER' && p.center_categories?.length) {
         base.center_categories = p.center_categories;
       }
 
@@ -412,6 +488,7 @@ export default function CreateContentDialog({
     });
 
     console.log('cleanedPlatformsUpdate =>>>>>', cleanedPlatformsUpdate);
+    console.log('cleanedPlatformsCreate =>>>>>', cleanedPlatformsCreate);
 
     console.log('trainerPPT=>>>>>>>>>>>>>>>>>>>', trainerPPT);
 
@@ -420,7 +497,6 @@ export default function CreateContentDialog({
         ...data,
         is_free: isFree,
         // training_pdf_url: trainingPdfPreview,
-        pdf_url: trainerPPT,
         course: params?.id,
         platforms: cleanedPlatformsCreate,
         content_materials,
@@ -435,7 +511,6 @@ export default function CreateContentDialog({
         ...data,
         is_free: isFree,
         // training_pdf_url: trainingPdfPreview,
-        pdf_url: trainerPPT,
         course: params?.id,
         // center_category: selectedStemCenter,
         platforms: cleanedPlatformsUpdate,
@@ -1030,8 +1105,36 @@ export default function CreateContentDialog({
           </Box>
         </Grid>
       </Grid>
+      <Stack
+        direction="row"
+        justifyContent="end"
+        spacing={1}
+        sx={{
+          marginBottom: '1rem',
+          alignItems: 'center',
+        }}
+      >
+        <Button variant="outlined" onClick={handleClose}>
+          Close
+        </Button>
+        <LoadingButton
+          type="submit"
+          variant="contained"
+          size="medium"
+          disabled={platforms?.length === 0}
+          loading={isSubmitting || loading}
+          sx={{ color: 'white' }}
+          color="warning"
+        >
+          Submit Form
+        </LoadingButton>
+      </Stack>
     </Stack>
   );
+
+  const handleRouteNext = () => {
+    setTabValue('uploads');
+  };
 
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
@@ -1084,7 +1187,7 @@ export default function CreateContentDialog({
               label="Title"
               type="text"
               required
-              placeholder="Enter Course Title"
+              placeholder="Enter Content Title"
             />
           </Stack>
           <Stack spacing={1.5} pt={2}>
@@ -1114,33 +1217,30 @@ export default function CreateContentDialog({
           </Stack>
         </Grid>
       </Grid>
-
-      {/* )} */}
-
       <Stack
         direction="row"
+        alignItems="center"
         justifyContent="end"
         spacing={1}
         sx={{
           marginBottom: '1rem',
-          alignItems: 'center',
         }}
       >
-        <Button variant="outlined" onClick={handleClose}>
+        <Button variant="outlined" color="inherit">
           Close
         </Button>
-        <LoadingButton
-          type="submit"
+        <Button
+          onClick={handleRouteNext}
           variant="contained"
-          size="medium"
-          disabled={platforms?.length === 0}
-          loading={isSubmitting || loading}
-          sx={{ color: 'white' }}
           color="warning"
+          sx={{
+            color: 'white',
+          }}
         >
-          Submit Form
-        </LoadingButton>
+          Next
+        </Button>
       </Stack>
+      {/* )} */}
     </Stack>
   );
   return (

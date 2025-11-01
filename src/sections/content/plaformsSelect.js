@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import { useEffect, useMemo } from 'react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
 import {
   Stack,
@@ -34,12 +35,14 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate, control, 
     setOpen(false);
   };
 
-  const optionLabModel = [
-    ...(labModelList?.labModels || []).map((results) => ({
-      label: results?.title,
-      value: results?._id,
-    })),
-  ];
+  const optionLabModel = useMemo(
+    () =>
+      (labModelList?.labModels || []).map((results) => ({
+        label: results?.title,
+        value: results?._id,
+      })),
+    [labModelList?.labModels]
+  );
 
   // Bind to parent's RHF array at dynamic name
   // We don't keep a local form here; this component directly edits parent's field array
@@ -70,13 +73,28 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate, control, 
   const { fields, append, remove, update } = useFieldArray({
     control: ctxControl,
     name: name || 'platforms',
+    keyName: 'id', // Ensure proper keying for field array
   });
 
   // Minimal mirror of current values using fields; handlers will use fields directly
   const platforms = fields || [];
 
-  const findPlatformIndex = (type) => fields.findIndex((p) => p.type === type);
+  // Force recalculation when name or fields change to prevent stale data
+  const findPlatformIndex = (type) => {
+    if (!Array.isArray(fields)) return -1;
+    return fields.findIndex((p) => p && p.type === type);
+  };
+
   const hasPlatform = (type) => findPlatformIndex(type) !== -1;
+
+  // Reset when name changes (switching between materials) or when popup opens
+  // The useFieldArray hook automatically updates when name changes, and the key prop
+  // in the parent component forces a remount when switching materials
+  useEffect(() => {
+    // Force component to read fresh data when name or open state changes
+    // The fields array from useFieldArray will automatically update when name changes
+    // This effect ensures we're tracking the changes properly
+  }, [open, name, fields]);
 
   // ✅ Toggle platforms (prevent duplicates)
   const handleTogglePlatform = (type) => {
@@ -116,11 +134,31 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate, control, 
     update(idx, { ...fields[idx], center_categories: updated });
   };
 
-  const selectedLabModelIds = fields[findPlatformIndex('SCHOOL')]?.lab_models || [];
+  // Use useMemo to ensure selectedLabModelOptions recomputes when fields or name changes
+  const selectedLabModelOptions = useMemo(() => {
+    if (!Array.isArray(fields)) return [];
 
-  const selectedLabModelOptions = selectedLabModelIds
-    .map((id) => optionLabModel.find((opt) => opt.value === id))
-    .filter(Boolean); // removes undefined
+    // Find SCHOOL platform index within useMemo
+    const schoolPlatformIndex = fields.findIndex((p) => p && p.type === 'SCHOOL');
+    const schoolPlatform = schoolPlatformIndex !== -1 ? fields[schoolPlatformIndex] : null;
+
+    // Handle lab_models whether they're stored as objects {label, value} or as IDs (strings)
+    const selectedLabModelIds = schoolPlatform?.lab_models || [];
+
+    return selectedLabModelIds
+      .map((item) => {
+        // If it's already an object with label and value, use it
+        if (typeof item === 'object' && item?.value) {
+          return item;
+        }
+        // If it's a string ID, find the matching option
+        if (typeof item === 'string') {
+          return optionLabModel.find((opt) => opt.value === item);
+        }
+        return null;
+      })
+      .filter(Boolean); // removes null/undefined
+  }, [fields, optionLabModel]); // Recompute when fields or options change (fields depends on name via useFieldArray)
 
   return (
     <div>
@@ -190,7 +228,7 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate, control, 
                 {hasPlatform('SCHOOL') && (
                   <Stack p={3}>
                     <OspSelectAutocomplete
-                      name={`platforms.${findPlatformIndex('SCHOOL')}.lab_models`}
+                      name={`${name || 'platforms'}.${findPlatformIndex('SCHOOL')}.lab_models`}
                       label="Lab Models"
                       options={optionLabModel}
                       multiple

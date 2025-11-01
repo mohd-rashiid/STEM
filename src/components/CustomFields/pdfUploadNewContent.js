@@ -80,11 +80,18 @@ export const PdfUploadCustomContent = ({
             const res = await post(uploadBaseUrl, { file: reader.result });
 
             if (res) {
-              setImagesPreview([...imagesPreview, res]);
+              // If single-file mode (isMultiple is false/undefined), replace the file instead of appending
+              if (!isMultiple) {
+                setImagesPreview([res]);
+              } else {
+                setImagesPreview([...imagesPreview, res]);
+              }
               dispatch(activeSnack({ type: 'success', message: 'Uploaded SuccessFully' }));
               setUploadLoad(false);
             }
           } catch (error) {
+            console.log('error =>>>>>>>>>>>>>>>>>', error);
+
             setUploadLoad(false);
             dispatch(activeSnack({ type: 'error', message: 'Upload Fail' }));
           }
