@@ -1,3 +1,4 @@
+/* eslint-disable no-constant-condition */
 /* eslint-disable no-nested-ternary */
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';

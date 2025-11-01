@@ -109,21 +109,36 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate, control, 
     }
   };
 
-  // ✅ Update lab models only for SCHOOL
-  const handleLabModelsChange = (_, newValue) => {
-    console.log('newValue=>>>>>>>>>.', newValue);
+  // do not remove this
 
+  // ✅ Update lab models only for SCHOOL
+  // const handleLabModelsChange = (_, newValue) => {
+  //   console.log('newValue=>>>>>>>>>.', newValue);
+
+  //   const idx = findPlatformIndex('SCHOOL');
+  //   if (idx === -1) return;
+
+  //   const safe = Array.isArray(newValue) ? newValue : [];
+  //   const values = safe.map((i) => i.value);
+
+  //   console.log('values =>>>>>>>>>>>>>>>>>>>>>', values);
+
+  //   update(idx, {
+  //     ...fields[idx],
+  //     lab_models: values,
+  //   });
+  // };
+
+  const handleLabModelsChange = (_, newValue) => {
     const idx = findPlatformIndex('SCHOOL');
     if (idx === -1) return;
 
     const safe = Array.isArray(newValue) ? newValue : [];
-    const values = safe.map((i) => i.value);
 
-    console.log('values =>>>>>>>>>>>>>>>>>>>>>', values);
-
+    // Save full objects: { label, value }
     update(idx, {
       ...fields[idx],
-      lab_models: values,
+      lab_models: safe,
     });
   };
 
@@ -159,6 +174,8 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate, control, 
       })
       .filter(Boolean); // removes null/undefined
   }, [fields, optionLabModel]); // Recompute when fields or options change (fields depends on name via useFieldArray)
+
+  console.log(`${name || 'platforms'}.${findPlatformIndex('SCHOOL')}.lab_models`);
 
   return (
     <div>
@@ -269,7 +286,7 @@ export default function PlatformSelectPopup({ open, setOpen, isUpdate, control, 
                     justifyContent="start"
                     spacing={1}
                     pl={4}
-                    pt={1}
+                    py={1}
                   >
                     {stemCenterOptions.map((i) => {
                       const idx = findPlatformIndex('STEM_CENTER');

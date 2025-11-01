@@ -121,6 +121,7 @@ export default function Course() {
     { id: '', label: 'No.' },
     { id: 'title', label: 'Title' },
     { id: 'type', label: 'Course Type' },
+    { id: 'platform', label: 'Platform' },
     { id: 'status', label: 'Status' },
     { id: 'action', label: 'Action' },
   ];

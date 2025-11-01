@@ -200,7 +200,7 @@ export default function CollapsibleTableRow({
         {/* <TableCell align="center">Demo</TableCell> */}
         <TableCell align="center">
           <Stack direction="row" alignItems="center" spacing={1}>
-            {row?.is_youtube && <PlayCircleIcon sx={{ color: 'red' }} />}
+            {row?.zzis_youtube && <PlayCircleIcon sx={{ color: 'red' }} />}
 
             {row?.is_pdf && (
               <Box

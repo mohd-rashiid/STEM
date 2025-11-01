@@ -374,6 +374,7 @@ export default function CreateContentDialog({
   const handleClear = () => {
     reset(defaultValues);
   };
+  console.log(watch(`content_materials.trainer_ppt.platforms.${2}.lab_models`));
 
   // Removed duplicate useEffect - file initialization is now handled in the main useEffect above
 
@@ -797,7 +798,7 @@ export default function CreateContentDialog({
               justifyContent="start"
               spacing={1}
               pl={4}
-              pt={1}
+              py={1}
             >
               {stemCenterOptions.map((i) => {
                 const idx = findPlatformIndex('STEM_CENTER');
@@ -855,7 +856,7 @@ export default function CreateContentDialog({
               pb: 0.5,
             }}
           >
-            <Typography sx={{ fontWeight: 600, fontSize: '12px' }} pl={3} pt={2}>
+            <Typography sx={{ fontWeight: 600, fontSize: '12px' }} pl={1} pt={1}>
               Video
             </Typography>
             <Stack direction="row" alignItems="center" justifyContent="space-between" pr={2}>
@@ -883,7 +884,7 @@ export default function CreateContentDialog({
                 </Box>
               </Stack>
             </Stack>
-            {watch('video_url') && (
+            {watch('content_materials.video.video_id') && (
               <Stack
                 direction="row"
                 alignItems="center"
@@ -906,7 +907,7 @@ export default function CreateContentDialog({
                       }}
                       color="error"
                     />
-                    https://www.youtube.com/watch?v{watch('video_url')}
+                    https://www.youtube.com/watch?v{watch('content_materials.video.video_id')}
                   </Typography>
                 </Stack>
                 <IconButton
@@ -1251,8 +1252,8 @@ export default function CreateContentDialog({
         aria-labelledby="responsive-dialog-title"
         PaperProps={{
           sx: {
-            minWidth: '1000px',
-            maxWidth: 'none', // disable the default maxWidth (600px)
+            minWidth: '800px',
+            maxWidth: '900px', // disable the default maxWidth (600px)
             borderRadius: 2,
           },
         }}
