@@ -210,7 +210,7 @@ export default function CollapsibleTableRow({
               ? row?.platforms?.map((i, key) => (
                   <Label
                     key={key}
-                    color="warning"
+                    color="success"
                     sx={{
                       borderRadius: '6px',
                       padding: '4px 8px',

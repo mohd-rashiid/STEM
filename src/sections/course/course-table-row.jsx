@@ -83,7 +83,7 @@ export default function CourseTableRow({
 
       <TableCell>{title}</TableCell>
 
-      {(sort === 'academy_course' || sort === 'all') && (
+      {(sort === 'ACADEMY' || sort === '') && (
         <>
           <TableCell>{base_price ? `₹${base_price}` : '---'}</TableCell>
           <TableCell>

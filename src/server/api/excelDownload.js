@@ -7,7 +7,7 @@ export const getExcelDetails = createAsyncThunk(
   'static/excel-download',
   async ({
     module_type,
-    sort,
+    platform,
     date,
     search,
     partner,
@@ -31,7 +31,7 @@ export const getExcelDetails = createAsyncThunk(
   }) => {
     try {
       const response = await get(
-        `/static/admin/excel-download/${module_type || ''}?listType=${listType || ''}&sort=${sort || ''}&search=${
+        `/static/admin/excel-download/${module_type || ''}?listType=${listType || ''}&platform=${platform || ''}&search=${
           search || ''
         }&lab_model=${lab_model || ''}&dateFrom=${(date && date.from) || ''}&dateTo=${
           (date && date.to) || ''
