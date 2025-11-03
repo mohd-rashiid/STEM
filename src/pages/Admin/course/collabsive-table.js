@@ -225,7 +225,7 @@ export function CollapsibleTable({ CourseDetails }) {
             </Table>
           </Scrollbar>
         </TableContainer>
-      </Card>{' '}
+      </Card>
       <TablePaginationCustom
         count={totalPage || 0}
         page={table.page}
