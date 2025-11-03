@@ -73,6 +73,8 @@ import PartnerRegistrationView from 'src/sections/auth/partnerRegistration/partn
 import SchoolCourseSingleView from 'src/pages/School/course/SchoolCourseSingleView';
 import SchoolContentView from 'src/pages/School/course/SchoolContentView';
 import StudentSchoolView from 'src/pages/School/student/StudetnList-View';
+import CompanyPromotorRegistrationView from 'src/sections/auth/partnerRegistration/company-promotor-registration-view';
+import ResourcePartnerView from 'src/pages/Partner/resource/Resource-partner-view';
 
 const PartnerCommissionAdmin = lazy(
   () => import('src/pages/Admin/partnerCommission/PartnerCommission-all-list')
@@ -409,6 +411,20 @@ const publicRoutes = [
       >
         {/* <PartnerRegistration /> */}
         <PartnerRegistrationView />
+      </RegisterLayout>
+    ),
+  },
+  {
+    path: 'company-promotor/registration',
+    element: (
+      <RegisterLayout
+        name="Company Promotor"
+        image={PartnerBg}
+        text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
+        route={paths.public.partner_login}
+      >
+        {/* <PartnerRegistration /> */}
+        <CompanyPromotorRegistrationView />
       </RegisterLayout>
     ),
   },
@@ -770,6 +786,10 @@ const partnerRoutes = [
   { path: 'partner-type', element: <PartnerTypePartnerView /> },
   { path: 'registrations-partner', element: <PartneredRegistrations /> },
   { path: 'registrations-view/:id', element: <PartnerRegistrationsView /> },
+  {
+    path: 'resource',
+    element: <ResourcePartnerView />,
+  },
 ];
 
 // school user (school admin)

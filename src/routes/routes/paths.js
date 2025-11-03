@@ -91,6 +91,7 @@ export const paths = {
     partner_view: (id) => `${ROOTS.DASHBOARD}/partner/${id}`,
     partner: `${ROOTS.DASHBOARD}/partner`,
     partner_type: `${ROOTS.DASHBOARD}/partner-type`,
+    partner_resource: `${ROOTS.DASHBOARD}/resource`,
 
     sale: `${ROOTS.DASHBOARD}/sale`,
     sale_view: (id) => `${ROOTS.DASHBOARD}/sale/${id}`,
