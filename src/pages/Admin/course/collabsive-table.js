@@ -85,10 +85,10 @@ export function CollapsibleTable({ CourseDetails }) {
     { id: '', label: 'No.' },
     { id: 'title', label: 'Title' },
     { id: 'subcontent', label: 'Sub Contents' },
+    { id: 'platform', label: 'Platforms' },
 
     { id: 'is_free', label: 'Status' },
     { id: 'action', label: 'Action' },
-    { id: '', label: '' },
   ];
 
   // Add 'Sub Content' only if it's an Academy Course
@@ -98,8 +98,8 @@ export function CollapsibleTable({ CourseDetails }) {
 
   // Add 'Subscription' column only for non-Academy Courses
   if (!isAcademyCourse) {
-    const materialsIndex = TABLE_HEAD.findIndex((item) => item.id === 'materials');
-    TABLE_HEAD.splice(materialsIndex, 0, { id: 'subscription', label: 'Subscription' });
+    const insertIndex = TABLE_HEAD.length - 1; // second last position
+    TABLE_HEAD.splice(insertIndex, 0, { id: 'subscription', label: 'Subscription' });
   }
 
   return (

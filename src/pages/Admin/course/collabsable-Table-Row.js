@@ -56,6 +56,8 @@ export default function CollapsibleTableRow({
   const [selectedSubItem, setSelectedSubItem] = useState(null);
   const [anchorEl, setAnchorEl] = useState(null);
 
+  console.log(row);
+
   const handleOpenPopover = (event, item) => {
     setAnchorEl(event.currentTarget);
     setSelectedSubItem(item);
@@ -128,6 +130,18 @@ export default function CollapsibleTableRow({
 
   const { isUpdateAllowed, isDeleteAllowed } = usePermission('CONTENT');
 
+  const handlePlatformName = (platformName) => {
+    if (platformName === 'ACADEMY') {
+      return 'Academy';
+    }
+    if (platformName === 'SCHOOL') {
+      return 'School';
+    }
+    if (platformName === 'STEM_CENTER') {
+      return 'Stem Center';
+    }
+    return '';
+  };
   return (
     <>
       {openCreateSubContentDialog && (
@@ -190,15 +204,35 @@ export default function CollapsibleTableRow({
             </Button>
           )}
         </TableCell>
+        <TableCell>
+          <Stack direction="column" spacing={1}>
+            {row?.platforms?.length > 0
+              ? row?.platforms?.map((i, key) => (
+                  <Label
+                    key={key}
+                    color="warning"
+                    sx={{
+                      borderRadius: '6px',
+                      padding: '4px 8px',
+                      width: 'fit-content',
+                      textTransform: 'capitalize',
+                    }}
+                  >
+                    {handlePlatformName(i?.type)}
+                  </Label>
+                ))
+              : '---'}
+          </Stack>
+        </TableCell>
 
-        <TableCell align="center">
+        <TableCell align="start">
           <Label color={row?.is_free ? 'success' : 'warning'} sx={{ width: '59px' }}>
             {row?.is_free ? 'Free' : 'Paid'}
           </Label>
         </TableCell>
 
         {/* <TableCell align="center">Demo</TableCell> */}
-        <TableCell align="center">
+        {/* <TableCell align="center">
           <Stack direction="row" alignItems="center" spacing={1}>
             {row?.zzis_youtube && <PlayCircleIcon sx={{ color: 'red' }} />}
 
@@ -214,7 +248,7 @@ export default function CollapsibleTableRow({
               <Box component="img" src={trainingPdfimage} sx={{ width: 22, height: 22 }} />
             )}
           </Stack>
-        </TableCell>
+        </TableCell> */}
 
         <TableCell align="left">
           <Switch
