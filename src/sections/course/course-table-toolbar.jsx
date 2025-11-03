@@ -194,11 +194,13 @@ export default function CourseTableToolbar({
               )}
             />
           ))}
+
         <Box display="flex" alignItems="center" justifyContent="center" width="70%" gap={2}>
-          {/* <Stack width="100%"> */}
+          {/* <Grid> */}
           <Autocomplete
             id="state-select-demo"
             options={optionCategory}
+            size="small"
             autoHighlight
             sx={{
               width: '100%',
@@ -223,6 +225,7 @@ export default function CourseTableToolbar({
             id="state-select-demo"
             options={optionGrade}
             autoHighlight
+            size="small"
             sx={{
               width: '100%',
             }}
@@ -240,12 +243,14 @@ export default function CourseTableToolbar({
               />
             )}
           />
+          {/* </Grid> */}
+          {/* <Stack width="100%"> */}
           {/* </Stack> */}
           <Stack direction="row" alignItems="center" spacing={1}>
             {paymentTypes?.map((type) => (
               <Button
                 variant={paymentType === type?.value ? 'contained' : 'outlined'}
-                color="success"
+                color="warning"
                 onClick={(e) => handleChangePaymentType(e, type.value)}
               >
                 {type?.label}

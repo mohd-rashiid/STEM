@@ -86,7 +86,6 @@ export function CollapsibleTable({ CourseDetails }) {
     { id: 'title', label: 'Title' },
     { id: 'subcontent', label: 'Sub Contents' },
 
-    { id: 'materials', label: 'Materials' },
     { id: 'is_free', label: 'Status' },
     { id: 'action', label: 'Action' },
     { id: '', label: '' },
