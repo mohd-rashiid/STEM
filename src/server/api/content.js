@@ -55,22 +55,41 @@ export const getAllContents = createAsyncThunk(
 
 export const getAllBulkContents = createAsyncThunk(
   'content-bulk/list',
-  async ({ page, search, limit, courseId, school, dispatch }) => {
+  async (
+    { page, search, limit, courseId, school },
+    { dispatch } // ✅ properly extract dispatch
+  ) => {
     try {
-      console.log('fdfdfdf fdfd');
+      const queryParams = new URLSearchParams();
 
-      const response = await get(
-        `/content/admin/bulk/all?page=${page || 1}&search=${search || ''}&limit=${
-          limit || 5
-        }&course=${courseId ?? ''}&school=${school || ''}`
-      );
+      if (page) queryParams.append('page', page);
+      if (search) queryParams.append('search', search);
+      queryParams.append('limit', limit || 5);
+      if (courseId) queryParams.append('course', courseId);
+      if (school) queryParams.append('school', school);
+
+      const response = await get(`/content/admin/bulk/all?${queryParams.toString()}`);
+
       if (response) {
         return response;
       }
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: 'Something went wrong',
+        })
+      );
+
+      throw new Error('Something went wrong');
     } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'Failed to fetch bulk contents',
+        })
+      );
+      throw error?.response?.data?.message || error.message;
     }
   }
 );
