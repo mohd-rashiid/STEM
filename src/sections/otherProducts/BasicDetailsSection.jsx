@@ -41,8 +41,14 @@ export default function BasicDetailsSection({
 
   return (
     <Box>
-      <Stack mb={3}>
-        <RHFTextField name="title" type="text" label="Title" />
+      <Stack direction="row" alignItems="center" spacing={2}>
+        <Stack mb={3} width="50%">
+          <RHFTextField name="title" type="text" label="Title" required />
+        </Stack>
+        <Stack mb={3} width="50%" direction="row" alignItems="center">
+          <RHFSwitch name="is_show_title" color="success" sx={{ mr: 0 }} />
+          <Typography variant="subtitle2">Show Title</Typography>
+        </Stack>
       </Stack>
 
       <Stack mb={3}>

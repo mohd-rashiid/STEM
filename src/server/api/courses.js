@@ -10,9 +10,9 @@ export const getAllCourses = createAsyncThunk(
   async ({ page, limit, search, school, sort, labModel, dispatch }) => {
     try {
       const response = await get(
-        `/course/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 5}&sort=${
+        `/course/all?page=${page ?? 1}&search=${search ?? ''}&limit=${limit ?? 10}&sort=${
           sort || ''
-        }&school=${school || ''}&lab_model=${labModel ?? ''}`
+        }&school=${school || ''}`
       );
       return response;
     } catch (error) {
@@ -41,7 +41,7 @@ export const getAllCoursesList = createAsyncThunk(
     try {
       const response = await get(
         `/course/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit || 5
+          limit || 10
         }&school=${school || ''}&lab_model=${lab_model || ''}&class=${classID || ''}&dateFrom=${
           date?.from || ''
         }&dateTo=${date?.to || ''}&sort=${sort || ''}&category=${category || ''}&grade=${grade || ''}&course_type=${course_type || ''}`

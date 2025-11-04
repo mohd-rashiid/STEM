@@ -38,15 +38,39 @@ export const createResource = createAsyncThunk(
 
 export const getAllResources = createAsyncThunk(
   'resource/list',
-  async ({ page, search, dispatch, fileType, limit, category, labModel, course, exam }) => {
+  async ({
+    page,
+    search,
+    dispatch,
+    fileType,
+    limit,
+    category,
+    labModel,
+    course,
+    exam,
+    Platform,
+  }) => {
     try {
-      const response = await get(
-        `/resources/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit || 5
-        }&category=${category || ''}&lab_models=${labModel || ''}&courses=${course || ''}&exam=${
-          exam || ''
-        }&media_type=${fileType || ''}`
-      );
+      // const response = await get(
+      //   `/resources/admin/all?page=${page && page}&search=${search && search}&limit=${
+      //     limit || 5
+      //   }&category=${category || ''}&lab_models=${labModel || ''}&courses=${course || ''}&exam=${
+      //     exam || ''
+      //   }&media_type=${fileType || ''}&platform=${Platform || ''}`
+      // );
+      const queryParams = new URLSearchParams();
+
+      if (page) queryParams.append('page', page);
+      if (search) queryParams.append('search', search);
+      queryParams.append('limit', limit || 5);
+      if (category) queryParams.append('center_categories', category);
+      if (labModel) queryParams.append('lab_models', labModel);
+      if (course) queryParams.append('courses', course);
+      if (exam) queryParams.append('exam', exam);
+      if (fileType) queryParams.append('media_type', fileType);
+      if (Platform) queryParams.append('platform', Platform);
+
+      const response = await get(`/resources/admin/all?${queryParams.toString()}`);
       console.log(response);
       if (response) {
         return response;

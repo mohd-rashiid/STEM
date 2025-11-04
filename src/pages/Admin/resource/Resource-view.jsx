@@ -55,6 +55,7 @@ export default function ResourceView() {
   const [resourceData, setResourceData] = useState({});
   const [category, setCategory] = useState('');
   const [fileType, setSlectedFiletype] = useState('');
+  const [platFormTypeType, setSlectedPlatFormType] = useState('');
 
   const [searchText, setSearchText] = useState();
   const [sortDate, setSortDate] = useState({
@@ -88,20 +89,28 @@ export default function ResourceView() {
     TABLE_HEAD.splice(4, 0, { id: 'exam', label: 'Exam' });
   }
 
+  // console.log('category>>>>>>>>>>>', category);
+
   useEffect(() => {
     let file_Type;
 
     if (fileType) {
       file_Type = fileType.value.toUpperCase();
     }
+    // let platform_Type;
 
+    // if (platFormTypeType) {
+    //   platform_Type = platFormTypeType.va                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  lue;
+    // }
+    // console.log('platform_Type', platFormTypeType);
     const credentials = {
       page: pageResource,
       search: searchText || '',
       limit: 18,
       dispatch,
-      category,
+      category: category?.value,
       fileType: file_Type,
+      Platform: platFormTypeType,
       labModel: selectedLabModel?.value,
       course: selectedCourse?.value,
     };
@@ -117,6 +126,7 @@ export default function ResourceView() {
     fileType,
     selectedLabModel?.value,
     selectedCourse?.value,
+    platFormTypeType,
   ]);
 
   useEffect(() => {
@@ -221,15 +231,26 @@ export default function ResourceView() {
             category={category}
             setCategory={setCategory}
             setSlectedFiletype={setSlectedFiletype}
+            setSlectedPlatFormType={setSlectedPlatFormType}
+            platFormTypeType={platFormTypeType}
             setPageResource={setPageResource}
           />
         </Card>
         {loading ? (
-          <CircularProgress size={35} color="inherit" sx={{ display: 'flex', m: 'auto', mt: 1 }} />
+          <Stack height="350px" alignItems="center" justifyContent="center">
+            <Box display="flex" justifyContent="center" alignItems="center">
+              <CircularProgress
+                size={35}
+                color="inherit"
+                sx={{ display: 'flex', m: 'auto', mt: 1 }}
+              />
+            </Box>
+          </Stack>
         ) : (
           <Box
             gap={3}
             display="grid"
+            // sx={{ minHeight: '400px' }}
             mt={2}
             gridTemplateColumns={{
               xs: 'repeat(1, 1fr)',

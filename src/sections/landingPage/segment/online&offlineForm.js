@@ -11,12 +11,13 @@ import {
   Typography,
   CardContent,
 } from '@mui/material';
+import PropType from 'prop-types';
 
 // import { paths } from 'src/routes/routes/paths';
 
 import { useDevice } from '../hooks/useResponsive';
 
-function Form() {
+function Form({ link }) {
   const { isMobile } = useDevice();
 
   return (
@@ -72,7 +73,7 @@ function Form() {
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" sx={{ pt: 0 }}>
-                  <Link href="/contactUs" target="_blank" rel="noreferrer">
+                  <Link href={link} target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       size="large"
@@ -150,7 +151,7 @@ function Form() {
                 </Stack>
                 {/* Submit Button */}
                 <Stack display="flex" sx={{ pt: 3 }}>
-                  <Link href="/contactUs" target="_blank" rel="noreferrer">
+                  <Link href={link} target="_blank" rel="noreferrer">
                     <Button
                       variant="contained"
                       size="large"
@@ -171,3 +172,6 @@ function Form() {
 }
 
 export default Form;
+Form.propTypes = {
+  link: PropType.any,
+};

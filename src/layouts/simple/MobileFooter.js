@@ -251,14 +251,11 @@ function MobileFooter({ company, quick }) {
               All rights reserved.
               <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 Powered by &nbsp;
-                {/* <a href="https://osperb.com/" style={{ textDecoration: 'none', color: '#2B70F5' }}>
-                  osperb
-                </a> */}
                 <a
                   href="https://STEM-xpert.com/"
                   style={{ textDecoration: 'none', color: '#2B70F5' }}
                 >
-                  {' '}
+                  {/* osperb */}
                   STEM-Xpert
                 </a>
               </span>

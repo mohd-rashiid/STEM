@@ -7,6 +7,7 @@ import { useDropzone } from 'react-dropzone';
 import { HTML5Backend } from 'react-dnd-html5-backend';
 // eslint-disable-next-line import/no-extraneous-dependencies
 import { useDrag, useDrop, DndProvider } from 'react-dnd';
+import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 
 import DeleteIcon from '@mui/icons-material/Delete';
 import {
@@ -291,9 +292,36 @@ export const ResourceFileUpload = ({
             <div {...getRootProps()}>
               <input {...getInputProps()} />
               <Stack flexDirection="row" alignItems="center">
-                <Button variant="outlined" color="inherit" sx={{ color: 'gray' }}>
+                {/* <Button variant="outlined" color="inherit" sx={{ color: 'gray' }}>
                   {title || 'Select File'}{' '}
                   {uploadLoad && <CircularProgress size={14} sx={{ mx: 1 }} />}
+                </Button> */}
+                <Button
+                  variant="outlined"
+                  color="inherit"
+                  startIcon={<CloudUploadIcon />}
+                  sx={{
+                    border: '1px dashed #d3d3d3',
+                    backgroundColor: '#919EAB33',
+                    color: '#6b7280',
+                    textTransform: 'none',
+                    borderRadius: '8px',
+                    fontSize: '12px',
+                    padding: '5px 10px',
+                    width: 180,
+                    height: 48,
+                    justifyContent: 'center',
+                    '&:hover': {
+                      backgroundColor: '#f3f4f6',
+                      borderColor: '#c5c5c5',
+                    },
+                  }}
+                >
+                  {uploadLoad ? (
+                    <CircularProgress size={18} sx={{ color: '#6b7280' }} />
+                  ) : (
+                    title || 'Upload file'
+                  )}
                 </Button>
                 {fileSizeIssue && (
                   <Chip sx={{ mx: 1 }} label={fileSizeIssue} color="error" variant="outlined" />
@@ -305,106 +333,126 @@ export const ResourceFileUpload = ({
       )}
 
       {theme?.type === 'basic' && imagesPreview?.length >= 1 && !isNoPreview && (
-        <Stack flexDirection="row">
+        <Stack flexDirection="row" alignItems="baseLine">
           {imagesPreview?.map((img, key) => (
-            <Stack
-              key={key}
-              sx={{ mt: 3, width: '100%', backgroundColor: 'ThreeDFace', borderRadius: 1, p: 1 }}
-              direction="row"
-              alignItems="center"
-              justifyContent="space-between"
-              mr={2}
-            >
-              {
-                // eslint-disable-next-line no-nested-ternary
-                extension === 'pdf' ? (
-                  <Stack direction="row" alignItems="center">
-                    <img
-                      alt={img?.public_id}
-                      src={download}
-                      style={{
-                        width: '80px',
-                        height: '60px',
-                        objectFit: 'contain',
-                        filter:
-                          deleteLoad?.status && deleteLoad?.id === img?.public_id
-                            ? 'grayscale(1)'
-                            : 'none',
-                      }}
-                    />
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
-                      <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
-                    </Box>
-                  </Stack>
-                ) : // eslint-disable-next-line no-nested-ternary
-                extension === videoExtensions ? (
-                  <Stack direction="row" alignItems="center">
-                    <img
-                      alt={img?.public_id}
-                      src="/assets/icons/files/ic_video.svg"
-                      style={{
-                        width: '60px',
-                        height: '50px',
-                        objectFit: 'contain',
-                        filter:
-                          deleteLoad?.status && deleteLoad?.id === img?.public_id
-                            ? 'grayscale(1)'
-                            : 'none',
-                      }}
-                    />
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
-                      <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
-                    </Box>
-                  </Stack>
-                ) : extension === imageExtensions ? (
-                  <Stack direction="row" alignItems="center">
-                    <img
-                      alt={img?.public_id}
-                      src={img?.url}
-                      style={{
-                        width: '80px',
-                        height: '60px',
-                        objectFit: 'contain',
-                        filter:
-                          deleteLoad?.status && deleteLoad?.id === img?.public_id
-                            ? 'grayscale(1)'
-                            : 'none',
-                      }}
-                    />
-                  </Stack>
-                ) : (
-                  <Stack direction="row" alignItems="center">
-                    <img
-                      alt={img?.public_id}
-                      src="/assets/icons/files/ic_document.svg"
-                      style={{
-                        width: '60px',
-                        height: '50px',
-                        objectFit: 'contain',
-                        filter:
-                          deleteLoad?.status && deleteLoad?.id === img?.public_id
-                            ? 'grayscale(1)'
-                            : 'none',
-                      }}
-                    />
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '30px' }}>
-                      <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
-                    </Box>
-                  </Stack>
-                )
-              }
+            <>
+              <Stack
+                key={key}
+                sx={{ mt: 3, width: '100%', backgroundColor: 'ThreeDFace', borderRadius: 1, p: 1 }}
+                direction="row"
+                alignItems="center"
+                justifyContent="space-between"
+                // mr={2}
+              >
+                {
+                  // eslint-disable-next-line no-nested-ternary
+                  extension === 'pdf' ? (
+                    <Stack direction="row" alignItems="center">
+                      <img
+                        alt={img?.public_id}
+                        src={download}
+                        style={{
+                          width: '80px',
+                          height: '60px',
+                          objectFit: 'contain',
+                          filter:
+                            deleteLoad?.status && deleteLoad?.id === img?.public_id
+                              ? 'grayscale(1)'
+                              : 'none',
+                        }}
+                      />
+                      <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '90%' }}>
+                        <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
+                      </Box>
+                    </Stack>
+                  ) : // eslint-disable-next-line no-nested-ternary
+                  extension === videoExtensions ? (
+                    <Stack direction="row" alignItems="center">
+                      <img
+                        alt={img?.public_id}
+                        src="/assets/icons/files/ic_video.svg"
+                        style={{
+                          // width: '60px',
+                          // height: '50px',
+                          width: '20px',
+                          height: '20px',
+                          objectFit: 'contain',
+                          filter:
+                            deleteLoad?.status && deleteLoad?.id === img?.public_id
+                              ? 'grayscale(1)'
+                              : 'none',
+                        }}
+                      />
+                      <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '90%' }}>
+                        <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
+                      </Box>
+                    </Stack>
+                  ) : extension === imageExtensions ? (
+                    <Stack direction="row" alignItems="center">
+                      <img
+                        alt={img?.public_id}
+                        src={img?.url}
+                        style={{
+                          // width: '80px',
+                          // height: '60px',
+                          width: '20px',
+                          height: '20px',
+                          objectFit: 'contain',
+                          filter:
+                            deleteLoad?.status && deleteLoad?.id === img?.public_id
+                              ? 'grayscale(1)'
+                              : 'none',
+                        }}
+                      />
+                    </Stack>
+                  ) : (
+                    <Stack direction="row" alignItems="center">
+                      <img
+                        alt={img?.public_id}
+                        // src="/assets/icons/files/ic_document.svg"
+                        src="/assets/icons/files/pdf.svg"
+                        style={{
+                          width: '20px',
+                          height: '20px',
+                          objectFit: 'contain',
+                          marginRight: '10px',
+                          filter:
+                            deleteLoad?.status && deleteLoad?.id === img?.public_id
+                              ? 'grayscale(1)'
+                              : 'none',
+                        }}
+                      />
+                      <Box sx={{ display: 'flex', flexWrap: 'wrap', width: '90%' }}>
+                        <Typography sx={{ fontSize: '12px' }}>{img?.url}</Typography>
+                      </Box>
+                    </Stack>
+                  )
+                }
+                {/* {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
+                <CircularProgress size={14} sx={{ mx: 1 }} />
+              ) : (
+                <IconButton
+                  onClick={() => handleRemove(img?.public_id)}
+                  // color="error"
+                  sx={{ width: 30, height: 30, mx: 1 }}
+                >
+                  <DeleteIcon fontSize="small" />
+                </IconButton>
+              )} */}
+              </Stack>
+
               {deleteLoad?.status && deleteLoad?.id === img?.public_id ? (
                 <CircularProgress size={14} sx={{ mx: 1 }} />
               ) : (
                 <IconButton
                   onClick={() => handleRemove(img?.public_id)}
-                  color="error"
+                  // color="error"
                   sx={{ width: 30, height: 30, mx: 1 }}
                 >
                   <DeleteIcon fontSize="small" />
                 </IconButton>
               )}
-            </Stack>
+            </>
           ))}
         </Stack>
       )}
