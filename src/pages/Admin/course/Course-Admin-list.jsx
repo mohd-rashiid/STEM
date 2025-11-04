@@ -108,6 +108,11 @@ export default function Course() {
   });
 
   const [sort, setSort] = useState('all');
+  const [selectCategory, setSelectCategory] = useState('');
+  const [selectGrade, setSelectGrade] = useState('');
+  const [paymentType, setPaymentType] = useState('');
+
+  console.log(selectCategory);
 
   const [tableData, setTableData] = useState([]);
   const totalPage = courseList?.total;
@@ -134,6 +139,9 @@ export default function Course() {
       limit: table.rowsPerPage,
       lab_model: selectedLabModel?.value,
       classID: selectedClass?.value,
+      category: selectCategory?.value,
+      grade: selectGrade?.value,
+      course_type: paymentType,
 
       dispatch,
     };
@@ -147,6 +155,9 @@ export default function Course() {
     selectedLabModel?.value,
     sortDate,
     sort,
+    selectCategory?.value,
+    selectGrade?.value,
+    paymentType,
   ]);
 
   useEffect(() => {
@@ -278,7 +289,8 @@ export default function Course() {
     table.setPage(0);
   };
 
-  console.log(sort);
+  console.log(selectCategory);
+  console.log(selectGrade);
 
   return (
     <>
@@ -427,6 +439,12 @@ export default function Course() {
             setSelectedLabModel={setSelectedLabModel}
             setPage={setPage}
             setSort={setSort}
+            setSelectCategory={setSelectCategory}
+            selectCategory={selectCategory}
+            selectGrade={selectGrade}
+            setSelectGrade={setSelectGrade}
+            setPaymentType={setPaymentType}
+            paymentType={paymentType}
           />
           {!table?.dense && (selectedClass?.label || searchText || selectedLabModel?.label) && (
             <CourseFiltersResult

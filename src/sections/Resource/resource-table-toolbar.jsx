@@ -38,6 +38,7 @@ export default function ResourceTableToolbar({
   setSlectedFiletype,
   resourcesCount,
   setPageResource,
+  setSlectedPlatFormType,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -127,7 +128,13 @@ export default function ResourceTableToolbar({
     });
     setPageResource(1);
   };
-
+  const handilPlatFormTypeAutocompleteChange = (e, newValue) => {
+    setSlectedPlatFormType({
+      value: newValue?.value || '',
+      label: newValue?.label || '',
+    });
+    setPageResource(1);
+  };
   // const handleExamTextFieldChange = (event) => {
   //   setExamSearchText(event.target.value);
   // };
@@ -210,7 +217,24 @@ export default function ResourceTableToolbar({
       value: 'other',
     },
   ];
-
+  const platFormType = [
+    {
+      label: 'All',
+      value: '',
+    },
+    {
+      label: 'Academy',
+      value: 'ACADEMY',
+    },
+    {
+      label: 'School',
+      value: 'SCHOOL',
+    },
+    {
+      label: 'Software',
+      value: 'STEM_CENTER',
+    },
+  ];
   return (
     <>
       <Stack spacing={2} m={2} direction="row">
@@ -314,7 +338,31 @@ export default function ResourceTableToolbar({
             />
           )}
         />
-
+        <Autocomplete
+          id="partnerType-select-demo"
+          sx={{ width: 300 }}
+          options={platFormType}
+          autoHighlight
+          size="small"
+          className="small-select"
+          getOptionLabel={(option) => option.label}
+          onChange={handilPlatFormTypeAutocompleteChange}
+          renderOption={(props, option) => (
+            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+              {option.label}
+            </Box>
+          )}
+          renderInput={(params) => (
+            <TextField
+              {...params}
+              label="Plateform "
+              inputProps={{
+                ...params.inputProps,
+                autoComplete: 'new-password',
+              }}
+            />
+          )}
+        />
         {/* <Autocomplete
             id="partnerType-select-demo"
             sx={{ width: 300 }}
@@ -420,4 +468,5 @@ ResourceTableToolbar.propTypes = {
   setSlectedFiletype: PropTypes.any,
   resourcesCount: PropTypes.any,
   setPageResource: PropTypes.any,
+  setSlectedPlatFormType: PropTypes.any,
 };

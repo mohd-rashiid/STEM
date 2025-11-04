@@ -6,13 +6,15 @@ import Stack from '@mui/material/Stack';
 // import MenuItem from '@mui/material/MenuItem';
 import TextField from '@mui/material/TextField';
 import InputAdornment from '@mui/material/InputAdornment';
-import { Box, Switch, Typography, Autocomplete, FormControlLabel } from '@mui/material';
+import { Box, Switch, Typography, Autocomplete, FormControlLabel, Button } from '@mui/material';
 
 import { useGetRoles } from 'src/hooks/useHandleSessions';
 
 import { getAllLabModel } from 'src/server/api/labModel';
 
 import Iconify from 'src/components/iconify';
+// import { OspSelectAutocomplete } from 'src/components/hook-form';
+import { getAllCourseCategoryList, getAllCourseGradeList } from 'src/server/api/courses';
 
 export default function CourseTableToolbar({
   filters,
@@ -23,14 +25,25 @@ export default function CourseTableToolbar({
   dateFilter,
   setPage,
   setSort,
+  selectCategory,
+  selectGrade,
+  setSelectCategory,
+  setSelectGrade,
+  setPaymentType,
+  paymentType,
 }) {
   const dispatch = useDispatch();
-  const { labModelList } = useSelector((state) => ({
+  const { labModelList, categoryList, gradeList } = useSelector((state) => ({
     labModelList: state.labModel.labModel,
+    categoryList: state.Course.courseCategory,
+    gradeList: state.Course.courseGrade,
   }));
   const { role } = useGetRoles();
   const [searchValueLabModel, setSearchValueLabModel] = useState('');
   const [viewAllDrafts, setViewAllDrafts] = useState();
+
+  const [searchCategory, setSearchCategory] = useState('');
+  const [searchGrade, setSearchGrade] = useState('');
 
   const handleFilterName = useCallback(
     (event) => {
@@ -73,6 +86,69 @@ export default function CourseTableToolbar({
     setPage(0);
   };
 
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchCategory,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCourseCategoryList(credentials));
+  }, [dispatch, searchCategory]);
+
+  const handleChangeCategory = (_, value) => {
+    setSelectCategory(value);
+  };
+  const handleTextFieldChangeCategory = (event) => {
+    setSearchCategory(event.target.value);
+  };
+  const optionCategory = [
+    ...(categoryList?.courseCategories || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchGrade,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCourseGradeList(credentials));
+  }, [dispatch, searchGrade]);
+
+  const handleTextFieldChangeGrade = (event) => {
+    setSearchGrade(event.target.value);
+  };
+  const handleChangeGrade = (_, value) => {
+    setSelectGrade(value);
+  };
+  const optionGrade = [
+    ...(gradeList?.grades || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const paymentTypes = [
+    {
+      label: 'Paid',
+      value: 'PAID',
+    },
+    {
+      label: 'Free',
+      value: 'FREE',
+    },
+  ];
+
+  const handleChangePaymentType = (_, value) => {
+    setPaymentType(value);
+  };
+
+  console.log(paymentType);
+
   return (
     <Stack
       spacing={2}
@@ -97,7 +173,7 @@ export default function CourseTableToolbar({
           sx={{ maxWidth: 250, height: 40 }}
         />
       )}
-      <Stack direction="row" alignItems="center" spacing={2}>
+      <Stack direction="row" alignItems="center" spacing={2} width="100%">
         {role === 'super_admin' ||
           (role === 'member' && (
             <Autocomplete
@@ -118,6 +194,65 @@ export default function CourseTableToolbar({
               )}
             />
           ))}
+        <Box display="flex" alignItems="center" justifyContent="center" width="70%" gap={2}>
+          {/* <Stack width="100%"> */}
+          <Autocomplete
+            id="state-select-demo"
+            options={optionCategory}
+            autoHighlight
+            sx={{
+              width: '100%',
+            }}
+            onChange={handleChangeCategory}
+            getOptionLabel={(option) => option.label}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Category"
+                onChange={handleTextFieldChangeCategory}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+          {/* </Stack> */}
+          {/* <Stack width="100%"> */}
+          <Autocomplete
+            id="state-select-demo"
+            options={optionGrade}
+            autoHighlight
+            sx={{
+              width: '100%',
+            }}
+            onChange={handleChangeGrade}
+            getOptionLabel={(option) => option.label}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Grade"
+                onChange={handleTextFieldChangeGrade}
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+          {/* </Stack> */}
+          <Stack direction="row" alignItems="center" spacing={1}>
+            {paymentTypes?.map((type) => (
+              <Button
+                variant={paymentType === type?.value ? 'contained' : 'outlined'}
+                color="success"
+                onClick={(e) => handleChangePaymentType(e, type.value)}
+              >
+                {type?.label}
+              </Button>
+            ))}
+          </Stack>
+        </Box>
         <Stack direction="row" alignItems="center" spacing={1}>
           <Typography variant="body2" sx={{ fontWeight: 600, fontSize: '12px' }}>
             View All Drafts
@@ -142,4 +277,10 @@ CourseTableToolbar.propTypes = {
   setSelectedClass: PropTypes.any,
   setPage: PropTypes.any,
   setSort: PropTypes.func.isRequired,
+  selectCategory: PropTypes.any,
+  selectGrade: PropTypes.any,
+  setSelectCategory: PropTypes.any,
+  setSelectGrade: PropTypes.any,
+  setPaymentType: PropTypes.any,
+  paymentType: PropTypes.any,
 };

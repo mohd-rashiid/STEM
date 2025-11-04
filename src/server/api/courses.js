@@ -24,14 +24,27 @@ export const getAllCourses = createAsyncThunk(
 
 export const getAllCoursesList = createAsyncThunk(
   'Courses/list',
-  async ({ page, sort, date, limit, search, school, lab_model, classID, dispatch }) => {
+  async ({
+    page,
+    sort,
+    date,
+    limit,
+    search,
+    school,
+    lab_model,
+    classID,
+    dispatch,
+    category,
+    grade,
+    course_type,
+  }) => {
     try {
       const response = await get(
         `/course/admin/all?page=${page && page}&search=${search && search}&limit=${
           limit || 10
         }&school=${school || ''}&lab_model=${lab_model || ''}&class=${classID || ''}&dateFrom=${
           date?.from || ''
-        }&dateTo=${date?.to || ''}&sort=${sort || ''}`
+        }&dateTo=${date?.to || ''}&sort=${sort || ''}&category=${category || ''}&grade=${grade || ''}&course_type=${course_type || ''}`
       );
       return response;
     } catch (error) {

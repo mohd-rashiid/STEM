@@ -1,6 +1,6 @@
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
-import { useForm } from 'react-hook-form';
+import { Controller, useForm } from 'react-hook-form';
 import { useMemo, useState, useEffect } from 'react';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { useDispatch, useSelector } from 'react-redux';
@@ -282,6 +282,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     handleSubmit,
     watch,
     setValue,
+    control,
     formState: { isSubmitting },
   } = methods;
 
@@ -417,7 +418,11 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   });
 
   const handleNextTab = () => {
-    setTabValue('other_details');
+    if (tabValue === 'other_details') {
+      setTabValue('platform');
+    } else {
+      setTabValue('other_details');
+    }
   };
 
   const handlePrevTab = () => {
@@ -634,6 +639,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     {
       label: 'Other Details',
       value: 'other_details',
+    },
+    {
+      label: 'Platform',
+      value: 'platform',
     },
   ];
   const renderBasicDetails = (
@@ -1153,6 +1162,63 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       </Grid>
     </Stack>
   );
+
+  const platformOptions = [
+    {
+      label: 'Academy',
+      value: 'academy',
+    },
+    {
+      label: 'School',
+      value: 'school',
+    },
+    {
+      label: 'Stem Centre',
+      value: 'stem_center',
+    },
+  ];
+
+  console.log(watch('platforms'));
+
+  const platformDetails = (
+    <Stack spacing={3} sx={{ pt: 3, pl: 2, mt: 2 }}>
+      <Controller
+        name="platforms"
+        control={control}
+        rules={{
+          validate: (value) => value.length > 0 || 'Select at least one platform',
+        }}
+        render={({ field }) => {
+          const { value = [], onChange } = field; // ensure value is always an array
+
+          const handleSelect = (val) => {
+            // toggle logic for multi-select
+            if (value.includes(val)) {
+              onChange(value.filter((v) => v !== val)); // remove if already selected
+            } else {
+              onChange([...value, val]); // add if not selected
+            }
+          };
+
+          return (
+            <Stack spacing={1}>
+              <Stack direction="row" spacing={2}>
+                {platformOptions.map((item) => (
+                  <Button
+                    key={item.value}
+                    variant={value?.includes(item.value) ? 'contained' : 'outlined'}
+                    onClick={() => handleSelect(item.value)}
+                  >
+                    {item.label}
+                  </Button>
+                ))}
+              </Stack>
+            </Stack>
+          );
+        }}
+      />
+    </Stack>
+  );
   return (
     <Box>
       {/* <Dialog
@@ -1197,6 +1263,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           <FormProvider methods={methods} onSubmit={onSubmit}>
             {tabValue === 'basic_details' && renderBasicDetails}
             {tabValue === 'other_details' && renderOtherDetails}
+            {tabValue === 'platform' && platformDetails}
           </FormProvider>
         </Card>
         {/* </DialogContent> */}
