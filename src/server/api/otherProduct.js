@@ -80,12 +80,12 @@ export const registerOtherProduct = createAsyncThunk(
 
 export const getAllOtherProducts = createAsyncThunk(
   'otherproduct/list',
-  async ({ page, limit, search, filterValue, category, dispatch }) => {
+  async ({ page, limit, search, filterValue, category, dispatch, is_active }) => {
     try {
       const response = await get(
         `/other-product/admin/all?page=${page ?? 1}&search=${search ?? ''}&limit=${
-          limit ?? 5
-        }&filterValue=${filterValue || ''}&category=${category || ''}`
+          limit ?? 10
+        }&filterValue=${filterValue || ''}&category=${category || ''}&is_active=${is_active || ''}`
       );
       return response;
     } catch (error) {

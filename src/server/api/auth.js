@@ -8,7 +8,7 @@ import {
   useSetEncryptLocalData,
 } from 'src/hooks/useHandleSessions';
 
-import { get, put, post, LEARNING_CENTER_URL } from './http';
+import { get, put, post } from './http';
 import { activeSnack } from '../store/common';
 
 export const forgotPassword = createAsyncThunk(
@@ -71,7 +71,7 @@ export const passwordReset = createAsyncThunk(
           // case 'learning_center':
           //   return router.push(paths.public.member_login);
           case 'learning_center':
-            window.location.href = LEARNING_CENTER_URL; // redirects outside Next.js router
+            // window.location.href = LEARNING_CENTER_URL; // redirects outside Next.js router
             return null;
           default:
             router.push(paths.public.admin_login);
@@ -104,7 +104,7 @@ export const confirmPassword = createAsyncThunk(
           case 'student':
             return router.push(paths.public.academy_login);
           case 'learning_center':
-            window.location.href = LEARNING_CENTER_URL; // redirects outside Next.js router
+            // window.location.href = LEARNING_CENTER_URL; // redirects outside Next.js router
             return null;
           default:
             router.push(paths.public.admin_login);

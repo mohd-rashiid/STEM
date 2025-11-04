@@ -77,10 +77,10 @@ export default function MemberCRUDPage({ open, setOpen, setOpenMemberId }) {
 
   // const isUpdateData = !!courseDetails?._id;
 
-  const handleClose = () => {
-    setOpen(false);
-    setOpenMemberId({});
-  };
+  // const handleClose = () => {
+  //   setOpen(false);
+  //   setOpenMemberId({});
+  // };
   const dispatch = useDispatch();
 
   // const defaultClass = useMemo(

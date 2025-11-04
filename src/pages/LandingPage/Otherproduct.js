@@ -1,3 +1,5 @@
+/* global fbq */
+
 import { useRef } from 'react';
 import Slider from 'react-slick';
 import parse from 'html-react-parser';
@@ -125,48 +127,52 @@ export default function OtherProduct() {
         </Stack>
       )}
 
-      <Container maxWidth="xl" sx={{ my: 6, px: '0px !important' }}>
-        <Stack my={4} px={0}>
-          <Typography textAlign="center" variant="h3" color="white">
-            {productData?.title}
-          </Typography>
+      <Container maxWidth="xl" sx={{ my: 0, px: '0px !important' }}>
+        <Stack my={productData?.is_show_title ? 4 : 0} px={0}>
+          {productData?.is_show_title && (
+            <Typography textAlign="center" variant="h3" color="white">
+              {productData?.title}
+            </Typography>
+          )}
           <Box color="white" width="100%">
             {description ? parse(String(description)) : ''}
           </Box>
         </Stack>
 
         <Stack mb={6}>
-          {/* {handleSection()?.length > 0 && (
-            <>
-              {handleSection()?.map((img, index) => (
-                <CardMedia
-                  component="img"
-                  src={img?.url}
-                  alt=""
-                  style={{
-                    objectFit: 'contain',
-                  }}
-                />
-              ))}
-            </>
-          )} */}
           {handleSection()?.map((img, index) => {
             const hasLink = Boolean(img?.link);
-
-            const handleClick = () => {
-              if (hasLink) {
-                window.open(img.link, '_blank'); // opens in new tab
-              }
-            };
-
             return (
-              <Box
+              <a
                 key={index}
-                sx={{
-                  cursor: hasLink ? 'pointer' : 'default',
-                  // mb: 3,
+                href={hasLink ? img.link : '#'}
+                target={hasLink ? '_blank' : undefined}
+                rel="noopener noreferrer"
+                style={{ display: 'block', cursor: hasLink ? 'pointer' : 'default' }}
+                // Add data attributes for Facebook Pixel tracking
+                data-fb-pixel-track="true"
+                data-fb-event-name="SectionLinkClick"
+                data-fb-link={img?.link || ''}
+                data-fb-image={img?.url || ''}
+                data-fb-section-index={index}
+                // Add unique class for easier targeting
+                className={`section-link-${index}`}
+                onClick={(e) => {
+                  // Prevent default behavior if no valid link
+                  if (!hasLink) {
+                    e.preventDefault();
+                    return;
+                  }
+
+                  // Fire Facebook Pixel event
+                  if (typeof fbq === 'function') {
+                    fbq('trackCustom', 'SectionLinkClick', {
+                      link: img.link,
+                      image: img.url,
+                      sectionIndex: index,
+                    });
+                  }
                 }}
-                onClick={handleClick}
               >
                 <CardMedia
                   component="img"
@@ -175,31 +181,13 @@ export default function OtherProduct() {
                   sx={{
                     objectFit: 'contain',
                     width: '100%',
-                    // borderRadius: 2,
                     transition: 'transform 0.3s ease',
-                    // '&:hover': hasLink ? { transform: 'scale(1.02)' } : {},
                   }}
                 />
-              </Box>
+              </a>
             );
           })}
         </Stack>
-
-        {/* New Special Offer Section */}
-        {/* {productData && productData.is_payment_required && (
-        <SpecialOfferBox>
-          <Typography variant="h5" sx={{ color: '#fff', marginBottom: '10px' }}>
-            SPECIAL OFFER
-          </Typography>
-          <PriceCutBox display="flex" justifyContent="center" alignItems="center">
-            <Price variant="body1">{`₹${productData.price}`}</Price>
-            <OfferPrice>{`₹${productData.offer_price}`}</OfferPrice>
-            <DiscountPercentage>
-              {`Save ${calculateDiscountPercentage(productData.price, productData.offer_price)}%`}
-            </DiscountPercentage>
-          </PriceCutBox>
-        </SpecialOfferBox>
-      )} */}
 
         {/* Form Component */}
         {productData?.form_data_fields?.length > 0 && (

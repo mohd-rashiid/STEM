@@ -11,6 +11,11 @@ const env = 'dev'; // dev prod
 export const frontEndUrlProd = 'https://stem-xpert.com';
 export const frontEndUrlDev = 'https://test.stem-xpert.com';
 
+export const academyDev = 'https://test-academy.stem-xpert.com/';
+export const academyProd = 'https://academy.stem-xpert.com/';
+
+export const academyURL = env === 'dev' ? academyDev : academyProd;
+
 export const frontEndUrl = env === 'prod' ? frontEndUrlProd : frontEndUrlDev;
 
 export const DEV_BASE_URL = 'https://test.api.stem-xpert.com/';
@@ -19,13 +24,6 @@ export const LOC_BASE_URL = 'http://192.168.1.59:8080/';
 
 export const RESOURCE_BASE_URL = '/file/v5/admin/upload/folder';
 export const RESOURCE_DELETE_URL = '/file/v5/admin/delete';
-
-export const DEV_LEARNING_CENTER = 'https://test-center.stem-xpert.com/';
-export const PROD_LEARNING_CENTER = 'https://center.stem-xpert.com/';
-
-export const LEARNING_CENTER_URL = env === 'prod' ? PROD_LEARNING_CENTER : DEV_LEARNING_CENTER;
-
-// export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : LOC_BASE_URL;
 
 export const backendEndUrl = env === 'prod' ? PRO_BASE_URL : DEV_BASE_URL;
 

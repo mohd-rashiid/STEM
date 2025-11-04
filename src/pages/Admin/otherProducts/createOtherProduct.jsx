@@ -86,14 +86,16 @@ export default function CreateOtherProduct() {
   };
 
   const otherProductSchema = Yup.object().shape({
-    title: Yup.string(),
+    title: Yup.string().required('Title is required'),
     description: Yup.string(),
     category: Yup.string(),
+    is_show_title: Yup.boolean(),
     cta_action_web: Yup.object().shape({
       link: Yup.string(),
       public_id: Yup.string(),
       url: Yup.string(),
     }),
+
     cta_action_mobile: Yup.object().shape({
       link: Yup.string(),
       public_id: Yup.string(),
@@ -148,6 +150,7 @@ export default function CreateOtherProduct() {
       base_price: 0,
       price: 0,
       offer_price: 0,
+      is_show_title: true,
       cta_action_web: {
         link: '',
       },

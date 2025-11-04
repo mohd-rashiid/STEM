@@ -56,6 +56,7 @@ import FormProvider, {
   // RHFRadioGroup,
   OspSelectAutocomplete,
 } from 'src/components/hook-form';
+import { getAllOtherProducts } from 'src/server/api/otherProduct';
 
 NewCourseCRUDPage.propTypes = {
   open: PropTypes.bool,
@@ -66,14 +67,20 @@ NewCourseCRUDPage.propTypes = {
 export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   // const theme = useTheme();
   // const fullScreen = useMediaQuery(theme.breakpoints.down('md'));
-  const { categoryList, gradeList, labModelList, courseDetails } = useSelector((state) => ({
-    labModelList: state.labModel.labModel,
-    categoryList: state.Course.courseCategory,
-    gradeList: state.Course.courseGrade,
-    courseDetails: state?.Course?.courseDetails,
-  }));
+  const { allOtherProducts, categoryList, gradeList, labModelList, courseDetails } = useSelector(
+    (state) => ({
+      labModelList: state.labModel.labModel,
+      categoryList: state.Course.courseCategory,
+      gradeList: state.Course.courseGrade,
+      courseDetails: state?.Course?.courseDetails,
+      allOtherProducts: state.otherProducts.allOtherProducts,
+    })
+  );
   const params = useParams();
   const navigate = useNavigate();
+
+  const [selectedOtherProduct, setSelectedOtherProduct] = useState('hi');
+  const [otherProductSearchText, setOtherProductSearchText] = useState('');
 
   // const isUpdateData = !!courseDetails?._id;
 
@@ -82,6 +89,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   //   setOpenSchoolId({});
   // };
   const dispatch = useDispatch();
+
+  console.log(selectedOtherProduct);
 
   // const defaultClass = useMemo(
   //   () => ({
@@ -149,6 +158,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         value: Yup.string(),
       })
     ),
+    other_product: Yup.object().shape({
+      label: Yup.string(),
+      value: Yup.string(),
+    }),
     grades: Yup.array().of(
       Yup.object().shape({
         label: Yup.string(),
@@ -168,6 +181,27 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       })) || [],
     [courseDetails]
   );
+
+  // const defaultOtherProduct = useMemo(
+  //   () =>
+  //     courseDetails?.other_product
+  //       ? {
+  //           label: courseDetails.other_product.title || '',
+  //           value: courseDetails.other_product._id || '',
+  //         }
+  //       : null,
+  //   [courseDetails]
+  // );
+
+  const defaultOtherProduct = useMemo(
+    () => ({
+      label: courseDetails?.other_product?.title || '',
+      value: courseDetails?.other_product?._id || '',
+    }),
+    [courseDetails]
+  );
+
+  console.log(courseDetails);
 
   const defaultGrade = useMemo(
     () =>
@@ -200,6 +234,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         keywords: courseDetails?.keywords,
         topics_covered: courseDetails?.topics_covered || [],
         projects: courseDetails?.projects,
+        other_product: defaultOtherProduct,
       };
     }
 
@@ -224,8 +259,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       keywords: [],
       topics_covered: [],
       projects: [],
+      other_product: {},
     };
-  }, [courseDetails, defaultCategory, defaultGrade]);
+  }, [courseDetails, defaultCategory, defaultGrade, defaultOtherProduct]);
+  console.log(defaultValues);
 
   useEffect(() => {
     if (courseDetails?._id) {
@@ -292,6 +329,19 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     reset(defaultValues);
   }, [defaultValues, reset]);
 
+  useEffect(() => {
+    if (courseDetails?._id && courseDetails?.is_kit_required) {
+      setSelectedOtherProduct({
+        label: courseDetails?.other_product?.title,
+        value: courseDetails?.other_product?._id,
+      });
+    } else {
+      setSelectedOtherProduct();
+    }
+  }, [courseDetails]);
+
+  console.log(selectedOtherProduct);
+
   // useEffect(() => {
   //   // setSelectedClass({
   //   //   label: isUpdate?.class?.title,
@@ -339,6 +389,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
         lab_model: selectedLabModel?.value || null,
+        other_product: selectedOtherProduct?.value || null,
       },
       dispatch,
       navigate,
@@ -352,6 +403,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         grades: data?.grades?.map((i) => i?.value),
         lab_model: selectedLabModel?.value || null,
         course_type: data?.is_paid_course ? 'PAID' : 'FREE',
+        other_product: selectedOtherProduct?.value || null,
       },
       CourseId: courseDetails?._id,
       dispatch,
@@ -519,6 +571,36 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       value: results?._id,
     })),
   ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: otherProductSearchText,
+      limit: 10,
+      dispatch,
+      is_active: true,
+    };
+    dispatch(getAllOtherProducts(credentials));
+  }, [dispatch, otherProductSearchText]);
+
+  const optionOtherProducts = [
+    { label: 'All', value: '' },
+    ...(allOtherProducts.otherProducts || []).map((results) => ({
+      label: results?.title,
+      value: results?._id,
+    })),
+  ];
+
+  const handleOtherProductsAutocompleteChange = (e, newValue) => {
+    console.log(newValue);
+
+    setSelectedOtherProduct(newValue || '');
+    // setOtherProduct(newValue?.value || '');
+  };
+
+  const handleOtherProductsTextFieldChange = (event) => {
+    setOtherProductSearchText(event.target.value);
+  };
   const languageOptions = [
     {
       label: 'Select..',
@@ -955,32 +1037,70 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
               <Typography fontSize={12} fontWeight={600}>
                 Is Course Kit Required?
               </Typography>
-              <RHFSwitch name="is_kit_required" disabled />
+              <RHFSwitch name="is_kit_required" />
             </Stack>
           </Grid>
           {isKitRequired && (
-            <Grid item xs={12}>
-              <Stack direction="row" spacing={2} alignItems="center">
-                <RHFTextField
-                  name="search_kit"
-                  type="text"
-                  label="Search Kit"
-                  placeholder="Search for a kit"
-                  fullWidth
-                  sx={{ height: '54px' }}
+            //  =>>>> do not remove this code, it is for future use <<<<<<<<<=////////////////////////////
+
+            // <Grid item xs={12}>
+            //   <Stack direction="row" spacing={2} alignItems="center">
+            //     <RHFTextField
+            //       name="search_kit"
+            //       type="text"
+            //       label="Search Kit"
+            //       placeholder="Search for a kit"
+            //       fullWidth
+            //       sx={{ height: '54px' }}
+            //     />
+            //     <Button
+            //       variant="contained"
+            //       sx={{
+            //         height: '54px',
+            //         minWidth: '100px',
+            //         backgroundColor: '#FDA92D',
+            //         color: 'white',
+            //       }}
+            //     >
+            //       + Add
+            //     </Button>
+            //   </Stack>
+            // </Grid>
+            <Grid container spacing={3} py={1} pl={2.5}>
+              <Grid item xs={12} md={6}>
+                <Autocomplete
+                  id="lab-model-select"
+                  options={optionOtherProducts}
+                  autoHighlight
+                  value={selectedOtherProduct}
+                  getOptionLabel={(option) => option.label}
+                  onChange={handleOtherProductsAutocompleteChange}
+                  renderOption={(props, option) => (
+                    <Box component="li" sx={{ '& > img': { flexShrink: 0 } }} {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  // eslint-disable-next-line no-shadow
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Other Products"
+                      name="other_product"
+                      onChange={handleOtherProductsTextFieldChange}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password', // Disable autocomplete and autofill
+                      }}
+                    />
+                  )}
                 />
-                <Button
-                  variant="contained"
-                  sx={{
-                    height: '54px',
-                    minWidth: '100px',
-                    backgroundColor: '#FDA92D',
-                    color: 'white',
-                  }}
-                >
-                  + Add
-                </Button>
-              </Stack>
+              </Grid>
+              {/* <OspSelectAutocomplete
+                name="other_product"
+                label="Other Product"
+                handleTextFieldChange={handleOtherProductsTextFieldChange}
+                options={optionOtherProducts}
+              /> */}
             </Grid>
           )}
         </Grid>
