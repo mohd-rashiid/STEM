@@ -251,7 +251,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       highlights: '',
       video_language: '',
       learning_outcomes: '',
-      course_type: '',
+      course_type: false,
       duration: '',
       is_kit_required: false,
       is_exclusive: false,
@@ -1209,6 +1209,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             <Controller
               name="course_type"
               control={control}
+              defaultValue // 👈 default is "Paid"
               rules={{
                 validate: (value) => typeof value === 'boolean' || 'Select Paid or Free',
               }}
@@ -1227,13 +1228,13 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
                         fontWeight: 500,
                         border: 'none',
                         transition: '0.2s',
-                        borderColor: '#FFA726',
                         '&:hover': {
                           border: 'none',
                         },
                         ...(value === true && {
                           color: '#fff',
                           borderColor: '#FFA726',
+                          backgroundColor: '#FFA726',
                         }),
                       }}
                     >
@@ -1250,14 +1251,13 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
                         fontWeight: 500,
                         border: 'none',
                         transition: '0.2s',
-                        borderColor: '#FFA726',
                         '&:hover': {
                           border: 'none',
                         },
                         ...(value === false && {
-                          backgroundColor: '#FFA726',
                           color: '#fff',
                           borderColor: '#FFA726',
+                          backgroundColor: '#FFA726',
                         }),
                       }}
                     >
