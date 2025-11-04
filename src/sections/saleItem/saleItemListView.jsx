@@ -140,10 +140,12 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
     dispatch(getPublicSettingDataTax(credentials));
   }, [dispatch]);
 
+  console.log(table);
+
   useEffect(() => {
     const courseCredentials = {
       page: table.page + 1,
-      limit: storedRowsPerPage || table.rowsPerPage,
+      limit: table.rowsPerPage || storedRowsPerPage,
       search: searchText || '',
       school: selectedSchool,
       sort: 'academy_course',
@@ -157,6 +159,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
   }, [courses?.courses]);
 
   const otherProductsTotalPage = otherProducts?.total;
+  const labModelTotalPage = labModelList?.total;
 
   const OTHER_PRODUCTS_TABLE_HEAD = [
     { id: 'title', label: 'Title' },
@@ -580,7 +583,7 @@ export default function SaleItemListView({ minimal, partnerCode, activeTab, setA
           </TableContainer>
 
           <TablePaginationCustom
-            count={otherProductsTotalPage || 0}
+            count={labModelTotalPage || 0}
             page={otherProductsTable.page}
             rowsPerPage={otherProductsTable.rowsPerPage}
             onPageChange={otherProductsTable.onChangePage}

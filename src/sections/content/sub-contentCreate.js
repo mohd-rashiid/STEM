@@ -890,44 +890,30 @@ export default function CreateSubContentDialog({
         </Stack> */}
       </Stack>
 
-      {/* {is_preview ? (
-        <>
-          <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-            <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-          </Stack>
-          <Stack>
-            <RHFTextField
-              name="video_url"
-              label="Youtube Video Id"
-              type="text"
-              placeholder="Youtube video url"
-              required={watch('is_preview')}
-            />
-          </Stack>
-        </>
-      ) : ( */}
-      <Grid container>
-        <Grid item md={6}>
-          <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
-            <RHFTextField
-              name="title"
-              label="Title"
-              type="text"
-              required
-              placeholder="Enter Content Title"
-            />
-          </Stack>
-          <Stack spacing={1.5} pt={2}>
-            <Grid container spacing={1.5}>
-              <Grid item xs={12} md={12} pt={1}>
-                <RHFTextField
-                  name="priority"
-                  label="Priority"
-                  type="number"
-                  placeholder="Priority"
-                  fullWidth
-                />
-              </Grid>
+      <>
+        <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+          <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
+        </Stack>
+        <Stack spacing={1.5}>
+          <Grid container spacing={1.5}>
+            <Grid item xs={12} md={6}>
+              <RHFTextField
+                name="priority"
+                label="Priority"
+                type="number"
+                placeholder="Priority"
+                fullWidth
+              />
+            </Grid>
+            <Grid item xs={12} md={6}>
+              <RHFTextField
+                name="video_url"
+                label="YouTube Id"
+                type="text"
+                placeholder="YouTube video URL"
+                // required
+                fullWidth
+              />
             </Grid>
           </Stack>
           <Stack spacing={1.5} pt={2}>
