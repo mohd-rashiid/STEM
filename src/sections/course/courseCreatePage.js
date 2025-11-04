@@ -1,3 +1,5 @@
+/* eslint-disable no-constant-condition */
+/* eslint-disable no-nested-ternary */
 import * as Yup from 'yup';
 import PropTypes from 'prop-types';
 import { Controller, useForm } from 'react-hook-form';
@@ -23,8 +25,8 @@ import {
   Container,
   TextField,
   Typography,
-  Autocomplete,
   InputAdornment,
+  Checkbox,
 } from '@mui/material';
 
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -115,13 +117,13 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   // const [selectedLabModel, setSelectedLabModel] = useState(defaultLabModel || {});
   const [newTopic, setNewTopic] = useState('');
   const [newProject, setNewProject] = useState('');
+  const [selectedStemCenter, setSelectedStemCenter] = useState([]);
 
   const [searchCategory, setSearchCategory] = useState('');
 
   const [searchGrade, setSearchGrade] = useState('');
 
   const [searchLabModel, setSearchLabModel] = useState('');
-  const [selectedLabModel, setSelectedLabmodel] = useState('');
   const { loading } = useSelector((state) => ({
     loading: state.Course.loading,
     error: state.country.error,
@@ -143,7 +145,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     base_price: Yup.number().nullable(),
     price: Yup.number().nullable(),
     offer_price: Yup.number().nullable(),
-    is_academy_course: Yup.bool(),
+    // is_academy_course: Yup.bool(),
     is_exclusive: Yup.bool(),
     is_kit_required: Yup.bool(),
     duration: Yup.string(),
@@ -158,11 +160,14 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         value: Yup.string(),
       })
     ),
-    other_product: Yup.object().shape({
-      label: Yup.string(),
-      value: Yup.string(),
-    }),
+    platform: Yup.array().of(Yup.string()),
     grades: Yup.array().of(
+      Yup.object().shape({
+        label: Yup.string(),
+        value: Yup.string(),
+      })
+    ),
+    lab_models: Yup.array().of(
       Yup.object().shape({
         label: Yup.string(),
         value: Yup.string(),
@@ -182,26 +187,14 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     [courseDetails]
   );
 
-  // const defaultOtherProduct = useMemo(
-  //   () =>
-  //     courseDetails?.other_product
-  //       ? {
-  //           label: courseDetails.other_product.title || '',
-  //           value: courseDetails.other_product._id || '',
-  //         }
-  //       : null,
-  //   [courseDetails]
-  // );
-
-  const defaultOtherProduct = useMemo(
-    () => ({
-      label: courseDetails?.other_product?.title || '',
-      value: courseDetails?.other_product?._id || '',
-    }),
+  const defaultLabModels = useMemo(
+    () =>
+      courseDetails?.lab_models?.map((item) => ({
+        label: item?.title || '',
+        value: item?._id || '',
+      })) || [],
     [courseDetails]
   );
-
-  console.log(courseDetails);
 
   const defaultGrade = useMemo(
     () =>
@@ -228,13 +221,21 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         duration: courseDetails?.duration || '',
         is_kit_required: courseDetails?.is_kit_required ?? false,
         is_exclusive: courseDetails?.is_exclusive ?? false,
-        is_academy_course: courseDetails?.is_academy_course ?? false,
+        // is_academy_course: courseDetails?.is_academy_course ?? false,
         categories: defaultCategory || [],
         grades: defaultGrade || [],
         keywords: courseDetails?.keywords,
         topics_covered: courseDetails?.topics_covered || [],
         projects: courseDetails?.projects,
-        other_product: defaultOtherProduct,
+        platform: courseDetails?.platform?.map((i) => i),
+        lab_models: defaultLabModels,
+        center_category: courseDetails?.center_category,
+        course_type:
+          courseDetails?.course_type === 'PAID'
+            ? true
+            : courseDetails?.course_type === 'FREE'
+              ? false
+              : null,
       };
     }
 
@@ -253,16 +254,19 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       duration: '',
       is_kit_required: false,
       is_exclusive: false,
-      is_academy_course: false,
+      // is_academy_course: false,
       is_paid_course: true,
       categories: [],
       keywords: [],
       topics_covered: [],
       projects: [],
-      other_product: {},
+      platform: [],
+      lab_models: [],
+      center_category: [],
     };
-  }, [courseDetails, defaultCategory, defaultGrade, defaultOtherProduct]);
-  console.log(defaultValues);
+  }, [courseDetails, defaultCategory, defaultGrade, defaultLabModels]);
+
+  console.log('defaultValues =>>>>>>>>>>>', defaultValues);
 
   useEffect(() => {
     if (courseDetails?._id) {
@@ -271,6 +275,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       /* empty */
     }
   }, [dispatch, courseDetails]);
+
+  console.log(courseDetails);
 
   const methods = useForm({
     resolver: yupResolver(RegisterSchoolSchema),
@@ -287,6 +293,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   } = methods;
 
   const isKitRequired = watch('is_kit_required');
+
+  useEffect(() => {
+    setSelectedStemCenter(courseDetails?.center_category);
+  }, [courseDetails?.center_category]);
 
   const topicsCovered = watch('topics_covered') || [];
   const projects = watch('projects') || [];
@@ -384,12 +394,12 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     const createCredentials = {
       state: {
         ...data,
-        course_type: data?.is_paid_course ? 'PAID' : 'FREE',
+        course_type: data?.course_type === 'true' ? 'PAID' : 'FREE',
         images: courseImagePreview,
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
-        lab_model: selectedLabModel?.value || null,
-        other_product: selectedOtherProduct?.value || null,
+        lab_models: data?.lab_models?.map((i) => i?.value) || null,
+        center_category: selectedStemCenter,
       },
       dispatch,
       navigate,
@@ -401,14 +411,18 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         images: courseImagePreview,
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
-        lab_model: selectedLabModel?.value || null,
-        course_type: data?.is_paid_course ? 'PAID' : 'FREE',
-        other_product: selectedOtherProduct?.value || null,
+        lab_models: data?.lab_models?.map((i) => i?.value) || null,
+        // course_type: data?.is_paid_course ? 'PAID' : 'FREE',
+        course_type: data?.course_type === 'true' ? 'PAID' : 'FREE',
+
+        center_category: selectedStemCenter,
       },
       CourseId: courseDetails?._id,
       dispatch,
       navigate,
     };
+
+    console.log(createCredentials);
 
     if (courseDetails?._id) {
       dispatch(updateCourseDetails(updateCredentials));
@@ -419,14 +433,20 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
 
   const handleNextTab = () => {
     if (tabValue === 'other_details') {
-      setTabValue('platform');
+      setTabValue('publish');
     } else {
       setTabValue('other_details');
     }
   };
 
   const handlePrevTab = () => {
-    setTabValue('basic_details');
+    if (tabValue === 'other_details') {
+      setTabValue('basic_details');
+    } else if ('publish') {
+      setTabValue('other_details');
+    } else {
+      setTabValue('basic_details');
+    }
   };
   // const optionClass = [
   //   ...(classList?.classes || []).map((results) => ({
@@ -534,17 +554,6 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     })),
   ];
 
-  const defaultLabModel = useMemo(
-    () => ({
-      label: courseDetails?.lab_model?.title || '',
-      value: courseDetails?.lab_model?._id || '',
-    }),
-    [courseDetails]
-  );
-  useEffect(() => {
-    setSelectedLabmodel(defaultLabModel);
-  }, [defaultLabModel]);
-
   useEffect(() => {
     const credentials = {
       page: 1,
@@ -556,15 +565,9 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   }, [dispatch, searchLabModel]);
 
   const handleTextFieldChangeLabModel = (event) => {
-    setSearchLabModel(event.target.value);
+    setSearchLabModel(event?.target?.value);
   };
 
-  const handleAutocompleteChangeLabmodel = (_, newValue) => {
-    setSelectedLabmodel({
-      value: newValue?.value || '',
-      label: newValue?.label || '',
-    });
-  };
   const optionLabModel = [
     ...(labModelList?.labModels || []).map((results) => ({
       label: results?.title,
@@ -641,8 +644,8 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
       value: 'other_details',
     },
     {
-      label: 'Platform',
-      value: 'platform',
+      label: 'Publishing',
+      value: 'publish',
     },
   ];
   const renderBasicDetails = (
@@ -693,17 +696,17 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
 
       {/* Switches: Is Academy Course, Is Exclusive Course, Is Paid Course */}
       <Grid container spacing={2} alignItems="center">
-        <Grid item xs={12} md={3.5}>
+        {/* <Grid item xs={12} md={3.5}>
           <Stack direction="row" alignItems="center" spacing={2}>
             <Typography fontSize={12} fontWeight={600}>
               Is Academy Course?{' '}
             </Typography>
             <RHFSwitch name="is_academy_course" />
           </Stack>
-        </Grid>
+        </Grid> */}
 
         {/* Lab Model Autocomplete - Show only when not Academy Course */}
-        {!watch('is_academy_course') && (
+        {/* {!watch('is_academy_course') && (
           <Grid item xs={12} md={8.5}>
             <Autocomplete
               id="lab-model-select"
@@ -732,10 +735,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
               )}
             />
           </Grid>
-        )}
+        )} */}
 
         {/* Conditional Switches for Academy Course */}
-        {watch('is_academy_course') && (
+        {/* {watch('is_academy_course') && (
           <>
             <Grid item xs={12} md={3.5}>
               <Stack direction="row" alignItems="center" spacing={2}>
@@ -754,7 +757,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
               </Stack>
             </Grid>
           </>
-        )}
+        )} */}
       </Grid>
 
       {/* Price Fields */}
@@ -777,7 +780,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         </Grid>
       )}
 
-      {watch('is_academy_course') && (
+      {/* {watch('is_academy_course') && (
         <Grid container spacing={3}>
           {watch('is_paid_course') && (
             <>
@@ -826,7 +829,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
             </>
           )}
         </Grid>
-      )}
+      )} */}
 
       {/* Image Upload */}
       <Grid container spacing={3}>
@@ -1033,13 +1036,44 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         {/* Course Kit Requirement */}
         <Grid container spacing={3} py={1}>
           <Grid item xs={12}>
-            <Stack direction="row" alignItems="center" spacing={2}>
+            <Stack
+              direction="row"
+              alignItems="center"
+              justifyContent="space-between"
+              spacing={2}
+              sx={{
+                border: '1px solid #DFE3E8',
+                width: '50%',
+                borderRadius: '8px',
+                p: 1,
+              }}
+            >
               <Typography fontSize={12} fontWeight={600}>
                 Is Course Kit Required?
               </Typography>
               <RHFSwitch name="is_kit_required" />
             </Stack>
           </Grid>
+          <Grid item xs={12}>
+            <Stack
+              direction="row"
+              alignItems="center"
+              justifyContent="space-between"
+              spacing={2}
+              sx={{
+                border: '1px solid #DFE3E8',
+                width: '50%',
+                borderRadius: '8px',
+                p: 1,
+              }}
+            >
+              <Typography fontSize={12} fontWeight={600}>
+                Is Exclusive Course?{' '}
+              </Typography>
+              <RHFSwitch name="is_exclusive" />
+            </Stack>
+          </Grid>
+
           {isKitRequired && (
             //  =>>>> do not remove this code, it is for future use <<<<<<<<<=////////////////////////////
 
@@ -1125,37 +1159,24 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
               width: '100%',
             }}
           />
-
-          <Grid container justifyContent="flex-end" spacing={2} sx={{ pr: 2 }}>
+          <Grid container justifyContent="flex-end" spacing={2} mt={1}>
             <Grid item>
               <Button
                 variant="outlined"
                 size="small"
-                sx={{
-                  color: 'black',
-                  backgroundColor: '#F1F1F1',
-                  width: '106px',
-                  '&:hover': { backgroundColor: '#e0e0e0' },
-                }}
+                sx={{ color: 'black', backgroundColor: '#F1F1F1', width: '106px' }}
                 onClick={handlePrevTab}
               >
                 Back
               </Button>
-              <LoadingButton
-                type="submit"
+              <Button
                 variant="contained"
                 size="small"
-                loading={isSubmitting || loading}
-                sx={{
-                  ml: 2,
-                  color: 'white',
-                  width: '106px',
-                  backgroundColor: '#FDA92D',
-                  '&:hover': { backgroundColor: '#e6951e' },
-                }}
+                sx={{ ml: 2, color: 'white', width: '106px', backgroundColor: '#FDA92D' }}
+                onClick={handleNextTab}
               >
-                {courseDetails?._id ? 'Update' : 'Create'}
-              </LoadingButton>
+                Next
+              </Button>
             </Grid>
           </Grid>
         </Grid>
@@ -1163,60 +1184,347 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     </Stack>
   );
 
-  const platformOptions = [
+  console.log(watch('course_type'));
+
+  const isAcademy = (
+    <Stack pl={4}>
+      <Stack>
+        <Box
+          sx={{
+            border: '1px solid #DFE3E8',
+            borderRadius: '8px',
+            // p: 1,
+            py: 0.5,
+            px: 1,
+            display: 'inline-flex',
+            gap: 1,
+            backgroundColor: '#fff',
+            width: '150px',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Stack direction="row" spacing={1}>
+            <Controller
+              name="course_type"
+              control={control}
+              rules={{
+                validate: (value) => typeof value === 'boolean' || 'Select Paid or Free',
+              }}
+              render={({ field }) => {
+                const { value = null, onChange } = field;
+
+                return (
+                  <Stack direction="row" spacing={1}>
+                    <Button
+                      onClick={() => onChange(true)}
+                      variant={value === true ? 'contained' : 'outlined'}
+                      color={value === true ? 'warning' : 'inherit'}
+                      sx={{
+                        borderRadius: '8px',
+                        textTransform: 'capitalize',
+                        fontWeight: 500,
+                        border: 'none',
+                        transition: '0.2s',
+                        borderColor: '#FFA726',
+                        '&:hover': {
+                          border: 'none',
+                        },
+                        ...(value === true && {
+                          color: '#fff',
+                          borderColor: '#FFA726',
+                        }),
+                      }}
+                    >
+                      Paid
+                    </Button>
+
+                    <Button
+                      onClick={() => onChange(false)}
+                      variant={value === false ? 'contained' : 'outlined'}
+                      color={value === false ? 'warning' : 'inherit'}
+                      sx={{
+                        borderRadius: '8px',
+                        textTransform: 'capitalize',
+                        fontWeight: 500,
+                        border: 'none',
+                        transition: '0.2s',
+                        borderColor: '#FFA726',
+                        '&:hover': {
+                          border: 'none',
+                        },
+                        ...(value === false && {
+                          backgroundColor: '#FFA726',
+                          color: '#fff',
+                          borderColor: '#FFA726',
+                        }),
+                      }}
+                    >
+                      Free
+                    </Button>
+                  </Stack>
+                );
+              }}
+            />
+          </Stack>
+        </Box>
+      </Stack>
+      <Grid container spacing={3} pt={3} width="100%">
+        {watch('course_type') && (
+          <>
+            <Grid item xs={12} md={4}>
+              <RHFTextField
+                name="base_price"
+                label="Base Price"
+                type="number"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start" sx={{ color: 'black' }}>
+                      ₹
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <RHFTextField
+                name="price"
+                label="Price"
+                type="number"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start" sx={{ color: '#212B36' }}>
+                      ₹
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </Grid>
+            <Grid item xs={12} md={4}>
+              <RHFTextField
+                name="offer_price"
+                label="Offer Price"
+                type="number"
+                InputProps={{
+                  startAdornment: (
+                    <InputAdornment position="start" sx={{ color: 'black' }}>
+                      ₹
+                    </InputAdornment>
+                  ),
+                }}
+              />
+            </Grid>
+          </>
+        )}
+      </Grid>
+    </Stack>
+  );
+
+  const stemCenterOptions = [
     {
-      label: 'Academy',
-      value: 'academy',
+      label: 'Basic',
+      value: 'BASIC',
     },
     {
-      label: 'School',
-      value: 'school',
+      label: 'Advanced',
+      value: 'ADVANCED',
     },
     {
-      label: 'Stem Centre',
-      value: 'stem_center',
+      label: 'Premium',
+      value: 'PREMIUM',
     },
   ];
 
-  console.log(watch('platforms'));
+  console.log(selectedStemCenter);
+
+  const handleToggle = (value) => {
+    setSelectedStemCenter((prev = []) =>
+      prev?.includes(value) ? prev.filter((item) => item !== value) : [...prev, value]
+    );
+  };
+
+  console.log(watch('platform'));
 
   const platformDetails = (
     <Stack spacing={3} sx={{ pt: 3, pl: 2, mt: 2 }}>
       <Controller
-        name="platforms"
+        name="platform"
         control={control}
         rules={{
-          validate: (value) => value.length > 0 || 'Select at least one platform',
+          validate: (value) => value?.length > 0 || 'Select at least one platform',
         }}
         render={({ field }) => {
-          const { value = [], onChange } = field; // ensure value is always an array
+          const { value = [], onChange } = field;
 
           const handleSelect = (val) => {
-            // toggle logic for multi-select
             if (value.includes(val)) {
-              onChange(value.filter((v) => v !== val)); // remove if already selected
+              onChange(value.filter((v) => v !== val));
             } else {
-              onChange([...value, val]); // add if not selected
+              onChange([...value, val]);
             }
           };
 
           return (
-            <Stack spacing={1}>
-              <Stack direction="row" spacing={2}>
-                {platformOptions.map((item) => (
-                  <Button
-                    key={item.value}
-                    variant={value?.includes(item.value) ? 'contained' : 'outlined'}
-                    onClick={() => handleSelect(item.value)}
+            <Stack spacing={2}>
+              {/* ACADEMY */}
+              <Box
+                sx={{
+                  border: '1px solid #DFE3E8',
+                  borderRadius: '8px',
+                  p: 1.2,
+                  width: '50%',
+                  cursor: 'pointer',
+                  // backgroundColor: value.includes('ACADEMY') ? '#F4F6F8' : '#fff',
+                }}
+              >
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  spacing={1}
+                  onClick={() => handleSelect('ACADEMY')}
+                >
+                  <Checkbox
+                    color="success"
+                    checked={value.includes('ACADEMY')}
+                    onChange={() => handleSelect('ACADEMY')}
+                  />
+                  <Typography variant="body2">Academy</Typography>
+                </Stack>
+                {value.includes('ACADEMY') && isAcademy}
+              </Box>
+
+              {/* SCHOOL */}
+              <Box
+                sx={{
+                  border: '1px solid #DFE3E8',
+                  borderRadius: '8px',
+                  p: 1.2,
+                  width: '50%',
+                  cursor: 'pointer',
+                  // backgroundColor: value.includes('SCHOOL') ? '#F4F6F8' : '#fff',
+                }}
+              >
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  spacing={1}
+                  onClick={() => handleSelect('SCHOOL')}
+                >
+                  <Checkbox
+                    checked={value.includes('SCHOOL')}
+                    onChange={() => handleSelect('SCHOOL')}
+                    color="success"
+                  />
+                  <Typography variant="body2">School</Typography>
+                </Stack>
+                {value.includes('SCHOOL') && (
+                  <Stack p={3}>
+                    <OspSelectAutocomplete
+                      name="lab_models"
+                      label="Lab Models"
+                      handleTextFieldChange={handleTextFieldChangeLabModel}
+                      options={optionLabModel}
+                      multiple
+                    />
+                  </Stack>
+                )}
+              </Box>
+
+              {/* STEM CENTER */}
+              <Box
+                sx={{
+                  border: '1px solid #DFE3E8',
+                  borderRadius: '8px',
+                  p: 1.2,
+                  width: '50%',
+                  cursor: 'pointer',
+                  // backgroundColor: value.includes('STEM_CENTER') ? '#F4F6F8' : '#fff',
+                }}
+              >
+                <Stack
+                  direction="row"
+                  alignItems="center"
+                  spacing={1}
+                  onClick={() => handleSelect('STEM_CENTER')}
+                >
+                  <Checkbox
+                    color="success"
+                    checked={value.includes('STEM_CENTER')}
+                    onChange={() => handleSelect('STEM_CENTER')}
+                  />
+                  <Typography variant="body2">Stem Centre</Typography>
+                </Stack>
+                {value.includes('STEM_CENTER') && (
+                  <Stack
+                    direction="row"
+                    alignItems="center"
+                    justifyContent="start"
+                    spacing={1}
+                    pl={4}
+                    pt={1}
                   >
-                    {item.label}
-                  </Button>
-                ))}
-              </Stack>
+                    {stemCenterOptions.map((i) => (
+                      <Box
+                        key={i.value}
+                        sx={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          border: '0.35px solid #DFE3E8',
+                          p: '6px',
+                          borderRadius: '8px',
+                        }}
+                      >
+                        <Checkbox
+                          checked={selectedStemCenter?.includes(i.value)}
+                          onChange={() => handleToggle(i.value)}
+                          size="small"
+                          sx={{ p: 0.5 }}
+                        />
+                        <Typography variant="body2" pr={1} mt={0.3}>
+                          {i.label}
+                        </Typography>
+                      </Box>
+                    ))}
+                  </Stack>
+                )}
+              </Box>
             </Stack>
           );
         }}
       />
+
+      <Grid container justifyContent="flex-end" spacing={2} sx={{ pr: 2 }}>
+        <Grid item>
+          <Button
+            variant="outlined"
+            size="small"
+            sx={{
+              color: 'black',
+              backgroundColor: '#F1F1F1',
+              width: '106px',
+              '&:hover': { backgroundColor: '#e0e0e0' },
+            }}
+            onClick={handlePrevTab}
+          >
+            Back
+          </Button>
+          <LoadingButton
+            type="submit"
+            variant="contained"
+            size="small"
+            loading={isSubmitting || loading}
+            sx={{
+              ml: 2,
+              color: 'white',
+              width: '106px',
+              backgroundColor: '#FDA92D',
+              '&:hover': { backgroundColor: '#e6951e' },
+            }}
+          >
+            {courseDetails?._id ? 'Update' : 'Create'}
+          </LoadingButton>
+        </Grid>
+      </Grid>
     </Stack>
   );
   return (
@@ -1263,7 +1571,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           <FormProvider methods={methods} onSubmit={onSubmit}>
             {tabValue === 'basic_details' && renderBasicDetails}
             {tabValue === 'other_details' && renderOtherDetails}
-            {tabValue === 'platform' && platformDetails}
+            {tabValue === 'publish' && platformDetails}
           </FormProvider>
         </Card>
         {/* </DialogContent> */}

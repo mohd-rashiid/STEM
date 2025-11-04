@@ -36,6 +36,7 @@ export default function CourseTableRow({
     base_price,
     is_academy_course,
     lab_model,
+    platform,
   } = row;
 
   const dispatch = useDispatch();
@@ -57,6 +58,19 @@ export default function CourseTableRow({
 
   const handleViewClick = (id) => {
     navigate(paths.dashboard.course_view(id));
+  };
+
+  const handlePlatformName = (platformName) => {
+    if (platformName === 'ACADEMY') {
+      return 'Academy';
+    }
+    if (platformName === 'SCHOOL') {
+      return 'School';
+    }
+    if (platformName === 'STEM_CENTER') {
+      return 'Stem Center';
+    }
+    return '';
   };
 
   return (
@@ -128,6 +142,26 @@ export default function CourseTableRow({
               {lab_model?.title}
             </Typography>
           )}
+        </Stack>
+      </TableCell>
+      <TableCell>
+        <Stack direction="column" spacing={1}>
+          {platform?.length > 0
+            ? platform?.map((i, key) => (
+                <Label
+                  key={key}
+                  color="warning"
+                  sx={{
+                    borderRadius: '6px',
+                    padding: '4px 8px',
+                    width: 'fit-content',
+                    textTransform: 'capitalize',
+                  }}
+                >
+                  {handlePlatformName(i)}
+                </Label>
+              ))
+            : '---'}
         </Stack>
       </TableCell>
 

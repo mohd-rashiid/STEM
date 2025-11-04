@@ -10,7 +10,7 @@ import { Box, Tab, Tabs, alpha } from '@mui/material';
 import Autocomplete from '@mui/material/Autocomplete';
 import InputAdornment from '@mui/material/InputAdornment';
 
-import { getAllCourses } from 'src/server/api/courses';
+import { getAllCoursesList } from 'src/server/api/courses';
 import { getAllLabModel } from 'src/server/api/labModel';
 
 import Label from 'src/components/label';
@@ -39,6 +39,7 @@ export default function ResourceTableToolbar({
   resourcesCount,
   setPageResource,
   setSlectedPlatFormType,
+  platFormTypeType,
 }) {
   const popover = usePopover();
   const dispatch = useDispatch();
@@ -98,7 +99,7 @@ export default function ResourceTableToolbar({
       dispatch,
       limit: 10,
     };
-    dispatch(getAllCourses(credentials));
+    dispatch(getAllCoursesList(credentials));
   }, [dispatch, courseSearchText]);
 
   const optionCourse = [
@@ -128,8 +129,8 @@ export default function ResourceTableToolbar({
     });
     setPageResource(1);
   };
-  const handilPlatFormTypeAutocompleteChange = (e, newValue) => {
-    setSlectedPlatFormType({
+  const handilCategoryAutocompleteChange = (e, newValue) => {
+    setCategory({
       value: newValue?.value || '',
       label: newValue?.label || '',
     });
@@ -170,29 +171,35 @@ export default function ResourceTableToolbar({
       count: resourcesCount?.allCount || 0,
     },
     {
-      value: 'school',
-      label: 'School',
+      value: 'ACADEMY',
+      label: 'Academy',
       color: 'info',
-      count: resourcesCount?.schoolResourcesCount || 0,
+      count: resourcesCount?.academy || 0,
     },
     {
-      value: 'course',
-      label: 'Course',
+      value: 'SCHOOL',
+      label: 'School',
       color: 'success',
-      count: resourcesCount?.courseResourcesCount || 0,
+      count: resourcesCount?.school || 0,
     },
     {
-      value: 'learning_center',
-      label: 'Learning Center',
+      value: 'STEM_CENTER',
+      label: 'Stem Centre',
       color: 'error',
-      count: resourcesCount?.learningCenterResourcesCount || 0,
+      count: resourcesCount?.stemCenter || 0,
     },
-    // {
-    //   value: 'product',
-    //   label: 'Product',
-    //   color: 'primary',
-    //   count: resourcesCount?.productResourcesCount || 0,
-    // },
+    {
+      value: 'MEMBER_PANEL',
+      label: 'Member Panel',
+      color: 'primary',
+      count: resourcesCount?.memberPanel || 0,
+    },
+    {
+      value: 'PARTNER_PANEL',
+      label: 'Partner Panel',
+      color: 'secondary',
+      count: resourcesCount?.partnerPanel || 0,
+    },
   ];
 
   const fileType = [
@@ -217,22 +224,22 @@ export default function ResourceTableToolbar({
       value: 'other',
     },
   ];
-  const platFormType = [
+  const categoryType = [
     {
       label: 'All',
       value: '',
     },
     {
-      label: 'Academy',
-      value: 'ACADEMY',
+      label: 'Basic',
+      value: 'BASIC',
     },
     {
-      label: 'School',
-      value: 'SCHOOL',
+      label: 'Advanced',
+      value: 'ADVANCED',
     },
     {
-      label: 'Software',
-      value: 'STEM_CENTER',
+      label: 'Premium',
+      value: 'PREMIUM',
     },
   ];
   return (
@@ -256,7 +263,7 @@ export default function ResourceTableToolbar({
             }}
           />
         )}
-        {category === 'school' && (
+        {platFormTypeType === 'SCHOOL' && (
           <Autocomplete
             id="labModel-select-demo"
             sx={{ width: 300 }}
@@ -284,7 +291,7 @@ export default function ResourceTableToolbar({
             )}
           />
         )}
-        {category === 'course' && (
+        {platFormTypeType === 'ACADEMY' && (
           <Autocomplete
             id="partnerType-select-demo"
             sx={{ width: 300 }}
@@ -312,7 +319,33 @@ export default function ResourceTableToolbar({
             )}
           />
         )}
-
+        {platFormTypeType === 'STEM_CENTER' && (
+          <Autocomplete
+            id="partnerType-select-demo"
+            sx={{ width: 300 }}
+            options={categoryType}
+            autoHighlight
+            size="small"
+            className="small-select"
+            getOptionLabel={(option) => option.label}
+            onChange={handilCategoryAutocompleteChange}
+            renderOption={(props, option) => (
+              <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
+                {option.label}
+              </Box>
+            )}
+            renderInput={(params) => (
+              <TextField
+                {...params}
+                label="Category"
+                inputProps={{
+                  ...params.inputProps,
+                  autoComplete: 'new-password',
+                }}
+              />
+            )}
+          />
+        )}
         <Autocomplete
           id="partnerType-select-demo"
           sx={{ width: 300 }}
@@ -338,31 +371,7 @@ export default function ResourceTableToolbar({
             />
           )}
         />
-        <Autocomplete
-          id="partnerType-select-demo"
-          sx={{ width: 300 }}
-          options={platFormType}
-          autoHighlight
-          size="small"
-          className="small-select"
-          getOptionLabel={(option) => option.label}
-          onChange={handilPlatFormTypeAutocompleteChange}
-          renderOption={(props, option) => (
-            <Box component="li" sx={{ '& > img': { mr: 2, flexShrink: 0 } }} {...props}>
-              {option.label}
-            </Box>
-          )}
-          renderInput={(params) => (
-            <TextField
-              {...params}
-              label="Plateform "
-              inputProps={{
-                ...params.inputProps,
-                autoComplete: 'new-password',
-              }}
-            />
-          )}
-        />
+
         {/* <Autocomplete
             id="partnerType-select-demo"
             sx={{ width: 300 }}
@@ -392,9 +401,9 @@ export default function ResourceTableToolbar({
       </Stack>
       <Stack>
         <Tabs
-          value={category}
+          value={platFormTypeType}
           onChange={(e, newValue) => {
-            setCategory(newValue);
+            setSlectedPlatFormType(newValue);
           }}
           sx={{
             px: 2.5,
@@ -469,4 +478,5 @@ ResourceTableToolbar.propTypes = {
   resourcesCount: PropTypes.any,
   setPageResource: PropTypes.any,
   setSlectedPlatFormType: PropTypes.any,
+  platFormTypeType: PropTypes.any,
 };

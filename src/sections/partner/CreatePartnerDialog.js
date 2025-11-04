@@ -124,6 +124,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
     type: Yup.string(),
     country: Yup.object().shape({ label: Yup.string(), value: Yup.string() }),
     other_country: Yup.string(),
+    partner_looking_for: Yup.string(),
     address: Yup.object().shape({
       address_line1: Yup.string().required('address is required'),
       address_line2: Yup.string(),
@@ -207,6 +208,7 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
       type: '',
       country: {},
       other_country: '',
+      partner_looking_area: '',
       address: {
         address_line1: '',
         address_line2: '',
@@ -514,6 +516,12 @@ export default function CreatePartnerDialog({ open, setOpen, identifier, handleC
           />
         </Stack>
       )}
+      <RHFTextField
+        label="Looking For"
+        name="partner_looking_area"
+        type="text"
+        placeholder="Partner Looking For"
+      />
       {(type === 'sub_head' || type === 'affiliate') &&
         (selectedCountry?.value || partnerDetails?.findPartner?.country?._id) &&
         !isHeadPartner && (
