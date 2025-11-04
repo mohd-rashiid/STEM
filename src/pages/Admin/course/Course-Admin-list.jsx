@@ -107,7 +107,7 @@ export default function Course() {
     to: '',
   });
 
-  const [sort, setSort] = useState('all');
+  const [sort, setSort] = useState('');
   const [selectCategory, setSelectCategory] = useState('');
   const [selectGrade, setSelectGrade] = useState('');
   const [paymentType, setPaymentType] = useState('');
@@ -126,7 +126,7 @@ export default function Course() {
     { id: 'action', label: 'Action' },
   ];
 
-  if (sort === 'academy_course' || sort === 'all') {
+  if (sort === 'ACADEMY') {
     TABLE_HEAD.splice(2, 0, { id: 'base_price', label: 'Base Price' });
     TABLE_HEAD.splice(3, 0, { id: 'price', label: 'Price' });
   }
@@ -134,7 +134,7 @@ export default function Course() {
   useEffect(() => {
     const credentials = {
       page: table.page + 1,
-      sort,
+      platform: sort,
       date: sortDate,
       search: searchText || '',
       limit: table.rowsPerPage,
@@ -173,14 +173,20 @@ export default function Course() {
 
   const TABS = [
     {
-      value: 'all',
+      value: '',
       label: 'All',
       color: 'success',
       count: courseList?.count?.allCount,
     },
     {
-      value: 'school_course',
-      label: 'Lab Model',
+      value: 'ACADEMY',
+      label: 'Academy',
+      color: 'warning',
+      count: courseList?.count?.academyCourseCount,
+    },
+    {
+      value: 'SCHOOL',
+      label: 'School',
       color: 'warning',
       count: courseList?.count?.schoolCourseCount,
     },
@@ -192,10 +198,10 @@ export default function Course() {
     // },
 
     {
-      value: 'academy_course',
-      label: 'Academy',
+      value: 'STEM_CENTER',
+      label: 'Stem Center',
       color: 'error',
-      count: courseList?.count?.academyCourseCount,
+      count: courseList?.count?.centerCourseCount,
     },
   ];
 
@@ -257,7 +263,7 @@ export default function Course() {
   useEffect(() => {
     const credentials = {
       module_type: 'course',
-      sort,
+      platform: sort,
       date: sortDate,
       search: searchText || '',
       partner: '',
@@ -420,7 +426,7 @@ export default function Course() {
                   iconPosition="end"
                   icon={
                     <Label
-                      variant={((tab.value === 'all' || tab.value === sort) && 'filled') || 'soft'}
+                      variant={((tab.value === '' || tab.value === sort) && 'filled') || 'soft'}
                       color={tab.color}
                     >
                       {tab.count}

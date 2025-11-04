@@ -24,35 +24,53 @@ export const getAllCourses = createAsyncThunk(
 
 export const getAllCoursesList = createAsyncThunk(
   'Courses/list',
-  async ({
-    page,
-    sort,
-    date,
-    limit,
-    search,
-    school,
-    lab_model,
-    classID,
-    dispatch,
-    category,
-    grade,
-    course_type,
-  }) => {
+  async (
+    {
+      page,
+      platform,
+      date,
+      limit,
+      search,
+      school,
+      lab_model,
+      classID,
+      category,
+      grade,
+      course_type,
+    },
+    { dispatch } // ✅ added second argument to access dispatch inside thunk
+  ) => {
     try {
-      const response = await get(
-        `/course/admin/all?page=${page && page}&search=${search && search}&limit=${
-          limit || 10
-        }&school=${school || ''}&lab_model=${lab_model || ''}&class=${classID || ''}&dateFrom=${
-          date?.from || ''
-        }&dateTo=${date?.to || ''}&sort=${sort || ''}&category=${category || ''}&grade=${grade || ''}&course_type=${course_type || ''}`
-      );
+      const queryParams = new URLSearchParams();
+
+      if (page) queryParams.append('page', page);
+      if (search) queryParams.append('search', search);
+      queryParams.append('limit', limit || 5);
+      if (school) queryParams.append('school', school);
+      if (lab_model) queryParams.append('lab_model', lab_model);
+      if (classID) queryParams.append('class', classID);
+      if (date?.from) queryParams.append('dateFrom', date.from);
+      if (date?.to) queryParams.append('dateTo', date.to);
+      if (platform) queryParams.append('platform', platform);
+      if (category) queryParams.append('category', category);
+      if (grade) queryParams.append('grade', grade);
+      if (course_type) queryParams.append('course_type', course_type);
+
+      const response = await get(`/course/admin/all?${queryParams.toString()}`);
+
       return response;
     } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'Failed to fetch courses',
+        })
+      );
+      throw error?.response?.data?.message || error.message;
     }
   }
 );
+
 export const createCourse = createAsyncThunk(
   'course/create',
   async ({ state, dispatch, navigate }) => {

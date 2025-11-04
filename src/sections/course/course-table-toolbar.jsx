@@ -251,6 +251,9 @@ export default function CourseTableToolbar({
               <Button
                 variant={paymentType === type?.value ? 'contained' : 'outlined'}
                 color="warning"
+                sx={{
+                  color: paymentType === type?.value ? 'white' : '',
+                }}
                 onClick={(e) => handleChangePaymentType(e, type.value)}
               >
                 {type?.label}
