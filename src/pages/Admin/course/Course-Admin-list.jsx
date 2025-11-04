@@ -126,7 +126,7 @@ export default function Course() {
     { id: 'action', label: 'Action' },
   ];
 
-  if (sort === 'ACADEMY') {
+  if (sort === 'ACADEMY' || sort === '') {
     TABLE_HEAD.splice(2, 0, { id: 'base_price', label: 'Base Price' });
     TABLE_HEAD.splice(3, 0, { id: 'price', label: 'Price' });
   }

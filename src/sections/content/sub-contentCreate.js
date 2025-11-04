@@ -865,6 +865,7 @@ export default function CreateSubContentDialog({
 
   const renderCourseForm = (
     <Stack spacing={3} sx={{ p: 1, px: 0 }}>
+      {/* --- Free Content + Preview Toggle --- */}
       <Stack spacing={1.5}>
         <Stack flexDirection="row" alignItems="center" justifyContent="space-between">
           <Stack direction="row" alignItems="center">
@@ -876,6 +877,7 @@ export default function CreateSubContentDialog({
               onChange={handleStatusChange}
             />
           </Stack>
+
           <Stack direction="row" alignItems="center" justifyContent="center" spacing={0.5}>
             <RHFCheckbox name="is_preview" sx={{ p: 0, m: 0, width: 'auto' }} />
             <Typography variant="body2" color="text.primary">
@@ -883,45 +885,40 @@ export default function CreateSubContentDialog({
             </Typography>
           </Stack>
         </Stack>
-
-        {/* <Stack sx={{ flexDirection: 'row', alignItems: 'center' }}>
-        <Typography>Youtube</Typography>
-          <Switch name="is_youtube" label="Youtube" disabled />
-        </Stack> */}
       </Stack>
 
-      <>
-        <Stack spacing={1.5} sx={{ flexDirection: 'row' }}>
+      {/* --- Form Fields --- */}
+      <Grid container spacing={2}>
+        <Grid item xs={12}>
           <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-        </Stack>
-        <Stack spacing={1.5}>
-          <Grid container spacing={1.5}>
-            <Grid item xs={12} md={6}>
-              <RHFTextField
-                name="priority"
-                label="Priority"
-                type="number"
-                placeholder="Priority"
-                fullWidth
-              />
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <RHFTextField
-                name="video_url"
-                label="YouTube Id"
-                type="text"
-                placeholder="YouTube video URL"
-                // required
-                fullWidth
-              />
-            </Grid>
-          </Stack>
-          <Stack spacing={1.5} pt={2}>
-            <Typography variant="subtitle2">Description</Typography>
-            <RHFEditor simple name="description" />
-          </Stack>
         </Grid>
-        <Grid md={6}>
+
+        <Grid item xs={12} md={6}>
+          <RHFTextField
+            name="priority"
+            label="Priority"
+            type="number"
+            placeholder="Priority"
+            fullWidth
+          />
+        </Grid>
+
+        <Grid item xs={12} md={6}>
+          <RHFTextField
+            name="video_url"
+            label="YouTube Id"
+            type="text"
+            placeholder="YouTube video URL"
+            fullWidth
+          />
+        </Grid>
+
+        <Grid item xs={12}>
+          <Typography variant="subtitle2">Description</Typography>
+          <RHFEditor simple name="description" />
+        </Grid>
+
+        <Grid item xs={12} md={6}>
           <Stack pl={5}>
             <Typography variant="subtitle2" pb={0.5}>
               Platforms
@@ -930,14 +927,14 @@ export default function CreateSubContentDialog({
           </Stack>
         </Grid>
       </Grid>
+
+      {/* --- Footer Buttons --- */}
       <Stack
         direction="row"
         alignItems="center"
-        justifyContent="end"
+        justifyContent="flex-end"
         spacing={1}
-        sx={{
-          marginBottom: '1rem',
-        }}
+        sx={{ mb: '1rem' }}
       >
         <Button variant="outlined" color="inherit">
           Close
@@ -946,14 +943,11 @@ export default function CreateSubContentDialog({
           onClick={handleRouteNext}
           variant="contained"
           color="warning"
-          sx={{
-            color: 'white',
-          }}
+          sx={{ color: 'white' }}
         >
           Next
         </Button>
       </Stack>
-      {/* )} */}
     </Stack>
   );
 
