@@ -324,7 +324,7 @@ export default function CreateSubContentDialog({
                 label="YouTube Id"
                 type="text"
                 placeholder="YouTube video URL"
-                required
+                // required
                 fullWidth
               />
             </Grid>
