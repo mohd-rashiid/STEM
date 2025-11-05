@@ -1,20 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-import {
-  Box,
-  Card,
-  Grid,
-  Link,
-  Stack,
-  Button,
-  Container,
-  Typography,
-  CardContent,
-} from '@mui/material';
+import { Box, Card, Grid, Stack, Button, Container, Typography, CardContent } from '@mui/material';
 
-import { paths } from 'src/routes/routes/paths';
-
+import { learningCenterUrl } from 'src/server/api/http';
 import VideoPlayer from './VideoPlayer';
 import { useDevice } from '../hooks/useResponsive';
 
@@ -114,11 +103,7 @@ function LearningPage({ featuresBoxes, refValue }) {
                   </Stack>
                   {/* Submit Button */}
                   <Stack display="flex" alignItems={isMobile ? 'center' : ''} sx={{ pt: 3 }}>
-                    <Link
-                      href={`${paths.public.partner_regstration}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
+                    <a href={`${learningCenterUrl}register`} target="_blank" rel="noreferrer">
                       <Button
                         variant="contained"
                         size="medium"
@@ -127,7 +112,7 @@ function LearningPage({ featuresBoxes, refValue }) {
                       >
                         Start a Learning Center
                       </Button>
-                    </Link>
+                    </a>
                   </Stack>
                 </Grid>
               </Grid>

@@ -415,10 +415,10 @@ const publicRoutes = [
     ),
   },
   {
-    path: 'company-promotor/registration',
+    path: 'company-promoter/registration',
     element: (
       <RegisterLayout
-        name="Company Promotor"
+        name="Company Promoter"
         image={PartnerBg}
         text="Join us in our mission to empower future innovators and technologists. As a partner, will have the opportunity to collaborate, contribute, and make a meaningful impact inthe world of coding, robotics, and technology education. Together, we can shape the future."
         route={paths.public.partner_login}

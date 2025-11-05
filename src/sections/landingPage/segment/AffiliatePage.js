@@ -138,7 +138,7 @@ function AffiliatePage({ featuresBoxes }) {
                 {/* Submit Button */}
                 <Stack display="flex" alignItems={isMobile ? 'center' : ''} sx={{ pt: 3 }}>
                   <Link
-                    href={`${paths.public.partner_regstration}`}
+                    href={`${paths.public.company_promoter_regstration}`}
                     target="_blank"
                     rel="noreferrer"
                   >

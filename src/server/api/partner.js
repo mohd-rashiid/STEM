@@ -106,48 +106,45 @@ export const createPartner = createAsyncThunk(
 
 export const getAllPartner = createAsyncThunk(
   'partner/list',
-  async ({
-    page,
-    search,
-    dispatch,
-    limit,
-    type,
-    partner_type,
-    country,
-    state,
-    district,
-    taluk,
-  }) => {
+  async (
+    { page, search, limit, type, partner_type, country, state, district, taluk },
+    { dispatch } // ✅ correctly extract dispatch
+  ) => {
     try {
-      const URL = page
-        ? `/partner/admin/all?page=${page || 1}&search=${search || ''}&limit=${
-            limit || 5
-          }&type=${type || ''}&partner_type=${partner_type || ''}&country=${country || ''}&state=${state || ''}&district=${district || ''}&taluk=${taluk || ''}`
-        : `/partner/admin/all?search=${search || ''}&limit=${limit || 5}`;
+      const queryParams = new URLSearchParams();
 
-      // const SUB_PARTNER_URL = `/partner/admin/sub-partner/list?page=${page && page}&search=${
-      //   search && search
-      // }&limit=${limit || 5}&type=${type || ''}&partner_type=${partner_type || ''}&country=${
-      //   country || ''
-      // }`;
+      if (page) queryParams.append('page', page);
+      if (search) queryParams.append('search', search);
+      queryParams.append('limit', limit || 5);
+      if (type) queryParams.append('type', type);
+      if (partner_type) queryParams.append('partner_type', partner_type);
+      if (country) queryParams.append('country', country);
+      if (state) queryParams.append('state', state);
+      if (district) queryParams.append('district', district);
+      if (taluk) queryParams.append('taluk', taluk);
 
-      const response = await get(URL);
-      // console.log(response);
-      // if (response) {
-      //   return {
-      //     // response,
-      //     partners: response?.partners,
-      //     total: response?.total,
-      //     page: response?.page,
-      //   };
-      // }
+      const response = await get(`/partner/admin/all?${queryParams.toString()}`);
+
       if (response) {
         return response;
       }
-      return dispatch(activeSnack({ type: 'error', message: 'something went wrong' }));
+
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: 'Something went wrong',
+        })
+      );
+
+      throw new Error('Something went wrong');
     } catch (error) {
-      dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
-      throw error?.response?.data?.message;
+      dispatch(
+        activeSnack({
+          type: 'error',
+          message: error?.response?.data?.message || 'Failed to fetch partner list',
+        })
+      );
+      throw error?.response?.data?.message || error.message;
     }
   }
 );
