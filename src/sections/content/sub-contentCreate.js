@@ -914,10 +914,10 @@ export default function CreateSubContentDialog({
         </Grid>
 
         <Grid item xs={12}>
-          <Stack>
+          <>
             <Typography variant="subtitle2">Description</Typography>
             <RHFEditor simple name="description" />
-          </Stack>
+          </>
         </Grid>
 
         <Grid item xs={12} md={6}>

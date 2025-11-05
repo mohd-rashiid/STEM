@@ -52,8 +52,8 @@ export const getAllCoursesList = createAsyncThunk(
       if (date?.from) queryParams.append('dateFrom', date.from);
       if (date?.to) queryParams.append('dateTo', date.to);
       if (platform) queryParams.append('platform', platform);
-      if (category) queryParams.append('category', category);
-      if (grade) queryParams.append('grade', grade);
+      if (category) queryParams.append('categories', category);
+      if (grade) queryParams.append('grades', grade);
       if (course_type) queryParams.append('course_type', course_type);
 
       const response = await get(`/course/admin/all?${queryParams.toString()}`);
