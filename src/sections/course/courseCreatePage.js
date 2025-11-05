@@ -146,6 +146,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     base_price: Yup.number().nullable(),
     price: Yup.number().nullable(),
     offer_price: Yup.number().nullable(),
+
     // is_academy_course: Yup.bool(),
     is_exclusive: Yup.bool(),
     is_kit_required: Yup.bool(),
@@ -290,8 +291,10 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     watch,
     setValue,
     control,
-    formState: { isSubmitting },
+    formState: { isSubmitting, errors },
   } = methods;
+
+  console.log('errors =>', errors);
 
   const isKitRequired = watch('is_kit_required');
 
@@ -401,6 +404,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         grades: data?.grades?.map((i) => i?.value),
         lab_models: data?.lab_models?.map((i) => i?.value) || null,
         center_category: selectedStemCenter,
+        other_product: isKitRequired ? selectedOtherProduct?.value || '' : '',
       },
       dispatch,
       navigate,
@@ -415,6 +419,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         lab_models: data?.lab_models?.map((i) => i?.value) || null,
         // course_type: data?.is_paid_course ? 'PAID' : 'FREE',
         course_type: data?.course_type === 'true' ? 'PAID' : 'FREE',
+        other_product: isKitRequired ? selectedOtherProduct?.value || '' : '',
 
         center_category: selectedStemCenter,
       },
@@ -605,6 +610,9 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   const handleOtherProductsTextFieldChange = (event) => {
     setOtherProductSearchText(event.target.value);
   };
+
+  console.log(watch('other_product'));
+
   const languageOptions = [
     {
       label: 'Select..',

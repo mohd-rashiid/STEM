@@ -86,7 +86,8 @@ export function CollapsibleTable({ CourseDetails }) {
     { id: 'title', label: 'Title' },
     { id: 'subcontent', label: 'Sub Contents' },
     { id: 'platform', label: 'Platforms' },
-
+    { id: 'subscription', label: 'Subscription' },
+    { id: 'material', label: 'Materials' },
     { id: 'is_free', label: 'Status' },
     { id: 'action', label: 'Action' },
   ];
@@ -97,10 +98,10 @@ export function CollapsibleTable({ CourseDetails }) {
   // }
 
   // Add 'Subscription' column only for non-Academy Courses
-  if (!isAcademyCourse) {
-    const insertIndex = TABLE_HEAD.length - 1; // second last position
-    TABLE_HEAD.splice(insertIndex, 0, { id: 'subscription', label: 'Subscription' });
-  }
+  // if (!isAcademyCourse) {
+  //   const insertIndex = TABLE_HEAD.length - 1; // second last position
+  //   TABLE_HEAD.splice(insertIndex, 0, { id: 'subscription', label: 'Subscription' });
+  // }
 
   return (
     <Card sx={{ p: 3 }}>
