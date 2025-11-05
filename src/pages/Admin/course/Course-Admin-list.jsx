@@ -111,6 +111,7 @@ export default function Course() {
   const [selectCategory, setSelectCategory] = useState('');
   const [selectGrade, setSelectGrade] = useState('');
   const [paymentType, setPaymentType] = useState('');
+  const [draft, setDraft] = useState('');
 
   console.log(selectCategory);
 
@@ -120,7 +121,7 @@ export default function Course() {
   const TABLE_HEAD = [
     { id: '', label: 'No.' },
     { id: 'title', label: 'Title' },
-    { id: 'type', label: 'Course Type' },
+    // { id: 'type', label: 'Course Type' },
     { id: 'platform', label: 'Platform' },
     { id: 'status', label: 'Status' },
     { id: 'action', label: 'Action' },
@@ -135,6 +136,7 @@ export default function Course() {
     const credentials = {
       page: table.page + 1,
       platform: sort,
+      sort: draft,
       date: sortDate,
       search: searchText || '',
       limit: table.rowsPerPage,
@@ -159,6 +161,7 @@ export default function Course() {
     selectCategory?.value,
     selectGrade?.value,
     paymentType,
+    draft,
   ]);
 
   useEffect(() => {
@@ -452,6 +455,8 @@ export default function Course() {
             setSelectGrade={setSelectGrade}
             setPaymentType={setPaymentType}
             paymentType={paymentType}
+            setDraft={setDraft}
+            draft={draft}
           />
           {!table?.dense && (selectedClass?.label || searchText || selectedLabModel?.label) && (
             <CourseFiltersResult

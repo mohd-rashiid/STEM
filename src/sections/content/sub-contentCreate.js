@@ -889,35 +889,27 @@ export default function CreateSubContentDialog({
 
       {/* --- Form Fields --- */}
       <Grid container spacing={2}>
-        <Grid item xs={12}>
-          <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
-        </Grid>
-
         <Grid item xs={12} md={6}>
-          <RHFTextField
-            name="priority"
-            label="Priority"
-            type="number"
-            placeholder="Priority"
-            fullWidth
-          />
-        </Grid>
+          <Grid item xs={12}>
+            <RHFTextField name="title" label="Title" type="text" required placeholder="Title" />
+          </Grid>
 
-        <Grid item xs={12} md={6}>
-          <RHFTextField
-            name="video_url"
-            label="YouTube Id"
-            type="text"
-            placeholder="YouTube video URL"
-            fullWidth
-          />
-        </Grid>
+          <Grid item xs={12} md={12} py={2}>
+            <RHFTextField
+              name="priority"
+              label="Priority"
+              type="number"
+              placeholder="Priority"
+              fullWidth
+            />
+          </Grid>
 
-        <Grid item xs={12}>
-          <>
-            <Typography variant="subtitle2">Description</Typography>
-            <RHFEditor simple name="description" />
-          </>
+          <Grid item xs={12} md={12}>
+            <>
+              <Typography variant="subtitle2">Description</Typography>
+              <RHFEditor simple name="description" />
+            </>
+          </Grid>
         </Grid>
 
         <Grid item xs={12} md={6}>

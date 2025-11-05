@@ -11,6 +11,11 @@ const env = 'dev'; // dev prod
 export const frontEndUrlProd = 'https://stem-xpert.com';
 export const frontEndUrlDev = 'https://test.stem-xpert.com';
 
+export const centerDevFrontEndUrl = 'https://test-center.stem-xpert.com/';
+export const centerProdFrontEndUrl = 'https://centre.stem-xpert.com/';
+
+export const learningCenterUrl = env === 'prod' ? centerProdFrontEndUrl : centerDevFrontEndUrl;
+
 export const academyDev = 'https://test-academy.stem-xpert.com/';
 export const academyProd = 'https://academy.stem-xpert.com/';
 

@@ -31,6 +31,7 @@ export default function CourseTableToolbar({
   setSelectGrade,
   setPaymentType,
   paymentType,
+  setDraft,
 }) {
   const dispatch = useDispatch();
   const { labModelList, categoryList, gradeList } = useSelector((state) => ({
@@ -82,7 +83,7 @@ export default function CourseTableToolbar({
   const handleSwitchChange = (e) => {
     const newValue = e.target.checked;
     setViewAllDrafts(newValue);
-    setSort(newValue ? 'inActive' : '');
+    setDraft(newValue ? 'inActive' : '');
     setPage(0);
   };
 
@@ -291,4 +292,5 @@ CourseTableToolbar.propTypes = {
   setSelectGrade: PropTypes.any,
   setPaymentType: PropTypes.any,
   paymentType: PropTypes.any,
+  setDraft: PropTypes.any,
 };

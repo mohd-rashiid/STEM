@@ -21,7 +21,6 @@ import { Box, Stack, Button, Switch, Divider, MenuItem, Tooltip } from '@mui/mat
 
 import { useBoolean } from 'src/hooks/use-boolean';
 
-import trainingPdfimage from 'src/assets/other/training-kit-pdf.svg';
 import { softDeleteContent, updateContentDetails } from 'src/server/api/content';
 
 import Label from 'src/components/label';
@@ -142,6 +141,11 @@ export default function CollapsibleTableRow({
     }
     return '';
   };
+
+  console.log('row =>>>>>>>>>>>>>>>>>>', row);
+
+  const contentMaterials = row?.content_materials;
+
   return (
     <>
       {openCreateSubContentDialog && (
@@ -232,23 +236,24 @@ export default function CollapsibleTableRow({
         </TableCell>
 
         {/* <TableCell align="center">Demo</TableCell> */}
-        {/* <TableCell align="center">
+        <TableCell align="center">
           <Stack direction="row" alignItems="center" spacing={1}>
-            {row?.zzis_youtube && <PlayCircleIcon sx={{ color: 'red' }} />}
+            {contentMaterials.video?.video_id && <PlayCircleIcon sx={{ color: 'red' }} />}
 
-            {row?.is_pdf && (
+            {contentMaterials?.activity_sheet?.document_url?.url ||
+            contentMaterials?.student_material?.document_url?.url ||
+            contentMaterials?.trainer_material?.document_url?.url ||
+            contentMaterials?.trainer_ppt?.document_url?.url ? (
               <Box
                 component="img"
                 src="/assets/icons/files/ic_pdf.svg"
                 sx={{ width: 22, height: 22 }}
               />
-            )}
-
-            {row?.training_pdf_url?.length > 0 && (
-              <Box component="img" src={trainingPdfimage} sx={{ width: 22, height: 22 }} />
+            ) : (
+              ''
             )}
           </Stack>
-        </TableCell> */}
+        </TableCell>
 
         <TableCell align="left">
           <Switch
@@ -325,22 +330,21 @@ export default function CollapsibleTableRow({
                         <TableCell align="left">{parse(subItem.description)}</TableCell>
                         <TableCell align="center">
                           <Stack direction="row" alignItems="center" spacing={1}>
-                            {subItem?.is_youtube && <PlayCircleIcon sx={{ color: 'red' }} />}
+                            {subItem?.content_materials?.video?.video_id && (
+                              <PlayCircleIcon sx={{ color: 'red' }} />
+                            )}
 
-                            {subItem?.is_pdf && (
+                            {subItem?.contentMaterials?.activity_sheet?.document_url?.url ||
+                            subItem?.contentMaterials?.student_material?.document_url?.url ||
+                            subItem?.contentMaterials?.trainer_material?.document_url?.url ||
+                            subItem?.contentMaterials?.trainer_ppt?.document_url?.url ? (
                               <Box
                                 component="img"
                                 src="/assets/icons/files/ic_pdf.svg"
                                 sx={{ width: 22, height: 22 }}
                               />
-                            )}
-
-                            {subItem?.training_pdf_url?.length > 0 && (
-                              <Box
-                                component="img"
-                                src={trainingPdfimage}
-                                sx={{ width: 22, height: 22 }}
-                              />
+                            ) : (
+                              ''
                             )}
                           </Stack>
                         </TableCell>

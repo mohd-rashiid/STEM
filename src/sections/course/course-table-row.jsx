@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import PropTypes from 'prop-types';
 import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router';
@@ -35,21 +34,17 @@ export default function CourseTableRow({
     course_type,
     base_price,
     is_academy_course,
-    lab_model,
     platform,
   } = row;
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const [isActive, setIsActive] = useState(is_active);
-
-  const handleToggleActive = () => {
-    const newActiveState = !isActive;
-    setIsActive(newActiveState);
+  const handleToggleActive = (_, value) => {
+    console.log('value =>>>>>>>>>>', value);
 
     const UpdateCredentials = {
-      state: { title: row?.title, is_active: newActiveState },
+      state: { title: row?.title, is_active: value },
       CourseId: _id,
       dispatch,
     };
@@ -118,7 +113,7 @@ export default function CourseTableRow({
         </>
       )}
 
-      <TableCell align="left">
+      {/* <TableCell align="left">
         <Stack sx={{ alignItems: 'flex-start' }} spacing={0.5}>
           <Label
             color={is_academy_course ? 'info' : 'default'}
@@ -143,7 +138,7 @@ export default function CourseTableRow({
             </Typography>
           )}
         </Stack>
-      </TableCell>
+      </TableCell> */}
       <TableCell>
         <Stack direction="column" spacing={1}>
           {platform?.length > 0
@@ -168,9 +163,9 @@ export default function CourseTableRow({
       <TableCell align="right">
         <Tooltip title={isUpdateAllowed ? '' : "You don't have permission"}>
           <Stack flexDirection="column" alignItems="start" justifyContent="flex-start">
-            <Switch disabled={!isUpdateAllowed} checked={isActive} onChange={handleToggleActive} />
+            <Switch disabled={!isUpdateAllowed} checked={is_active} onChange={handleToggleActive} />
             <Typography sx={{ width: '55px', textAlign: 'center' }} variant="caption">
-              {isActive ? 'Published' : 'Draft'}
+              {is_active ? 'Published' : 'Draft'}
             </Typography>
           </Stack>
         </Tooltip>

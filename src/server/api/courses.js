@@ -37,6 +37,7 @@ export const getAllCoursesList = createAsyncThunk(
       category,
       grade,
       course_type,
+      sort,
     },
     { dispatch } // ✅ added second argument to access dispatch inside thunk
   ) => {
@@ -55,6 +56,7 @@ export const getAllCoursesList = createAsyncThunk(
       if (category) queryParams.append('categories', category);
       if (grade) queryParams.append('grades', grade);
       if (course_type) queryParams.append('course_type', course_type);
+      if (sort) queryParams.append('sort', sort);
 
       const response = await get(`/course/admin/all?${queryParams.toString()}`);
 

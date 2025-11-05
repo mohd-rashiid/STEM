@@ -46,6 +46,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     partnersList,
     partnerData,
     talukList,
+    countryList,
   } = useSelector((state) => ({
     partnerDetails: state.partner.partnerDetails,
     loading: state.partner.loading,
@@ -60,6 +61,10 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
 
   const [searchCountryText] = useState('');
   const [selectedCountryId, setSelectedCountryId] = useState('');
+  const [selectedCountry, setSelectedCountry] = useState({
+    label: '',
+    value: '',
+  });
   const [searchValueState, setSearchValueSate] = useState('');
   const [selectedStateId, setSelectedStateId] = useState({
     label: '',
@@ -81,6 +86,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     label: '',
     value: '',
   });
+  const [searchValue, setSearchValue] = useState('');
 
   const [partnerSearchText, setPartnerSearchText] = useState('');
 
@@ -342,7 +348,7 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       },
       phone: parsePhoneNumberFromString(data?.phone)?.nationalNumber,
       country_code: selectedCode,
-      country: data?.country?.value,
+      country: selectedCountry?.value || data?.country?.value || null,
       other_country: selectedCountryId?.value ? '' : data?.other_country,
       head_partner: selectedPartner?.value || null,
       partner_type: (type !== 'affiliate' && selectedPartnerType?.value) || null,
@@ -468,6 +474,8 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
       value: results?._id,
     })),
   ];
+
+  console.log(selectedCountry);
 
   const basicDetails = (
     <>
@@ -599,6 +607,35 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
     </>
   );
 
+  const optionCountry = [
+    { label: 'Other', value: '' },
+    ...(countryList?.countries || []).map((results) => ({
+      label: results?.name,
+      value: results?._id,
+    })),
+  ];
+
+  useEffect(() => {
+    const credentials = {
+      page: 1,
+      search: searchValue,
+      dispatch,
+      limit: 10,
+    };
+    dispatch(getAllCountries(credentials));
+  }, [dispatch, searchValue]);
+
+  const handleAutocompleteChange = (_, newValue) => {
+    setSelectedCountry({
+      label: newValue?.label || '',
+      value: newValue?.value || '',
+    });
+  };
+
+  const handleTextFieldChange = (event) => {
+    setSearchValue(event.target.value);
+  };
+
   const addressDetails = (
     <>
       {mdUp && (
@@ -644,17 +681,49 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                 placeholder="Pincode"
                 sx={{ width: '50%' }}
               />
-              <TextField
-                name="country"
-                label="Country"
-                value={partnerDetails?.country?.name || partnerDetails?.other_country || ''}
-                sx={{ width: '50%' }}
-                disabled
-              />
+              {partnerDetails?.country?.name || partnerDetails?.other_country ? (
+                <TextField
+                  name="country"
+                  label="Country"
+                  value={partnerDetails?.country?.name || partnerDetails?.other_country || ''}
+                  sx={{ width: '50%' }}
+                  disabled
+                />
+              ) : (
+                <Autocomplete
+                  id="country-select-demo"
+                  options={optionCountry}
+                  autoHighlight
+                  value={selectedCountry}
+                  getOptionLabel={(option) => option.label}
+                  onChange={handleAutocompleteChange}
+                  sx={{ width: '50%' }}
+                  renderOption={(props, option) => (
+                    <Box component="li" {...props}>
+                      {option.label}
+                    </Box>
+                  )}
+                  fullWidth
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label="Country"
+                      // required={!otherCountry}
+                      name="country"
+                      value={selectedCountry}
+                      onChange={handleTextFieldChange}
+                      inputProps={{
+                        ...params.inputProps,
+                        autoComplete: 'new-password',
+                      }}
+                    />
+                  )}
+                />
+              )}
             </Stack>
             <Stack spacing={2}>
               <Stack direction="row" spacing={2}>
-                {selectedCountryId?.value && (
+                {selectedCountryId?.value || selectedCountry?.value ? (
                   <Autocomplete
                     id="state-select-demo"
                     sx={{ width: '34%' }}
@@ -682,6 +751,8 @@ export default function UpdatePartnerProfileEditForm({ setCurrentTab }) {
                       />
                     )}
                   />
+                ) : (
+                  ''
                 )}
                 {!UAE_COUNTRY_ID && selectedStateId?.value && (
                   <Autocomplete
