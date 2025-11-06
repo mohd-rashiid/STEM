@@ -238,7 +238,7 @@ export default function CollapsibleTableRow({
         {/* <TableCell align="center">Demo</TableCell> */}
         <TableCell align="center">
           <Stack direction="row" alignItems="center" spacing={1}>
-            {contentMaterials.video?.video_id && <PlayCircleIcon sx={{ color: 'red' }} />}
+            {contentMaterials?.video?.video_id && <PlayCircleIcon sx={{ color: 'red' }} />}
 
             {contentMaterials?.activity_sheet?.document_url?.url ||
             contentMaterials?.student_material?.document_url?.url ||
@@ -264,7 +264,7 @@ export default function CollapsibleTableRow({
         </TableCell>
         <TableCell
           align="left"
-          sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+          // sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
         >
           <Tooltip title={isUpdateAllowed ? 'Edit' : 'You do not have permission'}>
             <IconButton

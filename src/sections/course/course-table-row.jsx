@@ -25,17 +25,7 @@ export default function CourseTableRow({
   isDeleteAllowed,
   isUpdateAllowed,
 }) {
-  const {
-    title,
-    _id,
-    is_active,
-    price,
-    offer_price,
-    course_type,
-    base_price,
-    is_academy_course,
-    platform,
-  } = row;
+  const { title, _id, is_active, price, offer_price, course_type, base_price, platform } = row;
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -80,10 +70,10 @@ export default function CourseTableRow({
 
       {(sort === 'ACADEMY' || sort === '') && (
         <>
-          <TableCell>{base_price ? `₹${base_price}` : '---'}</TableCell>
+          <TableCell>{base_price > 0 ? `₹${base_price}` : '---'}</TableCell>
           <TableCell>
             <Stack direction="row" alignItems="center" spacing={1}>
-              {course_type === 'FREE' && is_academy_course ? (
+              {course_type === 'FREE' ? (
                 <>
                   <Typography
                     variant="caption"

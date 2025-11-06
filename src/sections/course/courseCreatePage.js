@@ -28,6 +28,7 @@ import {
   InputAdornment,
   Checkbox,
   Autocomplete,
+  Alert,
 } from '@mui/material';
 
 // import { useGetRoles } from 'src/hooks/useHandleSessions';
@@ -141,43 +142,61 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
   }, [dispatch, params?.id]);
 
   const RegisterSchoolSchema = Yup.object().shape({
-    title: Yup.string(),
-    description: Yup.string(),
+    title: Yup.string().nullable(),
+    description: Yup.string().nullable(),
     base_price: Yup.number().nullable(),
     price: Yup.number().nullable(),
     offer_price: Yup.number().nullable(),
 
-    // is_academy_course: Yup.bool(),
+    // Flags
     is_exclusive: Yup.bool(),
     is_kit_required: Yup.bool(),
-    duration: Yup.string(),
-    course_type: Yup.string(),
-    highlights: Yup.string(), // Fixed to match defaultValues
-    learning_outcomes: Yup.string(),
-    video_language: Yup.string(),
-    class: Yup.string(), // Added to match defaultValues
-    categories: Yup.array().of(
-      Yup.object().shape({
-        label: Yup.string(),
-        value: Yup.string(),
-      })
-    ),
-    platform: Yup.array().of(Yup.string()),
-    grades: Yup.array().of(
-      Yup.object().shape({
-        label: Yup.string(),
-        value: Yup.string(),
-      })
-    ),
-    lab_models: Yup.array().of(
-      Yup.object().shape({
-        label: Yup.string(),
-        value: Yup.string(),
-      })
-    ),
-    keywords: Yup.array().of(Yup.string()),
-    topic_covered: Yup.array().of(Yup.string()),
-    projects: Yup.array().of(Yup.string()),
+
+    // Course details
+    duration: Yup.string().nullable(),
+    course_type: Yup.string().nullable(),
+    highlights: Yup.string().nullable(),
+    learning_outcomes: Yup.string().nullable(),
+    video_language: Yup.string().nullable(),
+    class: Yup.string().nullable(),
+
+    // Arrays and objects
+    categories: Yup.array()
+      .of(
+        Yup.object().shape({
+          label: Yup.string().nullable(),
+          value: Yup.string().nullable(),
+        })
+      )
+      .nullable(),
+    platform: Yup.array().of(Yup.string()).nullable(),
+    grades: Yup.array()
+      .of(
+        Yup.object().shape({
+          label: Yup.string().nullable(),
+          value: Yup.string().nullable(),
+        })
+      )
+      .nullable(),
+    lab_models: Yup.array()
+      .of(
+        Yup.object().shape({
+          label: Yup.string().nullable(),
+          value: Yup.string().nullable(),
+        })
+      )
+      .nullable(),
+
+    keywords: Yup.array().of(Yup.string()).nullable(),
+    topic_covered: Yup.array().of(Yup.string()).nullable(),
+    projects: Yup.array().of(Yup.string()).nullable(),
+
+    // Conditional field
+    other_product: Yup.string().when('is_kit_required', {
+      is: true,
+      then: (schema) => schema.required('Other Product is required when kit is required'),
+      otherwise: (schema) => schema.notRequired(),
+    }),
   });
 
   const defaultCategory = useMemo(
@@ -404,7 +423,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         grades: data?.grades?.map((i) => i?.value),
         lab_models: data?.lab_models?.map((i) => i?.value) || null,
         center_category: selectedStemCenter,
-        other_product: isKitRequired ? selectedOtherProduct?.value || '' : '',
+        ...(isKitRequired && { other_product: selectedOtherProduct?.value || '' }),
       },
       dispatch,
       navigate,
@@ -417,12 +436,11 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
         categories: data?.categories?.map((i) => i?.value),
         grades: data?.grades?.map((i) => i?.value),
         lab_models: data?.lab_models?.map((i) => i?.value) || null,
-        // course_type: data?.is_paid_course ? 'PAID' : 'FREE',
         course_type: data?.course_type === 'true' ? 'PAID' : 'FREE',
-        other_product: isKitRequired ? selectedOtherProduct?.value || '' : '',
-
+        ...(isKitRequired && { other_product: selectedOtherProduct?.value || '' }),
         center_category: selectedStemCenter,
       },
+
       CourseId: courseDetails?._id,
       dispatch,
       navigate,
@@ -1129,6 +1147,7 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
                       {...params}
                       label="Other Products"
                       name="other_product"
+                      required={isKitRequired}
                       onChange={handleOtherProductsTextFieldChange}
                       inputProps={{
                         ...params.inputProps,
@@ -1501,6 +1520,15 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           );
         }}
       />
+      {errors?.other_product?.message && (
+        <Stack>
+          <Alert severity="error" sx={{ bgcolor: '#FFAB00', borderRadius: '8px' }}>
+            <Typography variant="body2" color="black">
+              {errors?.other_product?.message}
+            </Typography>
+          </Alert>
+        </Stack>
+      )}
 
       <Grid container justifyContent="flex-end" spacing={2} sx={{ pr: 2 }}>
         <Grid item>
