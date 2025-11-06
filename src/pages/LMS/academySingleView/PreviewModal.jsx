@@ -78,11 +78,16 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
           </Typography>
           <Scrollbar sx={{ height: 200 }}>
             <Stack spacing={1}>
-              {previewContents?.contents?.length > 0 &&
-                previewContents.contents.map((content, index) => (
+              {previewContents?.contents?.map((content, index) => {
+                const rawVideoId = content.content_materials?.video?.video_id || '';
+                const videoId = rawVideoId?.includes('youtube.com/watch?v=')
+                  ? rawVideoId?.split('v=')[1]?.split('&')[0]
+                  : rawVideoId;
+
+                return (
                   <Box
                     key={index}
-                    onClick={() => setCurrentVideo(content.video_url)}
+                    onClick={() => setCurrentVideo(rawVideoId)}
                     sx={{
                       display: 'flex',
                       alignItems: 'center',
@@ -96,7 +101,7 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
                     {/* Video Thumbnail */}
                     <Box
                       component="img"
-                      src={`https://img.youtube.com/vi/${content.video_url.split('v=')[1]}/mqdefault.jpg`}
+                      src={`https://img.youtube.com/vi/${videoId}/mqdefault.jpg`}
                       alt={content.title}
                       sx={{
                         width: 90,
@@ -118,7 +123,8 @@ export default function PreviewModal({ open, onClose, videoUrl, previewContents,
                       {content.title}
                     </Typography>
                   </Box>
-                ))}
+                );
+              })}
             </Stack>
           </Scrollbar>
         </Box>

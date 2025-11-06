@@ -65,6 +65,12 @@ export default function SchoolCourseRightCard({
     navigate(paths.dashboard.course_content_view(courseId));
   };
 
+  const isShowPreview =
+    previewContents?.contents &&
+    previewContents?.contents[0]?.content_materials?.video?.platforms?.find(
+      (item) => item?.type === 'ACADEMY'
+    );
+
   return (
     <Box
       sx={{
@@ -84,13 +90,17 @@ export default function SchoolCourseRightCard({
           <Box sx={{ width: '100%', height: '270px', position: 'relative' }}>
             <Box
               variant="contained"
-              onClick={() => handleVideoClick(previewContents?.contents[0]?.video_url)}
+              onClick={() =>
+                handleVideoClick(
+                  isShowPreview && previewContents?.contents[0]?.content_materials?.video?.video_id
+                )
+              }
               sx={{
                 width: '100%',
                 height: '100%',
                 paddingTop: '56.25%',
                 cursor: 'pointer',
-                backgroundImage: `url(https://img.youtube.com/vi/${previewContents?.contents[0]?.video_url}/maxresdefault.jpg)`,
+                backgroundImage: `url(https://img.youtube.com/vi/${isShowPreview && previewContents?.contents[0]?.content_materials?.video?.video_id}/maxresdefault.jpg)`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
                 backgroundRepeat: 'no-repeat',

@@ -93,14 +93,16 @@ export default function PreviewModal({
           >
             <Stack spacing={1}>
               {previewContents?.contents?.map((content, index) => {
-                const videoId = content.video_url.includes('youtube.com/watch?v=')
-                  ? content.video_url.split('v=')[1].split('&')[0]
-                  : content.video_url;
+                const videoId = content.content_materials?.video?.video_id?.includes(
+                  'youtube.com/watch?v='
+                )
+                  ? content.content_materials?.video?.video_id?.split('v=')[1]?.split('&')[0]
+                  : content.content_materials?.video?.video_id;
 
                 return (
                   <Box
                     key={index}
-                    onClick={() => handleVideoClick(content.video_url)}
+                    onClick={() => handleVideoClick(content.content_materials?.video?.video_id)}
                     sx={{
                       display: 'flex',
                       alignItems: 'center',

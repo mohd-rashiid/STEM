@@ -95,6 +95,10 @@ const CourseContentsCard = ({
 
       <Box sx={{ maxHeight: '650px', overflowY: 'auto' }} className="custom-scrollbar">
         {schoolContents?.contents?.map((item, key) => {
+          if (!item?.mainContent?.platforms?.some((platform) => platform.type === 'ACADEMY')) {
+            return null;
+          }
+
           // Main content lock logic
           const isMainFree = item?.mainContent?.is_free;
           const isMainLocked = !isSubscribed && !isMainFree;

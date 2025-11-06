@@ -103,6 +103,7 @@ export default function CourseListView({ minimal, partnerId }) {
       limit: table.rowsPerPage,
       schoolClass: selectedClass,
       schoolClassDivision: selectedDivision,
+      platform_type: 'SCHOOL',
       sort: sortValue,
       dispatch,
     };

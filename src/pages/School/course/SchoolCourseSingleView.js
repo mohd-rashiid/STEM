@@ -139,6 +139,7 @@ export default function SchoolCourseSingleView({ minimal }) {
       const credentials = {
         courseId: course?._id,
         dispatch,
+        platform_type: 'SCHOOL',
       };
       dispatch(getAllPreviewContents(credentials));
     }

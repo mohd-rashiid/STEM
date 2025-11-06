@@ -132,12 +132,20 @@ export default function TabContent({
     }
   }, [handleNext, showNextPopup, timer]);
 
-  const pdfUrl =
-    schoolcontentDetails?.content?.pdf_url?.length > 0 &&
-    schoolcontentDetails?.content?.pdf_url[0]?.url;
-  const trainingPdfUrl =
-    schoolcontentDetails?.content?.training_pdf_url?.length > 0 &&
-    schoolcontentDetails?.content?.training_pdf_url[0]?.url;
+  const trainerPPT =
+    schoolcontentDetails?.content?.content_materials?.trainer_ppt?.document_url?.url &&
+    schoolcontentDetails?.content?.content_materials?.trainer_ppt?.document_url?.url;
+  const activityPdfUrl =
+    schoolcontentDetails?.content?.content_materials?.activity_sheet?.document_url?.url &&
+    schoolcontentDetails?.content?.content_materials?.activity_sheet?.document_url?.url;
+
+  const studentMaterialPdfUrl =
+    schoolcontentDetails?.content?.content_materials?.student_material?.document_url?.url &&
+    schoolcontentDetails?.content?.content_materials?.student_material?.document_url?.url;
+
+  const trainerMaterialPdfUrl =
+    schoolcontentDetails?.content?.content_materials?.trainer_material?.document_url?.url &&
+    schoolcontentDetails?.content?.content_materials?.trainer_material?.document_url?.url;
 
   const renderCompletionPopup = () => (
     <Box
@@ -237,10 +245,7 @@ export default function TabContent({
   const renderContent = () => {
     switch (activeTab) {
       case 'video':
-        if (
-          !schoolcontentDetails?.content?.is_youtube ||
-          !schoolcontentDetails?.content?.video_url
-        ) {
+        if (!schoolcontentDetails?.content?.content_materials?.video) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
@@ -248,9 +253,9 @@ export default function TabContent({
             <Box sx={{ position: 'relative' }}>
               {showNextPopup && renderCompletionPopup()}
               <Youtube
-                link={schoolcontentDetails?.content?.video_url}
+                link={schoolcontentDetails?.content?.content_materials?.video?.video_id}
                 onStateChange={handleVideoStateChange}
-                controls={false}
+                controls
               />
             </Box>
             <Box mb={5} mt={4}>
@@ -264,8 +269,8 @@ export default function TabContent({
           </>
         );
 
-      case 'document':
-        if (!schoolcontentDetails?.content?.is_pdf || !pdfUrl) {
+      case 'trainerPPT':
+        if (!schoolcontentDetails?.content?.content_materials?.trainer_ppt?.document_url?.url) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
@@ -274,7 +279,7 @@ export default function TabContent({
               workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`}
             >
               <Viewer
-                fileUrl={pdfUrl}
+                fileUrl={trainerPPT}
                 defaultScale={SpecialZoomLevel.PageWidth}
                 onDocumentLoad={onDocumentLoadSuccess}
               />
@@ -283,7 +288,7 @@ export default function TabContent({
         );
 
       case 'activity_sheet':
-        if (!trainingPdfUrl) {
+        if (!activityPdfUrl) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
@@ -292,7 +297,7 @@ export default function TabContent({
               workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`}
             >
               <Viewer
-                fileUrl={trainingPdfUrl}
+                fileUrl={activityPdfUrl}
                 defaultScale={SpecialZoomLevel.PageWidth}
                 onDocumentLoad={onDocumentLoadSuccess}
               />
@@ -300,6 +305,40 @@ export default function TabContent({
           </Scrollbar>
         );
 
+      case 'trainer_material':
+        if (!trainerMaterialPdfUrl) {
+          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
+        }
+        return (
+          <Scrollbar sx={{ maxHeight: 600 }}>
+            <Worker
+              workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`}
+            >
+              <Viewer
+                fileUrl={trainerMaterialPdfUrl}
+                defaultScale={SpecialZoomLevel.PageWidth}
+                onDocumentLoad={onDocumentLoadSuccess}
+              />
+            </Worker>
+          </Scrollbar>
+        );
+      case 'student_material':
+        if (!studentMaterialPdfUrl) {
+          return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
+        }
+        return (
+          <Scrollbar sx={{ maxHeight: 600 }}>
+            <Worker
+              workerUrl={`https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.js`}
+            >
+              <Viewer
+                fileUrl={studentMaterialPdfUrl}
+                defaultScale={SpecialZoomLevel.PageWidth}
+                onDocumentLoad={onDocumentLoadSuccess}
+              />
+            </Worker>
+          </Scrollbar>
+        );
       default:
         return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
     }

@@ -167,14 +167,29 @@ export default function SchoolContentView({ minimal }) {
 
   useEffect(() => {
     if (hasSubContents) {
-      setActiveTab('document');
-    } else if (schoolcontentDetails?.content?.video_url) {
-      setActiveTab('video');
-    } else {
-      setActiveTab('document');
+      // You can handle subcontent logic here if needed, or just return
+      return;
     }
-  }, [contentId, hasSubContents, schoolcontentDetails?.content?.video_url]);
-
+    if (schoolcontentDetails?.content_materials?.video?.video_id) {
+      setActiveTab('video');
+    } else if (schoolcontentDetails?.content_materials?.trainer_ppt?.document_url?.url) {
+      setActiveTab('trainerPPT');
+    } else if (schoolcontentDetails?.content_materials?.activity_sheet?.document_url?.url) {
+      setActiveTab('activity_sheet');
+    } else if (schoolcontentDetails?.content_materials?.student_material?.document_url?.url) {
+      setActiveTab('student_material');
+    } else if (schoolcontentDetails?.content_materials?.trainer_material?.document_url?.url) {
+      setActiveTab('trainer_material');
+    }
+  }, [
+    contentId,
+    hasSubContents,
+    schoolcontentDetails?.content_materials?.video?.video_id,
+    schoolcontentDetails?.content_materials?.trainer_ppt?.document_url?.url,
+    schoolcontentDetails?.content_materials?.activity_sheet?.document_url?.url,
+    schoolcontentDetails?.content_materials?.student_material?.document_url?.url,
+    schoolcontentDetails?.content_materials?.trainer_material?.document_url?.url,
+  ]);
   useEffect(() => {
     if (schoolContentsAll?.contents?.length > 0 && !contentId) {
       const accessibleContentId = findFirstAccessibleContent();
@@ -658,25 +673,63 @@ export default function SchoolContentView({ minimal }) {
   };
 
   const TABS = [];
-  if (schoolcontentDetails?.content?.video_url && !hasSubContents) {
+
+  const hasAcademyPlatform = (platforms) =>
+    Array.isArray(platforms) && platforms.some((p) => p.type === 'ACADEMY');
+
+  const contentMaterials = schoolcontentDetails?.content?.content_materials || {};
+
+  if (contentMaterials?.video?.video_id && !hasSubContents) {
     TABS.push({
       value: 'video',
-      label: 'Course Video',
+      label: 'Video',
       icon: <PlayCircleIcon fontSize="small" />,
     });
   }
-  if (schoolcontentDetails?.content?.pdf_url) {
+
+  if (
+    contentMaterials?.trainer_ppt?.document_url?.url &&
+    hasAcademyPlatform(contentMaterials?.trainer_ppt?.platforms)
+  ) {
     TABS.push({
-      value: 'document',
+      value: 'trainerPPT',
       label: 'Trainer PPT',
       icon: <DescriptionIcon fontSize="small" />,
     });
   }
-  TABS.push({
-    value: 'activity_sheet',
-    label: 'Trainer Material',
-    icon: <AssignmentIcon fontSize="small" />,
-  });
+
+  if (
+    contentMaterials?.activity_sheet?.document_url?.url &&
+    hasAcademyPlatform(contentMaterials?.activity_sheet?.platforms)
+  ) {
+    TABS.push({
+      value: 'activity_sheet',
+      label: 'Activity Sheet',
+      icon: <AssignmentIcon fontSize="small" />,
+    });
+  }
+
+  if (
+    contentMaterials?.student_material?.document_url?.url &&
+    hasAcademyPlatform(contentMaterials?.student_material?.platforms)
+  ) {
+    TABS.push({
+      value: 'student_material',
+      label: 'Student Material',
+      icon: <AssignmentIcon fontSize="small" />,
+    });
+  }
+
+  if (
+    contentMaterials?.trainer_material?.document_url?.url &&
+    hasAcademyPlatform(contentMaterials?.trainer_material?.platforms)
+  ) {
+    TABS.push({
+      value: 'trainer_material',
+      label: 'Trainer Material',
+      icon: <AssignmentIcon fontSize="small" />,
+    });
+  }
   return (
     <Box>
       <MetaHelmet title="Content" />

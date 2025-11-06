@@ -252,9 +252,11 @@ export const getPublicCourseDetailsTitle = createAsyncThunk(
 
 export const getAllPreviewContents = createAsyncThunk(
   'Course/preview-Contents',
-  async ({ courseId, dispatch }) => {
+  async ({ courseId, dispatch, platform_type }) => {
     try {
-      const response = await get(`/content/preview/all?course=${courseId}`);
+      const response = await get(
+        `/content/preview/all?course=${courseId}&platform_type=${platform_type || ''}`
+      );
       return response;
     } catch (error) {
       dispatch(activeSnack({ type: 'error', message: error?.response?.data?.message }));
