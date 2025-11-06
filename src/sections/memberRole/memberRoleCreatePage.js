@@ -167,6 +167,7 @@ export default function NewMemberRolePage({ open, setOpen, setOpenSchoolId }) {
     { label: 'Resources', value: 'RESOURCES' },
     { label: 'Course Order', value: 'COURSE_ORDER' },
     { label: 'Exam', value: 'EXAM' },
+    { label: 'Exam Content', value: 'EXAM_CONTENT' },
     { label: 'Student', value: 'STUDENT' },
     { label: 'Subscription', value: 'SUBSCRIPTION' },
     { label: 'Other Product', value: 'OTHER_PRODUCT' },
