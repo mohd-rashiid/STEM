@@ -80,6 +80,8 @@ export default function CourseListView({ minimal, partnerId }) {
   const [tableData, setTableData] = useState([]);
   const totalPage = schoolCourse?.total;
 
+  console.log(schoolCourse);
+
   const TABLE_HEAD = [
     { id: 'title', label: 'Course Name' },
     { id: 'class_name', label: 'Class ' },
@@ -103,7 +105,7 @@ export default function CourseListView({ minimal, partnerId }) {
       limit: table.rowsPerPage,
       schoolClass: selectedClass,
       schoolClassDivision: selectedDivision,
-      platform_type: 'SCHOOL',
+      // platform_type: 'SCHOOL',
       sort: sortValue,
       dispatch,
     };
@@ -146,6 +148,8 @@ export default function CourseListView({ minimal, partnerId }) {
     const activeCourses = filterActiveCourses(schoolCourse?.schoolCourses);
     setTableData(activeCourses);
   }, [schoolCourse]);
+
+  console.log(tableData);
 
   const dateError = isAfter(sortDate.from, sortDate.to);
 

@@ -683,6 +683,8 @@ export default function SchoolContentView({ minimal }) {
     }
   };
 
+  console.log(schoolcontentDetails);
+
   const TABS = [];
 
   const hasAcademyPlatform = (platforms) =>

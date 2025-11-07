@@ -224,7 +224,7 @@ export const getSchoolCourseContentDetails = createAsyncThunk(
   'school/course/content/single',
   async ({ contentId, dispatch }) => {
     try {
-      const response = await get(`content/school-user/${contentId}`);
+      const response = await get(`content/school-user/single/${contentId}`);
       if (response) {
         return response;
       }
