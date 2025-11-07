@@ -165,6 +165,8 @@ export default function SchoolContentView({ minimal }) {
 
   const hasSubContents = checkIfMaincontentVideo();
 
+  console.log(activeTab);
+
   useEffect(() => {
     const hasAcademyPlatform = (platforms) =>
       Array.isArray(platforms) && platforms.some((p) => p.type === 'ACADEMY');
@@ -688,12 +690,16 @@ export default function SchoolContentView({ minimal }) {
   const TABS = [];
 
   const hasAcademyPlatform = (platforms) =>
-    Array.isArray(platforms) && platforms.some((p) => p.type === 'ACADEMY');
+    Array.isArray(platforms) && platforms.some((p) => p.type === 'SCHOOL');
 
   const contentMaterials = schoolcontentDetails?.content?.content_materials || {};
-
-  if (contentMaterials?.video?.video_id && !hasSubContents) {
-    TABS.push({
+  console.log('contentMaterials:', contentMaterials);
+  if (
+    hasAcademyPlatform(contentMaterials?.video?.platforms) &&
+    contentMaterials?.video?.video_id
+    // !hasSubContents
+  ) {
+    TABS?.push({
       value: 'video',
       label: 'Video',
       icon: <PlayCircleIcon fontSize="small" />,
@@ -704,7 +710,7 @@ export default function SchoolContentView({ minimal }) {
     contentMaterials?.trainer_ppt?.document_url?.url &&
     hasAcademyPlatform(contentMaterials?.trainer_ppt?.platforms)
   ) {
-    TABS.push({
+    TABS?.push({
       value: 'trainerPPT',
       label: 'Trainer PPT',
       icon: <DescriptionIcon fontSize="small" />,
@@ -743,6 +749,9 @@ export default function SchoolContentView({ minimal }) {
       icon: <AssignmentIcon fontSize="small" />,
     });
   }
+
+  console.log(TABS);
+
   return (
     <Box>
       <MetaHelmet title="Content" />
@@ -829,7 +838,7 @@ export default function SchoolContentView({ minimal }) {
                       borderBottom: '1px solid #E9ECEE',
                     }}
                   >
-                    {TABS.map((tab) => (
+                    {TABS?.map((tab) => (
                       <Tab
                         key={tab.value}
                         value={tab.value}

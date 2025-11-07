@@ -241,22 +241,21 @@ export default function TabContent({
       </Stack>
     </Box>
   );
+  const hasAcademyPlatform = (platforms) =>
+    Array.isArray(platforms) && platforms.some((p) => p.type === 'SCHOOL');
 
   const renderContent = () => {
     switch (activeTab) {
-      case 'video':
-        if (!schoolcontentDetails?.content?.content_materials?.video) {
+      case 'video': {
+        const video = schoolcontentDetails?.content?.content_materials?.video;
+        if (!video?.video_id || !hasAcademyPlatform(video?.platforms)) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
           <>
             <Box sx={{ position: 'relative' }}>
               {showNextPopup && renderCompletionPopup()}
-              <Youtube
-                link={schoolcontentDetails?.content?.content_materials?.video?.video_id}
-                onStateChange={handleVideoStateChange}
-                controls
-              />
+              <Youtube link={video.video_id} onStateChange={handleVideoStateChange} controls />
             </Box>
             <Box mb={5} mt={4}>
               {schoolcontentDetails?.content?.description && (
@@ -268,9 +267,11 @@ export default function TabContent({
             </Box>
           </>
         );
+      }
 
-      case 'trainerPPT':
-        if (!schoolcontentDetails?.content?.content_materials?.trainer_ppt?.document_url?.url) {
+      case 'trainerPPT': {
+        const ppt = schoolcontentDetails?.content?.content_materials?.trainer_ppt;
+        if (!ppt?.document_url?.url || !hasAcademyPlatform(ppt?.platforms)) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
@@ -286,9 +287,11 @@ export default function TabContent({
             </Worker>
           </Scrollbar>
         );
+      }
 
-      case 'activity_sheet':
-        if (!activityPdfUrl) {
+      case 'activity_sheet': {
+        const activity = schoolcontentDetails?.content?.content_materials?.activity_sheet;
+        if (!activityPdfUrl || !hasAcademyPlatform(activity?.platforms)) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
@@ -304,9 +307,11 @@ export default function TabContent({
             </Worker>
           </Scrollbar>
         );
+      }
 
-      case 'trainer_material':
-        if (!trainerMaterialPdfUrl) {
+      case 'trainer_material': {
+        const trainer = schoolcontentDetails?.content?.content_materials?.trainer_material;
+        if (!trainerMaterialPdfUrl || !hasAcademyPlatform(trainer?.platforms)) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
@@ -322,8 +327,11 @@ export default function TabContent({
             </Worker>
           </Scrollbar>
         );
-      case 'student_material':
-        if (!studentMaterialPdfUrl) {
+      }
+
+      case 'student_material': {
+        const student = schoolcontentDetails?.content?.content_materials?.student_material;
+        if (!studentMaterialPdfUrl || !hasAcademyPlatform(student?.platforms)) {
           return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
         }
         return (
@@ -339,6 +347,8 @@ export default function TabContent({
             </Worker>
           </Scrollbar>
         );
+      }
+
       default:
         return <EmptyContent filled title="No Data" sx={{ py: 10, mt: 2, mb: 5 }} />;
     }

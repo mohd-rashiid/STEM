@@ -95,7 +95,7 @@ const CourseContentsCard = ({
 
       <Box sx={{ maxHeight: '650px', overflowY: 'auto' }} className="custom-scrollbar">
         {schoolContents?.contents?.map((item, key) => {
-          if (!item?.mainContent?.platforms?.some((platform) => platform.type === 'ACADEMY')) {
+          if (!item?.mainContent?.platforms?.some((platform) => platform.type === 'SCHOOL')) {
             return null;
           }
 
