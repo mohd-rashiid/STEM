@@ -192,11 +192,11 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
     projects: Yup.array().of(Yup.string()).nullable(),
 
     // Conditional field
-    other_product: Yup.string().when('is_kit_required', {
-      is: true,
-      then: (schema) => schema.required('Other Product is required when kit is required'),
-      otherwise: (schema) => schema.notRequired(),
-    }),
+    // other_product: Yup.string().when('is_kit_required', {
+    //   is: true,
+    //   then: (schema) => schema.required('Other Product is required when kit is required'),
+    //   otherwise: (schema) => schema.notRequired(),
+    // }),
   });
 
   const defaultCategory = useMemo(
@@ -1520,11 +1520,11 @@ export default function NewCourseCRUDPage({ open, setOpen, setOpenSchoolId }) {
           );
         }}
       />
-      {errors?.other_product?.message && (
+      {isKitRequired && !selectedOtherProduct?.value && (
         <Stack>
           <Alert severity="error" sx={{ bgcolor: '#FFAB00', borderRadius: '8px' }}>
             <Typography variant="body2" color="black">
-              {errors?.other_product?.message}
+              When Kit is required, selecting an Other Product is mandatory.
             </Typography>
           </Alert>
         </Stack>

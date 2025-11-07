@@ -129,6 +129,7 @@ export default function SchoolCourseSingleView({ minimal }) {
         limit: 10,
         courseId: course?._id,
         dispatch,
+        platform_type: 'SCHOOL',
       };
       dispatch(getAllContents(credentials));
     }

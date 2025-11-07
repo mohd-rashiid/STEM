@@ -166,30 +166,41 @@ export default function SchoolContentView({ minimal }) {
   const hasSubContents = checkIfMaincontentVideo();
 
   useEffect(() => {
+    const hasAcademyPlatform = (platforms) =>
+      Array.isArray(platforms) && platforms.some((p) => p.type === 'ACADEMY');
+
     if (hasSubContents) {
-      // You can handle subcontent logic here if needed, or just return
+      // handle sub-contents separately if needed
       return;
     }
-    if (schoolcontentDetails?.content_materials?.video?.video_id) {
+
+    const materials = schoolcontentDetails?.content?.content_materials;
+
+    if (materials?.video?.video_id && hasAcademyPlatform(materials?.video?.platforms)) {
       setActiveTab('video');
-    } else if (schoolcontentDetails?.content_materials?.trainer_ppt?.document_url?.url) {
+    } else if (
+      materials?.trainer_ppt?.document_url?.url &&
+      hasAcademyPlatform(materials?.trainer_ppt?.platforms)
+    ) {
       setActiveTab('trainerPPT');
-    } else if (schoolcontentDetails?.content_materials?.activity_sheet?.document_url?.url) {
+    } else if (
+      materials?.activity_sheet?.document_url?.url &&
+      hasAcademyPlatform(materials?.activity_sheet?.platforms)
+    ) {
       setActiveTab('activity_sheet');
-    } else if (schoolcontentDetails?.content_materials?.student_material?.document_url?.url) {
+    } else if (
+      materials?.student_material?.document_url?.url &&
+      hasAcademyPlatform(materials?.student_material?.platforms)
+    ) {
       setActiveTab('student_material');
-    } else if (schoolcontentDetails?.content_materials?.trainer_material?.document_url?.url) {
+    } else if (
+      materials?.trainer_material?.document_url?.url &&
+      hasAcademyPlatform(materials?.trainer_material?.platforms)
+    ) {
       setActiveTab('trainer_material');
     }
-  }, [
-    contentId,
-    hasSubContents,
-    schoolcontentDetails?.content_materials?.video?.video_id,
-    schoolcontentDetails?.content_materials?.trainer_ppt?.document_url?.url,
-    schoolcontentDetails?.content_materials?.activity_sheet?.document_url?.url,
-    schoolcontentDetails?.content_materials?.student_material?.document_url?.url,
-    schoolcontentDetails?.content_materials?.trainer_material?.document_url?.url,
-  ]);
+  }, [contentId, hasSubContents, schoolcontentDetails]);
+
   useEffect(() => {
     if (schoolContentsAll?.contents?.length > 0 && !contentId) {
       const accessibleContentId = findFirstAccessibleContent();
